@@ -55,6 +55,7 @@
 	"op.sidebar.twitter": "Siga-me no Twitter",
 
 	"op.tab": {
+		"overview": "Visão Geral",
 		"skills": "Perícias",
 		"inventory": "Inventário",
 		"abilities": "Habilidades",
@@ -63,6 +64,10 @@
 		"effects": "Efeitos",
 		"attacks": "Ataques",
 		"enigmas": "Enigmas"
+	},
+
+	"op.sheetV2": {
+		"nexPercent": "{nex} (%)"
 	},
 
 	"op.sheetClass": {

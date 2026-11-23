@@ -1,5 +1,4 @@
 {{! Cabeçalho da nova ficha de agente — Figma 445:1282 "Cabeçalho/Ficha de Agente" }}
-{{! Etapa visual: textos fixos do Figma. A integração com os dados do ator vem depois. }}
 <header class="op-sheet-header">
 	{{! Arte de fundo: lua e pássaros, esmaecidas para baixo pela máscara em gradiente }}
 	<div class="op-sheet-header__art" aria-hidden="true">
@@ -9,16 +8,23 @@
 
 	{{! Nome e Menu — Figma 421:1931 }}
 	<div class="op-sheet-header__identity">
-		<h1 class="op-sheet-header__name">Elouise Elahi Anaki</h1>
+		<h1 class="op-sheet-header__name">
+			<input
+				type="text"
+				name="name"
+				value="{{actor.name}}"
+				placeholder="{{localize 'op.agentNamePlaceholder'}}"
+				aria-label="{{localize 'op.agentNamePlaceholder'}}"
+			/>
+		</h1>
 
-		{{! Menu de Abas — Figma 404:743. Estado=Ativa marca a tela atual. }}
-		<nav class="op-tabs">
-			<a class="op-tab active">Visão Geral</a>
-			<a class="op-tab">Inventário</a>
-			<a class="op-tab">Poderes</a>
-			<a class="op-tab">Rituais</a>
-			<a class="op-tab">Biografia</a>
-			<a class="op-tab">Efeitos</a>
+		{{! Menu de Abas — Figma 404:743. A classe "tabs" é usada pelo changeTab do ApplicationV2. }}
+		<nav class="op-tabs tabs">
+			{{#each tabs as |tab|}}
+				<a class="op-tab {{tab.cssClass}}" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+					{{localize tab.label}}
+				</a>
+			{{/each}}
 		</nav>
 	</div>
 
@@ -26,7 +32,17 @@
 	<div class="op-progress-dial">
 		<div class="op-progress-dial__ornament" aria-hidden="true"></div>
 		<div class="op-progress-dial__ring" aria-hidden="true"></div>
-		<span class="op-progress-dial__label">NEX (%)</span>
-		<span class="op-progress-dial__value">20</span>
+		<span class="op-progress-dial__label" aria-hidden="true">{{progressDial.label}}</span>
+		<input
+			class="op-progress-dial__value"
+			type="number"
+			name="{{progressDial.name}}"
+			value="{{progressDial.value}}"
+			min="0"
+			max="{{progressDial.max}}"
+			step="1"
+			aria-label="{{progressDial.label}}"
+			data-dtype="Number"
+		/>
 	</div>
 </header>

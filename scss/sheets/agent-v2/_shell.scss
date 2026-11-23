@@ -96,5 +96,19 @@
 	.op-sheet-content {
 		grid-area: content;
 		margin-top: 8px; // conteúdo começa em y = 142px, 8px abaixo da barra lateral
+
+		// O `display: grid` do resumo venceria a regra do core que esconde abas inativas.
+		&.tab:not(.active) {
+			display: none;
+		}
+	}
+
+	// Abas que ainda usam as partes da ficha antiga ocupam a mesma área do conteúdo.
+	// Só uma fica visível por vez (o core esconde `.tab[data-tab]:not(.active)`).
+	.window-content > .tab:not(.op-sheet-content) {
+		grid-area: content;
+		min-height: 0;
+		margin-top: 8px;
+		overflow-y: auto;
 	}
 }
