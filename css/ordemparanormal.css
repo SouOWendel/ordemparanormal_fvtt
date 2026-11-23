@@ -4265,7 +4265,22 @@ dialog.ordemparanormal.application {
 	--op-divisor-secao: url("../media/sheets/agent-v2/divisor-secao.svg");
 	--op-icone-proficiencias: url("../media/sheets/agent-v2/icone-proficiencias.svg");
 	--op-icone-resistencias: url("../media/sheets/agent-v2/icone-resistencias.svg");
+	--op-atributo-anel: url("../media/sheets/agent-v2/atributo-anel.svg");
+	--op-caixa-textura: url("../media/sheets/agent-v2/caixa-textura.png");
+	--op-caixa-textura-extra: url("../media/sheets/agent-v2/caixa-textura-extra.webp");
+	--op-caixa-mascara: url("../media/sheets/agent-v2/caixa-mascara.svg");
+	--op-caracteristica-mascara: url("../media/sheets/agent-v2/caracteristica-mascara.svg");
+	--op-separador-losango: url("../media/sheets/agent-v2/separador-losango.svg");
+	--op-gradiente-radial: radial-gradient(
+		circle closest-side,
+		rgba(127, 122, 103, 0.2) 0%,
+		rgba(101, 97, 83, 0.2) 25%,
+		rgba(75, 73, 63, 0.2) 50%,
+		rgba(49, 48, 43, 0.2) 75%,
+		rgba(23, 23, 23, 0.2) 100%
+	);
 	--op-sombra-retrato: 0 0 10px 0 rgba(0, 0, 0, 0.25);
+	--op-sombra-caixa: 0 0 6px 0 rgba(0, 0, 0, 0.25);
 	--op-sombra-titulo-secao: 0 2.368px 2.368px rgba(0, 0, 0, 0.3);
 	--op-sombra-numero-grande: 0 4.737px 4.737px rgba(0, 0, 0, 0.25), 1.184px 1.184px 0 rgba(0, 0, 0, 0.3);
 }
@@ -4713,4 +4728,187 @@ dialog.ordemparanormal.application {
 	line-height: normal;
 	text-align: center;
 	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-content {
+	display: grid;
+	grid-template-columns: 224px 166px;
+	align-content: start;
+	column-gap: 12px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-summary,
+.system-ordemparanormal .application.op-agent-v2 .op-traits {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attributes {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute {
+	position: relative;
+	flex: none;
+	width: 39px;
+	height: 43px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute::before {
+	content: "";
+	position: absolute;
+	top: 1.18px;
+	left: -0.12px;
+	width: 39.273px;
+	height: 39.273px;
+	border: 0.545px solid rgba(70, 64, 62, 0.6);
+	border-radius: 50%;
+	background: var(--op-gradiente-radial), var(--op-neutro-cinza-escuro);
+	filter: drop-shadow(0 0 2.182px rgba(0, 0, 0, 0.25));
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute::after {
+	content: "";
+	position: absolute;
+	top: -1px;
+	left: -2.52px;
+	width: 43.636px;
+	height: 43.636px;
+	background: var(--op-atributo-anel) center/100% 100% no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute__value {
+	position: absolute;
+	top: 1.18px;
+	left: -0.12px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 39.273px;
+	height: 39.273px;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	font-size: 20px;
+	line-height: normal;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute--zero .op-attribute__value {
+	opacity: 0.5;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute__abbr {
+	position: absolute;
+	top: 30.64px;
+	left: -1.75px;
+	right: -1.79px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 16.364px;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: normal;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info-box {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 42px;
+	padding: 0 12px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--op-neutro-cinza-escuro);
+	box-shadow: var(--op-sombra-caixa);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info-box::before,
+.system-ordemparanormal .application.op-agent-v2 .op-info-box::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	mask: var(--op-caixa-mascara) 0 0/100% 100% no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info-box::after {
+	background: var(--op-caixa-textura) 0 0/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info-box--extra-texture::before {
+	z-index: -2;
+	background: var(--op-caixa-textura-extra) center/cover no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info__label {
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 10px;
+	font-style: italic;
+	line-height: normal;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info__values {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	font-size: 10px;
+	font-weight: bold;
+	line-height: normal;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-info__separator {
+	flex: none;
+	width: 4.151px;
+	height: 4.151px;
+	background: var(--op-separador-losango) center/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	height: 42px;
+	padding: 10px 11px 0 13px;
+	border-radius: 4px;
+	background: var(--op-neutro-cinza-escuro);
+	filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.25));
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: 4px;
+	background: var(--op-caixa-textura) 0 0/100% 100% no-repeat;
+	mask: var(--op-caracteristica-mascara) 0 0/100% 100% no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait__text {
+	display: flex;
+	flex-direction: column;
+	width: 84px;
+	font-size: 10px;
+	line-height: normal;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait__label {
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait__name {
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	font-weight: bold;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait__image {
+	position: absolute;
+	top: -1.41px;
+	left: 112.59px;
+	width: 43.828px;
+	height: 43.828px;
+	border: none;
 }

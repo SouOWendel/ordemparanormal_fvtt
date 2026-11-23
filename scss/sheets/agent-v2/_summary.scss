@@ -1,0 +1,229 @@
+// =============================================================================
+// Resumo da nova ficha de agente: atributos, caixas de informação e
+// características. Figma 218:479 "Recursos 2" e 218:448 "Características".
+// =============================================================================
+
+.application.op-agent-v2 {
+	// Duas colunas no topo do conteúdo: 224px (resumo) + 166px (características).
+	.op-sheet-content {
+		display: grid;
+		grid-template-columns: 224px 166px;
+		align-content: start;
+		column-gap: 12px;
+	}
+
+	.op-summary,
+	.op-traits {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	// ---------------------------------------------------------------------------
+	// Atributos (Figma 218:481) — Atributo (479:1684): 39 × 43
+	// ---------------------------------------------------------------------------
+	.op-attributes {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.op-attribute {
+		position: relative;
+		flex: none;
+		width: 39px;
+		height: 43px;
+
+		// Círculo de fundo com gradiente radial sutil.
+		&::before {
+			content: "";
+			position: absolute;
+			top: 1.18px;
+			left: -0.12px;
+			width: 39.273px;
+			height: 39.273px;
+			border: 0.545px solid rgba(70, 64, 62, 0.6);
+			border-radius: 50%;
+			background: var(--op-gradiente-radial), var(--op-neutro-cinza-escuro);
+			filter: drop-shadow(0 0 2.182px rgba(0, 0, 0, 0.25));
+		}
+
+		// Anel ornamental por cima (o SVG já tem 7% de opacidade).
+		&::after {
+			content: "";
+			position: absolute;
+			top: -1px;
+			left: -2.52px;
+			width: 43.636px;
+			height: 43.636px;
+			background: var(--op-atributo-anel) center / 100% 100% no-repeat;
+			pointer-events: none;
+		}
+	}
+
+	.op-attribute__value {
+		position: absolute;
+		top: 1.18px;
+		left: -0.12px;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 39.273px;
+		height: 39.273px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 20px;
+		line-height: normal;
+	}
+
+	.op-attribute--zero .op-attribute__value {
+		opacity: 0.5;
+	}
+
+	// Sigla centralizada em y = 38.82px, sobre a borda inferior do círculo.
+	.op-attribute__abbr {
+		position: absolute;
+		top: 30.64px;
+		left: -1.75px;
+		right: -1.79px;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 16.364px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 12px;
+		font-weight: 600;
+		line-height: normal;
+	}
+
+	// ---------------------------------------------------------------------------
+	// Caixa de Informação (Figma 782:170) e Informação (782:130)
+	// ---------------------------------------------------------------------------
+	.op-info-box {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 42px;
+		padding: 0 12px;
+		overflow: hidden;
+		border-radius: 4px;
+		background: var(--op-neutro-cinza-escuro);
+		box-shadow: var(--op-sombra-caixa);
+
+		// Textura que surge da esquerda para a direita (máscara em gradiente).
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			mask: var(--op-caixa-mascara) 0 0 / 100% 100% no-repeat;
+			pointer-events: none;
+		}
+
+		&::after {
+			background: var(--op-caixa-textura) 0 0 / 100% 100% no-repeat;
+		}
+
+		// "Deslocamento" tem uma camada de textura a mais, por baixo.
+		&--extra-texture::before {
+			z-index: -2;
+			background: var(--op-caixa-textura-extra) center / cover no-repeat;
+		}
+	}
+
+	.op-info {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		white-space: nowrap;
+	}
+
+	.op-info__label {
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		font-style: italic;
+		line-height: normal;
+	}
+
+	.op-info__values {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: normal;
+	}
+
+	// "Valor Duplo": losango entre os dois valores (ex.: Esquiva 19 ◆ Bloqueio 5).
+	.op-info__separator {
+		flex: none;
+		width: 4.151px;
+		height: 4.151px;
+		background: var(--op-separador-losango) center / 100% 100% no-repeat;
+	}
+
+	// ---------------------------------------------------------------------------
+	// Característica (Figma 388:1454): origem, classe e trilha — 166 × 42
+	// ---------------------------------------------------------------------------
+	.op-trait {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		height: 42px;
+		padding: 10px 11px 0 13px;
+		border-radius: 4px;
+		background: var(--op-neutro-cinza-escuro);
+		filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.25));
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: 4px;
+			background: var(--op-caixa-textura) 0 0 / 100% 100% no-repeat;
+			mask: var(--op-caracteristica-mascara) 0 0 / 100% 100% no-repeat;
+			pointer-events: none;
+		}
+	}
+
+	.op-trait__text {
+		display: flex;
+		flex-direction: column;
+		width: 84px;
+		font-size: 10px;
+		line-height: normal;
+	}
+
+	.op-trait__label {
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+	}
+
+	.op-trait__name {
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-weight: bold;
+	}
+
+	// Imagem do Item: 41px em x = 114px, desenhada com 3.45% de sangria.
+	.op-trait__image {
+		position: absolute;
+		top: -1.41px;
+		left: 112.59px;
+		width: 43.828px;
+		height: 43.828px;
+		border: none;
+	}
+}

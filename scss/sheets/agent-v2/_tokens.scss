@@ -60,8 +60,26 @@
 	--op-icone-proficiencias: url("../media/sheets/agent-v2/icone-proficiencias.svg");
 	--op-icone-resistencias: url("../media/sheets/agent-v2/icone-resistencias.svg");
 
+	--op-atributo-anel: url("../media/sheets/agent-v2/atributo-anel.svg");
+	--op-caixa-textura: url("../media/sheets/agent-v2/caixa-textura.png");
+	--op-caixa-textura-extra: url("../media/sheets/agent-v2/caixa-textura-extra.webp");
+	--op-caixa-mascara: url("../media/sheets/agent-v2/caixa-mascara.svg");
+	--op-caracteristica-mascara: url("../media/sheets/agent-v2/caracteristica-mascara.svg");
+	--op-separador-losango: url("../media/sheets/agent-v2/separador-losango.svg");
+
+	// Gradientes
+	--op-gradiente-radial: radial-gradient(
+		circle closest-side,
+		rgba(127, 122, 103, 0.2) 0%,
+		rgba(101, 97, 83, 0.2) 25%,
+		rgba(75, 73, 63, 0.2) 50%,
+		rgba(49, 48, 43, 0.2) 75%,
+		rgba(23, 23, 23, 0.2) 100%
+	);
+
 	// Sombras
 	--op-sombra-retrato: 0 0 10px 0 rgba(0, 0, 0, 0.25);
+	--op-sombra-caixa: 0 0 6px 0 rgba(0, 0, 0, 0.25);
 
 	// Sombras de texto
 	--op-sombra-titulo-secao: 0 2.368px 2.368px rgba(0, 0, 0, 0.3);
