@@ -1,8 +1,32 @@
 {{! Cabeçalho da nova ficha de agente — Figma 445:1282 "Cabeçalho/Ficha de Agente" }}
+{{! Etapa visual: textos fixos do Figma. A integração com os dados do ator vem depois. }}
 <header class="op-sheet-header">
 	{{! Arte de fundo: lua e pássaros, esmaecidas para baixo pela máscara em gradiente }}
 	<div class="op-sheet-header__art" aria-hidden="true">
 		<div class="op-sheet-header__moon"></div>
 		<div class="op-sheet-header__birds"></div>
+	</div>
+
+	{{! Nome e Menu — Figma 421:1931 }}
+	<div class="op-sheet-header__identity">
+		<h1 class="op-sheet-header__name">Elouise Elahi Anaki</h1>
+
+		{{! Menu de Abas — Figma 404:743. Estado=Ativa marca a tela atual. }}
+		<nav class="op-tabs">
+			<a class="op-tab active">Visão Geral</a>
+			<a class="op-tab">Inventário</a>
+			<a class="op-tab">Poderes</a>
+			<a class="op-tab">Rituais</a>
+			<a class="op-tab">Biografia</a>
+			<a class="op-tab">Efeitos</a>
+		</nav>
+	</div>
+
+	{{! Mostrador de Experiência — Figma 404:754 }}
+	<div class="op-progress-dial">
+		<div class="op-progress-dial__ornament" aria-hidden="true"></div>
+		<div class="op-progress-dial__ring" aria-hidden="true"></div>
+		<span class="op-progress-dial__label">NEX (%)</span>
+		<span class="op-progress-dial__value">20</span>
 	</div>
 </header>

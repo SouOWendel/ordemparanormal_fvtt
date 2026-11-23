@@ -4247,6 +4247,14 @@ dialog.ordemparanormal.application {
 	--op-cabecalho-lua: url("../media/sheets/agent-v2/cabecalho-lua.webp");
 	--op-cabecalho-passaros: url("../media/sheets/agent-v2/cabecalho-passaros.webp");
 	--op-cabecalho-mascara: url("../media/sheets/agent-v2/cabecalho-mascara.svg");
+	--op-nex-ornamento: url("../media/sheets/agent-v2/nex-ornamento.webp");
+	--op-nex-circulo-externo: url("../media/sheets/agent-v2/nex-circulo-externo.svg");
+	--op-nex-circulo-interno: url("../media/sheets/agent-v2/nex-circulo-interno.svg");
+	--op-icone-uuid: url("../media/sheets/agent-v2/icone-uuid.svg");
+	--op-icone-opcoes: url("../media/sheets/agent-v2/icone-opcoes.svg");
+	--op-icone-fechar: url("../media/sheets/agent-v2/icone-fechar.svg");
+	--op-sombra-titulo-secao: 0 2.368px 2.368px rgba(0, 0, 0, 0.3);
+	--op-sombra-numero-grande: 0 4.737px 4.737px rgba(0, 0, 0, 0.25), 1.184px 1.184px 0 rgba(0, 0, 0, 0.3);
 }
 .system-ordemparanormal .application.op-agent-v2 {
 	background: var(--op-ficha-fundo);
@@ -4257,14 +4265,22 @@ dialog.ordemparanormal.application {
 	font-family: var(--op-fonte-corpo);
 	overflow: hidden;
 }
-.system-ordemparanormal .application.op-agent-v2 > .window-header {
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header {
 	position: absolute;
 	inset: 0 0 auto 0;
 	z-index: 2;
 	background: transparent;
 	border: none;
 }
-.system-ordemparanormal .application.op-agent-v2 > .window-header .window-title {
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .window-icon {
+	display: none;
+}
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .window-title {
+	order: -1;
+	flex: 1;
+	height: 0;
+	margin: 0;
+	overflow: hidden;
 	visibility: hidden;
 }
 .system-ordemparanormal .application.op-agent-v2 > .window-content {
@@ -4336,4 +4352,181 @@ dialog.ordemparanormal.application {
 	aspect-ratio: 1920/1080;
 	background: var(--op-cabecalho-passaros) center/cover no-repeat;
 	transform: scaleX(-1);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-header__identity {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	margin: 59px 0 0 -1px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-header__name {
+	margin: 0;
+	border: none;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	font-size: 36px;
+	font-weight: bold;
+	line-height: 46px;
+	height: 34px;
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-tabs {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-tab {
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 12px;
+	line-height: normal;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-tab:hover {
+	color: var(--op-neutro-branco-sujinho);
+	text-shadow: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-tab.active {
+	color: var(--op-neutro-branco-sujinho);
+	font-weight: bold;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial {
+	position: relative;
+	flex: none;
+	width: 89px;
+	height: 87px;
+	margin: 45px 8px 0 0;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__ornament {
+	position: absolute;
+	top: -7px;
+	left: 6px;
+	width: 90px;
+	height: 90px;
+	background: var(--op-nex-ornamento) center/cover no-repeat;
+	opacity: 0.25;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__ring {
+	position: absolute;
+	top: 6px;
+	left: 21px;
+	width: 60px;
+	height: 60px;
+	background:
+		var(--op-nex-circulo-interno) center/54px 54px no-repeat,
+		var(--op-nex-circulo-externo) center/60px 60px no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__label,
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__value {
+	position: absolute;
+	left: 51px;
+	transform: translateX(-50%);
+	font-family: var(--op-fonte-titulo);
+	line-height: normal;
+	text-align: center;
+	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__label {
+	top: 15px;
+	color: var(--op-texto-secundario);
+	font-size: 10px;
+	font-weight: bold;
+	text-shadow: var(--op-sombra-titulo-secao);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__value {
+	top: 23px;
+	height: 35px;
+	display: flex;
+	align-items: center;
+	color: var(--op-neutro-branco-sujinho);
+	font-size: 28px;
+	text-shadow: var(--op-sombra-numero-grande);
+}
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header {
+	align-items: flex-start;
+	height: auto;
+	gap: 8.926px;
+	padding: 11px 17px 0 0;
+}
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="copyUuid"],
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="toggleControls"],
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control[data-action="close"] {
+	width: 22.314px;
+	height: 22.314px;
+	min-width: 0;
+	padding: 0;
+	border: none;
+	border-radius: 6px;
+	font-size: 0;
+	background: center/22.314px 22.314px no-repeat;
+}
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="copyUuid"]::before,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="toggleControls"]::before,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="close"]::before {
+	display: none;
+}
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="copyUuid"]:hover,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="copyUuid"]:focus-visible,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="toggleControls"]:hover,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="toggleControls"]:focus-visible,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="close"]:hover,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="close"]:focus-visible {
+	box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
+}
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="copyUuid"] {
+	background-image: var(--op-icone-uuid);
+}
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="toggleControls"] {
+	background-image: var(--op-icone-opcoes);
+}
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control[data-action="close"] {
+	background-image: var(--op-icone-fechar);
 }

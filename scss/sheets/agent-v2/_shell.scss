@@ -19,15 +19,26 @@
 	overflow: hidden;
 
 	// Barra de título do Foundry flutua sobre a arte do cabeçalho, mantendo os
-	// controles nativos (fechar, configurar ficha, token...).
-	> .window-header {
+	// controles nativos. Minimizada, a janela volta ao visual padrão (como no dnd5e).
+	&:not(.minimized) > .window-header {
 		position: absolute;
 		inset: 0 0 auto 0;
 		z-index: 2;
 		background: transparent;
 		border: none;
 
+		.window-icon {
+			display: none;
+		}
+
+		// O título fica invisível, mas ocupa o espaço e é forçado para o início,
+		// empurrando todos os controles (inclusive o de UUID) para a direita.
 		.window-title {
+			order: -1;
+			flex: 1;
+			height: 0;
+			margin: 0;
+			overflow: hidden;
 			visibility: hidden;
 		}
 	}
