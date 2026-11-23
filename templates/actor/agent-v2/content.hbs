@@ -1,44 +1,46 @@
 {{! Área de conteúdo da nova ficha de agente — Figma 406:1533 "Conteúdo" }}
-{{! Etapa visual: valores fixos do Figma. A integração com os dados do ator vem depois. }}
+{{! Atributos e caixas de informação ligados ao ator; características e perícias ainda são fixas. }}
 <section class="op-sheet-content tab {{tabs.overview.cssClass}}" data-group="primary" data-tab="overview">
 	{{! Recursos 2 — Figma 218:479: atributos, defesa/reações e deslocamento }}
 	<div class="op-summary">
-		{{! Atributos — Figma 218:481. Atributo com valor 0 fica esmaecido (op-attribute--zero). }}
+		{{! Atributos — Figma 218:481. Valor editável; a sigla rola o teste. Valor 0 fica esmaecido. }}
 		<div class="op-attributes">
-			<div class="op-attribute">
-				<span class="op-attribute__value">2</span>
-				<span class="op-attribute__abbr">AGI</span>
-			</div>
-			<div class="op-attribute op-attribute--zero">
-				<span class="op-attribute__value">0</span>
-				<span class="op-attribute__abbr">FOR</span>
-			</div>
-			<div class="op-attribute">
-				<span class="op-attribute__value">4</span>
-				<span class="op-attribute__abbr">INT</span>
-			</div>
-			<div class="op-attribute">
-				<span class="op-attribute__value">2</span>
-				<span class="op-attribute__abbr">PRE</span>
-			</div>
-			<div class="op-attribute op-attribute--zero">
-				<span class="op-attribute__value">0</span>
-				<span class="op-attribute__abbr">VIG</span>
-			</div>
+			{{#each attributes as |attribute|}}
+				<div class="op-attribute {{attribute.cssClass}}" data-key="{{attribute.key}}">
+					<input
+						class="op-attribute__value"
+						type="text"
+						name="system.attributes.{{attribute.key}}.value"
+						value="{{attribute.value}}"
+						data-dtype="Number"
+						aria-label="{{attribute.label}}"
+					/>
+					<button
+						type="button"
+						class="op-attribute__abbr"
+						data-action="onRollAttributeTest"
+						data-tooltip="{{localize 'op.sheetV2.rollAttribute' attribute=attribute.label}}"
+					>
+						{{attribute.abbr}}
+					</button>
+				</div>
+			{{/each}}
 		</div>
 
 		{{! Caixa de Informação "Defesa e Reações" — Figma 782:1598 }}
 		<div class="op-info-box">
 			<div class="op-info">
-				<span class="op-info__label">Base</span>
-				<span class="op-info__values">Defesa 14</span>
+				<span class="op-info__label">{{localize "op.sheetV2.base"}}</span>
+				<span class="op-info__values">{{localize "op.defense"}} {{summary.defense}}</span>
 			</div>
 			<div class="op-info">
-				<span class="op-info__label">Reações Especiais</span>
+				<span class="op-info__label">{{localize "op.sheetV2.specialReactions"}}</span>
 				<span class="op-info__values">
-					Esquiva 19
+					{{localize "op.dodge"}}
+					{{summary.dodge}}
 					<span class="op-info__separator" aria-hidden="true"></span>
-					Bloqueio 5
+					{{localize "op.sheetV2.block"}}
+					{{summary.block}}
 				</span>
 			</div>
 		</div>
@@ -46,16 +48,16 @@
 		{{! Caixa de Informação "Deslocamento" — Figma 782:1573 (com textura extra) }}
 		<div class="op-info-box op-info-box--extra-texture">
 			<div class="op-info">
-				<span class="op-info__label">Deslocamento</span>
-				<span class="op-info__values">6 metros</span>
+				<span class="op-info__label">{{localize "op.deslocamento"}}</span>
+				<span class="op-info__values">{{localize "op.sheetV2.meters" value=summary.movement}}</span>
 			</div>
 			<div class="op-info">
-				<span class="op-info__label">Terreno Difícil</span>
-				<span class="op-info__values">3 metros</span>
+				<span class="op-info__label">{{localize "op.sheetV2.difficultTerrain"}}</span>
+				<span class="op-info__values">{{localize "op.sheetV2.meters" value=summary.difficultTerrain}}</span>
 			</div>
 			<div class="op-info">
-				<span class="op-info__label">Grade</span>
-				<span class="op-info__values">4 quadrados</span>
+				<span class="op-info__label">{{localize "op.sheetV2.grid"}}</span>
+				<span class="op-info__values">{{localize "op.sheetV2.squares" value=summary.squares}}</span>
 			</div>
 		</div>
 	</div>

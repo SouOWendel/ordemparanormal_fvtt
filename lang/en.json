@@ -67,6 +67,14 @@
 	},
 
 	"op.sheetV2": {
+		"base": "Base",
+		"specialReactions": "Special Reactions",
+		"block": "Block",
+		"difficultTerrain": "Difficult Terrain",
+		"grid": "Grid",
+		"meters": "{value} meters",
+		"squares": "{value} squares",
+		"rollAttribute": "Roll {attribute} test",
 		"nexPercent": "{nex} (%)",
 		"perRound": "{cost} per round",
 		"max": "maximum"

@@ -75,6 +75,20 @@
 		font-family: var(--op-fonte-titulo);
 		font-size: 20px;
 		line-height: normal;
+
+		// Campo editável com a aparência do número do Figma.
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		outline: none;
+		background: none;
+		box-shadow: none;
+		text-align: center;
+
+		&:focus {
+			box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
+		}
 	}
 
 	.op-attribute--zero .op-attribute__value {
@@ -97,6 +111,24 @@
 		font-size: 12px;
 		font-weight: 600;
 		line-height: normal;
+		text-transform: uppercase;
+
+		// Botão que rola o teste do atributo, sem a aparência de botão do core.
+		width: auto;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 4px;
+		background: none;
+		box-shadow: none;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			outline: none;
+			text-shadow: 0 0 6px rgba(238, 238, 238, 0.6);
+		}
 	}
 
 	// ---------------------------------------------------------------------------

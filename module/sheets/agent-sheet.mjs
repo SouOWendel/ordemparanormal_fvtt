@@ -1,3 +1,4 @@
+import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
 
 /**
@@ -82,6 +83,8 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		context.tabs = this._getTabs(options.parts);
 		context.progressDial = this._prepareProgressDial();
 		context.meters = this._prepareMeters();
+		context.attributes = this._prepareAttributes();
+		context.summary = this._prepareSummary();
 		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
 		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
 		context.perRound = { value: this.document.system[perRoundKey]?.perRound ?? 0, cost: context.costLabel };
@@ -101,6 +104,54 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			if (!parts.includes(id)) delete tabs[id];
 		}
 		return tabs;
+	}
+
+	/**
+	 * Atributos na ordem do Figma (AGI, FOR, INT, PRE, VIG). Valor 0 fica esmaecido.
+	 * @returns {{key: string, value: number, abbr: string, label: string, cssClass: string}[]}
+	 * @protected
+	 */
+	_prepareAttributes() {
+		const order = [
+			["dex", "op.dexAbv", "op.attDex"],
+			["str", "op.strAbv", "op.attStr"],
+			["int", "op.intAbv", "op.attInt"],
+			["pre", "op.preAbv", "op.attPre"],
+			["vit", "op.vitAbv", "op.attVit"],
+		];
+		return order.map(([key, abbr, label]) => {
+			const value = this.document.system.attributes[key]?.value ?? 0;
+			return {
+				key,
+				value,
+				abbr: game.i18n.localize(abbr),
+				label: game.i18n.localize(label),
+				cssClass: value === 0 ? "op-attribute--zero" : "",
+			};
+		});
+	}
+
+	/**
+	 * Caixas de Informação: Defesa e Reações (Figma 782:1598) e Deslocamento (782:1573).
+	 * Esquiva e Bloqueio só valem com treino em Reflexos/Fortitude, as mesmas regras de
+	 * `reaction-helpers.mjs` usadas na rolagem de reações; sem treino, mostram "—".
+	 * @returns {object}
+	 * @protected
+	 */
+	_prepareSummary() {
+		const actor = this.document;
+		const { defense, desloc } = actor.system;
+		const format = (value) => value.toLocaleString(game.i18n.lang, { maximumFractionDigits: 1 });
+		const meters = desloc.value ?? 0;
+		return {
+			defense: defense.value,
+			dodge: isTrainedIn(actor, "reflexes") ? defense.dodge : "—",
+			block: isTrainedIn(actor, "resilience") ? getSkillBonus(actor, "resilience") : "—",
+			// Terreno difícil custa o dobro: metade do deslocamento. Cada quadrado tem 1,5 m.
+			movement: format(meters),
+			difficultTerrain: format(meters / 2),
+			squares: format(Math.floor(meters / 1.5)),
+		};
 	}
 
 	/**

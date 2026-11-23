@@ -4880,6 +4880,17 @@ dialog.ordemparanormal.application {
 	font-family: var(--op-fonte-titulo);
 	font-size: 20px;
 	line-height: normal;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	text-align: center;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute__value:focus {
+	box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attribute--zero .op-attribute__value {
 	opacity: 0.5;
@@ -4899,6 +4910,21 @@ dialog.ordemparanormal.application {
 	font-size: 12px;
 	font-weight: 600;
 	line-height: normal;
+	text-transform: uppercase;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 4px;
+	background: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute__abbr:hover,
+.system-ordemparanormal .application.op-agent-v2 .op-attribute__abbr:focus-visible {
+	outline: none;
+	text-shadow: 0 0 6px rgba(238, 238, 238, 0.6);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-info-box {
 	position: relative;

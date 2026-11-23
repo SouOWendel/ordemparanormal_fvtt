@@ -67,6 +67,14 @@
 	},
 
 	"op.sheetV2": {
+		"base": "Base",
+		"specialReactions": "Reações Especiais",
+		"block": "Bloqueio",
+		"difficultTerrain": "Terreno Difícil",
+		"grid": "Grade",
+		"meters": "{value} metros",
+		"squares": "{value} quadrados",
+		"rollAttribute": "Rolar teste de {attribute}",
 		"nexPercent": "{nex} (%)",
 		"perRound": "{cost} por rodada",
 		"max": "máximo"
