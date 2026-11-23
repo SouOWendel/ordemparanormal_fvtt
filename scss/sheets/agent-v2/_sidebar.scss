@@ -1,0 +1,219 @@
+// =============================================================================
+// Barra lateral da nova ficha de agente — Figma 406:1342 "Barra Lateral".
+// =============================================================================
+
+.application.op-agent-v2 {
+	.op-sheet-sidebar {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+	}
+
+	// Portrait Token (Figma 475:1405)
+	.op-sheet-sidebar__portrait {
+		flex: none;
+		width: 109px;
+		height: 232px;
+		object-fit: cover;
+		border: none;
+		box-shadow: var(--op-sombra-retrato);
+	}
+
+	// ---------------------------------------------------------------------------
+	// Recursos (Figma 218:539): três Barras de Medição a cada 26px + PE por rodada
+	// ---------------------------------------------------------------------------
+	.op-sheet-sidebar__resources {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		gap: 8px;
+		width: 100%;
+		height: 91px;
+	}
+
+	// Barra de Medição (Figma 413:1127). A fração preenchida vem de --op-meter-valor.
+	.op-meter {
+		--op-meter-valor: 100%;
+		--op-meter-trilho: var(--op-barra-fundo);
+		--op-meter-trilho-largura: 97.63%;
+
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: normal;
+		white-space: nowrap;
+
+		&--pv {
+			--op-meter-trilho: var(--op-barra-fundo-pv);
+			--op-meter-trilho-largura: 96.34%;
+			--op-meter-preenchimento: var(--op-barra-pv);
+			--op-meter-mascara: var(--op-barra-mascara-pv);
+		}
+
+		&--san {
+			--op-meter-preenchimento: var(--op-barra-san);
+			--op-meter-mascara: var(--op-barra-mascara-san);
+		}
+
+		&--pe {
+			--op-meter-preenchimento: var(--op-barra-pe);
+			--op-meter-mascara: var(--op-barra-mascara-pe);
+		}
+	}
+
+	.op-meter__legend {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-right: 4px;
+	}
+
+	.op-meter__label {
+		color: var(--op-texto-secundario);
+	}
+
+	.op-meter__value {
+		color: var(--op-neutro-branco-sujinho);
+		text-align: right;
+	}
+
+	// Trilho (Fundo): seta cinza que ocupa quase toda a largura.
+	.op-meter__bar {
+		position: relative;
+		height: 4px;
+		background: var(--op-meter-trilho) 0 0 / var(--op-meter-trilho-largura) 100% no-repeat;
+	}
+
+	// Preenchimento (Acima): o SVG já traz 2px de brilho em volta da seta, por isso a
+	// caixa avança 2px para fora do trilho. Em 100% a ponta coincide com a do trilho.
+	.op-meter__fill {
+		position: absolute;
+		top: -2px;
+		bottom: -2px;
+		left: -2px;
+		width: calc(var(--op-meter-valor) * 0.9763 + 4px);
+		background: var(--op-meter-preenchimento) 0 0 / 100% 100% no-repeat;
+
+		// Textura sobre a seta, recortada pelo formato dela, com 20% de opacidade.
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 2px;
+			background: var(--op-barra-textura) 0 0 / cover no-repeat;
+			mask: var(--op-meter-mascara) 0 0 / 100% 100% no-repeat;
+			opacity: 0.2;
+		}
+	}
+
+	// "4 PE POR RODADA"
+	// Fica a 1px da barra de PE (y = 71px), não aos 8px das barras entre si.
+	.op-sheet-sidebar__per-round {
+		margin: -7px 0 0;
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: normal;
+
+		strong {
+			color: var(--op-neutro-branco-sujinho);
+		}
+	}
+
+	// ---------------------------------------------------------------------------
+	// Seções com título, ícone e chips: Proficiências (218:583), Resistências (218:602)
+	// Sem uso por enquanto: as seções estão ocultas até o agente guardar esses dados.
+	// ---------------------------------------------------------------------------
+	.op-sidebar-section {
+		--op-secao-titulo-altura: 14px;
+		--op-secao-divisor-y: 19px;
+		--op-secao-chips-y: 22px;
+
+		width: 100%;
+		// Dois divisores em gradiente: um no topo e outro sob o título.
+		background:
+			var(--op-divisor-secao) 0 0 / 155px 1px no-repeat,
+			var(--op-divisor-secao) 0 var(--op-secao-divisor-y) / 155px 1px no-repeat;
+
+		&--resistances {
+			--op-secao-titulo-altura: 18px;
+			--op-secao-divisor-y: 20px;
+			--op-secao-chips-y: 25px;
+		}
+	}
+
+	// Título/Seção: Libre Baskerville Bold 10px, com o ícone da mão girado à direita.
+	.op-sidebar-section__title {
+		position: relative;
+		width: 111px;
+		height: var(--op-secao-titulo-altura);
+		margin: 0 0 0 1px;
+		padding-top: 4px;
+		border: none;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: normal;
+		text-transform: uppercase;
+		white-space: nowrap;
+
+		&::after {
+			content: "";
+			position: absolute;
+			background: center / 100% 100% no-repeat;
+		}
+	}
+
+	.op-sidebar-section--proficiencies .op-sidebar-section__title::after {
+		top: -14.46px;
+		left: 118.67px;
+		width: 25.868px;
+		height: 34.491px;
+		background-image: var(--op-icone-proficiencias);
+		transform: rotate(-13.51deg);
+	}
+
+	.op-sidebar-section--resistances .op-sidebar-section__title::after {
+		top: -10px;
+		left: 119.5px;
+		width: 25px;
+		height: 33px;
+		background-image: var(--op-icone-resistencias);
+		transform: rotate(-8.2deg);
+	}
+
+	// Chip (Figma 780:933): etiqueta curta em caixa-alta.
+	.op-chips {
+		display: flex;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		gap: 3px;
+		width: 156px;
+		margin: calc(var(--op-secao-chips-y) - var(--op-secao-titulo-altura)) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.op-chip {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		padding: 2px 6px;
+		overflow: hidden;
+		border: 1px solid var(--op-neutro-cinza-medio);
+		border-radius: 4px;
+		background: var(--op-neutro-cinza-escuro);
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: normal;
+		text-align: center;
+		white-space: nowrap;
+	}
+}
