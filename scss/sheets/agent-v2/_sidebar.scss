@@ -15,9 +15,14 @@
 		flex: none;
 		width: 109px;
 		height: 232px;
-		object-fit: cover;
+		// `contain`: imagens quadradas (o comum em atores) não são cortadas.
+		object-fit: contain;
 		border: none;
 		box-shadow: var(--op-sombra-retrato);
+
+		&[data-action="onEditImage"] {
+			cursor: pointer;
+		}
 	}
 
 	// ---------------------------------------------------------------------------

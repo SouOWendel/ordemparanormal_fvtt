@@ -103,6 +103,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		// para que as abas filtradas em `_getTabs` (ex.: permissão limitada) não voltem.
 		context.tabs = this._getTabs(options.parts);
 		context.progressDial = this._prepareProgressDial();
+		// Retrato: só oferece trocar a imagem a quem pode editar a ficha.
+		context.portrait = this.isEditable
+			? { action: "onEditImage", tooltip: game.i18n.localize("op.sheetV2.editPortrait") }
+			: { action: "", tooltip: "" };
 		context.meters = this._prepareMeters();
 		context.attributes = this._prepareAttributes();
 		context.summary = this._prepareSummary();

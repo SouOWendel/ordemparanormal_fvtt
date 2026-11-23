@@ -4629,9 +4629,12 @@ dialog.ordemparanormal.application {
 	flex: none;
 	width: 109px;
 	height: 232px;
-	object-fit: cover;
+	object-fit: contain;
 	border: none;
 	box-shadow: var(--op-sombra-retrato);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-sidebar__portrait[data-action="onEditImage"] {
+	cursor: pointer;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-sidebar__resources {
 	display: flex;

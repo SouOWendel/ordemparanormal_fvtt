@@ -1,11 +1,15 @@
 {{! Barra lateral da nova ficha de agente — Figma 406:1342 "Barra Lateral" }}
-{{! Recursos já ligados ao ator; retrato, proficiências e resistências ainda são fixos. }}
+{{! Retrato e recursos ligados ao ator; proficiências e resistências ainda são fixas. }}
 <aside class="op-sheet-sidebar">
 	{{! Portrait Token — Figma 475:1405 }}
+	{{! Clicar troca a imagem do ator (mesma ação da ficha antiga). }}
 	<img
 		class="op-sheet-sidebar__portrait"
-		src="systems/ordemparanormal/media/assets/sheets/token-elouise-elahi-anaki.webp"
-		alt="Elouise Elahi Anaki"
+		src="{{actor.img}}"
+		alt="{{actor.name}}"
+		data-edit="img"
+		data-action="{{portrait.action}}"
+		data-tooltip="{{portrait.tooltip}}"
 	/>
 
 	{{! Recursos — Figma 218:539. Barra de Medição: --op-meter-valor é a fração preenchida. }}

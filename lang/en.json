@@ -67,6 +67,7 @@
 	},
 
 	"op.sheetV2": {
+		"editPortrait": "Change image",
 		"skillSearch": "Search",
 		"skillFilterLabel": "Filter skills",
 		"rollSkill": "Roll {skill}",

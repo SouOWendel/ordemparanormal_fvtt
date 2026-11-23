@@ -67,6 +67,7 @@
 	},
 
 	"op.sheetV2": {
+		"editPortrait": "Trocar imagem",
 		"skillSearch": "Pesquisa",
 		"skillFilterLabel": "Filtrar perícias",
 		"rollSkill": "Rolar {skill}",
