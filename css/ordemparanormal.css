@@ -4271,6 +4271,15 @@ dialog.ordemparanormal.application {
 	--op-caixa-mascara: url("../media/sheets/agent-v2/caixa-mascara.svg");
 	--op-caracteristica-mascara: url("../media/sheets/agent-v2/caracteristica-mascara.svg");
 	--op-separador-losango: url("../media/sheets/agent-v2/separador-losango.svg");
+	--op-pericias-fundo: url("../media/sheets/agent-v2/pericias-fundo.svg");
+	--op-pericias-mascara-ritual: url("../media/sheets/agent-v2/pericias-mascara-ritual.svg");
+	--op-pericias-linhas: url("../media/sheets/agent-v2/pericias-linhas.svg");
+	--op-pericias-icones: url("../media/sheets/agent-v2/pericias-icones.svg");
+	--op-icone-pesquisa: url("../media/sheets/agent-v2/icone-pesquisa.svg");
+	--op-icone-seta: url("../media/sheets/agent-v2/icone-seta.svg");
+	--op-indicador-treinado: url("../media/sheets/agent-v2/indicador-treinado.svg");
+	--op-indicador-veterano: url("../media/sheets/agent-v2/indicador-veterano.svg");
+	--op-indicador-expert: url("../media/sheets/agent-v2/indicador-expert.svg");
 	--op-gradiente-radial: radial-gradient(
 		circle closest-side,
 		rgba(127, 122, 103, 0.2) 0%,
@@ -4911,4 +4920,200 @@ dialog.ordemparanormal.application {
 	width: 43.828px;
 	height: 43.828px;
 	border: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills {
+	position: relative;
+	isolation: isolate;
+	grid-column: 1/-1;
+	width: 402px;
+	height: 498px;
+	margin-top: 12px;
+	padding: 38px 0 0 35px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -4.02px;
+	z-index: -2;
+	width: 410px;
+	height: 506px;
+	background: var(--op-pericias-fundo) 0 0/100% 100% no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills::after {
+	content: "";
+	position: absolute;
+	top: 30px;
+	left: -18px;
+	z-index: -1;
+	width: 438px;
+	height: 439px;
+	background: var(--op-nex-ornamento) center/cover no-repeat;
+	mask: var(--op-pericias-mascara-ritual) 14px -30px/410px 506px no-repeat;
+	opacity: 0.02;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__title {
+	position: absolute;
+	top: 13px;
+	left: 160px;
+	margin: 0;
+	border: none;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	font-size: 12px;
+	font-weight: bold;
+	line-height: normal;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__icons {
+	position: absolute;
+	top: 6px;
+	left: 364.93px;
+	width: 29px;
+	height: 13px;
+	background: var(--op-pericias-icones) 0 0/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__filters {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 24px;
+	padding: 6px 8px;
+	border: 0.5px solid var(--op-neutro-medio);
+	border-radius: 4px;
+	background: rgba(209, 207, 196, 0.04);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field--search {
+	width: 162px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field--filter {
+	width: 96px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field input {
+	flex: 1 0 0;
+	min-width: 1px;
+	height: 12px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	font-size: 10px;
+	line-height: 12px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field input::placeholder {
+	color: var(--op-texto-secundario);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field input::-webkit-search-cancel-button {
+	display: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field:focus-within {
+	border-color: var(--op-texto-secundario);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field__icon {
+	flex: none;
+	background: center/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field__icon--search {
+	width: 9.999px;
+	height: 10.001px;
+	background-image: var(--op-icone-pesquisa);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-field__icon--arrow {
+	width: 10px;
+	height: 6px;
+	background-image: var(--op-icone-seta);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__list {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px 16px;
+	width: 367px;
+	margin: 8px 0 0 -13px;
+	padding: 0;
+	list-style: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__list::before {
+	content: "";
+	position: absolute;
+	top: 26.5px;
+	left: 4px;
+	width: 368px;
+	height: 385.5px;
+	background: var(--op-pericias-linhas) 0 0/100% 100% no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill {
+	position: relative;
+	height: 24px;
+	margin: 0;
+	border-radius: 4px;
+	line-height: normal;
+	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__degree {
+	all: unset;
+	position: absolute;
+	top: 4px;
+	left: -5px;
+	width: 16px;
+	height: 16px;
+	background: center/100% 100% no-repeat;
+	cursor: pointer;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__degree--treinado {
+	background-image: var(--op-indicador-treinado);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__degree--veterano {
+	background-image: var(--op-indicador-veterano);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__degree--expert {
+	background-image: var(--op-indicador-expert);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__degree:focus-visible {
+	border-radius: 50%;
+	box-shadow: 0 0 4px var(--op-neutro-branco-sujinho);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__attribute,
+.system-ordemparanormal .application.op-agent-v2 .op-skill__name {
+	position: absolute;
+	top: 5px;
+	font-family: var(--op-fonte-corpo);
+	font-size: 11px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__attribute {
+	left: 9px;
+	width: 23px;
+	color: var(--op-texto-secundario);
+	font-weight: bold;
+	text-align: center;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__name {
+	left: 37.47px;
+	width: 88.115px;
+	overflow: hidden;
+	color: var(--op-neutro-branco-sujinho);
+	text-overflow: ellipsis;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill__value {
+	position: absolute;
+	top: 4px;
+	right: calc(100% - 158.2px);
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	font-size: 12px;
+	font-weight: bold;
+	text-align: right;
 }

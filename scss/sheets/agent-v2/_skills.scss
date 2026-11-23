@@ -1,0 +1,243 @@
+// =============================================================================
+// Painel de perícias da nova ficha de agente — Figma 218:631 "Perícias".
+// Painel de 402 × 498 que ocupa as duas colunas do conteúdo, 12px abaixo do resumo.
+// =============================================================================
+
+.application.op-agent-v2 {
+	.op-skills {
+		position: relative;
+		isolation: isolate;
+		grid-column: 1 / -1;
+		width: 402px;
+		height: 498px;
+		margin-top: 12px;
+		padding: 38px 0 0 35px;
+
+		// Fundo do painel (o SVG traz a sombra de 4px para baixo).
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: -4.02px;
+			z-index: -2;
+			width: 410px;
+			height: 506px;
+			background: var(--op-pericias-fundo) 0 0 / 100% 100% no-repeat;
+			pointer-events: none;
+		}
+
+		// Símbolo do ritual "Alterar Memória" a 2% de opacidade, recortado pelo painel.
+		&::after {
+			content: "";
+			position: absolute;
+			top: 30px;
+			left: -18px;
+			z-index: -1;
+			width: 438px;
+			height: 439px;
+			background: var(--op-nex-ornamento) center / cover no-repeat;
+			mask: var(--op-pericias-mascara-ritual) 14px -30px / 410px 506px no-repeat;
+			opacity: 0.02;
+			pointer-events: none;
+		}
+	}
+
+	.op-skills__title {
+		position: absolute;
+		top: 13px;
+		left: 160px;
+		margin: 0;
+		border: none;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 12px;
+		font-weight: bold;
+		line-height: normal;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	// Ícones de informação e configuração no canto superior direito.
+	.op-skills__icons {
+		position: absolute;
+		top: 6px;
+		left: 364.93px;
+		width: 29px;
+		height: 13px;
+		background: var(--op-pericias-icones) 0 0 / 100% 100% no-repeat;
+	}
+
+	// ---------------------------------------------------------------------------
+	// Pesquisa e Filtros (Figma 218:638) — Campo (576:1933)
+	// ---------------------------------------------------------------------------
+	.op-skills__filters {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.op-field {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 24px;
+		padding: 6px 8px;
+		border: 0.5px solid var(--op-neutro-medio);
+		border-radius: 4px;
+		background: rgba(209, 207, 196, 0.04);
+
+		&--search {
+			width: 162px;
+		}
+
+		&--filter {
+			width: 96px;
+		}
+
+		input {
+			flex: 1 0 0;
+			min-width: 1px;
+			height: 12px;
+			margin: 0;
+			padding: 0;
+			border: none;
+			outline: none;
+			background: none;
+			box-shadow: none;
+			color: var(--op-neutro-branco-sujinho);
+			font-family: var(--op-fonte-corpo);
+			font-size: 10px;
+			line-height: 12px;
+
+			&::placeholder {
+				color: var(--op-texto-secundario);
+			}
+
+			&::-webkit-search-cancel-button {
+				display: none;
+			}
+		}
+
+		&:focus-within {
+			border-color: var(--op-texto-secundario);
+		}
+	}
+
+	.op-field__icon {
+		flex: none;
+		background: center / 100% 100% no-repeat;
+
+		&--search {
+			width: 9.999px;
+			height: 10.001px;
+			background-image: var(--op-icone-pesquisa);
+		}
+
+		&--arrow {
+			width: 10px;
+			height: 6px;
+			background-image: var(--op-icone-seta);
+		}
+	}
+
+	// ---------------------------------------------------------------------------
+	// As Perícias (Figma 218:651): 2 colunas de 175.5px, linhas de 24px
+	// ---------------------------------------------------------------------------
+	.op-skills__list {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 6px 16px;
+		width: 367px;
+		margin: 8px 0 0 -13px;
+		padding: 0;
+		list-style: none;
+
+		// Linhas tracejadas entre as perícias (Figma 218:681).
+		&::before {
+			content: "";
+			position: absolute;
+			top: 26.5px;
+			left: 4px;
+			width: 368px;
+			height: 385.5px;
+			background: var(--op-pericias-linhas) 0 0 / 100% 100% no-repeat;
+			pointer-events: none;
+		}
+	}
+
+	// Perícia (Figma 25:488): área útil de 158 × 24.
+	.op-skill {
+		position: relative;
+		height: 24px;
+		margin: 0;
+		border-radius: 4px;
+		line-height: normal;
+		white-space: nowrap;
+	}
+
+	// Indicador de grau (16 × 16), clicável.
+	.op-skill__degree {
+		all: unset;
+		position: absolute;
+		top: 4px;
+		left: -5px;
+		width: 16px;
+		height: 16px;
+		background: center / 100% 100% no-repeat;
+		cursor: pointer;
+
+		&--treinado {
+			background-image: var(--op-indicador-treinado);
+		}
+
+		&--veterano {
+			background-image: var(--op-indicador-veterano);
+		}
+
+		&--expert {
+			background-image: var(--op-indicador-expert);
+		}
+
+		&:focus-visible {
+			border-radius: 50%;
+			box-shadow: 0 0 4px var(--op-neutro-branco-sujinho);
+		}
+	}
+
+	.op-skill__attribute,
+	.op-skill__name {
+		position: absolute;
+		top: 5px;
+		font-family: var(--op-fonte-corpo);
+		font-size: 11px;
+	}
+
+	.op-skill__attribute {
+		left: 9px;
+		width: 23px;
+		color: var(--op-texto-secundario);
+		font-weight: bold;
+		text-align: center;
+	}
+
+	.op-skill__name {
+		left: 37.47px;
+		width: 88.115px;
+		overflow: hidden;
+		color: var(--op-neutro-branco-sujinho);
+		text-overflow: ellipsis;
+	}
+
+	// Valor alinhado à direita, terminando em x = 158px.
+	.op-skill__value {
+		position: absolute;
+		top: 4px;
+		right: calc(100% - 158.2px);
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 12px;
+		font-weight: bold;
+		text-align: right;
+	}
+}
