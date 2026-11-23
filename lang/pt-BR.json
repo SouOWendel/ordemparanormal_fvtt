@@ -67,6 +67,7 @@
 	},
 
 	"op.sheetV2": {
+		"addTrait": "Adicionar",
 		"base": "Base",
 		"specialReactions": "Reações Especiais",
 		"block": "Bloqueio",

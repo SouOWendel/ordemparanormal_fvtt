@@ -1,5 +1,5 @@
 {{! Área de conteúdo da nova ficha de agente — Figma 406:1533 "Conteúdo" }}
-{{! Atributos e caixas de informação ligados ao ator; características e perícias ainda são fixas. }}
+{{! Resumo e características ligados ao ator; as perícias ainda são fixas. }}
 <section class="op-sheet-content tab {{tabs.overview.cssClass}}" data-group="primary" data-tab="overview">
 	{{! Recursos 2 — Figma 218:479: atributos, defesa/reações e deslocamento }}
 	<div class="op-summary">
@@ -62,29 +62,57 @@
 		</div>
 	</div>
 
-	{{! Características — Figma 218:448: origem, classe e trilha }}
+	{{! Características — Figma 218:448: origem, classe e trilha. }}
+	{{! O botão cobre o cartão: abre o item, ou o compêndio do tipo quando o cartão está vazio. }}
 	<div class="op-traits">
-		<div class="op-trait">
-			<div class="op-trait__text">
-				<span class="op-trait__label">Origem</span>
-				<span class="op-trait__name">Nerd Entusiasta</span>
-			</div>
-			<img class="op-trait__image" src="icons/svg/item-bag.svg" alt="" />
-		</div>
-		<div class="op-trait">
-			<div class="op-trait__text">
-				<span class="op-trait__label">Classe</span>
-				<span class="op-trait__name">Especialista</span>
-			</div>
-			<img class="op-trait__image" src="icons/svg/item-bag.svg" alt="" />
-		</div>
-		<div class="op-trait">
-			<div class="op-trait__text">
-				<span class="op-trait__label">Trilha</span>
-				<span class="op-trait__name">Muambeiro</span>
-			</div>
-			<img class="op-trait__image" src="icons/svg/item-bag.svg" alt="" />
-		</div>
+		{{#each traits as |trait|}}
+			{{#if trait.item}}
+				<div
+					class="op-trait"
+					data-item-type="{{trait.type}}"
+					data-item-id="{{trait.item.id}}"
+					data-uuid="{{trait.item.uuid}}"
+					data-document-class="Item"
+				>
+					<div class="op-trait__text">
+						<span class="op-trait__label">{{trait.label}}</span>
+						<span class="op-trait__name">{{trait.item.name}}</span>
+					</div>
+					<img class="op-trait__image" src="{{trait.item.img}}" alt="" />
+					<button
+						type="button"
+						class="op-trait__open"
+						data-action="viewDoc"
+						aria-label="{{trait.label}}: {{trait.item.name}}"
+					></button>
+					{{#if @root.editable}}
+						<button
+							type="button"
+							class="op-trait__delete"
+							data-action="deleteDoc"
+							data-tooltip="{{localize 'op.delete'}}"
+							aria-label="{{localize 'op.delete'}}"
+						>
+							<i class="fa-solid fa-trash" inert></i>
+						</button>
+					{{/if}}
+				</div>
+			{{else}}
+				<div class="op-trait op-trait--empty">
+					<div class="op-trait__text">
+						<span class="op-trait__label">{{trait.label}}</span>
+						<span class="op-trait__name">{{localize "op.sheetV2.addTrait"}}</span>
+					</div>
+					<button
+						type="button"
+						class="op-trait__open"
+						data-action="findItem"
+						data-reference="{{trait.type}}"
+						aria-label="{{localize 'op.sheetV2.addTrait'}}: {{trait.label}}"
+					></button>
+				</div>
+			{{/if}}
+		{{/each}}
 	</div>
 
 	{{! Perícias — Figma 218:631. Grau no indicador: treinado (+5), veterano (+10), expert (+15). }}

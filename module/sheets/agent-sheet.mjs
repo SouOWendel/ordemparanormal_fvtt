@@ -85,6 +85,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		context.meters = this._prepareMeters();
 		context.attributes = this._prepareAttributes();
 		context.summary = this._prepareSummary();
+		context.traits = this._prepareTraits(context.details);
 		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
 		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
 		context.perRound = { value: this.document.system[perRoundKey]?.perRound ?? 0, cost: context.costLabel };
@@ -152,6 +153,21 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			difficultTerrain: format(meters / 2),
 			squares: format(Math.floor(meters / 1.5)),
 		};
+	}
+
+	/**
+	 * Cartões de Característica (Figma 218:448). Usa os itens que `_prepareItems` da ficha
+	 * antiga separa em `context.details`; um cartão sem item abre o compêndio do tipo.
+	 * @param {{origin: Item|null, class: Item|null, path: Item|null}} details
+	 * @returns {{type: string, label: string, item: Item|null}[]}
+	 * @protected
+	 */
+	_prepareTraits(details = {}) {
+		return ["origin", "class", "path"].map((type) => ({
+			type,
+			label: game.i18n.localize(`TYPES.Item.${type}`),
+			item: details[type] ?? null,
+		}));
 	}
 
 	/**
