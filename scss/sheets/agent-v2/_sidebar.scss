@@ -73,12 +73,48 @@
 	}
 
 	.op-meter__label {
+		overflow: hidden;
 		color: var(--op-texto-secundario);
+		text-overflow: ellipsis;
+		text-transform: uppercase;
 	}
 
 	.op-meter__value {
+		display: flex;
+		align-items: baseline;
+		gap: 0.25em;
 		color: var(--op-neutro-branco-sujinho);
 		text-align: right;
+	}
+
+	// Valor e máximo editáveis, com a aparência do texto "29 / 29" do Figma.
+	// `field-sizing: content` faz o campo ter a largura do número digitado.
+	.op-meter__input {
+		field-sizing: content;
+		min-width: 1ch;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		outline: none;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+
+		&--value {
+			text-align: right;
+		}
+
+		&:focus {
+			box-shadow: 0 1px 0 var(--op-neutro-medio);
+		}
+
+		&:disabled {
+			cursor: default;
+		}
 	}
 
 	// Trilho (Fundo): seta cinza que ocupa quase toda a largura.
@@ -118,6 +154,7 @@
 		font-size: 10px;
 		font-weight: bold;
 		line-height: normal;
+		text-transform: uppercase;
 
 		strong {
 			color: var(--op-neutro-branco-sujinho);

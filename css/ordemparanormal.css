@@ -4675,11 +4675,41 @@ dialog.ordemparanormal.application {
 	padding-right: 4px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__label {
+	overflow: hidden;
 	color: var(--op-texto-secundario);
+	text-overflow: ellipsis;
+	text-transform: uppercase;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__value {
+	display: flex;
+	align-items: baseline;
+	gap: 0.25em;
 	color: var(--op-neutro-branco-sujinho);
 	text-align: right;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-meter__input {
+	field-sizing: content;
+	min-width: 1ch;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-meter__input--value {
+	text-align: right;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-meter__input:focus {
+	box-shadow: 0 1px 0 var(--op-neutro-medio);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-meter__input:disabled {
+	cursor: default;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__bar {
 	position: relative;
@@ -4709,6 +4739,7 @@ dialog.ordemparanormal.application {
 	font-size: 10px;
 	font-weight: bold;
 	line-height: normal;
+	text-transform: uppercase;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-sidebar__per-round strong {
 	color: var(--op-neutro-branco-sujinho);

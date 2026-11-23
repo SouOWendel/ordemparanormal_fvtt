@@ -67,7 +67,9 @@
 	},
 
 	"op.sheetV2": {
-		"nexPercent": "{nex} (%)"
+		"nexPercent": "{nex} (%)",
+		"perRound": "{cost} por rodada",
+		"max": "máximo"
 	},
 
 	"op.sheetClass": {

@@ -81,6 +81,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		// para que as abas filtradas em `_getTabs` (ex.: permissão limitada) não voltem.
 		context.tabs = this._getTabs(options.parts);
 		context.progressDial = this._prepareProgressDial();
+		context.meters = this._prepareMeters();
+		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
+		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
+		context.perRound = { value: this.document.system[perRoundKey]?.perRound ?? 0, cost: context.costLabel };
 		return context;
 	}
 
@@ -97,6 +101,24 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			if (!parts.includes(id)) delete tabs[id];
 		}
 		return tabs;
+	}
+
+	/**
+	 * Dados das Barras de Medição da barra lateral (Figma 218:539). Seguem a ficha antiga:
+	 * PV sempre; SAN e PE no jogo padrão; só PD na regra "Jogando sem Sanidade".
+	 * @returns {{key: string, variant: string, label: string, value: number, max: number, percent: number}[]}
+	 * @protected
+	 */
+	_prepareMeters() {
+		const keys = this.usingWithoutSanityRule ? ["PV", "PD"] : ["PV", "SAN", "PE"];
+		// PD usa a aparência da barra de PE: o Figma não tem uma variante própria.
+		const variants = { PV: "pv", SAN: "san", PE: "pe", PD: "pe" };
+		const labels = { PV: "op.PV", SAN: "op.San", PE: "op.PE", PD: "op.PD" };
+		return keys.map((key) => {
+			const { value = 0, max = 0 } = this.document.system[key] ?? {};
+			const percent = max > 0 ? Math.clamp((value / max) * 100, 0, 100) : 0;
+			return { key, variant: variants[key], label: game.i18n.localize(labels[key]), value, max, percent };
+		});
 	}
 
 	/**

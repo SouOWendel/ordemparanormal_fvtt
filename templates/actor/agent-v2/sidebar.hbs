@@ -1,5 +1,5 @@
 {{! Barra lateral da nova ficha de agente — Figma 406:1342 "Barra Lateral" }}
-{{! Etapa visual: valores fixos do Figma. A integração com os dados do ator vem depois. }}
+{{! Recursos já ligados ao ator; retrato, proficiências e resistências ainda são fixos. }}
 <aside class="op-sheet-sidebar">
 	{{! Portrait Token — Figma 475:1405 }}
 	<img
@@ -10,31 +10,39 @@
 
 	{{! Recursos — Figma 218:539. Barra de Medição: --op-meter-valor é a fração preenchida. }}
 	<div class="op-sheet-sidebar__resources">
-		<div class="op-meter op-meter--pv" style="--op-meter-valor: 100%">
-			<div class="op-meter__legend">
-				<span class="op-meter__label">PONTOS DE VIDA</span>
-				<span class="op-meter__value">29 / 29</span>
+		{{#each meters as |meter|}}
+			<div class="op-meter op-meter--{{meter.variant}}" style="--op-meter-valor: {{meter.percent}}%">
+				<div class="op-meter__legend">
+					<span class="op-meter__label">{{meter.label}}</span>
+					<span class="op-meter__value">
+						<input
+							class="op-meter__input op-meter__input--value"
+							type="text"
+							name="system.{{meter.key}}.value"
+							value="{{meter.value}}"
+							data-dtype="Number"
+							aria-label="{{meter.label}}"
+						/>
+						/
+						<input
+							class="op-meter__input"
+							type="text"
+							name="system.{{meter.key}}.max"
+							value="{{meter.max}}"
+							data-dtype="Number"
+							aria-label="{{meter.label}} ({{localize 'op.sheetV2.max'}})"
+							{{disabled @root.system.isDerivatedCalcsActive}}
+						/>
+					</span>
+				</div>
+				<div class="op-meter__bar"><div class="op-meter__fill"></div></div>
 			</div>
-			<div class="op-meter__bar"><div class="op-meter__fill"></div></div>
-		</div>
+		{{/each}}
 
-		<div class="op-meter op-meter--san" style="--op-meter-valor: 54.67%">
-			<div class="op-meter__legend">
-				<span class="op-meter__label">SANIDADE</span>
-				<span class="op-meter__value">18 / 32</span>
-			</div>
-			<div class="op-meter__bar"><div class="op-meter__fill"></div></div>
-		</div>
-
-		<div class="op-meter op-meter--pe" style="--op-meter-valor: 41.33%">
-			<div class="op-meter__legend">
-				<span class="op-meter__label">PONTOS DE ESFORÇO</span>
-				<span class="op-meter__value">12 / 29</span>
-			</div>
-			<div class="op-meter__bar"><div class="op-meter__fill"></div></div>
-		</div>
-
-		<p class="op-sheet-sidebar__per-round"><strong>4</strong> PE POR RODADA</p>
+		<p class="op-sheet-sidebar__per-round">
+			<strong>{{perRound.value}}</strong>
+			{{localize "op.sheetV2.perRound" cost=perRound.cost}}
+		</p>
 	</div>
 
 	{{! Proficiências (Figma 218:583) e Resistências (218:602) ficam ocultas: o agente ainda }}
