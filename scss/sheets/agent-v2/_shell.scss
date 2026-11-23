@@ -110,5 +110,10 @@
 		min-height: 0;
 		margin-top: 8px;
 		overflow-y: auto;
+
+		&.active {
+			display: flex;
+			flex-direction: column;
+		}
 	}
 }

@@ -754,7 +754,7 @@ dialog.ordemparanormal.application {
 	/* --- TEMA E ESTRUTURA GLOBAL LEGADA --- */
 	/* ========================================================= */
 }
-.system-ordemparanormal .application.theme-light {
+.system-ordemparanormal .application.theme-light:not(.op-agent-v2) {
 	background: url("../media/parchment.jpg") repeat;
 	--color-header-background: #333;
 	--color-border: #302831;
@@ -767,45 +767,45 @@ dialog.ordemparanormal.application {
 	--color-select-option-bg: #f7f3e8;
 	color: #222;
 }
-.system-ordemparanormal .application.theme-light input,
-.system-ordemparanormal .application.theme-light select {
+.system-ordemparanormal .application.theme-light:not(.op-agent-v2) input,
+.system-ordemparanormal .application.theme-light:not(.op-agent-v2) select {
 	color: #222 !important;
 }
 .system-ordemparanormal section.itemsheet,
-.system-ordemparanormal form.ordemparanormal.actor {
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) {
 	overflow: hidden;
 	color: #171717;
 }
 .system-ordemparanormal section.itemsheet .scrollable,
-.system-ordemparanormal form.ordemparanormal.actor .scrollable {
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) .scrollable {
 	box-sizing: border-box;
 	width: 100%;
 }
 .system-ordemparanormal section.itemsheet .prosemirror menu,
 .system-ordemparanormal section.itemsheet prosemirror menu,
-.system-ordemparanormal form.ordemparanormal.actor .prosemirror menu,
-.system-ordemparanormal form.ordemparanormal.actor prosemirror menu {
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) .prosemirror menu,
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) prosemirror menu {
 	background: #7f7a67;
 }
 .system-ordemparanormal section.itemsheet section.window-content,
-.system-ordemparanormal form.ordemparanormal.actor section.window-content {
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) section.window-content {
 	position: relative;
 	display: flex;
 	height: 100%;
 	padding: 0;
 }
 .system-ordemparanormal section.itemsheet section.window-content input,
-.system-ordemparanormal form.ordemparanormal.actor section.window-content input {
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) section.window-content input {
 	text-align: center;
 }
 .system-ordemparanormal section.itemsheet section.window-content .tab,
-.system-ordemparanormal form.ordemparanormal.actor section.window-content .tab {
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) section.window-content .tab {
 	padding: 0;
 	height: 100%;
 	overflow: auto;
 }
 .system-ordemparanormal section.itemsheet section.window-content .tab.active,
-.system-ordemparanormal form.ordemparanormal.actor section.window-content .tab.active {
+.system-ordemparanormal form.ordemparanormal.actor:not(.op-agent-v2) section.window-content .tab.active {
 	display: flex;
 	flex-direction: column;
 }
@@ -4372,6 +4372,10 @@ dialog.ordemparanormal.application {
 	min-height: 0;
 	margin-top: 8px;
 	overflow-y: auto;
+}
+.system-ordemparanormal .application.op-agent-v2 .window-content > .tab:not(.op-sheet-content).active {
+	display: flex;
+	flex-direction: column;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-header__art {
 	position: absolute;

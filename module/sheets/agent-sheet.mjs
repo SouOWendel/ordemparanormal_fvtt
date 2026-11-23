@@ -77,6 +77,9 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	/** @override */
 	async _prepareContext(options) {
 		const context = await super._prepareContext(options);
+		// A ficha antiga mescla suas abas com as que o core já preparou; aqui substituímos,
+		// para que as abas filtradas em `_getTabs` (ex.: permissão limitada) não voltem.
+		context.tabs = this._getTabs(options.parts);
 		context.progressDial = this._prepareProgressDial();
 		return context;
 	}
