@@ -67,6 +67,14 @@
 	},
 
 	"op.sheetV2": {
+		"skillSearch": "Search",
+		"skillFilterLabel": "Filter skills",
+		"rollSkill": "Roll {skill}",
+		"skillFilter": {
+			"all": "All",
+			"trained": "Trained",
+			"untrained": "Untrained"
+		},
 		"addTrait": "Add",
 		"base": "Base",
 		"specialReactions": "Special Reactions",

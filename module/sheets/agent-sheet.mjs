@@ -20,7 +20,28 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			width: 600,
 			height: 820,
 		},
+		actions: {
+			cycleSkillDegree: OrdemAgentSheet.#onCycleSkillDegree,
+		},
 	};
+
+	/**
+	 * Graus de treinamento de perícia, na ordem do ciclo do indicador.
+	 * Cada grau aponta para a variante do indicador do Figma (Indicador de Perícia).
+	 */
+	static SKILL_DEGREES = {
+		untrained: "destreinado",
+		trained: "treinado",
+		veteran: "veterano",
+		expert: "expert",
+	};
+
+	/**
+	 * Texto da pesquisa e filtro do painel de perícias. Ficam na instância para
+	 * sobreviver às re-renderizações causadas por edições na ficha.
+	 * @type {{search: string, filter: string}}
+	 */
+	#skillsView = { search: "", filter: "all" };
 
 	/** @override */
 	static PARTS = {
@@ -86,6 +107,14 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		context.attributes = this._prepareAttributes();
 		context.summary = this._prepareSummary();
 		context.traits = this._prepareTraits(context.details);
+		context.skills = this._prepareSkills(context.skillTotals);
+		context.skillRows = Math.ceil(context.skills.length / 2);
+		context.skillsView = this.#skillsView;
+		context.skillFilters = {
+			all: "op.sheetV2.skillFilter.all",
+			trained: "op.sheetV2.skillFilter.trained",
+			untrained: "op.sheetV2.skillFilter.untrained",
+		};
 		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
 		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
 		context.perRound = { value: this.document.system[perRoundKey]?.perRound ?? 0, cost: context.costLabel };
@@ -168,6 +197,111 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			label: game.i18n.localize(`TYPES.Item.${type}`),
 			item: details[type] ?? null,
 		}));
+	}
+
+	/**
+	 * Perícias em ordem alfabética do nome traduzido. A Perícia Livre só entra quando tem nome.
+	 * @param {Record<string, number>} totals Totais calculados por `_prepareSkillTotals`.
+	 * @returns {object[]}
+	 * @protected
+	 */
+	_prepareSkills(totals = {}) {
+		const degrees = this.constructor.SKILL_DEGREES;
+		const skills = Object.entries(this.document.system.skills)
+			.filter(([key, skill]) => key !== "freeSkill" || skill.name)
+			.map(([key, skill]) => {
+				const degree = skill.degree?.label in degrees ? skill.degree.label : "untrained";
+				const attribute = skill.attr?.[0] ?? "dex";
+				return {
+					key,
+					label: skill.label,
+					attribute: game.i18n.localize(`op.${attribute}Abv`),
+					degree,
+					degreeClass: `op-skill__degree--${degrees[degree]}`,
+					degreeLabel: game.i18n.localize(CONFIG.op.dropdownDegree[degree]),
+					trained: degree !== "untrained",
+					total: (totals[key] ?? 0).signedString(),
+				};
+			});
+		return skills.sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+	}
+
+	/**
+	 * Avança o grau da perícia ao clicar no indicador (destreinado → treinado → veterano →
+	 * expert → destreinado). O botão direito volta um grau (ver `_onRender`).
+	 * @this {OrdemAgentSheet}
+	 * @param {PointerEvent} event
+	 * @param {HTMLElement} target
+	 */
+	static async #onCycleSkillDegree(event, target) {
+		await this._cycleSkillDegree(target, 1);
+	}
+
+	/**
+	 * @param {HTMLElement} target Elemento dentro da perícia (`[data-key]`).
+	 * @param {number} step       1 para avançar, -1 para voltar.
+	 * @protected
+	 */
+	async _cycleSkillDegree(target, step) {
+		if (!this.isEditable) return;
+		const key = target.closest("[data-key]")?.dataset.key;
+		const skill = this.document.system.skills[key];
+		if (!skill) return;
+		const order = Object.keys(this.constructor.SKILL_DEGREES);
+		const current = Math.max(order.indexOf(skill.degree?.label), 0);
+		const next = order[(current + step + order.length) % order.length];
+		await this.document.update({ [`system.skills.${key}.degree.label`]: next });
+	}
+
+	/** @override */
+	async _onRender(context, options) {
+		await super._onRender(context, options);
+		const panel = this.element.querySelector(".op-skills");
+		if (!panel) return;
+
+		// Botão direito no indicador volta um grau.
+		for (const button of panel.querySelectorAll(".op-skill__degree")) {
+			button.addEventListener("contextmenu", (event) => {
+				event.preventDefault();
+				this._cycleSkillDegree(event.currentTarget, -1);
+			});
+		}
+
+		// Pesquisa e filtro só mostram/escondem linhas: não salvam nada no ator.
+		const search = panel.querySelector("[data-skills-search]");
+		const filter = panel.querySelector("[data-skills-filter]");
+		search?.addEventListener("change", (event) => event.stopPropagation()); // não é um campo do ator
+		search?.addEventListener("input", (event) => {
+			this.#skillsView.search = event.currentTarget.value;
+			this._applySkillsView(panel);
+		});
+		filter?.addEventListener("change", (event) => {
+			event.stopPropagation(); // não é um campo do ator
+			this.#skillsView.filter = event.currentTarget.value;
+			this._applySkillsView(panel);
+		});
+		this._applySkillsView(panel);
+	}
+
+	/**
+	 * Esconde as perícias que não batem com a pesquisa (sem acentos e sem caixa) e o filtro.
+	 * @param {HTMLElement} panel
+	 * @protected
+	 */
+	_applySkillsView(panel) {
+		const normalize = (text) =>
+			text
+				.normalize("NFD")
+				.replace(/[\u0300-\u036f]/g, "")
+				.toLowerCase();
+		const query = normalize(this.#skillsView.search.trim());
+		const { filter } = this.#skillsView;
+		for (const row of panel.querySelectorAll(".op-skill")) {
+			const matchesSearch = !query || normalize(row.dataset.label).includes(query);
+			const trained = row.dataset.trained === "true";
+			const matchesFilter = filter === "all" || (filter === "trained" ? trained : !trained);
+			row.hidden = !(matchesSearch && matchesFilter);
+		}
 	}
 
 	/**

@@ -1,5 +1,5 @@
 {{! Área de conteúdo da nova ficha de agente — Figma 406:1533 "Conteúdo" }}
-{{! Resumo e características ligados ao ator; as perícias ainda são fixas. }}
+{{! Resumo, características e perícias ligados ao ator. }}
 <section class="op-sheet-content tab {{tabs.overview.cssClass}}" data-group="primary" data-tab="overview">
 	{{! Recursos 2 — Figma 218:479: atributos, defesa/reações e deslocamento }}
 	<div class="op-summary">
@@ -117,193 +117,52 @@
 
 	{{! Perícias — Figma 218:631. Grau no indicador: treinado (+5), veterano (+10), expert (+15). }}
 	<section class="op-skills">
-		<h2 class="op-skills__title">Perícias</h2>
+		<h2 class="op-skills__title">{{localize "op.tab.skills"}}</h2>
 		<div class="op-skills__icons" aria-hidden="true"></div>
 
-		{{! Pesquisa e Filtros — Figma 218:638 }}
+		{{! Pesquisa e Filtros — Figma 218:638. Só filtram a lista; não são campos do ator. }}
 		<div class="op-skills__filters">
 			<label class="op-field op-field--search">
-				<input type="search" placeholder="Pesquisa" />
+				<input
+					type="search"
+					value="{{skillsView.search}}"
+					placeholder="{{localize 'op.sheetV2.skillSearch'}}"
+					aria-label="{{localize 'op.sheetV2.skillSearch'}}"
+					data-skills-search
+				/>
 				<span class="op-field__icon op-field__icon--search" aria-hidden="true"></span>
-				<span class="op-field__icon op-field__icon--arrow" aria-hidden="true"></span>
 			</label>
 			<label class="op-field op-field--filter">
-				<input type="search" placeholder="Pesquisa" />
-				<span class="op-field__icon op-field__icon--search" aria-hidden="true"></span>
+				<select aria-label="{{localize 'op.sheetV2.skillFilterLabel'}}" data-skills-filter>
+					{{selectOptions skillFilters selected=skillsView.filter localize=true}}
+				</select>
 				<span class="op-field__icon op-field__icon--arrow" aria-hidden="true"></span>
 			</label>
 		</div>
 
-		{{! As Perícias — Figma 218:651: grade de 2 colunas, linha a linha }}
-		<ul class="op-skills__list">
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">AGI</span>
-				<span class="op-skill__name">Acrobacia+</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Investigação</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--expert" aria-label="Expert"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Adestramento</span>
-				<span class="op-skill__value">+15</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--veterano" aria-label="Veterano"></button>
-				<span class="op-skill__attribute">FOR</span>
-				<span class="op-skill__name">Luta</span>
-				<span class="op-skill__value">+10</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Artes</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--expert" aria-label="Expert"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Medicina</span>
-				<span class="op-skill__value">+15</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">FOR</span>
-				<span class="op-skill__name">Atletismo</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Ocultismo*</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--veterano" aria-label="Veterano"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Atualidades</span>
-				<span class="op-skill__value">+10</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Percepção</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--expert" aria-label="Expert"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Ciências</span>
-				<span class="op-skill__value">+15</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">AGI</span>
-				<span class="op-skill__name">Pilotagem*</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--expert" aria-label="Expert"></button>
-				<span class="op-skill__attribute">AGI</span>
-				<span class="op-skill__name">Crime+</span>
-				<span class="op-skill__value">+15</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--veterano" aria-label="Veterano"></button>
-				<span class="op-skill__attribute">AGI</span>
-				<span class="op-skill__name">Pontaria</span>
-				<span class="op-skill__value">+10</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--expert" aria-label="Expert"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Diplomacia</span>
-				<span class="op-skill__value">+15</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">AGI</span>
-				<span class="op-skill__name">Reflexos</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--expert" aria-label="Expert"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Enganação</span>
-				<span class="op-skill__value">+15</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Religião*</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">VIG</span>
-				<span class="op-skill__name">Fortitude</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--expert" aria-label="Expert"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Sobrevivência</span>
-				<span class="op-skill__value">+15</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">AGI</span>
-				<span class="op-skill__name">Furtividade+</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Tática*</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--veterano" aria-label="Veterano"></button>
-				<span class="op-skill__attribute">AGI</span>
-				<span class="op-skill__name">Iniciativa</span>
-				<span class="op-skill__value">+10</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Tecnologia*</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--veterano" aria-label="Veterano"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Intimidação</span>
-				<span class="op-skill__value">+10</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Vontade</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">PRE</span>
-				<span class="op-skill__name">Intuição</span>
-				<span class="op-skill__value">+5</span>
-			</li>
-			<li class="op-skill">
-				<button type="button" class="op-skill__degree op-skill__degree--treinado" aria-label="Treinado"></button>
-				<span class="op-skill__attribute">INT</span>
-				<span class="op-skill__name">Profissão</span>
-				<span class="op-skill__value">+5</span>
-			</li>
+		{{! As Perícias — Figma 218:651: duas colunas, preenchidas de cima para baixo }}
+		<ul class="op-skills__list" style="--op-skills-linhas: {{skillRows}}">
+			{{#each skills as |skill|}}
+				<li class="op-skill" data-key="{{skill.key}}" data-label="{{skill.label}}" data-trained="{{skill.trained}}">
+					<button
+						type="button"
+						class="op-skill__degree {{skill.degreeClass}}"
+						data-action="cycleSkillDegree"
+						data-tooltip="{{skill.degreeLabel}}"
+						aria-label="{{skill.degreeLabel}}"
+					></button>
+					<span class="op-skill__attribute">{{skill.attribute}}</span>
+					<button
+						type="button"
+						class="op-skill__name"
+						data-action="onRollSkillCheck"
+						data-tooltip="{{localize 'op.sheetV2.rollSkill' skill=skill.label}}"
+					>
+						{{skill.label}}
+					</button>
+					<span class="op-skill__value">{{skill.total}}</span>
+				</li>
+			{{/each}}
 		</ul>
 	</section>
 </section>

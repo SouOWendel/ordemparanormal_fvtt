@@ -67,6 +67,14 @@
 	},
 
 	"op.sheetV2": {
+		"skillSearch": "Pesquisa",
+		"skillFilterLabel": "Filtrar perícias",
+		"rollSkill": "Rolar {skill}",
+		"skillFilter": {
+			"all": "Todas",
+			"trained": "Treinadas",
+			"untrained": "Destreinadas"
+		},
 		"addTrait": "Adicionar",
 		"base": "Base",
 		"specialReactions": "Reações Especiais",

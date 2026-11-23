@@ -9,9 +9,9 @@
 		isolation: isolate;
 		grid-column: 1 / -1;
 		width: 402px;
-		height: 498px;
+		min-height: 498px; // cresce se a Perícia Livre adicionar uma linha
 		margin-top: 12px;
-		padding: 38px 0 0 35px;
+		padding: 38px 0 14px 35px;
 
 		// Fundo do painel (o SVG traz a sombra de 4px para baixo).
 		&::before {
@@ -94,7 +94,8 @@
 			width: 96px;
 		}
 
-		input {
+		input,
+		select {
 			flex: 1 0 0;
 			min-width: 1px;
 			height: 12px;
@@ -115,6 +116,17 @@
 
 			&::-webkit-search-cancel-button {
 				display: none;
+			}
+		}
+
+		// Filtro: select nativo sem aparência própria; a seta é o ícone do Figma.
+		select {
+			appearance: none;
+			cursor: pointer;
+
+			option {
+				background: var(--op-neutro-cinza-escuro);
+				color: var(--op-neutro-branco-sujinho);
 			}
 		}
 
@@ -147,6 +159,9 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		// Preenche a primeira coluna inteira antes da segunda, como no Figma.
+		grid-template-rows: repeat(var(--op-skills-linhas, 14), 24px);
+		grid-auto-flow: column;
 		gap: 6px 16px;
 		width: 367px;
 		margin: 8px 0 0 -13px;
@@ -187,6 +202,17 @@
 		background: center / 100% 100% no-repeat;
 		cursor: pointer;
 
+		// O Figma não tem a variante "Destreinado": um anel vazio no tom neutro.
+		&--destreinado {
+			background-image: radial-gradient(
+				circle,
+				transparent 3.5px,
+				var(--op-neutro-medio) 4px,
+				var(--op-neutro-medio) 5px,
+				transparent 5.5px
+			);
+		}
+
 		&--treinado {
 			background-image: var(--op-indicador-treinado);
 		}
@@ -219,14 +245,35 @@
 		color: var(--op-texto-secundario);
 		font-weight: bold;
 		text-align: center;
+		text-transform: uppercase;
 	}
 
+	// Nome: botão que rola a perícia, sem a aparência de botão do core.
 	.op-skill__name {
 		left: 37.47px;
+		display: block;
 		width: 88.115px;
+		min-width: 0;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 0;
 		overflow: hidden;
+		background: none;
+		box-shadow: none;
 		color: var(--op-neutro-branco-sujinho);
+		line-height: normal;
+		text-align: left;
 		text-overflow: ellipsis;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			outline: none;
+			text-shadow: 0 0 6px rgba(238, 238, 238, 0.6);
+		}
 	}
 
 	// Valor alinhado à direita, terminando em x = 158px.
