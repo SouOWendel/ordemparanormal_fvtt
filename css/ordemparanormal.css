@@ -4220,5 +4220,120 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .dossier-section .dossier-editor-container .locked-content p:last-child {
 	margin: 0;
 }
-
-/*# sourceMappingURL=ordemparanormal.css.map */
+.system-ordemparanormal {
+	/* Nova ficha de agente */
+}
+.system-ordemparanormal .op-agent-v2 {
+	--op-neutro-preto-definitivo: #070707;
+	--op-neutro-cinza-escuro: #171717;
+	--op-neutro-cinza-medio: #1f1f1f;
+	--op-neutro-medio: #69605d;
+	--op-neutro-cinza-clarinho: #7f7a67;
+	--op-neutro-branco-sujinho: #eeeeee;
+	--op-texto-secundario: #8e8974;
+	--op-ficha-fundo: #121212;
+	--op-ficha-borda: 1px solid var(--op-neutro-preto-definitivo);
+	--op-ficha-raio: 10px;
+	--op-ficha-sombra: 10px 4px 20px 0 rgba(0, 0, 0, 0.25);
+	--op-fonte-corpo: "Source Sans 3", "Source Sans Pro", sans-serif;
+	--op-fonte-titulo: "Libre Baskerville", serif;
+	--op-ficha-margem: 15px;
+	--op-ficha-cabecalho-altura: 208px;
+	--op-ficha-topo-conteudo: 134px;
+	--op-ficha-barra-lateral-largura: 157px;
+	--op-ficha-espaco-colunas: 11px;
+	--op-ficha-fundo-base: url("../media/sheets/agent-v2/fundo-base.webp");
+	--op-ficha-fundo-linhas: url("../media/sheets/agent-v2/fundo-linhas.webp");
+	--op-cabecalho-lua: url("../media/sheets/agent-v2/cabecalho-lua.webp");
+	--op-cabecalho-passaros: url("../media/sheets/agent-v2/cabecalho-passaros.webp");
+	--op-cabecalho-mascara: url("../media/sheets/agent-v2/cabecalho-mascara.svg");
+}
+.system-ordemparanormal .application.op-agent-v2 {
+	background: var(--op-ficha-fundo);
+	border: var(--op-ficha-borda);
+	border-radius: var(--op-ficha-raio);
+	box-shadow: var(--op-ficha-sombra);
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	overflow: hidden;
+}
+.system-ordemparanormal .application.op-agent-v2 > .window-header {
+	position: absolute;
+	inset: 0 0 auto 0;
+	z-index: 2;
+	background: transparent;
+	border: none;
+}
+.system-ordemparanormal .application.op-agent-v2 > .window-header .window-title {
+	visibility: hidden;
+}
+.system-ordemparanormal .application.op-agent-v2 > .window-content {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: var(--op-ficha-barra-lateral-largura) 1fr;
+	grid-template-rows: var(--op-ficha-topo-conteudo) minmax(0, 1fr);
+	grid-template-areas: "header  header" "sidebar content";
+	column-gap: var(--op-ficha-espaco-colunas);
+	padding: 0 var(--op-ficha-margem) 21px;
+	background: transparent;
+}
+.system-ordemparanormal .application.op-agent-v2 > .window-content::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -3;
+	background: var(--op-ficha-fundo-base) -595px -71px/1689px 950px no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 > .window-content::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: -2;
+	width: 820px;
+	height: 600px;
+	background: var(--op-ficha-fundo-linhas) -73px 1px/1246px 599px no-repeat;
+	filter: blur(2px);
+	opacity: 0.7;
+	transform: translate(-50%, -50%) rotate(90deg);
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-header {
+	grid-area: header;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-sidebar {
+	grid-area: sidebar;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-content {
+	grid-area: content;
+	margin-top: 8px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-header__art {
+	position: absolute;
+	inset: 0 0 auto 0;
+	z-index: -1;
+	height: var(--op-ficha-cabecalho-altura);
+	overflow: hidden;
+	pointer-events: none;
+	mask: var(--op-cabecalho-mascara) 0 0/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-header__moon {
+	position: absolute;
+	top: -72px;
+	left: -302px;
+	width: 1009px;
+	height: 591px;
+	background: var(--op-cabecalho-lua) center/cover no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-sheet-header__birds {
+	position: absolute;
+	top: -8px;
+	left: -191px;
+	width: 1028px;
+	aspect-ratio: 1920/1080;
+	background: var(--op-cabecalho-passaros) center/cover no-repeat;
+	transform: scaleX(-1);
+}

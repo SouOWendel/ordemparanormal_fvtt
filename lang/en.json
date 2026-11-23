@@ -65,6 +65,10 @@
 		"enigmas": "Enigmas"
 	},
 
+	"op.sheetClass": {
+		"agentV2": "Agent Sheet (New)"
+	},
+
 	"op.item.tab": {
 		"description": "Description",
 		"attributes": "Attributes",

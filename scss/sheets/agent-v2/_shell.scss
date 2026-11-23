@@ -1,0 +1,89 @@
+// =============================================================================
+// Casca da nova ficha de agente: janela, fundo e grade das regiões.
+// Figma 218:433 "Visão Geral - Ficha de Agente (Escuro)".
+//
+//  ┌──────────────────────────────┐ ← cabeçalho (arte de 208px atrás de tudo)
+//  │ header (nome, abas, NEX)     │
+//  ├─────────┬────────────────────┤ ← y = 134px
+//  │ sidebar │ content            │
+//  └─────────┴────────────────────┘
+// =============================================================================
+
+.application.op-agent-v2 {
+	background: var(--op-ficha-fundo);
+	border: var(--op-ficha-borda);
+	border-radius: var(--op-ficha-raio);
+	box-shadow: var(--op-ficha-sombra);
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	overflow: hidden;
+
+	// Barra de título do Foundry flutua sobre a arte do cabeçalho, mantendo os
+	// controles nativos (fechar, configurar ficha, token...).
+	> .window-header {
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: 2;
+		background: transparent;
+		border: none;
+
+		.window-title {
+			visibility: hidden;
+		}
+	}
+
+	> .window-content {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		display: grid;
+		grid-template-columns: var(--op-ficha-barra-lateral-largura) 1fr;
+		grid-template-rows: var(--op-ficha-topo-conteudo) minmax(0, 1fr);
+		grid-template-areas:
+			"header  header"
+			"sidebar content";
+		column-gap: var(--op-ficha-espaco-colunas);
+		padding: 0 var(--op-ficha-margem) 21px;
+		background: transparent;
+
+		// Camada 1: imagem base (Figma 71:485), ampliada e deslocada como no frame.
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -3;
+			background: var(--op-ficha-fundo-base) -595px -71px / 1689px 950px no-repeat;
+			pointer-events: none;
+		}
+
+		// Camada 2: padrão de linhas girado 90°, com desfoque e 70% de opacidade (Figma 66:459).
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			z-index: -2; // abaixo da arte do cabeçalho (-1)
+			width: 820px;
+			height: 600px;
+			background: var(--op-ficha-fundo-linhas) -73px 1px / 1246px 599px no-repeat;
+			filter: blur(2px);
+			opacity: 0.7;
+			transform: translate(-50%, -50%) rotate(90deg);
+			pointer-events: none;
+		}
+	}
+
+	// Regiões
+	.op-sheet-header {
+		grid-area: header;
+	}
+
+	.op-sheet-sidebar {
+		grid-area: sidebar;
+	}
+
+	.op-sheet-content {
+		grid-area: content;
+		margin-top: 8px; // conteúdo começa em y = 142px, 8px abaixo da barra lateral
+	}
+}

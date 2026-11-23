@@ -1,0 +1,38 @@
+// =============================================================================
+// Cabeçalho da nova ficha de agente — Figma 445:1282 "Cabeçalho/Ficha de Agente".
+// Nesta etapa: só a arte de fundo. Nome, abas e NEX entram na próxima.
+// =============================================================================
+
+.application.op-agent-v2 {
+	.op-sheet-header__art {
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: -1;
+		height: var(--op-ficha-cabecalho-altura);
+		overflow: hidden;
+		pointer-events: none;
+		// Gradiente que esmaece a arte de cima (opaca) para baixo (transparente).
+		mask: var(--op-cabecalho-mascara) 0 0 / 100% 100% no-repeat;
+	}
+
+	// Lua (Figma 218:439), atrás dos pássaros.
+	.op-sheet-header__moon {
+		position: absolute;
+		top: -72px;
+		left: -302px;
+		width: 1009px;
+		height: 591px;
+		background: var(--op-cabecalho-lua) center / cover no-repeat;
+	}
+
+	// Pássaros (Figma 445:1275), espelhados na horizontal.
+	.op-sheet-header__birds {
+		position: absolute;
+		top: -8px;
+		left: -191px;
+		width: 1028px;
+		aspect-ratio: 1920 / 1080;
+		background: var(--op-cabecalho-passaros) center / cover no-repeat;
+		transform: scaleX(-1);
+	}
+}

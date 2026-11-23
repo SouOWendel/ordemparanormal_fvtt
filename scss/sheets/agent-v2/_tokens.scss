@@ -1,0 +1,43 @@
+// =============================================================================
+// Tokens da nova ficha de agente
+// Fonte: variáveis do Figma "Ordem Paranormal para Foundry" (frame 218:433).
+//
+// Os componentes usam SOMENTE estas variáveis. Uma variação de tema (ex.: clara)
+// é feita redefinindo os tokens num escopo, sem tocar nos componentes:
+//   @scope (.theme-light) to (.themed) { .op-agent-v2 { --op-...: ...; } }
+// =============================================================================
+
+.op-agent-v2 {
+	// Neutros
+	--op-neutro-preto-definitivo: #070707;
+	--op-neutro-cinza-escuro: #171717;
+	--op-neutro-cinza-medio: #1f1f1f;
+	--op-neutro-medio: #69605d;
+	--op-neutro-cinza-clarinho: #7f7a67;
+	--op-neutro-branco-sujinho: #eeeeee;
+	--op-texto-secundario: #8e8974;
+
+	// Superfícies
+	--op-ficha-fundo: #121212;
+	--op-ficha-borda: 1px solid var(--op-neutro-preto-definitivo);
+	--op-ficha-raio: 10px;
+	--op-ficha-sombra: 10px 4px 20px 0 rgba(0, 0, 0, 0.25);
+
+	// Tipografia ("Source Sans Pro" no Figma = Source Sans 3, já carregada pelo sistema)
+	--op-fonte-corpo: "Source Sans 3", "Source Sans Pro", sans-serif;
+	--op-fonte-titulo: "Libre Baskerville", serif;
+
+	// Layout (medidas do frame de 600 × 820)
+	--op-ficha-margem: 15px;
+	--op-ficha-cabecalho-altura: 208px;
+	--op-ficha-topo-conteudo: 134px;
+	--op-ficha-barra-lateral-largura: 157px;
+	--op-ficha-espaco-colunas: 11px;
+
+	// Assets
+	--op-ficha-fundo-base: url("../media/sheets/agent-v2/fundo-base.webp");
+	--op-ficha-fundo-linhas: url("../media/sheets/agent-v2/fundo-linhas.webp");
+	--op-cabecalho-lua: url("../media/sheets/agent-v2/cabecalho-lua.webp");
+	--op-cabecalho-passaros: url("../media/sheets/agent-v2/cabecalho-passaros.webp");
+	--op-cabecalho-mascara: url("../media/sheets/agent-v2/cabecalho-mascara.svg");
+}
