@@ -4473,6 +4473,9 @@ dialog.ordemparanormal.application {
 	color: var(--op-neutro-branco-sujinho);
 	text-shadow: none;
 }
+.system-ordemparanormal .application.op-agent-v2 .op-tab:active {
+	color: var(--op-neutro-cinza-clarinho);
+}
 .system-ordemparanormal .application.op-agent-v2 .op-tab:focus-visible {
 	border-radius: 2px;
 	outline: 2px solid var(--op-destaque-principal);
@@ -4703,6 +4706,9 @@ dialog.ordemparanormal.application {
 	color: var(--op-neutro-branco-sujinho);
 	text-align: right;
 }
+.system-ordemparanormal .application.op-agent-v2 .op-meter:hover .op-meter__value {
+	color: #ffffff;
+}
 .system-ordemparanormal .application.op-agent-v2 .op-meter__input {
 	field-sizing: content;
 	min-width: 1ch;
@@ -4881,7 +4887,18 @@ dialog.ordemparanormal.application {
 	width: 43.636px;
 	height: 43.636px;
 	background: var(--op-atributo-anel) center/100% 100% no-repeat;
+	opacity: 0.07;
 	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute:hover::before {
+	border-color: var(--op-neutro-cinza-clarinho);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute:hover::after {
+	opacity: 0.2;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-attribute:has(:active)::before {
+	background: var(--op-gradiente-radial), var(--op-neutro-preto-definitivo);
+	filter: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attribute__value {
 	position: absolute;
@@ -4947,9 +4964,6 @@ dialog.ordemparanormal.application {
 	background: none;
 	box-shadow: none;
 	cursor: pointer;
-}
-.system-ordemparanormal .application.op-agent-v2 .op-attribute__abbr:hover {
-	text-shadow: 0 0 6px rgba(238, 238, 238, 0.6);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attribute__abbr:focus-visible {
 	outline: none;
@@ -5230,6 +5244,10 @@ dialog.ordemparanormal.application {
 	background: var(--op-neutro-cinza-escuro);
 	color: var(--op-neutro-branco-sujinho);
 }
+.system-ordemparanormal .application.op-agent-v2 .op-field:hover {
+	border-color: var(--op-neutro-cinza-clarinho);
+	background: rgba(238, 238, 238, 0.07);
+}
 .system-ordemparanormal .application.op-agent-v2 .op-field:focus-within {
 	border-color: var(--op-neutro-branco-sujinho);
 	background: rgba(238, 238, 238, 0.07);
@@ -5304,9 +5322,25 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-skill__degree:focus-visible {
 	outline: none;
 }
-.system-ordemparanormal .application.op-agent-v2 .op-skill:has(:focus-visible) {
+.system-ordemparanormal .application.op-agent-v2 .op-skill::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -8px;
+	width: 172px;
+	border-radius: 4px;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill:hover::before {
+	background: rgba(255, 255, 255, 0.06);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill:has(:focus-visible)::before {
 	background: rgba(255, 255, 255, 0.06);
 	box-shadow: inset 0 0 0 2px var(--op-destaque-principal);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skill:has(:active)::before {
+	background: rgba(0, 0, 0, 0.3);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__attribute,
 .system-ordemparanormal .application.op-agent-v2 .op-skill__name {
@@ -5342,9 +5376,6 @@ dialog.ordemparanormal.application {
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	cursor: pointer;
-}
-.system-ordemparanormal .application.op-agent-v2 .op-skill__name:hover {
-	text-shadow: 0 0 6px rgba(238, 238, 238, 0.6);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__name:focus-visible {
 	outline: none;

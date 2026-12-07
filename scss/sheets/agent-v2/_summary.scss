@@ -48,7 +48,7 @@
 			filter: drop-shadow(0 0 2.182px rgba(0, 0, 0, 0.25));
 		}
 
-		// Anel ornamental por cima (o SVG já tem 7% de opacidade).
+		// Anel ornamental por cima: 7% de opacidade, 20% no hover.
 		&::after {
 			content: "";
 			position: absolute;
@@ -57,7 +57,25 @@
 			width: 43.636px;
 			height: 43.636px;
 			background: var(--op-atributo-anel) center / 100% 100% no-repeat;
+			opacity: 0.07;
 			pointer-events: none;
+		}
+
+		// Hover (Figma 819:1331): borda do círculo em Cinza Clarinho e anel mais visível.
+		&:hover {
+			&::before {
+				border-color: var(--op-neutro-cinza-clarinho);
+			}
+
+			&::after {
+				opacity: 0.2;
+			}
+		}
+
+		// Pressionado: fundo Preto Definitivo e sem sombra.
+		&:has(:active)::before {
+			background: var(--op-gradiente-radial), var(--op-neutro-preto-definitivo);
+			filter: none;
 		}
 	}
 
@@ -131,10 +149,6 @@
 		background: none;
 		box-shadow: none;
 		cursor: pointer;
-
-		&:hover {
-			text-shadow: 0 0 6px rgba(238, 238, 238, 0.6);
-		}
 
 		&:focus-visible {
 			outline: none;

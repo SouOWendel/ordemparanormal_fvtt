@@ -130,6 +130,11 @@
 			}
 		}
 
+		&:hover {
+			border-color: var(--op-neutro-cinza-clarinho);
+			background: rgba(238, 238, 238, 0.07);
+		}
+
 		&:focus-within {
 			border-color: var(--op-neutro-branco-sujinho);
 			background: rgba(238, 238, 238, 0.07);
@@ -225,9 +230,30 @@
 		}
 	}
 
-	.op-skill:has(:focus-visible) {
+	// Fundo de Estado (Figma 25:488): 172px a partir de x = -8px, cobrindo o indicador.
+	// Hover clareia 6%, pressionado escurece 30% e o foco soma o anel interno de 2px.
+	.op-skill::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: -8px;
+		width: 172px;
+		border-radius: 4px;
+		pointer-events: none;
+	}
+
+	.op-skill:hover::before {
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.op-skill:has(:focus-visible)::before {
 		background: rgba(255, 255, 255, 0.06);
 		box-shadow: inset 0 0 0 2px var(--op-destaque-principal);
+	}
+
+	.op-skill:has(:active)::before {
+		background: rgba(0, 0, 0, 0.3);
 	}
 
 	.op-skill__attribute,
@@ -267,10 +293,6 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		cursor: pointer;
-
-		&:hover {
-			text-shadow: 0 0 6px rgba(238, 238, 238, 0.6);
-		}
 
 		&:focus-visible {
 			outline: none;

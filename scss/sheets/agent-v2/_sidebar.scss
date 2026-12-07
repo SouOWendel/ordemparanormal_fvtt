@@ -92,6 +92,11 @@
 		text-align: right;
 	}
 
+	// Hover (Figma 413:1130): o valor fica branco puro.
+	.op-meter:hover .op-meter__value {
+		color: #ffffff;
+	}
+
 	// Valor e máximo editáveis, com a aparência do texto "29 / 29" do Figma.
 	// `field-sizing: content` faz o campo ter a largura do número digitado.
 	.op-meter__input {

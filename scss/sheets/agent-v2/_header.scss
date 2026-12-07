@@ -120,6 +120,10 @@
 			text-shadow: none;
 		}
 
+		&:active {
+			color: var(--op-neutro-cinza-clarinho);
+		}
+
 		&:focus-visible {
 			border-radius: 2px;
 			outline: 2px solid var(--op-destaque-principal);
