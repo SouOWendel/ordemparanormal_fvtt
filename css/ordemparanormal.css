@@ -4231,6 +4231,7 @@ dialog.ordemparanormal.application {
 	--op-neutro-cinza-clarinho: #7f7a67;
 	--op-neutro-branco-sujinho: #eeeeee;
 	--op-texto-secundario: #8e8974;
+	--op-patente-credito-fundo: #d9d9d9;
 	--op-destaque-principal: #baa268;
 	--op-anel-foco: 0 0 0 2px var(--op-destaque-principal);
 	--op-borda-foco: inset 0 0 0 1px var(--op-neutro-branco-sujinho);
@@ -5470,4 +5471,148 @@ dialog.ordemparanormal.application {
 	font-size: 12px;
 	font-weight: bold;
 	text-align: right;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 8px;
+	padding: 8px 9px;
+	border-radius: 4px;
+	background: var(--op-neutro-cinza-escuro);
+	filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__prestige,
+.system-ordemparanormal .op-agent-v2 .op-patent__group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__prestige {
+	width: 174px;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__label-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__label,
+.system-ordemparanormal .op-agent-v2 .op-patent__points {
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 10px;
+	font-weight: bold;
+	line-height: 13px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__points {
+	display: flex;
+	align-items: center;
+	gap: 0.6ch;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__points:hover {
+	color: #ffffff;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__points-input {
+	field-sizing: content;
+	min-width: 1ch;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-align: right;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__points-input:focus {
+	border-radius: 2px;
+	box-shadow: var(--op-borda-foco), var(--op-anel-foco);
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__bar {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 20px;
+	border-radius: 4px;
+	background: var(--op-neutro-cinza-medio);
+	overflow: hidden;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__bar::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var(--op-patente-progresso, 0%);
+	border-radius: 4px;
+	background: var(--op-neutro-cinza-clarinho);
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__name {
+	position: relative;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	font-size: 10px;
+	font-weight: bold;
+	line-height: 1;
+	white-space: nowrap;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__categories {
+	display: flex;
+	gap: 4px;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__category {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 20px;
+	border-radius: 4px;
+	background: var(--op-neutro-branco-sujinho);
+	color: rgb(from var(--op-neutro-cinza-medio) r g b/50%);
+	font-family: var(--op-fonte-titulo);
+	font-size: 10px;
+	font-weight: bold;
+	line-height: 1;
+	cursor: help;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__category--unavailable {
+	opacity: 0.3;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__group--credit {
+	width: 85px;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__credit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 20px;
+	border-radius: 4px;
+	background: var(--op-patente-credito-fundo);
+	color: var(--op-neutro-cinza-escuro);
+	font-family: var(--op-fonte-titulo);
+	font-size: 9px;
+	font-weight: bold;
+	line-height: 1;
+	white-space: nowrap;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__hint {
+	margin: 0;
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 10px;
+	line-height: 13px;
+}
+.system-ordemparanormal .op-agent-v2 .op-patent__hint strong {
+	text-transform: lowercase;
 }

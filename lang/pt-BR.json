@@ -87,7 +87,13 @@
 		"rollAttribute": "Rolar teste de {attribute}",
 		"nexPercent": "{nex} (%)",
 		"perRound": "{cost} por rodada",
-		"max": "máximo"
+		"max": "máximo",
+		"categoryLimit": "Limite de Categorias",
+		"categoryLimitValue": "Categoria {category}: até {value} itens",
+		"categoryUnavailable": "Categoria {category}: indisponível nesta patente",
+		"creditLimit": "Limite de Crédito",
+		"nextPatent": "Sua próxima promoção te levará a patente de <strong>{patent}.</strong>",
+		"highestPatent": "Você alcançou a patente mais alta."
 	},
 
 	"op.sheetClass": {

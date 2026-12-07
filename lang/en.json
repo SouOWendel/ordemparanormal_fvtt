@@ -87,7 +87,13 @@
 		"rollAttribute": "Roll {attribute} test",
 		"nexPercent": "{nex} (%)",
 		"perRound": "{cost} per round",
-		"max": "maximum"
+		"max": "maximum",
+		"categoryLimit": "Category Limit",
+		"categoryLimitValue": "Category {category}: up to {value} items",
+		"categoryUnavailable": "Category {category}: unavailable at this rank",
+		"creditLimit": "Credit Limit",
+		"nextPatent": "Your next promotion will take you to the rank of <strong>{patent}.</strong>",
+		"highestPatent": "You have reached the highest rank."
 	},
 
 	"op.sheetClass": {

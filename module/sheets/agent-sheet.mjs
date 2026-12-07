@@ -1,3 +1,4 @@
+import { calculatePatent } from "../helpers/actor-calculations.mjs";
 import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
 
@@ -43,13 +44,20 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	#skillsView = { search: "", filter: "all" };
 
+	/**
+	 * Pontos de prestígio em que cada patente começa, na ordem de `calculatePatent`.
+	 * A barra de prestígio mede o progresso até o próximo valor desta lista.
+	 */
+	static PATENT_THRESHOLDS = [0, 20, 50, 100, 200];
+
 	/** @override */
 	static PARTS = {
 		header: { template: "systems/ordemparanormal/templates/actor/agent-v2/header.hbs" },
 		sidebar: { template: "systems/ordemparanormal/templates/actor/agent-v2/sidebar.hbs", scrollable: [""] },
 		overview: { template: "systems/ordemparanormal/templates/actor/agent-v2/content.hbs", scrollable: [""] },
 		// Abas ainda no layout antigo, até receberem o visual novo.
-		inventory: super.PARTS.inventory,
+		// O inventário já tem o bloco de patente novo, mas ainda usa as listas antigas.
+		inventory: { template: "systems/ordemparanormal/templates/actor/agent-v2/inventory.hbs", scrollable: [""] },
 		abilities: super.PARTS.abilities,
 		rituals: super.PARTS.rituals,
 		biography: super.PARTS.biography,
@@ -108,6 +116,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			? { action: "onEditImage", tooltip: game.i18n.localize("op.sheetV2.editPortrait") }
 			: { action: "", tooltip: "" };
 		context.meters = this._prepareMeters();
+		context.patent = this._preparePatent();
 		context.attributes = this._prepareAttributes();
 		context.summary = this._prepareSummary();
 		context.traits = this._prepareTraits(context.details);
@@ -138,6 +147,34 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			if (!parts.includes(id)) delete tabs[id];
 		}
 		return tabs;
+	}
+
+	/**
+	 * Bloco de patente do Inventário (Figma 543:1861). Nome, limites e crédito já vêm
+	 * calculados em `system.patent`; aqui só se acha a próxima patente para a barra e a frase.
+	 * @returns {object}
+	 * @protected
+	 */
+	_preparePatent() {
+		const { patent } = this.document.system;
+		const points = Number(patent.prestigePoints) || 0;
+		const next = OrdemAgentSheet.PATENT_THRESHOLDS.find((threshold) => threshold > points);
+		const pct = next ? Math.clamp((points / next) * 100, 0, 100) : 100;
+		const hint = next
+			? game.i18n.format("op.sheetV2.nextPatent", { patent: calculatePatent(next).name })
+			: game.i18n.localize("op.sheetV2.highestPatent");
+		const categories = ["I", "II", "III", "IV"].map((label, index) => {
+			const value = patent[`itemLimit${index + 1}`];
+			const available = Number.isFinite(value);
+			return {
+				label,
+				cssClass: available ? "" : "op-patent__category--unavailable",
+				tooltip: available
+					? game.i18n.format("op.sheetV2.categoryLimitValue", { category: label, value })
+					: game.i18n.format("op.sheetV2.categoryUnavailable", { category: label }),
+			};
+		});
+		return { points, next, pct, name: patent.name, credit: patent.creditLimit, hint, categories };
 	}
 
 	/**
