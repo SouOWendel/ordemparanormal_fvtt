@@ -100,7 +100,15 @@
 			"all": "Todos",
 			"equipped": "Equipados",
 			"unequipped": "Não equipados"
-		}
+		},
+		"generalEquipment": "Equipamentos Gerais",
+		"notesAbbr": "Obs.",
+		"itemOptions": "Opções do item",
+		"itemRoll": "Rolar",
+		"itemChat": "Enviar para o chat",
+		"itemEquip": "Marcar como equipado",
+		"itemUnequip": "Desmarcar equipado",
+		"availableSpaces": "Espaços disponíveis"
 	},
 
 	"op.sheetClass": {

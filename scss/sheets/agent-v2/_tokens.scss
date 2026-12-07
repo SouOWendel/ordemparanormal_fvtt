@@ -20,6 +20,11 @@
 	// Fundo da caixa "Limite de Crédito" (Figma 543:1851)
 	--op-patente-credito-fundo: #d9d9d9;
 
+	// Inventário: topo das listas (Figma: Superfície/Moldura) e alerta de sobrecarga,
+	// no vermelho que a ficha antiga já usa para o sobrepeso.
+	--op-superficie-moldura: #1c1c1c;
+	--op-sobrecarga: #b1161a;
+
 	// Destaque (Figma: Destaque/Principal) e anel de foco dos componentes.
 	// Anel = sombra de 2px por fora; os campos e botões ganham também a borda clara de 1px.
 	--op-destaque-principal: #baa268;
@@ -84,6 +89,16 @@
 	--op-pericias-icones: url("../media/sheets/agent-v2/pericias-icones.svg");
 	--op-icone-pesquisa: url("../media/sheets/agent-v2/icone-pesquisa.svg");
 	--op-icone-seta: url("../media/sheets/agent-v2/icone-seta.svg");
+	--op-icone-armamentos: url("../media/sheets/agent-v2/icone-armamentos.svg");
+	--op-icone-equipamentos: url("../media/sheets/agent-v2/icone-equipamentos.svg");
+	--op-icone-protecoes: url("../media/sheets/agent-v2/icone-protecoes.svg");
+	--op-icone-adicionar: url("../media/sheets/agent-v2/icone-adicionar.svg");
+	--op-icone-critico: url("../media/sheets/agent-v2/icone-critico.svg");
+	--op-icone-defesa: url("../media/sheets/agent-v2/icone-defesa.svg");
+	--op-icone-observacao: url("../media/sheets/agent-v2/icone-observacao.svg");
+	--op-icone-mais-opcoes: url("../media/sheets/agent-v2/icone-mais-opcoes.svg");
+	--op-icone-espaco: url("../media/sheets/agent-v2/icone-espaco.png");
+	--op-icone-espacos: url("../media/sheets/agent-v2/icone-espacos.svg");
 	--op-indicador-destreinado: url("../media/sheets/agent-v2/indicador-destreinado.svg");
 	--op-indicador-treinado: url("../media/sheets/agent-v2/indicador-treinado.svg");
 	--op-indicador-veterano: url("../media/sheets/agent-v2/indicador-veterano.svg");

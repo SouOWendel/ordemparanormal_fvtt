@@ -184,16 +184,9 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 				);
 
 				break;
-			case "inventory":
-				context.tab = context.tabs[partId];
-				// Listas e barra de espaços num template à parte, usado também pela ficha nova.
-				context.inventoryLists = await foundry.applications.handlebars.renderTemplate(
-					"systems/ordemparanormal/templates/actor/parts/actor-inventory-lists.hbs",
-					context
-				);
-				break;
 			case "skills":
 			case "abilities":
+			case "inventory":
 			case "rituals":
 				context.tab = context.tabs[partId];
 				break;

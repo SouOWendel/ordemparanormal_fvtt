@@ -1,16 +1,20 @@
 // =============================================================================
 // Aba Inventário da nova ficha de agente — Figma 408:2289 "Inventário (frame)".
-// Por enquanto o bloco de patente (Figma 543:1861) e os filtros; as listas são as da ficha antiga.
+// Patente (543:1861), filtros (576:1974), listas de itens (408:2157) e espaços (548:1927).
 // =============================================================================
 
 .op-agent-v2 {
+	// A aba ocupa a área de conteúdo: topo fixo, listas com rolagem e espaços no rodapé.
+	.op-inventory.active {
+		overflow: hidden;
+	}
+
 	// Bloco de patente: prestígio, limites por categoria e limite de crédito.
 	.op-patent {
 		flex: 0 0 auto;
 		display: flex;
 		flex-direction: column;
 		gap: 4px;
-		margin-top: 8px; // a regra antiga de `.inventory-tab` zera a margem da aba
 		padding: 8px 9px;
 		border-radius: 4px;
 		background: var(--op-neutro-cinza-escuro);
@@ -192,7 +196,383 @@
 	}
 }
 
-// As linhas antigas têm `display: flex` inline, que venceria o atributo `hidden` do filtro.
-.op-agent-v2 .op-inventory .item-row[hidden] {
-	display: none !important;
+// =============================================================================
+// Listagem de Itens (Figma 408:2157) — uma por tipo, com Topo da Lista e Itens
+// =============================================================================
+.op-agent-v2 {
+	.op-inventory__lists {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+		min-height: 0;
+		margin-top: 10px;
+		overflow-y: auto;
+	}
+
+	.op-item-list {
+		// Colunas: informações, coluna A, coluna B, espaço e ações. Medidas do Figma
+		// (a partir da margem de 10px): crítico em 172px, alcance em 236px, espaço em 297px.
+		--op-lista-colunas: 162px 64px 61px 41px 1fr;
+
+		flex: none;
+		border-radius: 4px;
+		background: var(--op-neutro-cinza-escuro);
+		filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+
+		// Equipamentos e Proteções: "Obs." estreita e a coluna B centralizada.
+		&--generalEquipment,
+		&--protection {
+			--op-lista-colunas: 162px 22px 113px 41px 1fr;
+
+			.op-item-list__column:nth-of-type(2),
+			.op-item__value {
+				justify-self: center;
+			}
+		}
+	}
+
+	.op-item-list__header,
+	.op-item {
+		display: grid;
+		grid-template-columns: var(--op-lista-colunas);
+		align-items: center;
+	}
+
+	// Topo da Lista
+	.op-item-list__header {
+		height: 22px;
+		padding: 0 17px 0 10px;
+		border-radius: 4px 4px 0 0;
+		background: var(--op-superficie-moldura);
+		filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+	}
+
+	.op-item-list__title,
+	.op-item-list__column {
+		margin: 0;
+		border: none;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: 13px;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.op-item-list__title {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	// "Espaço" fica centralizado sobre a caixa de espaço das linhas.
+	.op-item-list__column:last-of-type {
+		justify-self: center;
+	}
+
+	.op-item-list__icon {
+		flex: none;
+		background: center / 100% 100% no-repeat;
+
+		.op-item-list--armament & {
+			width: 12.994px;
+			height: 10.11px;
+			background-image: var(--op-icone-armamentos);
+		}
+
+		.op-item-list--generalEquipment & {
+			width: 10.453px;
+			height: 10.453px;
+			background-image: var(--op-icone-equipamentos);
+		}
+
+		.op-item-list--protection & {
+			width: 10.453px;
+			height: 11.089px;
+			background-image: var(--op-icone-protecoes);
+		}
+	}
+
+	.op-item-list__create {
+		all: unset;
+		grid-column: 5;
+		justify-self: end;
+		width: 12px;
+		height: 12px;
+		border-radius: 2px;
+		background: var(--op-icone-adicionar) center / 100% 100% no-repeat;
+		cursor: pointer;
+
+		&:hover {
+			filter: brightness(1.15);
+		}
+
+		&:focus-visible {
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	.op-item-list__items {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	// Item (Figma 557:1613)
+	.op-item {
+		min-height: 34px;
+		padding: 4px 20px 4px 10px;
+		background: var(--op-neutro-cinza-escuro);
+
+		& + & {
+			border-top: 1px solid var(--op-neutro-cinza-medio);
+		}
+
+		&:last-child {
+			border-radius: 0 0 4px 4px;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.op-item__info {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	.op-item__image {
+		flex: none;
+		width: 24px;
+		height: 24px;
+		border: 1px solid var(--op-neutro-cinza-medio);
+		border-radius: 2px;
+		object-fit: cover;
+		cursor: pointer;
+	}
+
+	.op-item__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+		max-width: 98px;
+	}
+
+	.op-item__name {
+		overflow: hidden;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: 13px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.op-item__subtitle {
+		overflow: hidden;
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 9px;
+		line-height: 11px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.op-item__value,
+	.op-item__space {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		line-height: 13px;
+		white-space: nowrap;
+	}
+
+	.op-item__value-icon {
+		flex: none;
+		width: 10px;
+		height: 10.6px;
+		background: center / 100% 100% no-repeat;
+
+		.op-item__value--critical & {
+			background-image: var(--op-icone-critico);
+		}
+
+		.op-item__value--defense & {
+			background-image: var(--op-icone-defesa);
+		}
+	}
+
+	// Quantidade editável, sem aparência de campo (como os valores da barra lateral).
+	.op-item__input {
+		field-sizing: content;
+		min-width: 1ch;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		outline: none;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+		appearance: textfield;
+
+		&::-webkit-inner-spin-button,
+		&::-webkit-outer-spin-button {
+			appearance: none;
+			margin: 0;
+		}
+
+		&:focus {
+			border-radius: 2px;
+			box-shadow: var(--op-borda-foco), var(--op-anel-foco);
+		}
+	}
+
+	.op-item__notes {
+		display: flex;
+		justify-content: center;
+	}
+
+	.op-item__notes-icon {
+		width: 10px;
+		height: 10px;
+		background: var(--op-icone-observacao) center / 100% 100% no-repeat;
+		cursor: help;
+	}
+
+	.op-item__space {
+		justify-content: center;
+		gap: 3px;
+		height: 19px;
+		border-radius: 4px;
+	}
+
+	.op-item__space-icon {
+		flex: none;
+		width: 10px;
+		height: 10px;
+		background: var(--op-icone-espaco) center / cover no-repeat;
+	}
+
+	// "…": a área de clique é maior que o ícone de 10 × 2.
+	.op-item__options {
+		all: unset;
+		justify-self: end;
+		width: 18px;
+		height: 18px;
+		margin-right: -4px;
+		border-radius: 2px;
+		background: var(--op-icone-mais-opcoes) center / 10px 2px no-repeat;
+		cursor: pointer;
+
+		&:hover {
+			background-color: rgba(255, 255, 255, 0.08);
+		}
+
+		&:focus-visible {
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	.op-item__description {
+		grid-column: 1 / -1;
+		padding: 6px 0 2px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		line-height: 1.3;
+
+		p {
+			margin: 0 0 4px;
+		}
+	}
+}
+
+// =============================================================================
+// Espaços Disponíveis (Figma 548:1927) — rodapé da aba
+// =============================================================================
+.op-agent-v2 {
+	.op-spaces {
+		flex: 0 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin-top: auto;
+		padding-top: 10px;
+	}
+
+	.op-spaces__row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 13px;
+	}
+
+	.op-spaces__label,
+	.op-spaces__count {
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-weight: bold;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.op-spaces__label {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 10px;
+	}
+
+	.op-spaces__icon {
+		width: 12px;
+		height: 10px;
+		background: var(--op-icone-espacos) center / 100% 100% no-repeat;
+	}
+
+	.op-spaces__count {
+		font-size: 12px;
+		word-spacing: 0.3em;
+	}
+
+	.op-spaces__bar {
+		position: relative;
+		height: 4px;
+		border-radius: 1px;
+		background: var(--op-neutro-cinza-medio);
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0 auto 0 0;
+			width: var(--op-espacos-progresso, 0%);
+			border-radius: 1px;
+			background: var(--op-neutro-cinza-clarinho);
+		}
+	}
+
+	// Acima do limite: rótulo e barra no vermelho de alerta.
+	.op-spaces--overburdened {
+		.op-spaces__label,
+		.op-spaces__count {
+			color: var(--op-sobrecarga);
+		}
+
+		.op-spaces__bar::before {
+			background: var(--op-sobrecarga);
+		}
+	}
 }

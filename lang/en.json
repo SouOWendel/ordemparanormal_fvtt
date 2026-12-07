@@ -100,7 +100,15 @@
 			"all": "All",
 			"equipped": "Equipped",
 			"unequipped": "Unequipped"
-		}
+		},
+		"generalEquipment": "General Equipment",
+		"notesAbbr": "Notes",
+		"itemOptions": "Item options",
+		"itemRoll": "Roll",
+		"itemChat": "Send to chat",
+		"itemEquip": "Mark as equipped",
+		"itemUnequip": "Unmark equipped",
+		"availableSpaces": "Available spaces"
 	},
 
 	"op.sheetClass": {

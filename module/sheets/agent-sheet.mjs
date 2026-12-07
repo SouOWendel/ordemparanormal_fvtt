@@ -1,3 +1,4 @@
+import ContextMenu5e from "../applications/context-menu.mjs";
 import { calculatePatent } from "../helpers/actor-calculations.mjs";
 import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
@@ -61,9 +62,11 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		header: { template: "systems/ordemparanormal/templates/actor/agent-v2/header.hbs" },
 		sidebar: { template: "systems/ordemparanormal/templates/actor/agent-v2/sidebar.hbs", scrollable: [""] },
 		overview: { template: "systems/ordemparanormal/templates/actor/agent-v2/content.hbs", scrollable: [""] },
+		inventory: {
+			template: "systems/ordemparanormal/templates/actor/agent-v2/inventory.hbs",
+			scrollable: [".op-inventory__lists"],
+		},
 		// Abas ainda no layout antigo, até receberem o visual novo.
-		// O inventário já tem o bloco de patente novo, mas ainda usa as listas antigas.
-		inventory: { template: "systems/ordemparanormal/templates/actor/agent-v2/inventory.hbs", scrollable: [""] },
 		abilities: super.PARTS.abilities,
 		rituals: super.PARTS.rituals,
 		biography: super.PARTS.biography,
@@ -306,10 +309,123 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		await this.document.update({ [`system.skills.${key}.degree.label`]: next });
 	}
 
+	/**
+	 * Listas do Inventário (Figma 408:2157). Os itens já vêm separados por tipo em
+	 * `_prepareItems` da ficha antiga; aqui só se montam títulos, colunas e subtítulos.
+	 * @override
+	 */
+	async _preparePartContext(partId, context, options) {
+		context = await super._preparePartContext(partId, context, options);
+		if (partId === "inventory") context.inventory = { lists: this._prepareInventoryLists(context) };
+		return context;
+	}
+
+	/**
+	 * @param {object} context Contexto com `armament`, `generalEquip` e `protection`.
+	 * @returns {object[]}
+	 * @protected
+	 */
+	_prepareInventoryLists(context) {
+		const numerals = ["0", "I", "II", "III", "IV"];
+		const category = game.i18n.localize("op.category");
+		const subtitle = (item) => {
+			const { proficiency } = item.system;
+			const kind =
+				item.type === "armament" && proficiency
+					? game.i18n.localize(`op.proficiencyChoices.${proficiency}`)
+					: game.i18n.localize(`TYPES.Item.${item.type}`);
+			return `${kind} • ${category} ${numerals[item.system.category] ?? item.system.category}`;
+		};
+		const lists = [
+			{ type: "armament", label: "op.armaments", columns: ["op.critical", "op.range"], items: context.armament },
+			{
+				type: "generalEquipment",
+				label: "op.sheetV2.generalEquipment",
+				columns: ["op.sheetV2.notesAbbr", "op.quantity"],
+				items: context.generalEquip,
+			},
+			{
+				type: "protection",
+				label: "op.protection.plural",
+				columns: ["op.sheetV2.notesAbbr", "op.defense"],
+				items: context.protection,
+			},
+		];
+		return lists.map(({ items = [], ...list }) => ({
+			...list,
+			createLabel: game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize(`TYPES.Item.${list.type}`) }),
+			// "Obs.": por enquanto só a penalidade das proteções tem o que mostrar.
+			rows: items.map((item) => ({ item, subtitle: subtitle(item), notes: item.system.penalty || "" })),
+		}));
+	}
+
+	/**
+	 * Menu do botão "…" de cada item (e do botão direito na linha). Cada opção chama a
+	 * mesma ação que a ficha antiga usa nos seus botões.
+	 * @override
+	 */
+	async _onFirstRender(context, options) {
+		await super._onFirstRender(context, options);
+		this._createContextMenu(this._getItemContextOptions, ".op-inventory .op-item", { fixed: true });
+	}
+
+	/**
+	 * @returns {ContextMenuEntry[]}
+	 * @protected
+	 */
+	_getItemContextOptions() {
+		const run = (action) => (target) => {
+			const handler = this.options.actions[action];
+			return (handler.handler ?? handler).call(this, new PointerEvent("click"), target);
+		};
+		const getItem = (target) => this.document.items.get(target.dataset.itemId);
+		const equipped = (target) => getItem(target)?.system.using?.state === true;
+		const editable = () => this.isEditable;
+		return [
+			{
+				label: "op.sheetV2.itemRoll",
+				icon: '<i class="fa-solid fa-dice-d20"></i>',
+				onClick: (event, target) => run("onRoll")(target),
+			},
+			{
+				label: "op.sheetV2.itemChat",
+				icon: '<i class="fa-solid fa-message"></i>',
+				visible: (target) => !!getItem(target)?.system.description,
+				onClick: (event, target) => run("onSendChat")(target),
+			},
+			{
+				label: "op.sheetV2.itemEquip",
+				icon: '<i class="fa-regular fa-star"></i>',
+				visible: (target) => editable() && !equipped(target),
+				onClick: (event, target) => run("onMarkItem")(target),
+			},
+			{
+				label: "op.sheetV2.itemUnequip",
+				icon: '<i class="fa-solid fa-star"></i>',
+				visible: (target) => editable() && equipped(target),
+				onClick: (event, target) => run("onMarkItem")(target),
+			},
+			{
+				label: "op.edit",
+				icon: '<i class="fa-solid fa-pen-to-square"></i>',
+				onClick: (event, target) => run("viewDoc")(target),
+			},
+			{
+				label: "op.delete",
+				icon: '<i class="fa-solid fa-trash"></i>',
+				visible: editable,
+				onClick: (event, target) => run("deleteDoc")(target),
+			},
+		];
+	}
+
 	/** @override */
 	async _onRender(context, options) {
 		await super._onRender(context, options);
 		this._activateInventoryView();
+		for (const button of this.element.querySelectorAll("[data-item-options]")) {
+			button.addEventListener("click", ContextMenu5e.triggerEvent);
+		}
 		const panel = this.element.querySelector(".op-skills");
 		if (!panel) return;
 
@@ -369,7 +485,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	_applyInventoryView(tab) {
 		const query = OrdemAgentSheet.#normalize(this.#inventoryView.search.trim());
 		const { filter } = this.#inventoryView;
-		for (const row of tab.querySelectorAll(".item-row[data-item-id]")) {
+		for (const row of tab.querySelectorAll(".op-item[data-item-id]")) {
 			const item = this.document.items.get(row.dataset.itemId);
 			if (!item) continue;
 			const matchesSearch = !query || OrdemAgentSheet.#normalize(item.name).includes(query);

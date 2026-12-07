@@ -1,6 +1,5 @@
 {{! Aba Inventário da nova ficha de agente — Figma 408:2289 "Inventário (frame)" }}
-{{! `inventory-tab` mantém o layout das listas antigas até elas ganharem o visual novo. }}
-<section class="tab inventory-tab op-inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
+<section class="tab op-inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
 	{{! Patente — Figma 543:1861: prestígio, limites por categoria e crédito, calculados pela patente. }}
 	<div class="op-patent">
 		<div class="op-patent__row">
@@ -69,5 +68,118 @@
 		</label>
 	</div>
 
-	{{{inventoryLists}}}
+	{{! Listagem de Itens — Figma 408:2157: Armamentos, Equipamentos Gerais e Proteções }}
+	<div class="op-inventory__lists">
+		{{#each inventory.lists as |list|}}
+			<section class="op-item-list op-item-list--{{list.type}}">
+				{{! Topo da Lista: título, colunas e "+" para criar um item do tipo }}
+				<header class="op-item-list__header">
+					<h3 class="op-item-list__title">
+						<span class="op-item-list__icon" aria-hidden="true"></span>
+						{{localize list.label}}
+					</h3>
+					{{#each list.columns as |column|}}
+						<span class="op-item-list__column">{{localize column}}</span>
+					{{/each}}
+					<span class="op-item-list__column">{{localize "op.space"}}</span>
+					{{#if @root.editable}}
+						<button
+							type="button"
+							class="op-item-list__create"
+							data-action="createDoc"
+							data-document-class="Item"
+							data-type="{{list.type}}"
+							data-tooltip="{{list.createLabel}}"
+							aria-label="{{list.createLabel}}"
+						></button>
+					{{/if}}
+				</header>
+
+				<ol class="op-item-list__items">
+					{{#each list.rows as |row|}}
+						{{! Item — Figma 557:1613. Clicar na imagem ou no nome mostra a descrição. }}
+						<li
+							class="item op-item draggable"
+							data-document-class="Item"
+							data-item-id="{{row.item.id}}"
+							data-roll-type="item"
+						>
+							<div class="op-item__info">
+								<img class="op-item__image item-toggle" src="{{row.item.img}}" alt="" />
+								<div class="op-item__text">
+									<span class="op-item__name item-toggle" data-tooltip="{{row.item.name}}">{{row.item.name}}</span>
+									<span class="op-item__subtitle">{{row.subtitle}}</span>
+								</div>
+							</div>
+
+							{{#if (eq list.type "armament")}}
+								<span class="op-item__value op-item__value--critical">
+									<span class="op-item__value-icon" aria-hidden="true"></span>{{ternary
+										row.item.system.critical
+										row.item.system.critical
+										"—"
+									}}
+								</span>
+								<span class="op-item__value">{{ternary row.item.system.range row.item.system.range "—"}}</span>
+							{{else}}
+								<span class="op-item__notes">
+									{{#if row.notes}}
+										<span class="op-item__notes-icon" data-tooltip="{{row.notes}}" aria-label="{{row.notes}}"></span>
+									{{/if}}
+								</span>
+								{{#if (eq list.type "protection")}}
+									<span class="op-item__value op-item__value--defense">
+										<span class="op-item__value-icon" aria-hidden="true"></span>+{{row.item.system.defense}}
+									</span>
+								{{else}}
+									<span class="op-item__value op-item__value--quantity">
+										x
+										<input
+											class="op-item__input"
+											type="number"
+											value="{{row.item.system.quantity}}"
+											data-dtype="Number"
+											data-name="system.quantity"
+											min="0"
+											aria-label="{{localize 'op.quantity'}}"
+										/>
+									</span>
+								{{/if}}
+							{{/if}}
+
+							<span class="op-item__space" data-tooltip="{{localize 'op.space'}}">
+								{{row.item.system.weight}}<span class="op-item__space-icon" aria-hidden="true"></span>
+							</span>
+
+							<button
+								type="button"
+								class="op-item__options"
+								data-item-options
+								aria-label="{{localize 'op.sheetV2.itemOptions'}}"
+								data-tooltip="{{localize 'op.sheetV2.itemOptions'}}"
+							></button>
+
+							{{#if row.item.isExpanded}}
+								<div class="op-item__description">{{{row.item.enrichedDescription}}}</div>
+							{{/if}}
+						</li>
+					{{/each}}
+				</ol>
+			</section>
+		{{/each}}
+	</div>
+
+	{{! Espaços Disponíveis — Figma 548:1927. Acima do limite, a barra e o rótulo avisam a sobrecarga. }}
+	<footer class="op-spaces {{ternary system.spaces.pctMax 'op-spaces--overburdened' ''}}">
+		<div class="op-spaces__row">
+			<span class="op-spaces__label">
+				<span class="op-spaces__icon" aria-hidden="true"></span>
+				{{#if system.spaces.pctMax}}{{localize "WARN.overweightAlert"}}{{else}}{{localize
+						"op.sheetV2.availableSpaces"
+					}}{{/if}}
+			</span>
+			<span class="op-spaces__count">{{system.spaces.value}} / {{system.spaces.max}}</span>
+		</div>
+		<div class="op-spaces__bar" style="--op-espacos-progresso: {{system.spaces.pct}}%"></div>
+	</footer>
 </section>
