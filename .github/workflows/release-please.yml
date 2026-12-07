@@ -22,8 +22,8 @@ jobs:
 
    # Cria a release e o PR (pull-request) a partir do release-please-config.json e do
    # .release-please-manifest.json. Dentro da config há a atualização do system.json.
-   # Não passe `release-type` aqui: na v4 isso faz a action ignorar os dois arquivos.
-   - uses: googleapis/release-please-action@v4
+   # Não passe `release-type` aqui: desde a v4 isso faz a action ignorar os dois arquivos.
+   - uses: googleapis/release-please-action@v5
      id: release
      with:
       token: ${{secrets.GITHUB_TOKEN}}
