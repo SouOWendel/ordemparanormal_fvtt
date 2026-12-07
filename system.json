@@ -14,12 +14,8 @@
 			"discord": "souowendel"
 		}
 	],
-	"esmodules": [
-		"module/ordemparanormal.mjs"
-	],
-	"styles": [
-		"css/ordemparanormal.css"
-	],
+	"esmodules": ["module/ordemparanormal.mjs"],
+	"styles": ["css/ordemparanormal.css"],
 	"scripts": [],
 	"packs": [
 		{
@@ -238,72 +234,43 @@
 			"name": "Conteúdos para Ordem Paranormal",
 			"sorting": "m",
 			"color": "#000000",
-			"packs": [
-				"bookrules",
-				"others",
-				"creatingmissions",
-				"macros"
-			],
+			"packs": ["bookrules", "others", "creatingmissions", "macros"],
 			"folders": [
 				{
 					"name": "Criação de Personagens",
 					"sorting": "m",
 					"color": "#141414",
-					"packs": [
-						"paths",
-						"classes",
-						"origins"
-					]
+					"packs": ["paths", "classes", "origins"]
 				},
 				{
 					"name": "Equipamentos do Livro",
 					"sorting": "m",
 					"color": "#212121",
-					"packs": [
-						"armaments",
-						"general",
-						"protections"
-					]
+					"packs": ["armaments", "general", "protections"]
 				},
 				{
 					"name": "Poderes de Classe",
 					"sorting": "m",
 					"color": "#2E2E2E",
-					"packs": [
-						"fighterPowers",
-						"specialistPowers",
-						"occultistPowers",
-						"survivalPowers"
-					]
+					"packs": ["fighterPowers", "specialistPowers", "occultistPowers", "survivalPowers"]
 				},
 				{
 					"name": "Poderes de Trilha",
 					"sorting": "m",
 					"color": "#3B3B3B",
-					"packs": [
-						"pathFighter",
-						"pathSpecialist",
-						"pathOccultist"
-					]
+					"packs": ["pathFighter", "pathSpecialist", "pathOccultist"]
 				},
 				{
 					"name": "Outros Poderes",
 					"sorting": "m",
 					"color": "#484848",
-					"packs": [
-						"originPowers",
-						"generalPowers",
-						"paranormalPowers"
-					]
+					"packs": ["originPowers", "generalPowers", "paranormalPowers"]
 				},
 				{
 					"name": "Fichas Pré-Criadas",
 					"sorting": "m",
 					"color": "#555555",
-					"packs": [
-						"agents",
-						"threats"
-					]
+					"packs": ["agents", "threats"]
 				}
 			]
 		}
@@ -346,18 +313,8 @@
 	],
 	"flags": {
 		"hotReload": {
-			"extensions": [
-				"css",
-				"html",
-				"hbs",
-				"json"
-			],
-			"paths": [
-				"templates",
-				"css",
-				"lang/en.json",
-				"lang/pt-BR.json"
-			]
+			"extensions": ["css", "html", "hbs", "json"],
+			"paths": ["templates", "css", "lang/en.json", "lang/pt-BR.json"]
 		},
 		"needsMigrationVersion": "7.3.0"
 	},
@@ -386,7 +343,7 @@
 	"socket": true,
 	"url": "https://github.com/SouOWendel/ordemparanormal_fvtt",
 	"manifest": "https://raw.githubusercontent.com/souowendel/ordemparanormal_fvtt/main/system.json",
-	"download": "https://github.com/SouOWendel/ordemparanormal_fvtt/releases/download/v8.0.3/ordem_fvtt-v8.0.3.zip",
+	"download": "https://github.com/SouOWendel/ordemparanormal_fvtt/releases/download/v8.0.4/ordem_fvtt-v8.0.4.zip",
 	"bugs": "https://github.com/SouOWendel/ordemparanormal_fvtt/issues",
 	"license": "https://github.com/SouOWendel/ordemparanormal_fvtt/blob/main/LICENSE.txt"
 }
