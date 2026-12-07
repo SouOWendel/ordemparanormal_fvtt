@@ -79,6 +79,8 @@
 						<span class="op-trait__name">{{trait.item.name}}</span>
 					</div>
 					<img class="op-trait__image" src="{{trait.item.img}}" alt="" />
+					{{! Lápis do hover (Figma 390:1544): só indica que o clique no cartão abre o item. }}
+					<span class="op-trait__edit" aria-hidden="true"></span>
 					<button
 						type="button"
 						class="op-trait__open"
@@ -92,9 +94,7 @@
 							data-action="deleteDoc"
 							data-tooltip="{{localize 'op.delete'}}"
 							aria-label="{{localize 'op.delete'}}"
-						>
-							<i class="fa-solid fa-trash" inert></i>
-						</button>
+						></button>
 					{{/if}}
 				</div>
 			{{else}}

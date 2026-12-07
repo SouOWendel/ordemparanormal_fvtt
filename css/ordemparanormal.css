@@ -4256,6 +4256,8 @@ dialog.ordemparanormal.application {
 	--op-icone-uuid: url("../media/sheets/agent-v2/icone-uuid.svg");
 	--op-icone-opcoes: url("../media/sheets/agent-v2/icone-opcoes.svg");
 	--op-icone-fechar: url("../media/sheets/agent-v2/icone-fechar.svg");
+	--op-icone-editar: url("../media/sheets/agent-v2/icone-editar.svg");
+	--op-icone-excluir: url("../media/sheets/agent-v2/icone-excluir.svg");
 	--op-barra-fundo: url("../media/sheets/agent-v2/barra-fundo.svg");
 	--op-barra-fundo-pv: url("../media/sheets/agent-v2/barra-fundo-pv.svg");
 	--op-barra-pv: url("../media/sheets/agent-v2/barra-pv.svg");
@@ -5072,6 +5074,7 @@ dialog.ordemparanormal.application {
 	height: 43.828px;
 	border: none;
 	object-fit: cover;
+	transition: opacity 0.15s;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait__name {
 	overflow: hidden;
@@ -5093,21 +5096,30 @@ dialog.ordemparanormal.application {
 	box-shadow: none;
 	cursor: pointer;
 }
-.system-ordemparanormal .application.op-agent-v2 .op-trait__open:hover {
-	box-shadow: inset 0 0 0 1px var(--op-neutro-medio);
-}
 .system-ordemparanormal .application.op-agent-v2 .op-trait__open:focus-visible {
 	outline: none;
 	box-shadow: var(--op-anel-foco);
 }
+.system-ordemparanormal .application.op-agent-v2 .op-trait__edit,
 .system-ordemparanormal .application.op-agent-v2 .op-trait__delete {
 	position: absolute;
-	top: 4px;
-	right: 4px;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait__edit {
+	top: 14.1px;
+	left: 116px;
+	z-index: 1;
+	width: 14px;
+	height: 14px;
+	background: var(--op-neutro-cinza-clarinho);
+	mask: var(--op-icone-editar) center/100% 100% no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait__delete {
+	top: 11.7px;
+	left: 137.95px;
 	z-index: 2;
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	width: 18px;
 	min-width: 0;
 	height: 18px;
@@ -5115,22 +5127,37 @@ dialog.ordemparanormal.application {
 	padding: 0;
 	border: none;
 	border-radius: 4px;
-	background: rgba(7, 7, 7, 0.75);
+	background: none;
 	box-shadow: none;
-	color: var(--op-neutro-branco-sujinho);
-	font-size: 9px;
-	opacity: 0;
 	cursor: pointer;
-	transition: opacity 0.15s;
 }
-.system-ordemparanormal .application.op-agent-v2 .op-trait__delete:hover,
+.system-ordemparanormal .application.op-agent-v2 .op-trait__delete::before {
+	content: "";
+	position: absolute;
+	inset: 2.3px 3.3px;
+	background: var(--op-neutro-cinza-clarinho);
+	mask: var(--op-icone-excluir) center/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait__delete:hover::before {
+	background: var(--op-neutro-branco-sujinho);
+}
 .system-ordemparanormal .application.op-agent-v2 .op-trait__delete:focus-visible {
 	outline: none;
-	color: #e06c5f;
+	box-shadow: var(--op-anel-foco);
 }
+.system-ordemparanormal .application.op-agent-v2 .op-trait:hover .op-trait__image,
+.system-ordemparanormal .application.op-agent-v2 .op-trait:focus-within .op-trait__image {
+	opacity: 0.1;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait:hover .op-trait__edit,
 .system-ordemparanormal .application.op-agent-v2 .op-trait:hover .op-trait__delete,
+.system-ordemparanormal .application.op-agent-v2 .op-trait:focus-within .op-trait__edit,
 .system-ordemparanormal .application.op-agent-v2 .op-trait:focus-within .op-trait__delete {
 	opacity: 1;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait:has(.op-trait__open:active) {
+	background: var(--op-neutro-preto-definitivo);
+	filter: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait--empty .op-trait__name {
 	color: var(--op-texto-secundario);
