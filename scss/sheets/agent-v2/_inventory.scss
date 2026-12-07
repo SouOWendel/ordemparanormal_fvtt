@@ -337,6 +337,16 @@
 		&[hidden] {
 			display: none;
 		}
+
+		// Estados (Figma 823:191 Hover e 823:228 Foco). O anel fica por dentro da linha
+		// porque a lista rola e cortaria um anel externo nas bordas.
+		&:hover {
+			background: var(--op-neutro-cinza-medio);
+		}
+
+		&:has(:focus-visible) {
+			box-shadow: inset 0 0 0 2px var(--op-destaque-principal);
+		}
 	}
 
 	.op-item__info {
@@ -365,6 +375,8 @@
 	}
 
 	.op-item__name {
+		all: unset;
+		display: block;
 		overflow: hidden;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
@@ -481,19 +493,19 @@
 		&:hover {
 			background-color: rgba(255, 255, 255, 0.08);
 		}
-
-		&:focus-visible {
-			box-shadow: var(--op-anel-foco);
-		}
 	}
 
+	// Estado Expandido (Figma 823:330): divisória de 382px e descrição abaixo da linha.
+	// A margem negativa estende a divisória até 10px da borda direita, como no Figma.
 	.op-item__description {
 		grid-column: 1 / -1;
-		padding: 6px 0 2px;
+		margin: 6px -10px 0 0;
+		padding: 7px 0 6px;
+		border-top: 1px solid var(--op-neutro-cinza-medio);
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
 		font-size: 10px;
-		line-height: 1.3;
+		line-height: 14px;
 
 		p {
 			margin: 0 0 4px;

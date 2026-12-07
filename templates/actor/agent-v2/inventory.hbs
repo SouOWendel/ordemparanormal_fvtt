@@ -97,7 +97,8 @@
 
 				<ol class="op-item-list__items">
 					{{#each list.rows as |row|}}
-						{{! Item — Figma 557:1613. Clicar na imagem ou no nome mostra a descrição. }}
+						{{! Item — Figma 557:1613. Clicar na imagem ou no nome mostra a descrição.
+								O nome é um botão para que o teclado também alcance a linha (estado Foco). }}
 						<li
 							class="item op-item draggable"
 							data-document-class="Item"
@@ -107,7 +108,12 @@
 							<div class="op-item__info">
 								<img class="op-item__image item-toggle" src="{{row.item.img}}" alt="" />
 								<div class="op-item__text">
-									<span class="op-item__name item-toggle" data-tooltip="{{row.item.name}}">{{row.item.name}}</span>
+									<button
+										type="button"
+										class="op-item__name item-toggle"
+										aria-expanded="{{ternary row.item.isExpanded 'true' 'false'}}"
+										data-tooltip="{{row.item.name}}"
+									>{{row.item.name}}</button>
 									<span class="op-item__subtitle">{{row.subtitle}}</span>
 								</div>
 							</div>
