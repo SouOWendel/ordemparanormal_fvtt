@@ -118,6 +118,12 @@
 			text-shadow: none;
 		}
 
+		&:focus-visible {
+			border-radius: 2px;
+			outline: 2px solid var(--op-destaque-principal);
+			outline-offset: 0;
+		}
+
 		&.active {
 			color: var(--op-neutro-branco-sujinho);
 			font-weight: bold;
@@ -234,9 +240,13 @@
 				display: none;
 			}
 
-			&:hover,
-			&:focus-visible {
+			&:hover {
 				box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
+			}
+
+			&:focus-visible {
+				outline: none;
+				box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 			}
 		}
 

@@ -114,7 +114,8 @@
 		}
 
 		&:focus {
-			box-shadow: 0 1px 0 var(--op-neutro-medio);
+			border-radius: 2px;
+			box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 		}
 
 		&:disabled {

@@ -17,6 +17,12 @@
 	--op-neutro-branco-sujinho: #eeeeee;
 	--op-texto-secundario: #8e8974;
 
+	// Destaque (Figma: Destaque/Principal) e anel de foco dos componentes.
+	// Anel = sombra de 2px por fora; os campos e botões ganham também a borda clara de 1px.
+	--op-destaque-principal: #baa268;
+	--op-anel-foco: 0 0 0 2px var(--op-destaque-principal);
+	--op-borda-foco: inset 0 0 0 1px var(--op-neutro-branco-sujinho);
+
 	// Superfícies
 	--op-ficha-fundo: #121212;
 	--op-ficha-borda: 1px solid var(--op-neutro-preto-definitivo);
