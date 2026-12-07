@@ -4460,6 +4460,7 @@ dialog.ordemparanormal.application {
 	line-height: normal;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-tab {
+	all: unset;
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
 	font-size: 12px;

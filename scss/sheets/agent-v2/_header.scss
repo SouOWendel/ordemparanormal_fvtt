@@ -106,6 +106,8 @@
 
 	// Aba (Figma 783:1594): Tamanho=Padrão (12px); Estado=Ativa em negrito e texto claro.
 	.op-tab {
+		// Botão sem a aparência de botão do core.
+		all: unset;
 		color: var(--op-texto-secundario);
 		font-family: var(--op-fonte-corpo);
 		font-size: 12px;

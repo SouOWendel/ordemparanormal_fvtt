@@ -19,11 +19,19 @@
 		</h1>
 
 		{{! Menu de Abas — Figma 404:743. A classe "tabs" é usada pelo changeTab do ApplicationV2. }}
+		{{! Botões (e não links) para receberem foco e abrirem com Enter/Espaço pelo teclado; }}
+		{{! o ApplicationV2 aceita botões como abas e marca a ativa com aria-pressed. }}
 		<nav class="op-tabs tabs">
 			{{#each tabs as |tab|}}
-				<a class="op-tab {{tab.cssClass}}" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+				<button
+					type="button"
+					class="op-tab {{tab.cssClass}}"
+					data-action="tab"
+					data-group="{{tab.group}}"
+					data-tab="{{tab.id}}"
+				>
 					{{localize tab.label}}
-				</a>
+				</button>
 			{{/each}}
 		</nav>
 	</div>
