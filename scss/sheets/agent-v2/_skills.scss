@@ -204,15 +204,8 @@
 		background: center / 100% 100% no-repeat;
 		cursor: pointer;
 
-		// O Figma não tem a variante "Destreinado": um anel vazio no tom neutro.
 		&--destreinado {
-			background-image: radial-gradient(
-				circle,
-				transparent 3.5px,
-				var(--op-neutro-medio) 4px,
-				var(--op-neutro-medio) 5px,
-				transparent 5.5px
-			);
+			background-image: var(--op-indicador-destreinado);
 		}
 
 		&--treinado {

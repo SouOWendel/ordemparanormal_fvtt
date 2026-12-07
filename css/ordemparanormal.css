@@ -4280,6 +4280,7 @@ dialog.ordemparanormal.application {
 	--op-pericias-icones: url("../media/sheets/agent-v2/pericias-icones.svg");
 	--op-icone-pesquisa: url("../media/sheets/agent-v2/icone-pesquisa.svg");
 	--op-icone-seta: url("../media/sheets/agent-v2/icone-seta.svg");
+	--op-indicador-destreinado: url("../media/sheets/agent-v2/indicador-destreinado.svg");
 	--op-indicador-treinado: url("../media/sheets/agent-v2/indicador-treinado.svg");
 	--op-indicador-veterano: url("../media/sheets/agent-v2/indicador-veterano.svg");
 	--op-indicador-expert: url("../media/sheets/agent-v2/indicador-expert.svg");
@@ -5289,13 +5290,7 @@ dialog.ordemparanormal.application {
 	cursor: pointer;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__degree--destreinado {
-	background-image: radial-gradient(
-		circle,
-		transparent 3.5px,
-		var(--op-neutro-medio) 4px,
-		var(--op-neutro-medio) 5px,
-		transparent 5.5px
-	);
+	background-image: var(--op-indicador-destreinado);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__degree--treinado {
 	background-image: var(--op-indicador-treinado);
