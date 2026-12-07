@@ -1,0 +1,23 @@
+{{! Dica de Item — Figma 854:197. Tooltip ao passar o mouse na imagem de um item do inventário. }}
+<div class="op-item-tooltip__header">
+	<img class="op-item-tooltip__image" src="{{item.img}}" alt="" />
+	<div class="op-item-tooltip__titles">
+		<h4 class="op-item-tooltip__name">{{item.name}}</h4>
+		<span class="op-item-tooltip__subtitle">{{subtitle}}</span>
+	</div>
+</div>
+
+{{#if summary.length}}
+	<dl class="op-item-tooltip__summary">
+		{{#each summary as |entry|}}
+			<div class="op-item-tooltip__entry">
+				<dt>{{entry.label}}</dt>
+				<dd>{{entry.value}}</dd>
+			</div>
+		{{/each}}
+	</dl>
+{{/if}}
+
+{{#if description}}
+	<div class="op-item-tooltip__description">{{{description}}}</div>
+{{/if}}

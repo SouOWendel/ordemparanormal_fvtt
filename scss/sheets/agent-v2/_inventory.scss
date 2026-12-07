@@ -371,12 +371,13 @@
 		flex-direction: column;
 		gap: 2px;
 		min-width: 0;
-		max-width: 98px;
+		max-width: 130px; // a coluna de 162px menos a imagem e o espaço
 	}
 
 	.op-item__name {
 		all: unset;
 		display: block;
+		max-width: 98px; // só o nome trunca; o subtítulo usa a coluna toda, como no Figma
 		overflow: hidden;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
@@ -509,6 +510,10 @@
 
 		p {
 			margin: 0 0 4px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
 		}
 	}
 }
@@ -585,6 +590,114 @@
 
 		.op-spaces__bar::before {
 			background: var(--op-sobrecarga);
+		}
+	}
+}
+
+// =============================================================================
+// Dica de Item (Figma 854:197) — tooltip nativo do Foundry com a classe
+// `op-agent-v2 op-item-tooltip`, que traz os tokens da ficha para o #tooltip.
+// =============================================================================
+#tooltip.op-item-tooltip,
+.locked-tooltip.op-item-tooltip {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 292px;
+	max-width: 292px;
+	padding: 14px;
+	border: 1px solid var(--op-superficie-borda);
+	border-radius: 4px;
+	background: var(--op-superficie-moldura);
+	box-shadow: 0 6px 9px rgba(0, 0, 0, 0.5);
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	text-align: left;
+
+	.op-item-tooltip__header {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.op-item-tooltip__image {
+		flex: none;
+		width: 72px;
+		height: 72px;
+		border: 1px solid var(--op-superficie-borda);
+		border-radius: 3px;
+		object-fit: cover;
+	}
+
+	.op-item-tooltip__titles {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
+	}
+
+	.op-item-tooltip__name {
+		margin: 0;
+		border: none;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 15px;
+		font-weight: bold;
+		line-height: normal;
+	}
+
+	.op-item-tooltip__subtitle {
+		color: var(--op-texto-secundario);
+		font-size: 11px;
+		line-height: normal;
+	}
+
+	// Resumo: divisória e pares rótulo/valor (Resumo de Item, Figma 854:194) em 3 colunas.
+	.op-item-tooltip__summary {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 10px;
+		margin: 0;
+		padding-top: 12px;
+		border-top: 1px solid var(--op-superficie-borda);
+	}
+
+	.op-item-tooltip__entry {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		min-width: 0;
+		line-height: normal;
+		white-space: nowrap;
+
+		dt {
+			overflow: hidden;
+			color: var(--op-texto-secundario);
+			font-size: 9px;
+			font-weight: 600;
+			letter-spacing: 0.54px;
+			text-overflow: ellipsis;
+			text-transform: uppercase;
+		}
+
+		dd {
+			margin: 0;
+			overflow: hidden;
+			font-size: 12px;
+			text-overflow: ellipsis;
+		}
+	}
+
+	.op-item-tooltip__description {
+		font-size: 12px;
+		line-height: 1.4;
+
+		p {
+			margin: 0 0 4px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
 		}
 	}
 }

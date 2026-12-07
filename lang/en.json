@@ -108,7 +108,8 @@
 		"itemChat": "Send to chat",
 		"itemEquip": "Mark as equipped",
 		"itemUnequip": "Unmark equipped",
-		"availableSpaces": "Available spaces"
+		"availableSpaces": "Available spaces",
+		"penalty": "Penalty"
 	},
 
 	"op.sheetClass": {

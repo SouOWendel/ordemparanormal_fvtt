@@ -326,16 +326,6 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 * @protected
 	 */
 	_prepareInventoryLists(context) {
-		const numerals = ["0", "I", "II", "III", "IV"];
-		const category = game.i18n.localize("op.category");
-		const subtitle = (item) => {
-			const { proficiency } = item.system;
-			const kind =
-				item.type === "armament" && proficiency
-					? game.i18n.localize(`op.proficiencyChoices.${proficiency}`)
-					: game.i18n.localize(`TYPES.Item.${item.type}`);
-			return `${kind} • ${category} ${numerals[item.system.category] ?? item.system.category}`;
-		};
 		const lists = [
 			{ type: "armament", label: "op.armaments", columns: ["op.critical", "op.range"], items: context.armament },
 			{
@@ -355,8 +345,24 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			...list,
 			createLabel: game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize(`TYPES.Item.${list.type}`) }),
 			// "Obs.": por enquanto só a penalidade das proteções tem o que mostrar.
-			rows: items.map((item) => ({ item, subtitle: subtitle(item), notes: item.system.penalty || "" })),
+			rows: items.map((item) => ({ item, subtitle: this._getItemSubtitle(item), notes: item.system.penalty || "" })),
 		}));
+	}
+
+	/**
+	 * Subtítulo da linha e da Dica de Item: "Armas Táticas • Categoria I".
+	 * @param {Item} item
+	 * @returns {string}
+	 * @protected
+	 */
+	_getItemSubtitle(item) {
+		const { proficiency, category } = item.system;
+		const kind =
+			item.type === "armament" && proficiency
+				? game.i18n.localize(`op.proficiencyChoices.${proficiency}`)
+				: game.i18n.localize(`TYPES.Item.${item.type}`);
+		const numeral = ["0", "I", "II", "III", "IV"][category] ?? category;
+		return `${kind} • ${game.i18n.localize("op.category")} ${numeral}`;
 	}
 
 	/**
@@ -423,6 +429,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	async _onRender(context, options) {
 		await super._onRender(context, options);
 		this._activateInventoryView();
+		this._activateItemTooltips();
 		for (const button of this.element.querySelectorAll("[data-item-options]")) {
 			button.addEventListener("click", ContextMenu5e.triggerEvent);
 		}
@@ -451,6 +458,65 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			this._applySkillsView(panel);
 		});
 		this._applySkillsView(panel);
+	}
+
+	/**
+	 * Dica de Item (Figma 854:197): ao parar o mouse na imagem de um item, mostra o
+	 * tooltip nativo do Foundry com um resumo do item. O HTML só é montado nessa hora,
+	 * para não enriquecer a descrição de todos os itens a cada renderização.
+	 * @protected
+	 */
+	_activateItemTooltips() {
+		const delay = game.tooltip.constructor.TOOLTIP_ACTIVATION_MS;
+		for (const image of this.element.querySelectorAll(".op-inventory .op-item__image")) {
+			image.addEventListener("pointerenter", () => {
+				setTimeout(async () => {
+					if (!image.matches(":hover")) return;
+					const item = this.actor.items.get(image.closest("[data-item-id]")?.dataset.itemId);
+					if (!item) return;
+					const html = await this._renderItemTooltip(item);
+					if (image.matches(":hover")) game.tooltip.activate(image, { html, cssClass: "op-agent-v2 op-item-tooltip" });
+				}, delay);
+			});
+		}
+	}
+
+	/**
+	 * @param {Item} item
+	 * @returns {Promise<string>}
+	 * @protected
+	 */
+	async _renderItemTooltip(item) {
+		const { system } = item;
+		const summary = [];
+		const add = (label, value) => {
+			if (value !== "" && value != null) summary.push({ label: game.i18n.localize(label), value });
+		};
+		if (item.type === "armament") {
+			const damageType = CONFIG.op.dropdownDamageType[system.formulas.damage.type];
+			const ammunition = CONFIG.op.dropdownWeaponAmmunition[system.types.ammunitionType];
+			add("op.damage", system.formulas.damage.formula);
+			add("op.critical", system.critical);
+			add("op.range", system.range);
+			add("op.damageType", damageType && game.i18n.localize(damageType));
+			add("op.space", system.weight);
+			add("op.ammunitionType", ammunition && game.i18n.localize(ammunition));
+		} else if (item.type === "protection") {
+			add("op.defense", `+${system.defense}`);
+			add("op.space", system.weight);
+			add("op.sheetV2.penalty", system.penalty);
+		} else {
+			add("op.quantity", system.quantity);
+			add("op.space", system.weight);
+		}
+		const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.description, {
+			relativeTo: item,
+			secrets: item.isOwner,
+		});
+		return foundry.applications.handlebars.renderTemplate(
+			"systems/ordemparanormal/templates/actor/agent-v2/item-tooltip.hbs",
+			{ item, subtitle: this._getItemSubtitle(item), summary, description }
+		);
 	}
 
 	/**
