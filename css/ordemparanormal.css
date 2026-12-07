@@ -4570,14 +4570,17 @@ dialog.ordemparanormal.application {
 	> .window-header
 	.header-control[data-action="toggleControls"],
 .system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control[data-action="close"] {
+	--op-controle-cor: var(--op-neutro-branco-sujinho);
+	position: relative;
 	width: 22.314px;
 	height: 22.314px;
 	min-width: 0;
 	padding: 0;
 	border: none;
-	border-radius: 6px;
+	border-radius: 5.95px;
 	font-size: 0;
-	background: center/22.314px 22.314px no-repeat;
+	background: rgba(0, 0, 0, 0.2);
+	box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4596,6 +4599,24 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
 	> .window-header
+	.header-control[data-action="copyUuid"]::after,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="toggleControls"]::after,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="close"]::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--op-controle-cor);
+	mask: var(--op-controle-icone) center/100% 100% no-repeat;
+}
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
 	.header-control[data-action="copyUuid"]:hover,
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4605,7 +4626,25 @@ dialog.ordemparanormal.application {
 	.application.op-agent-v2:not(.minimized)
 	> .window-header
 	.header-control[data-action="close"]:hover {
-	box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
+	--op-controle-cor: #ffffff;
+	background: rgba(255, 255, 255, 0.08);
+	box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.18);
+}
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="copyUuid"]:active,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="toggleControls"]:active,
+.system-ordemparanormal
+	.application.op-agent-v2:not(.minimized)
+	> .window-header
+	.header-control[data-action="close"]:active {
+	--op-controle-cor: var(--op-neutro-cinza-clarinho);
+	background: rgba(0, 0, 0, 0.45);
+	box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4626,16 +4665,16 @@ dialog.ordemparanormal.application {
 	.application.op-agent-v2:not(.minimized)
 	> .window-header
 	.header-control[data-action="copyUuid"] {
-	background-image: var(--op-icone-uuid);
+	--op-controle-icone: var(--op-icone-uuid);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
 	> .window-header
 	.header-control[data-action="toggleControls"] {
-	background-image: var(--op-icone-opcoes);
+	--op-controle-icone: var(--op-icone-opcoes);
 }
 .system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control[data-action="close"] {
-	background-image: var(--op-icone-fechar);
+	--op-controle-icone: var(--op-icone-fechar);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-sidebar {
 	display: flex;

@@ -230,24 +230,45 @@
 		gap: 8.926px;
 		padding: 11px 17px 0 0;
 
+		// Botão de Ícone (Figma 808:188): o fundo e a borda são do CSS, e o ícone é uma máscara
+		// pintada com --op-controle-cor, para que cada estado troque as cores.
 		.header-control[data-action="copyUuid"],
 		.header-control[data-action="toggleControls"],
 		.header-control[data-action="close"] {
+			--op-controle-cor: var(--op-neutro-branco-sujinho);
+			position: relative;
 			width: 22.314px;
 			height: 22.314px;
 			min-width: 0;
 			padding: 0;
 			border: none;
-			border-radius: 6px;
+			border-radius: 5.95px;
 			font-size: 0;
-			background: center / 22.314px 22.314px no-repeat;
+			background: rgba(0, 0, 0, 0.2);
+			box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
 
 			&::before {
 				display: none;
 			}
 
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: var(--op-controle-cor);
+				mask: var(--op-controle-icone) center / 100% 100% no-repeat;
+			}
+
 			&:hover {
-				box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
+				--op-controle-cor: #ffffff;
+				background: rgba(255, 255, 255, 0.08);
+				box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.18);
+			}
+
+			&:active {
+				--op-controle-cor: var(--op-neutro-cinza-clarinho);
+				background: rgba(0, 0, 0, 0.45);
+				box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
 			}
 
 			&:focus-visible {
@@ -257,15 +278,15 @@
 		}
 
 		.header-control[data-action="copyUuid"] {
-			background-image: var(--op-icone-uuid);
+			--op-controle-icone: var(--op-icone-uuid);
 		}
 
 		.header-control[data-action="toggleControls"] {
-			background-image: var(--op-icone-opcoes);
+			--op-controle-icone: var(--op-icone-opcoes);
 		}
 
 		.header-control[data-action="close"] {
-			background-image: var(--op-icone-fechar);
+			--op-controle-icone: var(--op-icone-fechar);
 		}
 	}
 }
