@@ -6,6 +6,20 @@
 			"include-component-in-tag": false,
 			"pull-request-header": ":robot: Release candidate PR :rocket:",
 			"changelog-path": "CHANGELOG.md",
+			"include-commit-authors": true,
+			"changelog-sections": [
+				{ "type": "feat", "section": "Features" },
+				{ "type": "fix", "section": "Bug Fixes" },
+				{ "type": "perf", "section": "Performance Improvements" },
+				{ "type": "revert", "section": "Reverts" },
+				{ "type": "refactor", "section": "Code Refactoring", "hidden": true },
+				{ "type": "docs", "section": "Documentation", "hidden": true },
+				{ "type": "style", "section": "Styles", "hidden": true },
+				{ "type": "test", "section": "Tests", "hidden": true },
+				{ "type": "build", "section": "Build System", "hidden": true },
+				{ "type": "ci", "section": "Continuous Integration", "hidden": true },
+				{ "type": "chore", "section": "Miscellaneous Chores", "hidden": true }
+			],
 			"extra-files": [
 				{
 					"type": "json",
