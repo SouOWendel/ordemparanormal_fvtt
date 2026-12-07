@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.0.4](https://github.com/SouOWendel/ordemparanormal_fvtt/compare/v8.0.3...v8.0.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* **chat:** enable native item actions in notifications and popouts ([#110](https://github.com/SouOWendel/ordemparanormal_fvtt/issues/110)) ([2f81972](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/2f819729965ec559b26f73b460252d5ee43fabf7))
+* **effects:** display actual Active Effect sources ([#108](https://github.com/SouOWendel/ordemparanormal_fvtt/issues/108)) ([2f81972](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/2f819729965ec559b26f73b460252d5ee43fabf7))
+* **threat:** use canonical default attributes for skills ([#106](https://github.com/SouOWendel/ordemparanormal_fvtt/issues/106)) ([2f81972](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/2f819729965ec559b26f73b460252d5ee43fabf7))
+
 ## [8.0.3](https://github.com/SouOWendel/ordemparanormal_fvtt/compare/v8.0.2...v8.0.3) (2026-12-07)
 
 
