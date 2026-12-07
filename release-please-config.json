@@ -6,6 +6,7 @@
 			"include-component-in-tag": false,
 			"pull-request-header": ":robot: Release candidate PR :rocket:",
 			"changelog-path": "CHANGELOG.md",
+			"include-commit-authors": true,
 			"changelog-sections": [
 				{ "type": "feat", "section": "Features" },
 				{ "type": "fix", "section": "Bug Fixes" },
