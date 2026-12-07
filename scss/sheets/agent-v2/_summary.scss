@@ -273,15 +273,30 @@
 		font-weight: bold;
 	}
 
-	// Imagem do Item: 41px em x = 114px, desenhada com 3.45% de sangria.
+	// Imagem do Item (Figma 388:1453): losango de 41px em x = 114px, recortado da imagem do item.
 	.op-trait__image {
 		position: absolute;
-		top: -1.41px;
-		left: 112.59px;
-		width: 43.828px;
-		height: 43.828px;
+		top: 0;
+		left: 114px;
+		width: 41px;
+		height: 41px;
 		border: none;
 		object-fit: cover;
+		clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+		transition: opacity 0.15s;
+	}
+
+	// Moldura do losango: traço de 2px em #ADADAD centrado na borda, por isso a caixa de
+	// 43.828px começa 1.414px antes (a ponta do traço passa da ponta do losango).
+	.op-trait:has(.op-trait__image)::after {
+		content: "";
+		position: absolute;
+		top: -1.414px;
+		left: 112.586px;
+		width: 43.828px;
+		height: 43.828px;
+		background: var(--op-caracteristica-moldura) center / 100% 100% no-repeat;
+		pointer-events: none;
 		transition: opacity 0.15s;
 	}
 
@@ -369,7 +384,8 @@
 
 	.op-trait:hover,
 	.op-trait:focus-within {
-		.op-trait__image {
+		.op-trait__image,
+		&::after {
 			opacity: 0.1;
 		}
 

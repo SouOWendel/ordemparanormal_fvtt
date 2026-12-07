@@ -4275,6 +4275,7 @@ dialog.ordemparanormal.application {
 	--op-caixa-textura-extra: url("../media/sheets/agent-v2/caixa-textura-extra.webp");
 	--op-caixa-mascara: url("../media/sheets/agent-v2/caixa-mascara.svg");
 	--op-caracteristica-mascara: url("../media/sheets/agent-v2/caracteristica-mascara.svg");
+	--op-caracteristica-moldura: url("../media/sheets/agent-v2/caracteristica-moldura.svg");
 	--op-separador-losango: url("../media/sheets/agent-v2/separador-losango.svg");
 	--op-pericias-fundo: url("../media/sheets/agent-v2/pericias-fundo.svg");
 	--op-pericias-mascara-ritual: url("../media/sheets/agent-v2/pericias-mascara-ritual.svg");
@@ -5107,12 +5108,24 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait__image {
 	position: absolute;
-	top: -1.41px;
-	left: 112.59px;
-	width: 43.828px;
-	height: 43.828px;
+	top: 0;
+	left: 114px;
+	width: 41px;
+	height: 41px;
 	border: none;
 	object-fit: cover;
+	clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+	transition: opacity 0.15s;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-trait:has(.op-trait__image)::after {
+	content: "";
+	position: absolute;
+	top: -1.414px;
+	left: 112.586px;
+	width: 43.828px;
+	height: 43.828px;
+	background: var(--op-caracteristica-moldura) center/100% 100% no-repeat;
+	pointer-events: none;
 	transition: opacity 0.15s;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait__name {
@@ -5185,7 +5198,9 @@ dialog.ordemparanormal.application {
 	box-shadow: var(--op-anel-foco);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait:hover .op-trait__image,
-.system-ordemparanormal .application.op-agent-v2 .op-trait:focus-within .op-trait__image {
+.system-ordemparanormal .application.op-agent-v2 .op-trait:hover::after,
+.system-ordemparanormal .application.op-agent-v2 .op-trait:focus-within .op-trait__image,
+.system-ordemparanormal .application.op-agent-v2 .op-trait:focus-within::after {
 	opacity: 0.1;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait:hover .op-trait__edit,
