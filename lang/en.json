@@ -93,7 +93,14 @@
 		"categoryUnavailable": "Category {category}: unavailable at this rank",
 		"creditLimit": "Credit Limit",
 		"nextPatent": "Your next promotion will take you to the rank of <strong>{patent}.</strong>",
-		"highestPatent": "You have reached the highest rank."
+		"highestPatent": "You have reached the highest rank.",
+		"inventorySearch": "Search inventory",
+		"inventoryFilterLabel": "Filter items",
+		"inventoryFilter": {
+			"all": "All",
+			"equipped": "Equipped",
+			"unequipped": "Unequipped"
+		}
 	},
 
 	"op.sheetClass": {

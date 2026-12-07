@@ -1,6 +1,6 @@
 // =============================================================================
 // Aba Inventário da nova ficha de agente — Figma 408:2289 "Inventário (frame)".
-// Por enquanto só o bloco de patente (Figma 543:1861); as listas são as da ficha antiga.
+// Por enquanto o bloco de patente (Figma 543:1861) e os filtros; as listas são as da ficha antiga.
 // =============================================================================
 
 .op-agent-v2 {
@@ -172,4 +172,27 @@
 			text-transform: lowercase;
 		}
 	}
+}
+
+// Filtros e Pesquisa (Figma 576:1974): mesmo Campo das perícias, com as larguras do inventário.
+.op-agent-v2 .op-inventory__filters {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 10px;
+
+	.op-field--search {
+		flex: 1 1 auto;
+		width: auto;
+	}
+
+	.op-field--filter {
+		flex: 0 0 147px;
+	}
+}
+
+// As linhas antigas têm `display: flex` inline, que venceria o atributo `hidden` do filtro.
+.op-agent-v2 .op-inventory .item-row[hidden] {
+	display: none !important;
 }

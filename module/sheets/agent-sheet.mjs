@@ -45,6 +45,12 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	#skillsView = { search: "", filter: "all" };
 
 	/**
+	 * Texto da pesquisa e filtro do inventário, guardados como os das perícias.
+	 * @type {{search: string, filter: string}}
+	 */
+	#inventoryView = { search: "", filter: "all" };
+
+	/**
 	 * Pontos de prestígio em que cada patente começa, na ordem de `calculatePatent`.
 	 * A barra de prestígio mede o progresso até o próximo valor desta lista.
 	 */
@@ -127,6 +133,12 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			all: "op.sheetV2.skillFilter.all",
 			trained: "op.sheetV2.skillFilter.trained",
 			untrained: "op.sheetV2.skillFilter.untrained",
+		};
+		context.inventoryView = this.#inventoryView;
+		context.inventoryFilters = {
+			all: "op.sheetV2.inventoryFilter.all",
+			equipped: "op.sheetV2.inventoryFilter.equipped",
+			unequipped: "op.sheetV2.inventoryFilter.unequipped",
 		};
 		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
 		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
@@ -297,6 +309,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	/** @override */
 	async _onRender(context, options) {
 		await super._onRender(context, options);
+		this._activateInventoryView();
 		const panel = this.element.querySelector(".op-skills");
 		if (!panel) return;
 
@@ -325,16 +338,66 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
+	 * Liga a pesquisa e o filtro do inventário (Figma 576:1974). Como os das perícias,
+	 * só mostram/escondem linhas e não salvam nada no ator.
+	 * @protected
+	 */
+	_activateInventoryView() {
+		const tab = this.element.querySelector(".op-inventory");
+		if (!tab) return;
+		const search = tab.querySelector("[data-inventory-search]");
+		const filter = tab.querySelector("[data-inventory-filter]");
+		search?.addEventListener("change", (event) => event.stopPropagation()); // não é um campo do ator
+		search?.addEventListener("input", (event) => {
+			this.#inventoryView.search = event.currentTarget.value;
+			this._applyInventoryView(tab);
+		});
+		filter?.addEventListener("change", (event) => {
+			event.stopPropagation(); // não é um campo do ator
+			this.#inventoryView.filter = event.currentTarget.value;
+			this._applyInventoryView(tab);
+		});
+		this._applyInventoryView(tab);
+	}
+
+	/**
+	 * Esconde os itens que não batem com a pesquisa pelo nome (sem acentos e sem caixa)
+	 * e com o filtro de equipados, que usa a marcação de estrela das listas.
+	 * @param {HTMLElement} tab
+	 * @protected
+	 */
+	_applyInventoryView(tab) {
+		const query = OrdemAgentSheet.#normalize(this.#inventoryView.search.trim());
+		const { filter } = this.#inventoryView;
+		for (const row of tab.querySelectorAll(".item-row[data-item-id]")) {
+			const item = this.document.items.get(row.dataset.itemId);
+			if (!item) continue;
+			const matchesSearch = !query || OrdemAgentSheet.#normalize(item.name).includes(query);
+			const equipped = item.system.using?.state === true;
+			const matchesFilter = filter === "all" || (filter === "equipped" ? equipped : !equipped);
+			row.hidden = !(matchesSearch && matchesFilter);
+		}
+	}
+
+	/**
+	 * Texto sem acentos e em minúsculas, para comparar pesquisas.
+	 * @param {string} text
+	 * @returns {string}
+	 */
+	static #normalize(text) {
+		return text
+			.normalize("NFD")
+			.replace(/[\u0300-\u036f]/g, "")
+			.toLowerCase();
+	}
+
+	/**
 	 * Esconde as perícias que não batem com a pesquisa (sem acentos e sem caixa) e o filtro.
 	 * @param {HTMLElement} panel
 	 * @protected
 	 */
 	_applySkillsView(panel) {
-		const normalize = (text) =>
-			text
-				.normalize("NFD")
-				.replace(/[\u0300-\u036f]/g, "")
-				.toLowerCase();
+		const normalize = OrdemAgentSheet.#normalize;
 		const query = normalize(this.#skillsView.search.trim());
 		const { filter } = this.#skillsView;
 		for (const row of panel.querySelectorAll(".op-skill")) {
