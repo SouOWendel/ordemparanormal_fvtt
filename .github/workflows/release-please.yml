@@ -98,4 +98,4 @@ jobs:
      if: ${{ steps.release.outputs.release_created }}
      with:
       file_pattern: "*.json"
-      commit_message: "chore(release): changing the download link - Release ${{ steps.release.outputs.tag_name }}"
+      commit_message: "chore(release): update download link for ${{ steps.release.outputs.tag_name }}"
