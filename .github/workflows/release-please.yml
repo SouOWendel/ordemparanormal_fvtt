@@ -42,22 +42,14 @@ jobs:
       echo "ZIP_NAME=ordem_fvtt-$TAG.zip" >> $GITHUB_OUTPUT
       echo "RELEASE_DOWNLOAD_URL=https://github.com/${{github.repository}}/releases/download/$TAG/ordem_fvtt-$TAG.zip" >> $GITHUB_OUTPUT
 
-   # Run some tests to make sure our `system.json` is correct
-   # Exit before setting up node if not
-   # - name: Change the download link with release version created
-   #   shell: bash
-   #   env:
-   #     RELEASE_DOWNLOAD: ${{steps.get_vars.outputs.RELEASE_DOWNLOAD_URL}}
-   #   run: |
-   #     echo $(jq --arg a "$RELEASE_DOWNLOAD" '.download = ($a)' . system.json) > ./system.json
-
-   - name: Update system.json version
+   # Aponta o `download` do system.json para o zip desta release.
+   - name: Update system.json download link
      if: ${{ steps.release.outputs.release_created }}
-     uses: jossef/action-set-json-field@v2.1
-     with:
-      file: system.json
-      field: download
-      value: ${{ steps.get_vars.outputs.RELEASE_DOWNLOAD_URL }}
+     env:
+      DOWNLOAD_URL: ${{ steps.get_vars.outputs.RELEASE_DOWNLOAD_URL }}
+     run: |
+      jq --tab --arg url "$DOWNLOAD_URL" '.download = $url' system.json > system.json.tmp
+      mv system.json.tmp system.json
 
    # Set up Node
    - name: Use Node.js
@@ -102,7 +94,7 @@ jobs:
       gh release upload ${{ steps.release.outputs.tag_name }} ./$ZIP_NAME
 
    # Commit all changed files back to the repository
-   - uses: stefanzweifel/git-auto-commit-action@v4
+   - uses: stefanzweifel/git-auto-commit-action@v7
      if: ${{ steps.release.outputs.release_created }}
      with:
       file_pattern: "*.json"
