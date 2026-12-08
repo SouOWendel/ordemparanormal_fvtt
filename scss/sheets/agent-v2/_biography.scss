@@ -1,11 +1,8 @@
 // =============================================================================
-// Aba Biografia da nova ficha de agente — Figma 420:1765 "Biografia (frame)".
-// Cartões de papel (858:2169, 858:2184): forma com cortes, borda de 1,42px,
-// textura a 24% e sombra de 5,69px para baixo.
+// Aba Biografia da nova ficha de agente: cartões de papel com cantos cortados.
 // =============================================================================
 
-// Forma do Figma (máscara 864:2171, 402 × 101px). Os cortes ficam presos aos cantos,
-// então mantêm o tamanho em qualquer altura do cartão.
+// Os cortes ficam presos aos cantos, então mantêm o tamanho em qualquer altura do cartão.
 $forma-papel: polygon(
 	4.8px 0,
 	calc(100% - 52.31px) 0,
@@ -50,7 +47,7 @@ $forma-papel: polygon(
 		background: var(--op-superficie-borda); // a borda é o fundo que sobra do recorte interno
 		clip-path: $forma-papel;
 
-		// Fundo do cartão, 1,42px para dentro (a borda do Figma).
+		// Fundo do cartão, recuado para deixar aparecer a borda.
 		&::before {
 			content: "";
 			position: absolute;
@@ -60,7 +57,6 @@ $forma-papel: polygon(
 			clip-path: $forma-papel;
 		}
 
-		// Textura de papel a 24%.
 		&::after {
 			content: "";
 			position: absolute;
@@ -126,7 +122,7 @@ $forma-papel: polygon(
 		}
 	}
 
-	// Caneta de cada seção (Figma 859:2170), menor e na cor do subtítulo.
+	// Caneta de cada seção, menor e na cor do subtítulo.
 	.op-paper__section-edit {
 		width: 13px;
 		height: 13px;
@@ -158,7 +154,6 @@ $forma-papel: polygon(
 		font-size: 13px;
 		line-height: 1.45;
 
-		// Seção: subtítulo com caneta e o texto, a 6px (Figma 858:2177).
 		.op-paper__section {
 			display: flex;
 			flex-direction: column;

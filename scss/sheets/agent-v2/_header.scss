@@ -1,5 +1,5 @@
 // =============================================================================
-// Cabeçalho da nova ficha de agente — Figma 445:1282 "Cabeçalho/Ficha de Agente".
+// Cabeçalho da nova ficha de agente.
 // =============================================================================
 
 .application.op-agent-v2 {
@@ -17,7 +17,7 @@
 		mask: var(--op-cabecalho-mascara) 0 0 / 100% 100% no-repeat;
 	}
 
-	// Lua (Figma 218:439), atrás dos pássaros.
+	// Lua, atrás dos pássaros.
 	.op-sheet-header__moon {
 		position: absolute;
 		top: -72px;
@@ -27,7 +27,7 @@
 		background: var(--op-cabecalho-lua) center / cover no-repeat;
 	}
 
-	// Pássaros (Figma 445:1275), espelhados na horizontal.
+	// Pássaros, espelhados na horizontal.
 	.op-sheet-header__birds {
 		position: absolute;
 		top: -8px;
@@ -47,7 +47,7 @@
 		justify-content: space-between;
 	}
 
-	// Nome e Menu (Figma 421:1931): x = 14px, y = 59px no frame.
+	// Nome e abas
 	.op-sheet-header__identity {
 		display: flex;
 		flex-direction: column;
@@ -69,7 +69,7 @@
 		align-items: center;
 		white-space: nowrap;
 
-		// Campo do nome com a aparência do título do Figma.
+		// Campo do nome com aparência de título.
 		input {
 			width: 100%;
 			height: 100%;
@@ -94,7 +94,7 @@
 		}
 	}
 
-	// Menu de Abas (Figma 404:743). Desfaz o visual padrão de `nav.tabs` do core.
+	// Abas. Desfaz o visual padrão de `nav.tabs` do core.
 	.op-tabs {
 		display: flex;
 		justify-content: flex-start;
@@ -104,7 +104,7 @@
 		line-height: normal;
 	}
 
-	// Aba (Figma 783:1594): Tamanho=Padrão (12px); Estado=Ativa em negrito e texto claro.
+	// A aba ativa fica em negrito e com texto claro.
 	.op-tab {
 		// Botão sem a aparência de botão do core.
 		all: unset;
@@ -138,8 +138,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Mostrador de Experiência (Figma 404:754): 89 × 87, em x = 488px, y = 45px.
-	// Todos os elementos são centralizados no eixo x = 51px do componente.
+	// Mostrador de NEX. Todos os elementos ficam centralizados no mesmo eixo.
 	// ---------------------------------------------------------------------------
 	.op-progress-dial {
 		position: relative;
@@ -149,7 +148,7 @@
 		margin: 60px 11px 0 0;
 	}
 
-	// Símbolo do ritual ao fundo, 25% de opacidade.
+	// Símbolo do ritual ao fundo.
 	.op-progress-dial__ornament {
 		position: absolute;
 		top: -7px;
@@ -160,7 +159,7 @@
 		opacity: 0.25;
 	}
 
-	// Círculo externo (60px) com o anel interno (54px) sobreposto.
+	// Círculo externo com o anel interno sobreposto.
 	.op-progress-dial__ring {
 		position: absolute;
 		top: 8px;
@@ -183,7 +182,6 @@
 		white-space: nowrap;
 	}
 
-	// Título/Seção: Libre Baskerville Bold 10px.
 	.op-progress-dial__label {
 		top: 20px;
 		color: var(--op-texto-secundario);
@@ -192,7 +190,7 @@
 		text-shadow: var(--op-sombra-titulo-secao);
 	}
 
-	// Campo numérico editável, sem setas, com a aparência do número do Figma.
+	// Campo numérico editável, sem setas, com aparência de texto.
 	.op-progress-dial__value {
 		top: 31px;
 		width: 72px;
@@ -221,8 +219,8 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Ícones do Cabeçalho (Figma 365:757): os controles nativos da janela recebem
-	// a arte do Figma. UUID → copyUuid, Opções → toggleControls, Fechar → close.
+	// Ícones do cabeçalho: os controles nativos da janela recebem a arte da ficha.
+	// UUID → copyUuid, Opções → toggleControls, Fechar → close.
 	// ---------------------------------------------------------------------------
 	&:not(.minimized) > .window-header {
 		align-items: flex-start;
@@ -230,7 +228,7 @@
 		gap: 11.9px;
 		padding: 15px 23px 0 0;
 
-		// Botão de Ícone (Figma 808:188): o fundo e a borda são do CSS, e o ícone é uma máscara
+		// O fundo e a borda vêm do CSS, e o ícone é uma máscara
 		// pintada com --op-controle-cor, para que cada estado troque as cores.
 		.header-control[data-action="copyUuid"],
 		.header-control[data-action="toggleControls"],

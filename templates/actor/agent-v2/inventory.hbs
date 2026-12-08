@@ -1,6 +1,6 @@
-{{! Aba Inventário da nova ficha de agente — Figma 408:2289 "Inventário (frame)" }}
+{{! Aba Inventário da nova ficha de agente }}
 <section class="tab op-inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
-	{{! Patente — Figma 543:1861: prestígio, limites por categoria e crédito, calculados pela patente. }}
+	{{! Patente: prestígio, limites por categoria e crédito, calculados pela patente. }}
 	<div class="op-patent">
 		<div class="op-patent__row">
 			{{! Pontos de prestígio — o valor atual é editável; a barra vai até a próxima patente. }}
@@ -24,7 +24,7 @@
 				</div>
 			</div>
 
-			{{! Limite de Categorias — Figma 415:1376. Categorias sem limite ficam esmaecidas. }}
+			{{! Limite de Categorias. Categorias sem limite ficam esmaecidas. }}
 			<div class="op-patent__group">
 				<span class="op-patent__label">{{localize "op.sheetV2.categoryLimit"}}</span>
 				<div class="op-patent__categories">
@@ -38,7 +38,7 @@
 				</div>
 			</div>
 
-			{{! Limite de Crédito — Figma 415:1377 }}
+			{{! Limite de Crédito }}
 			<div class="op-patent__group op-patent__group--credit">
 				<span class="op-patent__label">{{localize "op.sheetV2.creditLimit"}}</span>
 				<span class="op-patent__credit">{{patent.credit}}</span>
@@ -48,7 +48,7 @@
 		<p class="op-patent__hint">{{{patent.hint}}}</p>
 	</div>
 
-	{{! Filtros e Pesquisa — Figma 576:1974. Só filtram as listas; não são campos do ator. }}
+	{{! Filtros e Pesquisa. Só filtram as listas; não são campos do ator. }}
 	<div class="op-inventory__filters">
 		<label class="op-field op-field--search">
 			<input
@@ -68,7 +68,7 @@
 		</label>
 	</div>
 
-	{{! Listagem de Itens — Figma 408:2157: Armamentos, Equipamentos Gerais e Proteções }}
+	{{! Listagem de Itens: Armamentos, Equipamentos Gerais e Proteções }}
 	<div class="op-item-lists">
 		{{#each inventory.lists as |list|}}
 			<section class="op-item-list op-item-list--{{list.type}}">
@@ -97,7 +97,7 @@
 
 				<ol class="op-item-list__items">
 					{{#each list.rows as |row|}}
-						{{! Item — Figma 557:1613. Clicar na imagem ou no nome mostra a descrição.
+						{{! Item. Clicar na imagem ou no nome mostra a descrição.
 								O nome é um botão para que o teclado também alcance a linha (estado Foco). }}
 						<li
 							class="item op-item draggable"
@@ -175,7 +175,7 @@
 		{{/each}}
 	</div>
 
-	{{! Espaços Disponíveis — Figma 548:1927. Acima do limite, a barra e o rótulo avisam a sobrecarga. }}
+	{{! Espaços Disponíveis. Acima do limite, a barra e o rótulo avisam a sobrecarga. }}
 	<footer class="op-spaces {{ternary system.spaces.pctMax 'op-spaces--overburdened' ''}}">
 		<div class="op-spaces__row">
 			<span class="op-spaces__label">

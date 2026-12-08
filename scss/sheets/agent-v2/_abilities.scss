@@ -1,5 +1,5 @@
 // =============================================================================
-// Aba Habilidades da nova ficha de agente — Figma 563:2079 "Poderes (conteúdo)".
+// Aba Habilidades da nova ficha de agente.
 // Reaproveita a Listagem de Itens do Inventário (_inventory.scss) com 4 colunas:
 // informações, custo, execução e ações.
 // =============================================================================
@@ -18,7 +18,7 @@
 		}
 	}
 
-	// Ícone do título: os poderes não têm um ícone próprio no Figma.
+	// Os poderes não têm ícone próprio, então o título usa um ícone do Font Awesome.
 	.op-item-list__fa {
 		width: 16px;
 		font-size: 13px;

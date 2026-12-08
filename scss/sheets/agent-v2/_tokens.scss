@@ -1,7 +1,5 @@
 // =============================================================================
 // Tokens da nova ficha de agente
-// Fonte: variáveis do Figma "Ordem Paranormal para Foundry" (frame 218:433).
-//
 // Os componentes usam SOMENTE estas variáveis. Uma variação de tema (ex.: clara)
 // é feita redefinindo os tokens num escopo, sem tocar nos componentes:
 //   @scope (.theme-light) to (.themed) { .op-agent-v2 { --op-...: ...; } }
@@ -17,25 +15,25 @@
 	--op-neutro-branco-sujinho: #eeeeee;
 	--op-texto-secundario: #8e8974;
 
-	// Fundo da caixa "Limite de Crédito" (Figma 543:1851)
+	// Fundo da caixa "Limite de Crédito"
 	--op-patente-credito-fundo: #d9d9d9;
 
-	// Inventário: topo das listas (Figma: Superfície/Moldura) e alerta de sobrecarga,
-	// no vermelho que a ficha antiga já usa para o sobrepeso.
+	// Inventário: topo das listas e alerta de sobrecarga, no vermelho que a ficha antiga
+	// já usa para o sobrepeso.
 	--op-superficie-moldura: #1c1c1c;
 	--op-superficie-borda: #3b3b3b;
 	--op-superficie-caixa: #272727; // fundo dos cartões de papel da Biografia
 	--op-sobrecarga: #b1161a;
 
-	// Elementos (Figma: Elemento/*). Medo não tem cor no Figma; usa o branco sujinho.
+	// Elementos. Medo não tem cor própria; usa o branco sujinho.
 	--op-elemento-sangue: #b1161a;
 	--op-elemento-morte: #000000;
 	--op-elemento-conhecimento: #bf9100;
 	--op-elemento-energia: #9a00fd;
 	--op-elemento-medo: #eeeeee;
 
-	// Destaque (Figma: Destaque/Principal) e anel de foco dos componentes.
-	// Anel = sombra de 2px por fora; os campos e botões ganham também a borda clara de 1px.
+	// Destaque e anel de foco. O anel é uma sombra por fora; campos e botões ganham
+	// também uma borda clara.
 	--op-destaque-principal: #baa268;
 	--op-anel-foco: 0 0 0 2px var(--op-destaque-principal);
 	--op-borda-foco: inset 0 0 0 1px var(--op-neutro-branco-sujinho);
@@ -46,11 +44,11 @@
 	--op-ficha-raio: 13px;
 	--op-ficha-sombra: 13px 5px 27px 0 rgba(0, 0, 0, 0.25);
 
-	// Tipografia ("Source Sans Pro" no Figma = Source Sans 3, já carregada pelo sistema)
+	// Tipografia (Source Sans 3 já é carregada pelo sistema)
 	--op-fonte-corpo: "Source Sans 3", "Source Sans Pro", sans-serif;
 	--op-fonte-titulo: "Libre Baskerville", serif;
 
-	// Layout (medidas do frame de 600 × 820)
+	// Layout
 	--op-ficha-margem: 20px;
 	--op-ficha-cabecalho-altura: 277px;
 	--op-ficha-topo-conteudo: 179px;

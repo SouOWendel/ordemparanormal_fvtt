@@ -1,5 +1,5 @@
 // =============================================================================
-// Barra lateral da nova ficha de agente — Figma 406:1342 "Barra Lateral".
+// Barra lateral da nova ficha de agente.
 // =============================================================================
 
 .application.op-agent-v2 {
@@ -10,7 +10,7 @@
 		gap: 32px;
 	}
 
-	// Portrait Token (Figma 475:1405)
+	// Retrato
 	.op-sheet-sidebar__portrait {
 		flex: none;
 		width: 145px;
@@ -26,7 +26,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Recursos (Figma 218:539): três Barras de Medição a cada 26px + PE por rodada
+	// Recursos: barras de PV, SAN e PE e o PE por rodada
 	// ---------------------------------------------------------------------------
 	.op-sheet-sidebar__resources {
 		display: flex;
@@ -37,7 +37,7 @@
 		height: 121px;
 	}
 
-	// Barra de Medição (Figma 413:1127). A fração preenchida vem de --op-meter-valor.
+	// Barra de medição. A fração preenchida vem de --op-meter-valor.
 	.op-meter {
 		--op-meter-valor: 100%;
 		--op-meter-trilho: var(--op-barra-fundo);
@@ -81,7 +81,7 @@
 		min-width: 0;
 		overflow: hidden;
 		color: var(--op-texto-secundario);
-		font-size: 11px; // rótulo em caixa-alta; o valor ao lado segue os 13px da barra
+		font-size: 11px;
 		text-overflow: ellipsis;
 		text-transform: uppercase;
 	}
@@ -96,12 +96,11 @@
 		text-align: right;
 	}
 
-	// Hover (Figma 413:1130): o valor fica branco puro.
 	.op-meter:hover .op-meter__value {
 		color: #ffffff;
 	}
 
-	// Valor e máximo editáveis, com a aparência do texto "29 / 29" do Figma.
+	// Valor e máximo editáveis, com aparência de texto.
 	// `field-sizing: content` faz o campo ter a largura do número digitado.
 	.op-meter__input {
 		field-sizing: content;
@@ -140,15 +139,15 @@
 		}
 	}
 
-	// Trilho (Fundo): seta cinza que ocupa quase toda a largura.
+	// Trilho: seta cinza que ocupa quase toda a largura.
 	.op-meter__bar {
 		position: relative;
 		height: 5px;
 		background: var(--op-meter-trilho) 0 0 / var(--op-meter-trilho-largura) 100% no-repeat;
 	}
 
-	// Preenchimento (Acima): o SVG já traz 2px de brilho em volta da seta, por isso a
-	// caixa avança 2px para fora do trilho. Em 100% a ponta coincide com a do trilho.
+	// Preenchimento: o SVG já traz um brilho em volta da seta, por isso a caixa avança
+	// para fora do trilho. Em 100% a ponta coincide com a do trilho.
 	.op-meter__fill {
 		position: absolute;
 		top: -2px;
@@ -157,7 +156,7 @@
 		width: calc(var(--op-meter-valor) * 0.9763 + 5px);
 		background: var(--op-meter-preenchimento) 0 0 / 100% 100% no-repeat;
 
-		// Textura sobre a seta, recortada pelo formato dela, com 20% de opacidade.
+		// Textura recortada pelo formato da seta.
 		&::after {
 			content: "";
 			position: absolute;
@@ -168,8 +167,7 @@
 		}
 	}
 
-	// "4 PE POR RODADA"
-	// Fica a 1px da barra de PE (y = 71px), não aos 8px das barras entre si.
+	// "4 PE POR RODADA": fica colado à barra de PE, sem o espaço que separa as barras.
 	.op-sheet-sidebar__per-round {
 		margin: -7px 0 0;
 		color: var(--op-texto-secundario);
@@ -185,7 +183,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Seções com título, ícone e chips: Proficiências (218:583), Resistências (218:602)
+	// Proficiências e resistências: título, ícone e chips.
 	// Sem uso por enquanto: as seções estão ocultas até o agente guardar esses dados.
 	// ---------------------------------------------------------------------------
 	.op-sidebar-section {
@@ -206,7 +204,7 @@
 		}
 	}
 
-	// Título/Seção: Libre Baskerville Bold 10px, com o ícone da mão girado à direita.
+	// Título com o ícone da mão girado à direita.
 	.op-sidebar-section__title {
 		position: relative;
 		width: 148px;
@@ -247,7 +245,6 @@
 		transform: rotate(-8.2deg);
 	}
 
-	// Chip (Figma 780:933): etiqueta curta em caixa-alta.
 	.op-chips {
 		display: flex;
 		flex-wrap: wrap;

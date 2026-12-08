@@ -1,7 +1,7 @@
-{{! Barra lateral da nova ficha de agente — Figma 406:1342 "Barra Lateral" }}
-{{! Retrato e recursos ligados ao ator; proficiências e resistências ainda são fixas. }}
+{{! Barra lateral da nova ficha de agente }}
+{{! Retrato e recursos ligados ao ator. }}
 <aside class="op-sheet-sidebar">
-	{{! Portrait Token — Figma 475:1405 }}
+	{{! Portrait Token }}
 	{{! Clicar troca a imagem do ator (mesma ação da ficha antiga). }}
 	<img
 		class="op-sheet-sidebar__portrait"
@@ -12,7 +12,7 @@
 		data-tooltip="{{portrait.tooltip}}"
 	/>
 
-	{{! Recursos — Figma 218:539. Barra de Medição: --op-meter-valor é a fração preenchida. }}
+	{{! Recursos. Barra de Medição: --op-meter-valor é a fração preenchida. }}
 	<div class="op-sheet-sidebar__resources">
 		{{#each meters as |meter|}}
 			<div class="op-meter op-meter--{{meter.variant}}" style="--op-meter-valor: {{meter.percent}}%">
@@ -49,6 +49,6 @@
 		</p>
 	</div>
 
-	{{! Proficiências (Figma 218:583) e Resistências (218:602) ficam ocultas: o agente ainda }}
-	{{! não guarda esses dados. O estilo já está em _sidebar.scss. }}
+	{{! Proficiências e Resistências ficam ocultas: o agente ainda }}
+	{{! não guarda esses dados. A marcação estática está no commit 9464a10; o estilo, em _sidebar.scss. }}
 </aside>

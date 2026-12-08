@@ -1,9 +1,9 @@
-{{! Área de conteúdo da nova ficha de agente — Figma 406:1533 "Conteúdo" }}
+{{! Área de conteúdo da nova ficha de agente }}
 {{! Resumo, características e perícias ligados ao ator. }}
 <section class="op-sheet-content tab {{tabs.overview.cssClass}}" data-group="primary" data-tab="overview">
-	{{! Recursos 2 — Figma 218:479: atributos, defesa/reações e deslocamento }}
+	{{! Recursos 2: atributos, defesa/reações e deslocamento }}
 	<div class="op-summary">
-		{{! Atributos — Figma 218:481. Valor editável; a sigla rola o teste. Valor 0 fica esmaecido. }}
+		{{! Atributos. Valor editável; a sigla rola o teste. Valor 0 fica esmaecido. }}
 		<div class="op-attributes">
 			{{#each attributes as |attribute|}}
 				<div class="op-attribute {{attribute.cssClass}}" data-key="{{attribute.key}}">
@@ -27,7 +27,7 @@
 			{{/each}}
 		</div>
 
-		{{! Caixa de Informação "Defesa e Reações" — Figma 782:1598 }}
+		{{! Caixa de Informação "Defesa e Reações" }}
 		<div class="op-info-box">
 			<div class="op-info">
 				<span class="op-info__label">{{localize "op.sheetV2.base"}}</span>
@@ -45,7 +45,7 @@
 			</div>
 		</div>
 
-		{{! Caixa de Informação "Deslocamento" — Figma 782:1573 (com textura extra) }}
+		{{! Caixa de Informação "Deslocamento" (com textura extra) }}
 		<div class="op-info-box op-info-box--extra-texture">
 			<div class="op-info">
 				<span class="op-info__label">{{localize "op.deslocamento"}}</span>
@@ -62,7 +62,7 @@
 		</div>
 	</div>
 
-	{{! Características — Figma 218:448: origem, classe e trilha. }}
+	{{! Características: origem, classe e trilha. }}
 	{{! O botão cobre o cartão: abre o item, ou o compêndio do tipo quando o cartão está vazio. }}
 	<div class="op-traits">
 		{{#each traits as |trait|}}
@@ -79,7 +79,7 @@
 						<span class="op-trait__name">{{trait.item.name}}</span>
 					</div>
 					<img class="op-trait__image" src="{{trait.item.img}}" alt="" />
-					{{! Lápis do hover (Figma 390:1544): só indica que o clique no cartão abre o item. }}
+					{{! Lápis do hover: só indica que o clique no cartão abre o item. }}
 					<span class="op-trait__edit" aria-hidden="true"></span>
 					<button
 						type="button"
@@ -115,12 +115,12 @@
 		{{/each}}
 	</div>
 
-	{{! Perícias — Figma 218:631. Grau no indicador: treinado (+5), veterano (+10), expert (+15). }}
+	{{! Perícias. Grau no indicador: treinado (+5), veterano (+10), expert (+15). }}
 	<section class="op-skills">
 		<h2 class="op-skills__title">{{localize "op.tab.skills"}}</h2>
 		<div class="op-skills__icons" aria-hidden="true"></div>
 
-		{{! Pesquisa e Filtros — Figma 218:638. Só filtram a lista; não são campos do ator. }}
+		{{! Pesquisa e Filtros. Só filtram a lista; não são campos do ator. }}
 		<div class="op-skills__filters">
 			<label class="op-field op-field--search">
 				<input
@@ -140,7 +140,7 @@
 			</label>
 		</div>
 
-		{{! As Perícias — Figma 218:651: duas colunas, preenchidas de cima para baixo }}
+		{{! As Perícias: duas colunas, preenchidas de cima para baixo }}
 		<ul class="op-skills__list" style="--op-skills-linhas: {{skillRows}}">
 			{{#each skills as |skill|}}
 				<li class="op-skill" data-key="{{skill.key}}" data-label="{{skill.label}}" data-trained="{{skill.trained}}">

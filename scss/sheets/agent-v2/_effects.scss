@@ -1,6 +1,6 @@
 // =============================================================================
-// Aba Efeitos da nova ficha de agente. Sem tela no Figma: reaproveita a Listagem de
-// Itens do Inventário (_inventory.scss) com 3 colunas: informações, duração e ações.
+// Aba Efeitos da nova ficha de agente. Reaproveita as listas do Inventário
+// (_inventory.scss) com 3 colunas: informações, duração e ações.
 // =============================================================================
 
 .op-agent-v2 {
@@ -11,8 +11,8 @@
 	.op-item-list--effect {
 		--op-lista-colunas: 1fr 128px 29px;
 
-		// O cabeçalho tem 3px a menos de recuo à direita que as linhas (17px × 20px). Aqui a
-		// primeira coluna é a flexível, então a última ganha esses 3px para a duração alinhar.
+		// O cabeçalho tem menos recuo à direita que as linhas. Aqui a primeira coluna é a
+		// flexível, então a última ganha a diferença para a duração alinhar.
 		.op-item-list__header {
 			grid-template-columns: 1fr 128px 33px;
 		}
@@ -22,8 +22,8 @@
 			justify-self: center;
 		}
 
-		// A coluna de informações ocupa a sobra da linha, então o nome e a fonte podem ir além
-		// dos 130px das listas com mais colunas.
+		// A coluna de informações ocupa a sobra da linha, então o nome e a fonte podem ir
+		// além da largura que têm nas listas com mais colunas.
 		.op-item__text,
 		.op-item__name {
 			max-width: 347px;

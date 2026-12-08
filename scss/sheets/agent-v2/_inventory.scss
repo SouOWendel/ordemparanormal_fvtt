@@ -1,6 +1,6 @@
 // =============================================================================
-// Aba Inventário da nova ficha de agente — Figma 408:2289 "Inventário (frame)".
-// Patente (543:1861), filtros (576:1974), listas de itens (408:2157) e espaços (548:1927).
+// Aba Inventário da nova ficha de agente.
+// Patente, filtros, listas de itens e espaços disponíveis.
 // =============================================================================
 
 .op-agent-v2 {
@@ -124,7 +124,7 @@
 		gap: 5px;
 	}
 
-	// Limite de Categoria (Figma 415:1383). Sem limite na patente atual, fica esmaecido.
+	// Limite por categoria. Sem limite na patente atual, fica esmaecido.
 	.op-patent__category {
 		display: flex;
 		align-items: center;
@@ -178,7 +178,7 @@
 	}
 }
 
-// Filtros e Pesquisa (Figma 576:1974): mesmo Campo das perícias, com as larguras do inventário.
+// Filtros e pesquisa: o mesmo campo das perícias, com as larguras do inventário.
 .op-agent-v2 .op-inventory__filters {
 	flex: 0 0 auto;
 	display: flex;
@@ -197,7 +197,7 @@
 }
 
 // =============================================================================
-// Listagem de Itens (Figma 408:2157) — uma por tipo, com Topo da Lista e Itens
+// Listas de itens, uma por tipo
 // =============================================================================
 .op-agent-v2 {
 	.op-item-lists {
@@ -211,8 +211,7 @@
 	}
 
 	.op-item-list {
-		// Colunas: informações, coluna A, coluna B, espaço e ações. Medidas do Figma
-		// (a partir da margem de 10px): crítico em 172px, alcance em 236px, espaço em 297px.
+		// Colunas: informações, coluna A, coluna B, espaço e ações.
 		--op-lista-colunas: 216px 85px 81px 55px 1fr;
 
 		flex: none;
@@ -239,7 +238,7 @@
 		align-items: center;
 	}
 
-	// Topo da Lista
+	// Cabeçalho da lista
 	.op-item-list__header {
 		height: 29px;
 		padding: 0 23px 0 13px;
@@ -320,7 +319,7 @@
 		list-style: none;
 	}
 
-	// Item (Figma 557:1613)
+	// Item
 	.op-item {
 		min-height: 45px;
 		padding: 5px 27px 5px 13px;
@@ -338,8 +337,8 @@
 			display: none;
 		}
 
-		// Estados (Figma 823:191 Hover e 823:228 Foco). O anel fica por dentro da linha
-		// porque a lista rola e cortaria um anel externo nas bordas.
+		// O anel de foco fica por dentro da linha porque a lista rola e cortaria um anel
+		// externo nas bordas.
 		&:hover {
 			background: var(--op-neutro-cinza-medio);
 		}
@@ -371,13 +370,13 @@
 		flex-direction: column;
 		gap: 3px;
 		min-width: 0;
-		max-width: 173px; // a coluna de 162px menos a imagem e o espaço
+		max-width: 173px; // a coluna menos a imagem e o espaço
 	}
 
 	.op-item__name {
 		all: unset;
 		display: block;
-		max-width: 131px; // só o nome trunca; o subtítulo usa a coluna toda, como no Figma
+		max-width: 131px; // só o nome trunca; o subtítulo usa a coluna toda
 		overflow: hidden;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
@@ -480,7 +479,7 @@
 		background: var(--op-icone-espaco) center / cover no-repeat;
 	}
 
-	// "…": a área de clique é maior que o ícone de 10 × 2.
+	// "…": a área de clique é maior que o ícone.
 	.op-item__options {
 		all: unset;
 		justify-self: end;
@@ -496,8 +495,8 @@
 		}
 	}
 
-	// Estado Expandido (Figma 823:330): divisória de 382px e descrição abaixo da linha.
-	// A margem negativa estende a divisória até 10px da borda direita, como no Figma.
+	// Expandido: divisória e descrição abaixo da linha. A margem negativa estende a
+	// divisória até perto da borda direita.
 	.op-item__description {
 		grid-column: 1 / -1;
 		margin: 8px -10px 0 0;
@@ -519,7 +518,7 @@
 }
 
 // =============================================================================
-// Espaços Disponíveis (Figma 548:1927) — rodapé da aba
+// Espaços disponíveis, no rodapé da aba
 // =============================================================================
 .op-agent-v2 {
 	.op-spaces {
@@ -595,7 +594,7 @@
 }
 
 // =============================================================================
-// Dica de Item (Figma 854:197) — tooltip nativo do Foundry com a classe
+// Dica de item: tooltip nativo do Foundry com a classe
 // `op-agent-v2 op-item-tooltip`, que traz os tokens da ficha para o #tooltip.
 // =============================================================================
 #tooltip.op-item-tooltip,
@@ -652,7 +651,7 @@
 		line-height: normal;
 	}
 
-	// Resumo: divisória e pares rótulo/valor (Resumo de Item, Figma 854:194) em 3 colunas.
+	// Resumo: divisória e pares rótulo/valor em 3 colunas.
 	.op-item-tooltip__summary {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -4,7 +4,7 @@ import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
 
 /**
- * Nova ficha de agente (layout "Visão Geral" do Figma).
+ * Nova ficha de agente.
  *
  * Herda toda a lógica de `OrdemActorSheet` (rolagens, contexto, drag & drop) e troca
  * apenas a apresentação: partes, templates e classes CSS. A integração com os dados
@@ -29,7 +29,6 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 
 	/**
 	 * Graus de treinamento de perícia, na ordem do ciclo do indicador.
-	 * Cada grau aponta para a variante do indicador do Figma (Indicador de Perícia).
 	 */
 	static SKILL_DEGREES = {
 		untrained: "destreinado",
@@ -95,7 +94,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	};
 
 	/**
-	 * Abas do Menu de Abas (Figma 404:743). O id de cada aba é igual ao id da parte
+	 * Abas da ficha. O id de cada aba é igual ao id da parte
 	 * que ela mostra, então `_preparePartContext` da ficha antiga encontra `context.tab`.
 	 * @override
 	 */
@@ -186,7 +185,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Bloco de patente do Inventário (Figma 543:1861). Nome, limites e crédito já vêm
+	 * Bloco de patente do Inventário. Nome, limites e crédito já vêm
 	 * calculados em `system.patent`; aqui só se acha a próxima patente para a barra e a frase.
 	 * @returns {object}
 	 * @protected
@@ -214,7 +213,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Atributos na ordem do Figma (AGI, FOR, INT, PRE, VIG). Valor 0 fica esmaecido.
+	 * Atributos na ordem da ficha (AGI, FOR, INT, PRE, VIG). Valor 0 fica esmaecido.
 	 * @returns {{key: string, value: number, abbr: string, label: string, cssClass: string}[]}
 	 * @protected
 	 */
@@ -239,7 +238,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Caixas de Informação: Defesa e Reações (Figma 782:1598) e Deslocamento (782:1573).
+	 * Caixas de Informação: Defesa e Reações e Deslocamento.
 	 * Esquiva e Bloqueio só valem com treino em Reflexos/Fortitude, as mesmas regras de
 	 * `reaction-helpers.mjs` usadas na rolagem de reações; sem treino, mostram "—".
 	 * @returns {object}
@@ -262,7 +261,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Cartões de Característica (Figma 218:448). Usa os itens que `_prepareItems` da ficha
+	 * Cartões de Característica. Usa os itens que `_prepareItems` da ficha
 	 * antiga separa em `context.details`; um cartão sem item abre o compêndio do tipo.
 	 * @param {{origin: Item|null, class: Item|null, path: Item|null}} details
 	 * @returns {{type: string, label: string, item: Item|null}[]}
@@ -331,7 +330,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Listas do Inventário (Figma 408:2157). Os itens já vêm separados por tipo em
+	 * Listas do Inventário. Os itens já vêm separados por tipo em
 	 * `_prepareItems` da ficha antiga; aqui só se montam títulos, colunas e subtítulos.
 	 * @override
 	 */
@@ -353,7 +352,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Aba Rituais (Figma 584:1986): bloco de Conjuração e uma lista por círculo.
+	 * Aba Rituais: bloco de Conjuração e uma lista por círculo.
 	 * Os rituais já vêm separados por círculo em `_prepareItems` da ficha antiga.
 	 * @param {object} context
 	 * @returns {object}
@@ -630,7 +629,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Dica de Item (Figma 854:197): ao parar o mouse na imagem de um item, mostra o
+	 * Dica de Item: ao parar o mouse na imagem de um item, mostra o
 	 * tooltip nativo do Foundry com um resumo do item. O HTML só é montado nessa hora,
 	 * para não enriquecer a descrição de todos os itens a cada renderização.
 	 * @protected
@@ -698,7 +697,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		);
 	}
 
-	/** Ícone do título de cada lista de efeitos (o Figma não tem tela de Efeitos). */
+	/** Ícone do título de cada lista de efeitos. */
 	static EFFECT_ICONS = { temporary: "fa-hourglass-half", passive: "fa-infinity", inactive: "fa-power-off" };
 
 	/**
@@ -721,7 +720,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Cartões da Biografia (Figma 858:2169 e 858:2184). A Biografia do Agente tem três
+	 * Cartões da Biografia. A Biografia do Agente tem três
 	 * seções editáveis em separado (o histórico é o antigo `biography`); os Objetivos têm
 	 * uma seção só, editada pela caneta do cabeçalho.
 	 * @param {object} context
@@ -863,14 +862,14 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Dados das Barras de Medição da barra lateral (Figma 218:539). Seguem a ficha antiga:
+	 * Dados das Barras de Medição da barra lateral. Seguem a ficha antiga:
 	 * PV sempre; SAN e PE no jogo padrão; só PD na regra "Jogando sem Sanidade".
 	 * @returns {{key: string, variant: string, label: string, value: number, max: number, percent: number}[]}
 	 * @protected
 	 */
 	_prepareMeters() {
 		const keys = this.usingWithoutSanityRule ? ["PV", "PD"] : ["PV", "SAN", "PE"];
-		// PD usa a aparência da barra de PE: o Figma não tem uma variante própria.
+		// PD usa a aparência da barra de PE: não há uma variante própria.
 		const variants = { PV: "pv", SAN: "san", PE: "pe", PD: "pe" };
 		const labels = { PV: "op.PV", SAN: "op.San", PE: "op.PE", PD: "op.PD" };
 		return keys.map((key) => {

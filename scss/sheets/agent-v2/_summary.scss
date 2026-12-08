@@ -1,10 +1,9 @@
 // =============================================================================
-// Resumo da nova ficha de agente: atributos, caixas de informação e
-// características. Figma 218:479 "Recursos 2" e 218:448 "Características".
+// Resumo da nova ficha de agente: atributos, caixas de informação e características.
 // =============================================================================
 
 .application.op-agent-v2 {
-	// Duas colunas no topo do conteúdo: 224px (resumo) + 166px (características).
+	// Duas colunas no topo do conteúdo: resumo e características.
 	.op-sheet-content {
 		display: grid;
 		grid-template-columns: 299px 221px;
@@ -20,7 +19,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Atributos (Figma 218:481) — Atributo (479:1684): 39 × 43
+	// Atributos
 	// ---------------------------------------------------------------------------
 	.op-attributes {
 		display: flex;
@@ -48,7 +47,7 @@
 			filter: drop-shadow(0 0 2.91px rgba(0, 0, 0, 0.25));
 		}
 
-		// Anel ornamental por cima: 7% de opacidade, 20% no hover.
+		// Anel ornamental por cima, mais visível no hover.
 		&::after {
 			content: "";
 			position: absolute;
@@ -61,7 +60,7 @@
 			pointer-events: none;
 		}
 
-		// Hover (Figma 819:1331): borda do círculo em Cinza Clarinho e anel mais visível.
+		// Hover: borda do círculo mais clara e anel mais visível.
 		&:hover {
 			&::before {
 				border-color: var(--op-neutro-cinza-clarinho);
@@ -94,7 +93,7 @@
 		font-size: 27px;
 		line-height: normal;
 
-		// Campo editável com a aparência do número do Figma.
+		// Campo editável com aparência de texto.
 		margin: 0;
 		padding: 0;
 		border: none;
@@ -121,7 +120,7 @@
 		opacity: 0.5;
 	}
 
-	// Sigla centralizada em y = 38.82px, sobre a borda inferior do círculo.
+	// Sigla centralizada sobre a borda inferior do círculo.
 	.op-attribute__abbr {
 		position: absolute;
 		top: 40.85px;
@@ -156,7 +155,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Caixa de Informação (Figma 782:170) e Informação (782:130)
+	// Caixas de informação
 	// ---------------------------------------------------------------------------
 	.op-info-box {
 		position: relative;
@@ -228,7 +227,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Característica (Figma 388:1454): origem, classe e trilha — 166 × 42
+	// Características: origem, classe e trilha
 	// ---------------------------------------------------------------------------
 	.op-trait {
 		position: relative;
@@ -274,7 +273,7 @@
 		font-weight: bold;
 	}
 
-	// Imagem do Item (Figma 388:1453): losango de 41px em x = 114px, recortado da imagem do item.
+	// Imagem do item recortada em losango.
 	.op-trait__image {
 		position: absolute;
 		top: 0;
@@ -287,8 +286,8 @@
 		transition: opacity 0.15s;
 	}
 
-	// Moldura do losango: traço de 2px em #ADADAD centrado na borda, por isso a caixa de
-	// 43.828px começa 1.414px antes (a ponta do traço passa da ponta do losango).
+	// Moldura do losango: o traço fica centrado na borda, por isso a caixa começa um
+	// pouco antes (a ponta do traço passa da ponta do losango).
 	.op-trait:has(.op-trait__image)::after {
 		content: "";
 		position: absolute;
@@ -329,8 +328,8 @@
 		}
 	}
 
-	// Hover e Pressionado (Figma 390:1544 e 390:1545): a imagem quase some (10%) e
-	// aparecem o lápis (abrir) e a lixeira (remover), em Cinza Clarinho, no lugar dela.
+	// Hover e pressionado: a imagem quase some e aparecem o lápis (abrir) e a lixeira
+	// (remover) no lugar dela.
 	.op-trait__edit,
 	.op-trait__delete {
 		position: absolute;
@@ -349,7 +348,7 @@
 		pointer-events: none;
 	}
 
-	// Lixeira de 11 × 13 em x = 141px, dentro de um botão de 18px para facilitar o clique.
+	// A lixeira fica dentro de um botão maior para facilitar o clique.
 	.op-trait__delete {
 		top: 15.6px;
 		left: 183.93px;

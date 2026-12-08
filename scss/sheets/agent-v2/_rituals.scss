@@ -1,7 +1,7 @@
 // =============================================================================
-// Aba Rituais da nova ficha de agente — Figma 584:1986 "Rituais (conteúdo)".
-// Conjuração (856:2135) no estilo do bloco de patente, filtros (856:2174) e
-// listas por círculo (856:2201) com a Listagem de Itens do Inventário.
+// Aba Rituais da nova ficha de agente.
+// Conjuração no estilo do bloco de patente, filtros e listas por círculo que
+// reaproveitam as listas do Inventário.
 // =============================================================================
 
 .op-agent-v2 {
@@ -25,8 +25,6 @@
 		}
 	}
 
-	// Colunas do Figma (a partir da margem de 10px): execução em 196px, alcance em
-	// 254px e duração em 306px; o nome do ritual tem até 156px.
 	.op-item-list--ritual {
 		--op-lista-colunas: 248px 77px 69px 1fr 24px;
 
@@ -46,7 +44,7 @@
 		}
 	}
 
-	// Badge de Elemento (Figma 584:1979): elemento e círculo sob o nome.
+	// Elemento e círculo sob o nome do ritual.
 	.op-element {
 		align-self: flex-start;
 		height: 13px;
@@ -77,7 +75,7 @@
 			--op-elemento-cor: var(--op-elemento-energia);
 		}
 
-		// Medo não tem cor no Figma: fundo claro com texto escuro.
+		// Medo não tem cor própria: fundo claro com texto escuro.
 		&--fear {
 			--op-elemento-cor: var(--op-elemento-medo);
 

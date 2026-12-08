@@ -1,6 +1,6 @@
 // =============================================================================
-// Painel de perícias da nova ficha de agente — Figma 218:631 "Perícias".
-// Painel de 402 × 498 que ocupa as duas colunas do conteúdo, 12px abaixo do resumo.
+// Painel de perícias da nova ficha de agente.
+// Ocupa as duas colunas do conteúdo, abaixo do resumo.
 // =============================================================================
 
 .application.op-agent-v2 {
@@ -13,7 +13,7 @@
 		margin-top: 16px;
 		padding: 51px 0 19px 47px;
 
-		// Fundo do painel (o SVG traz a sombra de 4px para baixo).
+		// Fundo do painel (o SVG já traz a sombra).
 		&::before {
 			content: "";
 			position: absolute;
@@ -26,7 +26,7 @@
 			pointer-events: none;
 		}
 
-		// Símbolo do ritual "Alterar Memória" a 2% de opacidade, recortado pelo painel.
+		// Símbolo do ritual "Alterar Memória" quase invisível, recortado pelo painel.
 		&::after {
 			content: "";
 			position: absolute;
@@ -68,7 +68,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Pesquisa e Filtros (Figma 218:638) — Campo (576:1933)
+	// Pesquisa e filtros
 	// ---------------------------------------------------------------------------
 	.op-skills__filters {
 		display: flex;
@@ -119,7 +119,7 @@
 			}
 		}
 
-		// Filtro: select nativo sem aparência própria; a seta é o ícone do Figma.
+		// Filtro: select nativo sem aparência própria, com a seta da ficha.
 		select {
 			appearance: none;
 			cursor: pointer;
@@ -160,13 +160,13 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// As Perícias (Figma 218:651): 2 colunas de 175.5px, linhas de 24px
+	// Lista de perícias em 2 colunas
 	// ---------------------------------------------------------------------------
 	.op-skills__list {
 		position: relative;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		// Preenche a primeira coluna inteira antes da segunda, como no Figma.
+		// Preenche a primeira coluna inteira antes da segunda.
 		grid-template-rows: repeat(var(--op-skills-linhas, 14), 32px);
 		grid-auto-flow: column;
 		gap: 8px 21px;
@@ -175,7 +175,7 @@
 		padding: 0;
 		list-style: none;
 
-		// Linhas tracejadas entre as perícias (Figma 218:681).
+		// Linhas tracejadas entre as perícias.
 		&::before {
 			content: "";
 			position: absolute;
@@ -188,7 +188,7 @@
 		}
 	}
 
-	// Perícia (Figma 25:488): área útil de 158 × 24.
+	// Perícia
 	.op-skill {
 		position: relative;
 		height: 32px;
@@ -198,7 +198,7 @@
 		white-space: nowrap;
 	}
 
-	// Indicador de grau (16 × 16), clicável.
+	// Indicador de grau, clicável.
 	.op-skill__degree {
 		all: unset;
 		position: absolute;
@@ -230,8 +230,8 @@
 		}
 	}
 
-	// Fundo de Estado (Figma 25:488): 172px a partir de x = -8px, cobrindo o indicador.
-	// Hover clareia 6%, pressionado escurece 30% e o foco soma o anel interno de 2px.
+	// Fundo de estado, cobrindo também o indicador. Hover clareia, pressionado escurece
+	// e o foco soma um anel interno.
 	.op-skill::before {
 		content: "";
 		position: absolute;
@@ -281,7 +281,7 @@
 		width: 117.49px;
 		min-width: 0;
 		height: auto;
-		// Sem o mínimo de 22px dos botões do core, que descia o nome 3,5px abaixo da sigla.
+		// Sem a altura mínima dos botões do core, que descia o nome abaixo da sigla.
 		min-height: 0;
 		margin: 0;
 		padding: 0;
@@ -302,7 +302,6 @@
 		}
 	}
 
-	// Valor alinhado à direita, terminando em x = 158px.
 	.op-skill__value {
 		position: absolute;
 		top: 5px;

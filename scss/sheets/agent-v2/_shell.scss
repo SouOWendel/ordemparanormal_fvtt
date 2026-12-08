@@ -1,10 +1,9 @@
 // =============================================================================
 // Casca da nova ficha de agente: janela, fundo e grade das regiões.
-// Figma 218:433 "Visão Geral - Ficha de Agente (Escuro)".
 //
-//  ┌──────────────────────────────┐ ← cabeçalho (arte de 208px atrás de tudo)
+//  ┌──────────────────────────────┐ ← cabeçalho (arte atrás de tudo)
 //  │ header (nome, abas, NEX)     │
-//  ├─────────┬────────────────────┤ ← y = 134px
+//  ├─────────┬────────────────────┤
 //  │ sidebar │ content            │
 //  └─────────┴────────────────────┘
 // =============================================================================
@@ -57,7 +56,7 @@
 		padding: 0 var(--op-ficha-margem) 28px;
 		background: transparent;
 
-		// Camada 1: imagem base (Figma 71:485), ampliada e deslocada como no frame.
+		// Camada 1: imagem base, ampliada e deslocada.
 		&::before {
 			content: "";
 			position: absolute;
@@ -67,7 +66,7 @@
 			pointer-events: none;
 		}
 
-		// Camada 2: padrão de linhas girado 90°, com desfoque e 70% de opacidade (Figma 66:459).
+		// Camada 2: padrão de linhas girado, com desfoque.
 		&::after {
 			content: "";
 			position: absolute;
@@ -95,7 +94,7 @@
 
 	.op-sheet-content {
 		grid-area: content;
-		margin-top: 11px; // conteúdo começa em y = 142px, 8px abaixo da barra lateral
+		margin-top: 11px;
 
 		// O `display: grid` do resumo venceria a regra do core que esconde abas inativas.
 		&.tab:not(.active) {
