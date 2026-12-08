@@ -5340,66 +5340,6 @@ dialog.ordemparanormal.application {
 	color: var(--op-texto-secundario);
 	font-style: italic;
 }
-.system-ordemparanormal .application.op-agent-v2 .op-skills {
-	position: relative;
-	isolation: isolate;
-	grid-column: 1/-1;
-	width: 536px;
-	min-height: 547px;
-	margin-top: 16px;
-	padding: 51px 0 13px 47px;
-}
-.system-ordemparanormal .application.op-agent-v2 .op-skills::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: -4.02px;
-	z-index: -2;
-	width: 547px;
-	height: 558px;
-	background: var(--op-pericias-fundo) 0 0/100% 100% no-repeat;
-	pointer-events: none;
-}
-.system-ordemparanormal .application.op-agent-v2 .op-skills::after {
-	content: "";
-	position: absolute;
-	top: 40px;
-	left: -18px;
-	z-index: -1;
-	width: 584px;
-	height: 468px;
-	background: var(--op-nex-ornamento) center/cover no-repeat;
-	mask: var(--op-pericias-mascara-ritual) 19px -30px/547px 558px no-repeat;
-	opacity: 0.02;
-	pointer-events: none;
-}
-.system-ordemparanormal .application.op-agent-v2 .op-skills__title {
-	position: absolute;
-	top: 17px;
-	left: 213px;
-	margin: 0;
-	border: none;
-	color: var(--op-neutro-branco-sujinho);
-	font-family: var(--op-fonte-titulo);
-	font-size: 13px;
-	font-weight: bold;
-	line-height: normal;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-.system-ordemparanormal .application.op-agent-v2 .op-skills__icons {
-	position: absolute;
-	top: 8px;
-	left: 486.57px;
-	width: 39px;
-	height: 17px;
-	background: var(--op-pericias-icones) 0 0/100% 100% no-repeat;
-}
-.system-ordemparanormal .application.op-agent-v2 .op-skills__filters {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
 .system-ordemparanormal .application.op-agent-v2 .op-field {
 	display: flex;
 	align-items: center;
@@ -5470,6 +5410,66 @@ dialog.ordemparanormal.application {
 	width: 13px;
 	height: 8px;
 	background-image: var(--op-icone-seta);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills {
+	position: relative;
+	isolation: isolate;
+	grid-column: 1/-1;
+	width: 536px;
+	min-height: 547px;
+	margin-top: 16px;
+	padding: 51px 0 13px 47px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -4.02px;
+	z-index: -2;
+	width: 547px;
+	height: 558px;
+	background: var(--op-pericias-fundo) 0 0/100% 100% no-repeat;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills::after {
+	content: "";
+	position: absolute;
+	top: 40px;
+	left: -18px;
+	z-index: -1;
+	width: 584px;
+	height: 468px;
+	background: var(--op-nex-ornamento) center/cover no-repeat;
+	mask: var(--op-pericias-mascara-ritual) 19px -30px/547px 558px no-repeat;
+	opacity: 0.02;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__title {
+	position: absolute;
+	top: 17px;
+	left: 213px;
+	margin: 0;
+	border: none;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	font-size: 13px;
+	font-weight: bold;
+	line-height: normal;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__icons {
+	position: absolute;
+	top: 8px;
+	left: 486.57px;
+	width: 39px;
+	height: 17px;
+	background: var(--op-pericias-icones) 0 0/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-skills__filters {
+	display: flex;
+	align-items: center;
+	gap: 8px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills__list {
 	position: relative;
@@ -5596,8 +5596,19 @@ dialog.ordemparanormal.application {
 	font-weight: bold;
 	text-align: right;
 }
-.system-ordemparanormal .op-agent-v2 .op-inventory.active {
-	overflow: hidden;
+.system-ordemparanormal .op-agent-v2 .op-list-filters {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin-top: 13px;
+}
+.system-ordemparanormal .op-agent-v2 .op-list-filters .op-field--search {
+	flex: 1 1 auto;
+	width: auto;
+}
+.system-ordemparanormal .op-agent-v2 .op-list-filters .op-field--filter {
+	flex: 0 0 196px;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent {
 	flex: 0 0 auto;
@@ -5741,20 +5752,6 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__hint strong {
 	text-transform: lowercase;
-}
-.system-ordemparanormal .op-agent-v2 .op-inventory__filters {
-	flex: 0 0 auto;
-	display: flex;
-	align-items: center;
-	gap: 9px;
-	margin-top: 13px;
-}
-.system-ordemparanormal .op-agent-v2 .op-inventory__filters .op-field--search {
-	flex: 1 1 auto;
-	width: auto;
-}
-.system-ordemparanormal .op-agent-v2 .op-inventory__filters .op-field--filter {
-	flex: 0 0 196px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-lists {
 	flex: 1 1 auto;
@@ -6017,6 +6014,9 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .op-agent-v2 .op-item__description p:last-child {
 	margin-bottom: 0;
+}
+.system-ordemparanormal .op-agent-v2 .op-inventory.active {
+	overflow: hidden;
 }
 .system-ordemparanormal .op-agent-v2 .op-spaces {
 	flex: 0 0 auto;

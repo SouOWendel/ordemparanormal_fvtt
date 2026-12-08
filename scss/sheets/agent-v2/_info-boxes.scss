@@ -1,0 +1,74 @@
+// =============================================================================
+// Caixas de informação da Visão Geral e da aba Rituais.
+// =============================================================================
+
+.application.op-agent-v2 {
+	.op-info-box {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 56px;
+		padding: 0 16px;
+		overflow: hidden;
+		border-radius: 5px;
+		background: var(--op-neutro-cinza-escuro);
+		box-shadow: var(--op-sombra-caixa);
+
+		// Textura que surge da esquerda para a direita (máscara em gradiente).
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			mask: var(--op-caixa-mascara) 0 0 / 100% 100% no-repeat;
+			pointer-events: none;
+		}
+
+		&::after {
+			background: var(--op-caixa-textura) 0 0 / 100% 100% no-repeat;
+		}
+
+		// "Deslocamento" tem uma camada de textura a mais, por baixo.
+		&--extra-texture::before {
+			z-index: -2;
+			background: var(--op-caixa-textura-extra) center / cover no-repeat;
+		}
+	}
+
+	.op-info {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		white-space: nowrap;
+	}
+
+	.op-info__label {
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 11px;
+		font-style: italic;
+		line-height: normal;
+	}
+
+	.op-info__values {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 13px;
+		font-weight: bold;
+		line-height: normal;
+	}
+
+	// "Valor Duplo": losango entre os dois valores (ex.: Esquiva 19 ◆ Bloqueio 5).
+	.op-info__separator {
+		flex: none;
+		width: 5.53px;
+		height: 5.53px;
+		background: var(--op-separador-losango) center / 100% 100% no-repeat;
+	}
+}

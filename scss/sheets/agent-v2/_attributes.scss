@@ -1,0 +1,138 @@
+// =============================================================================
+// Atributos da Visão Geral.
+// =============================================================================
+
+.application.op-agent-v2 {
+	.op-attributes {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.op-attribute {
+		position: relative;
+		flex: none;
+		width: 52px;
+		height: 57px;
+
+		// Círculo de fundo com gradiente radial sutil.
+		&::before {
+			content: "";
+			position: absolute;
+			top: 1.57px;
+			left: -0.12px;
+			width: 52.36px;
+			height: 52.36px;
+			border: 0.545px solid rgba(70, 64, 62, 0.6);
+			border-radius: 50%;
+			background: var(--op-gradiente-radial), var(--op-neutro-cinza-escuro);
+			filter: drop-shadow(0 0 2.91px rgba(0, 0, 0, 0.25));
+		}
+
+		// Anel ornamental por cima, mais visível no hover.
+		&::after {
+			content: "";
+			position: absolute;
+			top: -1px;
+			left: -2.52px;
+			width: 58.18px;
+			height: 58.18px;
+			background: var(--op-atributo-anel) center / 100% 100% no-repeat;
+			opacity: 0.07;
+			pointer-events: none;
+		}
+
+		// Hover: borda do círculo mais clara e anel mais visível.
+		&:hover {
+			&::before {
+				border-color: var(--op-neutro-cinza-clarinho);
+			}
+
+			&::after {
+				opacity: 0.2;
+			}
+		}
+
+		// Pressionado: fundo Preto Definitivo e sem sombra.
+		&:has(:active)::before {
+			background: var(--op-gradiente-radial), var(--op-neutro-preto-definitivo);
+			filter: none;
+		}
+	}
+
+	.op-attribute__value {
+		position: absolute;
+		top: 1.57px;
+		left: -0.12px;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 52.36px;
+		height: 52.36px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 27px;
+		line-height: normal;
+
+		// Campo editável com aparência de texto.
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		outline: none;
+		background: none;
+		box-shadow: none;
+		text-align: center;
+
+		&:focus {
+			box-shadow:
+				0 0 0 0.5px var(--op-neutro-branco-sujinho),
+				0 0 0 2.5px var(--op-destaque-principal);
+		}
+	}
+
+	.op-attribute:has(.op-attribute__abbr:focus-visible) .op-attribute__value {
+		box-shadow:
+			0 0 0 0.5px var(--op-neutro-branco-sujinho),
+			0 0 0 2.5px var(--op-destaque-principal);
+	}
+
+	.op-attribute--zero .op-attribute__value {
+		opacity: 0.5;
+	}
+
+	// Sigla centralizada sobre a borda inferior do círculo.
+	.op-attribute__abbr {
+		position: absolute;
+		top: 40.85px;
+		left: -1.75px;
+		right: -1.79px;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 21.82px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 12px;
+		font-weight: 600;
+		line-height: normal;
+		text-transform: uppercase;
+
+		// Botão que rola o teste do atributo, sem a aparência de botão do core.
+		width: auto;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 5px;
+		background: none;
+		box-shadow: none;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+}
