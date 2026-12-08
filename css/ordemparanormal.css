@@ -5645,7 +5645,7 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-inventory__filters .op-field--filter {
 	flex: 0 0 147px;
 }
-.system-ordemparanormal .op-agent-v2 .op-inventory__lists {
+.system-ordemparanormal .op-agent-v2 .op-item-lists {
 	flex: 1 1 auto;
 	display: flex;
 	flex-direction: column;
@@ -5725,7 +5725,7 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list__create {
 	all: unset;
-	grid-column: 5;
+	grid-column: -2;
 	justify-self: end;
 	width: 12px;
 	height: 12px;
@@ -6066,4 +6066,112 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__description p:last-child,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__description p:last-child {
 	margin-bottom: 0;
+}
+.system-ordemparanormal .op-agent-v2 .op-abilities.active {
+	overflow: hidden;
+}
+.system-ordemparanormal .op-agent-v2 .op-item-list--ability {
+	--op-lista-colunas: 162px 70px 1fr 22px;
+}
+.system-ordemparanormal .op-agent-v2 .op-item-list--ability .op-item-list__column,
+.system-ordemparanormal .op-agent-v2 .op-item-list--ability .op-item__value {
+	justify-self: center;
+}
+.system-ordemparanormal .op-agent-v2 .op-item-list__fa {
+	width: 12px;
+	font-size: 10px;
+	text-align: center;
+}
+.system-ordemparanormal .op-agent-v2 .op-abilities__toolbar {
+	display: flex;
+	justify-content: flex-end;
+}
+.system-ordemparanormal .op-agent-v2 .op-abilities__toggle {
+	all: unset;
+	padding: 2px 6px;
+	border-radius: 4px;
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 10px;
+	font-weight: bold;
+	line-height: 13px;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.system-ordemparanormal .op-agent-v2 .op-abilities__toggle:hover,
+.system-ordemparanormal .op-agent-v2 .op-abilities__toggle--active {
+	color: var(--op-neutro-branco-sujinho);
+}
+.system-ordemparanormal .op-agent-v2 .op-abilities__toggle:focus-visible {
+	box-shadow: var(--op-anel-foco);
+}
+.system-ordemparanormal .op-agent-v2 .op-resources {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 9px;
+	margin-top: 6px;
+	padding: 8px 9px;
+	border-radius: 4px;
+	background: var(--op-neutro-cinza-escuro);
+	filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__label,
+.system-ordemparanormal .op-agent-v2 .op-resources__box input {
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 2px;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	font-family: var(--op-fonte-corpo);
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__label:focus,
+.system-ordemparanormal .op-agent-v2 .op-resources__box input:focus {
+	box-shadow: var(--op-anel-foco);
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__label {
+	width: 100%;
+	color: var(--op-texto-secundario);
+	font-size: 10px;
+	font-weight: bold;
+	line-height: 13px;
+	text-transform: uppercase;
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__label::placeholder {
+	color: var(--op-texto-secundario);
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: 20px;
+	border-radius: 4px;
+	background: var(--op-neutro-cinza-medio);
+	color: var(--op-neutro-branco-sujinho);
+	font-size: 11px;
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__box input {
+	field-sizing: content;
+	min-width: 2ch;
+	color: var(--op-neutro-branco-sujinho);
+	font-size: 11px;
+	text-align: center;
+	appearance: textfield;
+}
+.system-ordemparanormal .op-agent-v2 .op-resources__box input::-webkit-inner-spin-button,
+.system-ordemparanormal .op-agent-v2 .op-resources__box input::-webkit-outer-spin-button {
+	appearance: none;
+	margin: 0;
+}
+.system-ordemparanormal .op-agent-v2 .op-abilities .op-item-lists {
+	margin-top: 6px;
 }

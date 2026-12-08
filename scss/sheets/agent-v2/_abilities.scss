@@ -1,0 +1,135 @@
+// =============================================================================
+// Aba Habilidades da nova ficha de agente — Figma 563:2079 "Poderes (conteúdo)".
+// Reaproveita a Listagem de Itens do Inventário (_inventory.scss) com 4 colunas:
+// informações, custo, execução e ações.
+// =============================================================================
+
+.op-agent-v2 {
+	.op-abilities.active {
+		overflow: hidden;
+	}
+
+	.op-item-list--ability {
+		--op-lista-colunas: 162px 70px 1fr 22px;
+
+		.op-item-list__column,
+		.op-item__value {
+			justify-self: center;
+		}
+	}
+
+	// Ícone do título: os poderes não têm um ícone próprio no Figma.
+	.op-item-list__fa {
+		width: 12px;
+		font-size: 10px;
+		text-align: center;
+	}
+
+	// Gerenciar recursos: botão de texto alinhado à direita, acima das listas.
+	.op-abilities__toolbar {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	.op-abilities__toggle {
+		all: unset;
+		padding: 2px 6px;
+		border-radius: 4px;
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: 13px;
+		text-transform: uppercase;
+		cursor: pointer;
+
+		&:hover,
+		&--active {
+			color: var(--op-neutro-branco-sujinho);
+		}
+
+		&:focus-visible {
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	// Recursos: cartão no mesmo estilo do bloco de patente do Inventário.
+	.op-resources {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 9px;
+		margin-top: 6px;
+		padding: 8px 9px;
+		border-radius: 4px;
+		background: var(--op-neutro-cinza-escuro);
+		filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+	}
+
+	.op-resources__group {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.op-resources__label,
+	.op-resources__box input {
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 2px;
+		outline: none;
+		background: none;
+		box-shadow: none;
+		font-family: var(--op-fonte-corpo);
+
+		&:focus {
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	.op-resources__label {
+		width: 100%;
+		color: var(--op-texto-secundario);
+		font-size: 10px;
+		font-weight: bold;
+		line-height: 13px;
+		text-transform: uppercase;
+
+		&::placeholder {
+			color: var(--op-texto-secundario);
+		}
+	}
+
+	.op-resources__box {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		height: 20px;
+		border-radius: 4px;
+		background: var(--op-neutro-cinza-medio);
+		color: var(--op-neutro-branco-sujinho);
+		font-size: 11px;
+
+		input {
+			field-sizing: content;
+			min-width: 2ch;
+			color: var(--op-neutro-branco-sujinho);
+			font-size: 11px;
+			text-align: center;
+			appearance: textfield;
+
+			&::-webkit-inner-spin-button,
+			&::-webkit-outer-spin-button {
+				appearance: none;
+				margin: 0;
+			}
+		}
+	}
+
+	.op-abilities .op-item-lists {
+		margin-top: 6px;
+	}
+}

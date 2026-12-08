@@ -64,10 +64,13 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		overview: { template: "systems/ordemparanormal/templates/actor/agent-v2/content.hbs", scrollable: [""] },
 		inventory: {
 			template: "systems/ordemparanormal/templates/actor/agent-v2/inventory.hbs",
-			scrollable: [".op-inventory__lists"],
+			scrollable: [".op-item-lists"],
+		},
+		abilities: {
+			template: "systems/ordemparanormal/templates/actor/agent-v2/abilities.hbs",
+			scrollable: [".op-item-lists"],
 		},
 		// Abas ainda no layout antigo, até receberem o visual novo.
-		abilities: super.PARTS.abilities,
 		rituals: super.PARTS.rituals,
 		biography: super.PARTS.biography,
 		effects: super.PARTS.effects,
@@ -317,7 +320,47 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	async _preparePartContext(partId, context, options) {
 		context = await super._preparePartContext(partId, context, options);
 		if (partId === "inventory") context.inventory = { lists: this._prepareInventoryLists(context) };
+		if (partId === "abilities") {
+			context.abilityLists = this._prepareAbilityLists(context);
+			context.abilityResources = ["res1", "res2", "res3"].map((key, index) => ({
+				key,
+				...this.document.system.resources?.[key],
+				placeholder: `${game.i18n.localize("op.resource")} ${index + 1}`,
+			}));
+		}
 		return context;
+	}
+
+	/**
+	 * Listas da aba Habilidades: uma por tipo de poder, na ordem de `_prepareItems`
+	 * (1 origem … 6 outras). Poderes sem tipo vão para "Outros Itens", sem botão de criar.
+	 * @param {object} context Contexto com `abilities` da ficha antiga.
+	 * @returns {object[]}
+	 * @protected
+	 */
+	_prepareAbilityLists(context) {
+		const types = ["origin", "class", "path", "general", "paranormal", "ability"];
+		const preRequisite = game.i18n.localize("op.preRequisite");
+		const rows = (items = []) =>
+			items.map((item) => ({
+				item,
+				subtitle: item.system.preRequisite ? `${preRequisite}: ${item.system.preRequisite}` : "",
+			}));
+		const lists = types.map((type, index) => ({
+			abilityType: type,
+			label: game.i18n.localize(`op.abilitiesAbv.${type}`),
+			icon: "fa-bahai",
+			rows: rows(context.abilities?.valid[index + 1]),
+		}));
+		if (context.abilities?.invalid.length) {
+			lists.push({
+				abilityType: "",
+				label: game.i18n.localize("op.otherUnclassifiedItems"),
+				icon: "fa-triangle-exclamation",
+				rows: rows(context.abilities.invalid),
+			});
+		}
+		return lists;
 	}
 
 	/**
@@ -372,7 +415,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	async _onFirstRender(context, options) {
 		await super._onFirstRender(context, options);
-		this._createContextMenu(this._getItemContextOptions, ".op-inventory .op-item", { fixed: true });
+		this._createContextMenu(this._getItemContextOptions, ".op-item-list .op-item", { fixed: true });
 	}
 
 	/**
@@ -386,6 +429,9 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		};
 		const getItem = (target) => this.document.items.get(target.dataset.itemId);
 		const equipped = (target) => getItem(target)?.system.using?.state === true;
+		// Só itens de inventário têm o estado de equipado no modelo de dados. O template.json
+		// antigo dá `using` a todos os itens, por isso a checagem é pelo schema.
+		const equippable = (target) => this.isEditable && !!getItem(target)?.system.schema?.fields.using;
 		const editable = () => this.isEditable;
 		return [
 			{
@@ -402,13 +448,13 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			{
 				label: "op.sheetV2.itemEquip",
 				icon: '<i class="fa-regular fa-star"></i>',
-				visible: (target) => editable() && !equipped(target),
+				visible: (target) => equippable(target) && !equipped(target),
 				onClick: (event, target) => run("onMarkItem")(target),
 			},
 			{
 				label: "op.sheetV2.itemUnequip",
 				icon: '<i class="fa-solid fa-star"></i>',
-				visible: (target) => editable() && equipped(target),
+				visible: (target) => equippable(target) && equipped(target),
 				onClick: (event, target) => run("onMarkItem")(target),
 			},
 			{
@@ -468,7 +514,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	_activateItemTooltips() {
 		const delay = game.tooltip.constructor.TOOLTIP_ACTIVATION_MS;
-		for (const image of this.element.querySelectorAll(".op-inventory .op-item__image")) {
+		for (const image of this.element.querySelectorAll(".op-item-list .op-item__image")) {
 			image.addEventListener("pointerenter", () => {
 				setTimeout(async () => {
 					if (!image.matches(":hover")) return;
@@ -505,6 +551,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			add("op.defense", `+${system.defense}`);
 			add("op.space", system.weight);
 			add("op.sheetV2.penalty", system.penalty);
+		} else if (item.type === "ability") {
+			add("op.cost", item.displayCost);
+			add("op.execution", item.activationLabel);
+			add("op.preRequisite", system.preRequisite);
 		} else {
 			add("op.quantity", system.quantity);
 			add("op.space", system.weight);

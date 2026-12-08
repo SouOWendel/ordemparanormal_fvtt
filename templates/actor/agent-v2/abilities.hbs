@@ -1,0 +1,118 @@
+{{! Aba Habilidades da nova ficha de agente — Figma 563:2079 "Poderes (conteúdo)".
+	O Figma usa a mesma Listagem de Itens do Inventário; aqui com Custo e Execução. }}
+<section class="tab op-abilities {{tab.cssClass}}" data-group="primary" data-tab="abilities">
+	{{! Recursos personalizados (até 3), mostrados só quando o jogador abre o gerenciador. }}
+	<div class="op-abilities__toolbar">
+		<button
+			type="button"
+			class="op-abilities__toggle {{ternary mostrarRecursos 'op-abilities__toggle--active' ''}}"
+			data-action="toggleResources"
+			aria-pressed="{{ternary mostrarRecursos 'true' 'false'}}"
+		>
+			{{#if mostrarRecursos}}{{localize "op.hideResources"}}{{else}}{{localize "op.manageResources"}}{{/if}}
+		</button>
+	</div>
+
+	{{#if mostrarRecursos}}
+		<div class="op-resources">
+			{{#each abilityResources as |resource|}}
+				<div class="op-resources__group">
+					<input
+						class="op-resources__label"
+						type="text"
+						name="system.resources.{{resource.key}}.label"
+						value="{{resource.label}}"
+						placeholder="{{resource.placeholder}}"
+						aria-label="{{resource.placeholder}}"
+					/>
+					<div class="op-resources__box">
+						<input
+							type="number"
+							name="system.resources.{{resource.key}}.value"
+							value="{{resource.value}}"
+							placeholder="0"
+							data-dtype="Number"
+							aria-label="{{resource.placeholder}}"
+						/>
+						<span>/</span>
+						<input
+							type="number"
+							name="system.resources.{{resource.key}}.max"
+							value="{{resource.max}}"
+							placeholder="0"
+							data-dtype="Number"
+							aria-label="{{resource.placeholder}}"
+						/>
+					</div>
+				</div>
+			{{/each}}
+		</div>
+	{{/if}}
+
+	{{! Listagem de Itens (Figma 408:2157): uma por tipo de poder }}
+	<div class="op-item-lists">
+		{{#each abilityLists as |list|}}
+			<section class="op-item-list op-item-list--ability">
+				<header class="op-item-list__header">
+					<h3 class="op-item-list__title">
+						<i class="op-item-list__fa fa-solid {{list.icon}}" aria-hidden="true"></i>
+						{{list.label}}
+					</h3>
+					<span class="op-item-list__column">{{localize "op.cost"}}</span>
+					<span class="op-item-list__column">{{localize "op.execution"}}</span>
+					{{#if (and @root.editable list.abilityType)}}
+						<button
+							type="button"
+							class="op-item-list__create"
+							data-action="createDoc"
+							data-document-class="Item"
+							data-type="ability"
+							data-system.ability-type="{{list.abilityType}}"
+							data-tooltip="{{localize 'op.createAbility'}}"
+							aria-label="{{localize 'op.createAbility'}}"
+						></button>
+					{{/if}}
+				</header>
+
+				<ol class="op-item-list__items">
+					{{#each list.rows as |row|}}
+						<li
+							class="item op-item draggable"
+							data-document-class="Item"
+							data-item-id="{{row.item.id}}"
+							data-roll-type="item"
+						>
+							<div class="op-item__info">
+								<img class="op-item__image item-toggle" src="{{row.item.img}}" alt="" />
+								<div class="op-item__text">
+									<button
+										type="button"
+										class="op-item__name item-toggle"
+										aria-expanded="{{ternary row.item.isExpanded 'true' 'false'}}"
+										data-tooltip="{{row.item.name}}"
+									>{{row.item.name}}</button>
+									{{#if row.subtitle}}<span class="op-item__subtitle">{{row.subtitle}}</span>{{/if}}
+								</div>
+							</div>
+
+							<span class="op-item__value">{{row.item.displayCost}}</span>
+							<span class="op-item__value">{{row.item.activationLabel}}</span>
+
+							<button
+								type="button"
+								class="op-item__options"
+								data-item-options
+								aria-label="{{localize 'op.sheetV2.itemOptions'}}"
+								data-tooltip="{{localize 'op.sheetV2.itemOptions'}}"
+							></button>
+
+							{{#if row.item.isExpanded}}
+								<div class="op-item__description">{{{row.item.enrichedDescription}}}</div>
+							{{/if}}
+						</li>
+					{{/each}}
+				</ol>
+			</section>
+		{{/each}}
+	</div>
+</section>

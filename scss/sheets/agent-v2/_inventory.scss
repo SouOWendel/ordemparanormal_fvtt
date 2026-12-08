@@ -200,7 +200,7 @@
 // Listagem de Itens (Figma 408:2157) — uma por tipo, com Topo da Lista e Itens
 // =============================================================================
 .op-agent-v2 {
-	.op-inventory__lists {
+	.op-item-lists {
 		flex: 1 1 auto;
 		display: flex;
 		flex-direction: column;
@@ -297,7 +297,7 @@
 
 	.op-item-list__create {
 		all: unset;
-		grid-column: 5;
+		grid-column: -2; // sempre a última coluna, seja qual for a lista
 		justify-self: end;
 		width: 12px;
 		height: 12px;
