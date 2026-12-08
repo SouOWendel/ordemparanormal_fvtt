@@ -4393,7 +4393,11 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-content {
 	grid-area: content;
-	margin-top: 11px;
+	min-height: 0;
+	margin: 11px -12px 0 -4px;
+	padding: 0 12px 12px 4px;
+	overflow-x: hidden;
+	overflow-y: auto;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-content.tab:not(.active) {
 	display: none;

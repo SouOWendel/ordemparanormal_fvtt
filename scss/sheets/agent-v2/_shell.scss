@@ -94,7 +94,13 @@
 
 	.op-sheet-content {
 		grid-area: content;
-		margin-top: 11px;
+		min-height: 0;
+		// Em telas baixas, as perícias rolam em vez de ficarem escondidas. A área de rolagem
+		// avança um pouco sobre as margens para não cortar a sombra do painel de perícias.
+		margin: 11px -12px 0 -4px;
+		padding: 0 12px 12px 4px;
+		overflow-x: hidden;
+		overflow-y: auto;
 
 		// O `display: grid` do resumo venceria a regra do core que esconde abas inativas.
 		&.tab:not(.active) {

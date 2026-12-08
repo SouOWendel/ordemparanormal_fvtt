@@ -20,7 +20,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		classes: ["op-agent-v2"],
 		position: {
 			width: 800,
-			height: 1093,
+			height: 1000,
 		},
 		actions: {
 			cycleSkillDegree: OrdemAgentSheet.#onCycleSkillDegree,
