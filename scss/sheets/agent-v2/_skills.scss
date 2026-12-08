@@ -9,9 +9,9 @@
 		isolation: isolate;
 		grid-column: 1 / -1;
 		width: 536px;
-		min-height: 664px; // cresce se a Perícia Livre adicionar uma linha
+		min-height: 547px; // cresce se a Perícia Livre adicionar uma linha
 		margin-top: 16px;
-		padding: 51px 0 19px 47px;
+		padding: 51px 0 13px 47px;
 
 		// Fundo do painel (o SVG já traz a sombra).
 		&::before {
@@ -21,7 +21,7 @@
 			left: -4.02px;
 			z-index: -2;
 			width: 547px;
-			height: 675px;
+			height: 558px;
 			background: var(--op-pericias-fundo) 0 0 / 100% 100% no-repeat;
 			pointer-events: none;
 		}
@@ -34,9 +34,9 @@
 			left: -18px;
 			z-index: -1;
 			width: 584px;
-			height: 585px;
+			height: 468px;
 			background: var(--op-nex-ornamento) center / cover no-repeat;
-			mask: var(--op-pericias-mascara-ritual) 19px -30px / 547px 675px no-repeat;
+			mask: var(--op-pericias-mascara-ritual) 19px -30px / 547px 558px no-repeat;
 			opacity: 0.02;
 			pointer-events: none;
 		}
@@ -167,11 +167,11 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		// Preenche a primeira coluna inteira antes da segunda.
-		grid-template-rows: repeat(var(--op-skills-linhas, 14), 32px);
+		grid-template-rows: repeat(var(--op-skills-linhas, 14), 28px);
 		grid-auto-flow: column;
-		gap: 8px 21px;
+		gap: 4px 21px;
 		width: 489px;
-		margin: 11px 0 0 -13px;
+		margin: 7px 0 0 -13px;
 		padding: 0;
 		list-style: none;
 
@@ -179,10 +179,10 @@
 		&::before {
 			content: "";
 			position: absolute;
-			top: 35.33px;
+			top: 29.33px;
 			left: 5px;
 			width: 491px;
-			height: 514px;
+			height: 411px;
 			background: var(--op-pericias-linhas) 0 0 / 100% 100% no-repeat;
 			pointer-events: none;
 		}
@@ -191,7 +191,7 @@
 	// Perícia
 	.op-skill {
 		position: relative;
-		height: 32px;
+		height: 28px;
 		margin: 0;
 		border-radius: 5px;
 		line-height: normal;
@@ -202,7 +202,7 @@
 	.op-skill__degree {
 		all: unset;
 		position: absolute;
-		top: 5px;
+		top: 3px;
 		left: -5px;
 		width: 21px;
 		height: 21px;
@@ -259,16 +259,16 @@
 	.op-skill__attribute,
 	.op-skill__name {
 		position: absolute;
-		top: 7px;
+		top: 5px;
 		font-family: var(--op-fonte-corpo);
-		font-size: 14px;
+		font-size: 13px;
 	}
 
 	.op-skill__attribute {
 		left: 12px;
 		width: 31px;
 		color: var(--op-texto-secundario);
-		font-size: 12px;
+		font-size: 11px;
 		font-weight: bold;
 		text-align: center;
 		text-transform: uppercase;
@@ -304,11 +304,11 @@
 
 	.op-skill__value {
 		position: absolute;
-		top: 5px;
+		top: 3px;
 		right: calc(100% - 210.93px);
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 14px;
+		font-size: 13px;
 		font-weight: bold;
 		text-align: right;
 	}
