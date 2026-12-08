@@ -78,13 +78,16 @@
 	}
 
 	.op-meter__label {
+		min-width: 0;
 		overflow: hidden;
 		color: var(--op-texto-secundario);
 		text-overflow: ellipsis;
 		text-transform: uppercase;
 	}
 
+	// O valor não encolhe: com pouco espaço, quem cede é o rótulo (com reticências).
 	.op-meter__value {
+		flex: none;
 		display: flex;
 		align-items: baseline;
 		gap: 0.25em;
@@ -125,6 +128,14 @@
 
 		&:disabled {
 			cursor: default;
+		}
+	}
+
+	// Sem `field-sizing` (navegadores mais antigos), o campo teria a largura padrão e cortaria o
+	// número; fica com espaço fixo para 3 dígitos.
+	@supports not (field-sizing: content) {
+		.op-meter__input {
+			width: 3ch;
 		}
 	}
 

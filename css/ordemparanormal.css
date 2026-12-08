@@ -4760,12 +4760,14 @@ dialog.ordemparanormal.application {
 	padding-right: 4px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__label {
+	min-width: 0;
 	overflow: hidden;
 	color: var(--op-texto-secundario);
 	text-overflow: ellipsis;
 	text-transform: uppercase;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__value {
+	flex: none;
 	display: flex;
 	align-items: baseline;
 	gap: 0.25em;
@@ -4799,6 +4801,11 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__input:disabled {
 	cursor: default;
+}
+@supports not (field-sizing: content) {
+	.system-ordemparanormal .application.op-agent-v2 .op-meter__input {
+		width: 3ch;
+	}
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__bar {
 	position: relative;
