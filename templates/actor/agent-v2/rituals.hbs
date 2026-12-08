@@ -1,16 +1,13 @@
 {{! Aba Rituais da nova ficha de agente }}
 <section class="tab op-rituals {{tab.cssClass}}" data-group="primary" data-tab="rituals">
 	{{! Conjuração: DT, limite por rodada e rituais conhecidos (só leitura). }}
-	<div class="op-patent op-conjuration">
-		<div class="op-conjuration__row">
-			{{#each ritualTab.stats as |stat|}}
-				<div class="op-conjuration__group">
-					<span class="op-patent__label">{{stat.label}}</span>
-					<span class="op-patent__credit">{{stat.value}}</span>
-				</div>
-			{{/each}}
-		</div>
-		<p class="op-patent__hint">{{ritualTab.hint}}</p>
+	<div class="op-info-box op-conjuration">
+		{{#each ritualTab.stats as |stat|}}
+			<div class="op-info">
+				<span class="op-info__label">{{stat.label}}</span>
+				<span class="op-info__values">{{stat.value}}</span>
+			</div>
+		{{/each}}
 	</div>
 
 	{{! Filtros e Pesquisa. Só filtram as listas; não são campos do ator. }}

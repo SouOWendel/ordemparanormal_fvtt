@@ -397,7 +397,6 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				},
 				{ label: game.i18n.localize("op.sheetV2.ritualsKnown"), value: known },
 			],
-			hint: game.i18n.format(system._isSurvivor ? "op.sheetV2.ritualHintSurvivor" : "op.sheetV2.ritualHint", { cost }),
 			view: this.#listViews.rituals,
 			filters: {
 				all: "op.sheetV2.allElements",

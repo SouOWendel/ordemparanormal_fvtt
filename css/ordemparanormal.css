@@ -6203,17 +6203,11 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-rituals.active {
 	overflow: hidden;
 }
-.system-ordemparanormal .op-agent-v2 .op-conjuration__row {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.system-ordemparanormal .op-agent-v2 .op-conjuration__group {
-	display: flex;
-	flex-direction: column;
-	gap: 3px;
-}
-.system-ordemparanormal .op-agent-v2 .op-conjuration__group .op-patent__credit {
-	width: 113px;
+.system-ordemparanormal .op-agent-v2 .op-conjuration {
+	flex: none;
+	align-self: flex-start;
+	justify-content: flex-start;
+	gap: 19px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--ritual {
 	--op-lista-colunas: 248px 77px 69px 1fr 24px;

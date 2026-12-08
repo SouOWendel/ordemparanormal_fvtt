@@ -1,6 +1,6 @@
 // =============================================================================
 // Aba Rituais da nova ficha de agente.
-// Conjuração no estilo do bloco de patente, filtros e listas por círculo que
+// Conjuração numa caixa de informação, filtros e listas por círculo que
 // reaproveitam as listas do Inventário.
 // =============================================================================
 
@@ -9,20 +9,12 @@
 		overflow: hidden;
 	}
 
-	// Conjuração: três grupos iguais (DT, limite por rodada, rituais conhecidos).
-	.op-conjuration__row {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.op-conjuration__group {
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-
-		.op-patent__credit {
-			width: 113px;
-		}
+	// Conjuração: a caixa acompanha a largura das três informações, alinhada à esquerda.
+	.op-conjuration {
+		flex: none;
+		align-self: flex-start;
+		justify-content: flex-start;
+		gap: 19px;
 	}
 
 	.op-item-list--ritual {

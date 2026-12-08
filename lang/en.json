@@ -114,8 +114,6 @@
 		"costLimit": "{cost} Limit",
 		"perRoundValue": "{value} per round",
 		"ritualsKnown": "Known Rituals",
-		"ritualHint": "DC = 10 + {cost} limit + Presence. Cost per circle: 1st 1 {cost} · 2nd 3 {cost} · 3rd 6 {cost} · 4th 10 {cost}.",
-		"ritualHintSurvivor": "DC = 10 + Presence. Cost per circle: 1st 1 {cost} · 2nd 3 {cost} · 3rd 6 {cost} · 4th 10 {cost}.",
 		"appearance": "Appearance",
 		"personality": "Personality",
 		"history": "History",
