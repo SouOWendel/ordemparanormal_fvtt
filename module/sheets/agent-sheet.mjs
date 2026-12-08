@@ -3,6 +3,9 @@ import { calculatePatent } from "../helpers/actor-calculations.mjs";
 import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
 
+const TEMPLATES = "systems/ordemparanormal/templates/actor/agent-v2";
+const LIST_PARTS = ["list-filters", "item-list", "item-row"];
+
 /**
  * Nova ficha de agente.
  *
@@ -71,24 +74,32 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 
 	/** @override */
 	static PARTS = {
-		header: { template: "systems/ordemparanormal/templates/actor/agent-v2/header.hbs" },
-		sidebar: { template: "systems/ordemparanormal/templates/actor/agent-v2/sidebar.hbs", scrollable: [""] },
-		overview: { template: "systems/ordemparanormal/templates/actor/agent-v2/content.hbs", scrollable: [""] },
+		header: { template: `${TEMPLATES}/header.hbs` },
+		sidebar: { template: `${TEMPLATES}/sidebar.hbs`, scrollable: [""] },
+		overview: {
+			template: `${TEMPLATES}/tabs/overview.hbs`,
+			templates: ["attributes", "traits", "skills"].map((part) => `${TEMPLATES}/parts/${part}.hbs`),
+			scrollable: [""],
+		},
 		inventory: {
-			template: "systems/ordemparanormal/templates/actor/agent-v2/inventory.hbs",
+			template: `${TEMPLATES}/tabs/inventory.hbs`,
+			templates: ["patent", ...LIST_PARTS].map((part) => `${TEMPLATES}/parts/${part}.hbs`),
 			scrollable: [".op-item-lists"],
 		},
 		abilities: {
-			template: "systems/ordemparanormal/templates/actor/agent-v2/abilities.hbs",
+			template: `${TEMPLATES}/tabs/abilities.hbs`,
+			templates: LIST_PARTS.map((part) => `${TEMPLATES}/parts/${part}.hbs`),
 			scrollable: [".op-item-lists"],
 		},
 		rituals: {
-			template: "systems/ordemparanormal/templates/actor/agent-v2/rituals.hbs",
+			template: `${TEMPLATES}/tabs/rituals.hbs`,
+			templates: LIST_PARTS.map((part) => `${TEMPLATES}/parts/${part}.hbs`),
 			scrollable: [".op-item-lists"],
 		},
-		biography: { template: "systems/ordemparanormal/templates/actor/agent-v2/biography.hbs", scrollable: [""] },
+		biography: { template: `${TEMPLATES}/tabs/biography.hbs`, scrollable: [""] },
 		effects: {
-			template: "systems/ordemparanormal/templates/actor/agent-v2/effects.hbs",
+			template: `${TEMPLATES}/tabs/effects.hbs`,
+			templates: [`${TEMPLATES}/parts/item-list.hbs`],
 			scrollable: [".op-item-lists"],
 		},
 	};
@@ -377,15 +388,22 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 					duration: choice("duration", item.system.duration),
 				};
 			});
+		const columns = ["op.execution", "op.range", "op.duration"];
 		const createLabel = (circle) => `${game.i18n.localize("op.createRitualCircle")} ${circle}`;
 		const lists = Object.entries(context.rituals?.valid ?? {}).map(([circle, items]) => ({
 			circle,
+			columns,
 			label: game.i18n.format("op.sheetV2.ritualCircle", { circle, cost: `${circleCost[circle]} ${cost}` }),
 			createLabel: createLabel(circle),
 			rows: rows(items),
 		}));
 		if (context.rituals?.invalid.length) {
-			lists.push({ circle: "", label: game.i18n.localize("op.otherRituals"), rows: rows(context.rituals.invalid) });
+			lists.push({
+				circle: "",
+				columns,
+				label: game.i18n.localize("op.otherRituals"),
+				rows: rows(context.rituals.invalid),
+			});
 		}
 		const known = this.document.itemTypes.ritual.length;
 		return {
@@ -421,8 +439,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				item,
 				subtitle: item.system.preRequisite ? `${preRequisite}: ${item.system.preRequisite}` : "",
 			}));
+		const columns = ["op.cost", "op.execution"];
 		const lists = types.map((type, index) => ({
 			abilityType: type,
+			columns,
 			label: game.i18n.localize(`op.abilitiesAbv.${type}`),
 			icon: "fa-bahai",
 			rows: rows(context.abilities?.valid[index + 1]),
@@ -431,6 +451,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			lists.push({
 				abilityType: "",
 				label: game.i18n.localize("op.otherUnclassifiedItems"),
+				columns,
 				icon: "fa-triangle-exclamation",
 				rows: rows(context.abilities.invalid),
 			});
@@ -461,6 +482,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		];
 		return lists.map(({ items = [], ...list }) => ({
 			...list,
+			columns: [...list.columns, "op.space"],
 			createLabel: game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize(`TYPES.Item.${list.type}`) }),
 			// "Obs.": por enquanto só a penalidade das proteções tem o que mostrar.
 			rows: items.map((item) => ({ item, subtitle: this._getItemSubtitle(item), notes: item.system.penalty || "" })),
@@ -690,10 +712,12 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			relativeTo: item,
 			secrets: item.isOwner,
 		});
-		return foundry.applications.handlebars.renderTemplate(
-			"systems/ordemparanormal/templates/actor/agent-v2/item-tooltip.hbs",
-			{ item, subtitle: this._getItemSubtitle(item), summary, description }
-		);
+		return foundry.applications.handlebars.renderTemplate(`${TEMPLATES}/parts/item-tooltip.hbs`, {
+			item,
+			subtitle: this._getItemSubtitle(item),
+			summary,
+			description,
+		});
 	}
 
 	/** Ícone do título de cada lista de efeitos. */
@@ -709,6 +733,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		return Object.values(categories).map((section) => ({
 			section,
 			icon: this.constructor.EFFECT_ICONS[section.type],
+			columns: ["EFFECT.TabDuration"],
 			rows: section.effects.map((effect) => ({
 				effect,
 				source: effect.origin ? effect.sourceName : effect.parent.name,

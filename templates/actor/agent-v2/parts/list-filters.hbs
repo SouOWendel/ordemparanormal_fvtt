@@ -1,0 +1,19 @@
+{{! Pesquisa e filtro das listas. Só filtram o que aparece; não são campos do ator. }}
+<div class="op-inventory__filters">
+	<label class="op-field op-field--search">
+		<input
+			type="search"
+			value="{{view.search}}"
+			placeholder="{{searchLabel}}"
+			aria-label="{{searchLabel}}"
+			data-list-search
+		/>
+		<span class="op-field__icon op-field__icon--search" aria-hidden="true"></span>
+	</label>
+	<label class="op-field op-field--filter">
+		<select aria-label="{{filterLabel}}" data-list-filter>
+			{{selectOptions filters selected=view.filter localize=true}}
+		</select>
+		<span class="op-field__icon op-field__icon--arrow" aria-hidden="true"></span>
+	</label>
+</div>

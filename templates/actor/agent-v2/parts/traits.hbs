@@ -1,0 +1,52 @@
+{{! Características: origem, classe e trilha. }}
+{{! O botão cobre o cartão: abre o item, ou o compêndio do tipo quando o cartão está vazio. }}
+<div class="op-traits">
+	{{#each traits as |trait|}}
+		{{#if trait.item}}
+			<div
+				class="op-trait"
+				data-item-type="{{trait.type}}"
+				data-item-id="{{trait.item.id}}"
+				data-uuid="{{trait.item.uuid}}"
+				data-document-class="Item"
+			>
+				<div class="op-trait__text">
+					<span class="op-trait__label">{{trait.label}}</span>
+					<span class="op-trait__name">{{trait.item.name}}</span>
+				</div>
+				<img class="op-trait__image" src="{{trait.item.img}}" alt="" />
+				{{! Lápis do hover: só indica que o clique no cartão abre o item. }}
+				<span class="op-trait__edit" aria-hidden="true"></span>
+				<button
+					type="button"
+					class="op-trait__open"
+					data-action="viewDoc"
+					aria-label="{{trait.label}}: {{trait.item.name}}"
+				></button>
+				{{#if @root.editable}}
+					<button
+						type="button"
+						class="op-trait__delete"
+						data-action="deleteDoc"
+						data-tooltip="{{localize 'op.delete'}}"
+						aria-label="{{localize 'op.delete'}}"
+					></button>
+				{{/if}}
+			</div>
+		{{else}}
+			<div class="op-trait op-trait--empty">
+				<div class="op-trait__text">
+					<span class="op-trait__label">{{trait.label}}</span>
+					<span class="op-trait__name">{{localize "op.sheetV2.addTrait"}}</span>
+				</div>
+				<button
+					type="button"
+					class="op-trait__open"
+					data-action="findItem"
+					data-reference="{{trait.type}}"
+					aria-label="{{localize 'op.sheetV2.addTrait'}}: {{trait.label}}"
+				></button>
+			</div>
+		{{/if}}
+	{{/each}}
+</div>

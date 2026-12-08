@@ -48,18 +48,12 @@
 		</div>
 	{{/if}}
 
-	{{! Listagem de Itens: uma por tipo de poder }}
+	{{! Uma lista por tipo de poder }}
 	<div class="op-item-lists">
-		{{#each abilityLists as |list|}}
-			<section class="op-item-list op-item-list--ability">
-				<header class="op-item-list__header">
-					<h3 class="op-item-list__title">
-						<i class="op-item-list__fa fa-solid {{list.icon}}" aria-hidden="true"></i>
-						{{list.label}}
-					</h3>
-					<span class="op-item-list__column">{{localize "op.cost"}}</span>
-					<span class="op-item-list__column">{{localize "op.execution"}}</span>
-					{{#if (and @root.editable list.abilityType)}}
+		{{#each abilityLists}}
+			{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs" list=this type="ability" title=label icon=icon columns=columns}}
+				{{#*inline "create"}}
+					{{#if list.abilityType}}
 						<button
 							type="button"
 							class="op-item-list__create"
@@ -71,47 +65,14 @@
 							aria-label="{{localize 'op.createAbility'}}"
 						></button>
 					{{/if}}
-				</header>
-
-				<ol class="op-item-list__items">
-					{{#each list.rows as |row|}}
-						<li
-							class="item op-item draggable"
-							data-document-class="Item"
-							data-item-id="{{row.item.id}}"
-							data-roll-type="item"
-						>
-							<div class="op-item__info">
-								<img class="op-item__image item-toggle" src="{{row.item.img}}" alt="" />
-								<div class="op-item__text">
-									<button
-										type="button"
-										class="op-item__name item-toggle"
-										aria-expanded="{{ternary row.item.isExpanded 'true' 'false'}}"
-										data-tooltip="{{row.item.name}}"
-									>{{row.item.name}}</button>
-									{{#if row.subtitle}}<span class="op-item__subtitle">{{row.subtitle}}</span>{{/if}}
-								</div>
-							</div>
-
-							<span class="op-item__value">{{row.item.displayCost}}</span>
-							<span class="op-item__value">{{row.item.activationLabel}}</span>
-
-							<button
-								type="button"
-								class="op-item__options"
-								data-item-options
-								aria-label="{{localize 'op.sheetV2.itemOptions'}}"
-								data-tooltip="{{localize 'op.sheetV2.itemOptions'}}"
-							></button>
-
-							{{#if row.item.isExpanded}}
-								<div class="op-item__description">{{{row.item.enrichedDescription}}}</div>
-							{{/if}}
-						</li>
-					{{/each}}
-				</ol>
-			</section>
+				{{/inline}}
+				{{#each list.rows}}
+					{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-row.hbs" row=this list=../list}}
+						<span class="op-item__value">{{row.item.displayCost}}</span>
+						<span class="op-item__value">{{row.item.activationLabel}}</span>
+					{{/"systems/ordemparanormal/templates/actor/agent-v2/parts/item-row.hbs"}}
+				{{/each}}
+			{{/"systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs"}}
 		{{/each}}
 	</div>
 </section>

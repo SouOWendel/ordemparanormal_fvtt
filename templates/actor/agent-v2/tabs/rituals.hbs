@@ -1,0 +1,48 @@
+{{! Aba Rituais da nova ficha de agente }}
+<section class="tab op-rituals {{tab.cssClass}}" data-group="primary" data-tab="rituals">
+	{{! Conjuração: DT, limite por rodada e rituais conhecidos (só leitura). }}
+	<div class="op-info-box op-conjuration">
+		{{#each ritualTab.stats as |stat|}}
+			<div class="op-info">
+				<span class="op-info__label">{{stat.label}}</span>
+				<span class="op-info__values">{{stat.value}}</span>
+			</div>
+		{{/each}}
+	</div>
+
+	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/list-filters.hbs"
+		view=ritualTab.view
+		filters=ritualTab.filters
+		searchLabel=(localize "op.sheetV2.ritualSearch")
+		filterLabel=(localize "op.sheetV2.ritualFilterLabel")
+	}}
+
+	{{! Uma lista por círculo }}
+	<div class="op-item-lists">
+		{{#each ritualTab.lists}}
+			{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs" list=this type="ritual" title=label columns=columns}}
+				{{#*inline "create"}}
+					{{#if list.circle}}
+						<button
+							type="button"
+							class="op-item-list__create"
+							data-action="createDoc"
+							data-document-class="Item"
+							data-type="ritual"
+							data-system.circle="{{list.circle}}"
+							data-tooltip="{{list.createLabel}}"
+							aria-label="{{list.createLabel}}"
+						></button>
+					{{/if}}
+				{{/inline}}
+				{{#each list.rows}}
+					{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-row.hbs" row=this list=../list}}
+						<span class="op-item__value">{{row.execution}}</span>
+						<span class="op-item__value">{{row.range}}</span>
+						<span class="op-item__value">{{row.duration}}</span>
+					{{/"systems/ordemparanormal/templates/actor/agent-v2/parts/item-row.hbs"}}
+				{{/each}}
+			{{/"systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs"}}
+		{{/each}}
+	</div>
+</section>

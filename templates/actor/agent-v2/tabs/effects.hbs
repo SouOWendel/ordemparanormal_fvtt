@@ -1,0 +1,54 @@
+{{! Aba Efeitos da nova ficha de agente. Usa as mesmas listas das outras abas: temporários, passivos e inativos, com a duração. }}
+<section class="tab op-effects {{tab.cssClass}}" data-group="primary" data-tab="effects">
+	<div class="op-item-lists">
+		{{#each effectLists}}
+			{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs" list=this type="effect" title=section.label icon=icon columns=columns}}
+				{{#*inline "create"}}
+					<button
+						type="button"
+						class="op-item-list__create"
+						data-action="createDoc"
+						data-document-class="ActiveEffect"
+						data-origin="{{@root.actor.uuid}}"
+						data-img="icons/svg/aura.svg"
+						{{opActiveEffectCreateAttrs list.section}}
+						data-tooltip="{{localize 'op.effectCreate'}}"
+						aria-label="{{localize 'op.effectCreate'}}"
+					></button>
+				{{/inline}}
+				{{#each list.rows as |row|}}
+					<li
+						class="effect op-item draggable"
+						data-document-class="ActiveEffect"
+						data-effect-id="{{row.effect.id}}"
+						data-parent-id="{{row.effect.parent.id}}"
+					>
+						<div class="op-item__info">
+							<img class="op-item__image" src="{{row.effect.img}}" alt="" />
+							<div class="op-item__text">
+								{{! Clicar no nome abre o efeito, como "Editar" no menu. }}
+								<button
+									type="button"
+									class="op-item__name"
+									data-action="viewDoc"
+									data-tooltip="{{row.effect.name}}"
+								>{{row.effect.name}}</button>
+								<span class="op-item__subtitle">{{row.source}}</span>
+							</div>
+						</div>
+
+						<span class="op-item__value">{{row.duration}}</span>
+
+						<button
+							type="button"
+							class="op-item__options"
+							data-item-options
+							aria-label="{{localize 'op.sheetV2.itemOptions'}}"
+							data-tooltip="{{localize 'op.sheetV2.itemOptions'}}"
+						></button>
+					</li>
+				{{/each}}
+			{{/"systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs"}}
+		{{/each}}
+	</div>
+</section>
