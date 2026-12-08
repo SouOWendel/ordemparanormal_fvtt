@@ -1,12 +1,8 @@
-// =============================================================================
-// Casca da nova ficha de agente: janela, fundo e grade das regiões.
-//
 //  ┌──────────────────────────────┐ ← cabeçalho (arte atrás de tudo)
 //  │ header (nome, abas, NEX)     │
 //  ├─────────┬────────────────────┤
 //  │ sidebar │ content            │
 //  └─────────┴────────────────────┘
-// =============================================================================
 
 .application.op-agent-v2 {
 	background: var(--op-ficha-fundo);
@@ -56,7 +52,6 @@
 		padding: 0 var(--op-ficha-margem) 28px;
 		background: transparent;
 
-		// Camada 1: imagem base, ampliada e deslocada.
 		&::before {
 			content: "";
 			position: absolute;
@@ -66,7 +61,6 @@
 			pointer-events: none;
 		}
 
-		// Camada 2: padrão de linhas girado, com desfoque.
 		&::after {
 			content: "";
 			position: absolute;
@@ -83,7 +77,6 @@
 		}
 	}
 
-	// Regiões
 	.op-sheet-header {
 		grid-area: header;
 	}
@@ -108,8 +101,7 @@
 		}
 	}
 
-	// Abas que ainda usam as partes da ficha antiga ocupam a mesma área do conteúdo.
-	// Só uma fica visível por vez (o core esconde `.tab[data-tab]:not(.active)`).
+	// As outras abas ocupam a mesma área do conteúdo; o core esconde as inativas.
 	.window-content > .tab:not(.op-sheet-content) {
 		grid-area: content;
 		min-height: 0;

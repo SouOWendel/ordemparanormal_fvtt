@@ -1,4 +1,3 @@
-{{! Aba Inventário da nova ficha de agente }}
 <section class="tab op-inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
 	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/patent.hbs"}}
 
@@ -9,7 +8,6 @@
 		filterLabel=(localize "op.sheetV2.inventoryFilterLabel")
 	}}
 
-	{{! Armamentos, Equipamentos Gerais e Proteções }}
 	<div class="op-item-lists">
 		{{#each inventory.lists}}
 			{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs" list=this type=type title=(localize label) columns=columns}}
@@ -66,7 +64,6 @@
 		{{/each}}
 	</div>
 
-	{{! Espaços Disponíveis. Acima do limite, a barra e o rótulo avisam a sobrecarga. }}
 	<footer class="op-spaces {{ternary system.spaces.pctMax 'op-spaces--overburdened' ''}}">
 		<div class="op-spaces__row">
 			<span class="op-spaces__label">

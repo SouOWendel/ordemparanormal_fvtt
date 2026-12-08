@@ -1,7 +1,3 @@
-// =============================================================================
-// Características: origem, classe e trilha.
-// =============================================================================
-
 .application.op-agent-v2 {
 	.op-trait {
 		position: relative;
@@ -47,7 +43,6 @@
 		font-weight: bold;
 	}
 
-	// Imagem do item recortada em losango.
 	.op-trait__image {
 		position: absolute;
 		top: 0;
@@ -169,13 +164,11 @@
 		}
 	}
 
-	// Pressionado: fundo Preto Definitivo e sem sombra.
 	.op-trait:has(.op-trait__open:active) {
 		background: var(--op-neutro-preto-definitivo);
 		filter: none;
 	}
 
-	// Cartão vazio: convite para adicionar o item.
 	.op-trait--empty .op-trait__name {
 		color: var(--op-texto-secundario);
 		font-style: italic;

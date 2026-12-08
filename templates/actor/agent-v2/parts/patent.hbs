@@ -1,7 +1,5 @@
-{{! Patente: prestígio, limites por categoria e crédito, calculados pela patente. }}
 <div class="op-patent">
 	<div class="op-patent__row">
-		{{! Pontos de prestígio — o valor atual é editável; a barra vai até a próxima patente. }}
 		<div class="op-patent__prestige">
 			<div class="op-patent__label-row">
 				<span class="op-patent__label">{{localize "op.prestigePoints"}}</span>
@@ -22,7 +20,6 @@
 			</div>
 		</div>
 
-		{{! Limite de Categorias. Categorias sem limite ficam esmaecidas. }}
 		<div class="op-patent__group">
 			<span class="op-patent__label">{{localize "op.sheetV2.categoryLimit"}}</span>
 			<div class="op-patent__categories">
@@ -36,7 +33,6 @@
 			</div>
 		</div>
 
-		{{! Limite de Crédito }}
 		<div class="op-patent__group op-patent__group--credit">
 			<span class="op-patent__label">{{localize "op.sheetV2.creditLimit"}}</span>
 			<span class="op-patent__credit">{{patent.credit}}</span>

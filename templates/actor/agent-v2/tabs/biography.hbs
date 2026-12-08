@@ -1,6 +1,5 @@
-{{! Aba Biografia da nova ficha de agente.
-	Cartões de papel com seta para recolher. A Biografia do Agente tem
-	Aparência, Personalidade e Histórico, cada um com sua caneta; os Objetivos usam a caneta do cabeçalho. }}
+{{! A Biografia do Agente tem Aparência, Personalidade e Histórico, cada um com sua caneta; }}
+{{! os Objetivos usam a caneta do cabeçalho. }}
 <section class="tab op-biography {{tab.cssClass}}" data-group="primary" data-tab="biography">
 	{{#each biographyCards as |card|}}
 		<article class="op-paper {{ternary card.collapsed 'op-paper--collapsed' ''}}" data-paper="{{card.key}}">

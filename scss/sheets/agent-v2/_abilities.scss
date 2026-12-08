@@ -1,9 +1,3 @@
-// =============================================================================
-// Aba Habilidades da nova ficha de agente.
-// Reaproveita a Listagem de Itens do Inventário (_inventory.scss) com 4 colunas:
-// informações, custo, execução e ações.
-// =============================================================================
-
 .op-agent-v2 {
 	.op-abilities.active {
 		overflow: hidden;
@@ -25,7 +19,6 @@
 		text-align: center;
 	}
 
-	// Gerenciar recursos: botão de texto alinhado à direita, acima das listas.
 	.op-abilities__toolbar {
 		display: flex;
 		justify-content: flex-end;
@@ -53,7 +46,6 @@
 		}
 	}
 
-	// Recursos: cartão no mesmo estilo do bloco de patente do Inventário.
 	.op-resources {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));

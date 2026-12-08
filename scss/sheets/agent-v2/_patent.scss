@@ -1,9 +1,4 @@
-// =============================================================================
-// Bloco de patente da aba Inventário.
-// =============================================================================
-
 .op-agent-v2 {
-	// Bloco de patente: prestígio, limites por categoria e limite de crédito.
 	.op-patent {
 		flex: 0 0 auto;
 		display: flex;
@@ -60,7 +55,6 @@
 		}
 	}
 
-	// Valor editável, do mesmo jeito dos medidores da barra lateral.
 	.op-patent__points-input {
 		field-sizing: content;
 		min-width: 1ch;
@@ -82,7 +76,6 @@
 		}
 	}
 
-	// Barra até a próxima patente, com o nome da patente atual por cima.
 	.op-patent__bar {
 		position: relative;
 		display: flex;
@@ -118,7 +111,6 @@
 		gap: 5px;
 	}
 
-	// Limite por categoria. Sem limite na patente atual, fica esmaecido.
 	.op-patent__category {
 		display: flex;
 		align-items: center;

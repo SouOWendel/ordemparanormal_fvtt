@@ -1,8 +1,4 @@
-{{! Barra lateral da nova ficha de agente }}
-{{! Retrato e recursos ligados ao ator. }}
 <aside class="op-sheet-sidebar">
-	{{! Portrait Token }}
-	{{! Clicar troca a imagem do ator (mesma ação da ficha antiga). }}
 	<img
 		class="op-sheet-sidebar__portrait"
 		src="{{actor.img}}"
@@ -12,7 +8,7 @@
 		data-tooltip="{{portrait.tooltip}}"
 	/>
 
-	{{! Recursos. Barra de Medição: --op-meter-valor é a fração preenchida. }}
+	{{! --op-meter-valor é a fração preenchida de cada barra. }}
 	<div class="op-sheet-sidebar__resources">
 		{{#each meters as |meter|}}
 			<div class="op-meter op-meter--{{meter.variant}}" style="--op-meter-valor: {{meter.percent}}%">
@@ -49,6 +45,5 @@
 		</p>
 	</div>
 
-	{{! Proficiências e Resistências ficam ocultas: o agente ainda }}
-	{{! não guarda esses dados. A marcação estática está no commit 9464a10; o estilo, em _sidebar.scss. }}
+	{{! Proficiências e resistências ficam de fora até o agente guardar esses dados; o estilo já existe. }}
 </aside>

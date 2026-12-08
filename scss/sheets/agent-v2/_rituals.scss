@@ -1,9 +1,3 @@
-// =============================================================================
-// Aba Rituais da nova ficha de agente.
-// Conjuração numa caixa de informação, filtros e listas por círculo que
-// reaproveitam as listas do Inventário.
-// =============================================================================
-
 .op-agent-v2 {
 	.op-rituals.active {
 		overflow: hidden;
@@ -36,7 +30,6 @@
 		}
 	}
 
-	// Elemento e círculo sob o nome do ritual.
 	.op-element {
 		align-self: flex-start;
 		height: 13px;

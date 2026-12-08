@@ -1,11 +1,7 @@
-{{! Área de conteúdo da nova ficha de agente }}
-{{! Resumo, características e perícias ligados ao ator. }}
 <section class="op-sheet-content tab {{tabs.overview.cssClass}}" data-group="primary" data-tab="overview">
-	{{! Recursos 2: atributos, defesa/reações e deslocamento }}
 	<div class="op-summary">
 		{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/attributes.hbs"}}
 
-		{{! Caixa de Informação "Defesa e Reações" }}
 		<div class="op-info-box">
 			<div class="op-info">
 				<span class="op-info__label">{{localize "op.sheetV2.base"}}</span>
@@ -23,7 +19,6 @@
 			</div>
 		</div>
 
-		{{! Caixa de Informação "Deslocamento" (com textura extra) }}
 		<div class="op-info-box op-info-box--extra-texture">
 			<div class="op-info">
 				<span class="op-info__label">{{localize "op.deslocamento"}}</span>

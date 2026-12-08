@@ -1,6 +1,4 @@
-{{! Aba Rituais da nova ficha de agente }}
 <section class="tab op-rituals {{tab.cssClass}}" data-group="primary" data-tab="rituals">
-	{{! Conjuração: DT, limite por rodada e rituais conhecidos (só leitura). }}
 	<div class="op-info-box op-conjuration">
 		{{#each ritualTab.stats as |stat|}}
 			<div class="op-info">
@@ -17,7 +15,6 @@
 		filterLabel=(localize "op.sheetV2.ritualFilterLabel")
 	}}
 
-	{{! Uma lista por círculo }}
 	<div class="op-item-lists">
 		{{#each ritualTab.lists}}
 			{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs" list=this type="ritual" title=label columns=columns}}

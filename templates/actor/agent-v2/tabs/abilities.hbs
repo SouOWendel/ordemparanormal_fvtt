@@ -1,6 +1,4 @@
-{{! Aba Habilidades da nova ficha de agente: as mesmas listas do Inventário, com Custo e Execução. }}
 <section class="tab op-abilities {{tab.cssClass}}" data-group="primary" data-tab="abilities">
-	{{! Recursos personalizados (até 3), mostrados só quando o jogador abre o gerenciador. }}
 	<div class="op-abilities__toolbar">
 		<button
 			type="button"
@@ -48,7 +46,6 @@
 		</div>
 	{{/if}}
 
-	{{! Uma lista por tipo de poder }}
 	<div class="op-item-lists">
 		{{#each abilityLists}}
 			{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-list.hbs" list=this type="ability" title=label icon=icon columns=columns}}

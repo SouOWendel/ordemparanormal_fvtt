@@ -1,8 +1,3 @@
-// =============================================================================
-// Aba Inventário da nova ficha de agente.
-// Os blocos compartilhados ficam em _patent, _list-filters e _item-lists.
-// =============================================================================
-
 .op-agent-v2 {
 	// A aba ocupa a área de conteúdo: topo fixo, listas com rolagem e espaços no rodapé.
 	.op-inventory.active {
@@ -68,7 +63,6 @@
 		}
 	}
 
-	// Acima do limite: rótulo e barra no vermelho de alerta.
 	.op-spaces--overburdened {
 		.op-spaces__label,
 		.op-spaces__count {

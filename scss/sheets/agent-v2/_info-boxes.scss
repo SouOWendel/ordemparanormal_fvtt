@@ -1,7 +1,3 @@
-// =============================================================================
-// Caixas de informação da Visão Geral e da aba Rituais.
-// =============================================================================
-
 .application.op-agent-v2 {
 	.op-info-box {
 		position: relative;
@@ -64,7 +60,7 @@
 		line-height: normal;
 	}
 
-	// "Valor Duplo": losango entre os dois valores (ex.: Esquiva 19 ◆ Bloqueio 5).
+	// Losango entre dois valores, como em "Esquiva 19 ◆ Bloqueio 5".
 	.op-info__separator {
 		flex: none;
 		width: 5.53px;

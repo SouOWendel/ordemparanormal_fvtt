@@ -1,12 +1,9 @@
-{{! Cabeçalho da nova ficha de agente }}
 <header class="op-sheet-header">
-	{{! Arte de fundo: lua e pássaros, esmaecidas para baixo pela máscara em gradiente }}
 	<div class="op-sheet-header__art" aria-hidden="true">
 		<div class="op-sheet-header__moon"></div>
 		<div class="op-sheet-header__birds"></div>
 	</div>
 
-	{{! Nome e Menu }}
 	<div class="op-sheet-header__identity">
 		<h1 class="op-sheet-header__name">
 			<input
@@ -18,9 +15,8 @@
 			/>
 		</h1>
 
-		{{! Menu de Abas. A classe "tabs" é usada pelo changeTab do ApplicationV2. }}
-		{{! Botões (e não links) para receberem foco e abrirem com Enter/Espaço pelo teclado; }}
-		{{! o ApplicationV2 aceita botões como abas e marca a ativa com aria-pressed. }}
+		{{! A classe "tabs" é usada pelo changeTab do ApplicationV2. Botões, e não links, }}
+		{{! recebem foco e abrem com Enter ou Espaço; o ApplicationV2 marca a ativa com aria-pressed. }}
 		<nav class="op-tabs tabs">
 			{{#each tabs as |tab|}}
 				<button
@@ -36,7 +32,7 @@
 		</nav>
 	</div>
 
-	{{! Mostrador de Experiência. Na regra de Nível, o NEX fica num selo menor, por baixo do Nível. }}
+	{{! Na regra de Nível, o NEX fica num selo menor, por baixo do Nível. }}
 	<div class="op-progress-dial {{progressDial.cssClass}}">
 		<div class="op-progress-dial__ornament" aria-hidden="true"></div>
 		{{#with progressDial.nex as |nex|}}

@@ -1,9 +1,4 @@
-// =============================================================================
-// Visão Geral: resumo e características lado a lado, perícias abaixo.
-// =============================================================================
-
 .application.op-agent-v2 {
-	// Duas colunas no topo do conteúdo: resumo e características.
 	.op-sheet-content {
 		display: grid;
 		grid-template-columns: 299px 221px;

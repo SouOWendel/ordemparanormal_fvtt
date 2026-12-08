@@ -1,7 +1,3 @@
-// =============================================================================
-// Barra lateral da nova ficha de agente.
-// =============================================================================
-
 .application.op-agent-v2 {
 	.op-sheet-sidebar {
 		display: flex;
@@ -10,7 +6,6 @@
 		gap: 32px;
 	}
 
-	// Retrato
 	.op-sheet-sidebar__portrait {
 		flex: none;
 		width: 145px;
@@ -25,9 +20,6 @@
 		}
 	}
 
-	// ---------------------------------------------------------------------------
-	// Recursos: barras de PV, SAN e PE e o PE por rodada
-	// ---------------------------------------------------------------------------
 	.op-sheet-sidebar__resources {
 		display: flex;
 		flex: none;
@@ -100,7 +92,6 @@
 		color: #ffffff;
 	}
 
-	// Valor e máximo editáveis, com aparência de texto.
 	// `field-sizing: content` faz o campo ter a largura do número digitado.
 	.op-meter__input {
 		field-sizing: content;
@@ -139,7 +130,6 @@
 		}
 	}
 
-	// Trilho: seta cinza que ocupa quase toda a largura.
 	.op-meter__bar {
 		position: relative;
 		height: 5px;
@@ -156,7 +146,6 @@
 		width: calc(var(--op-meter-valor) * 0.9763 + 5px);
 		background: var(--op-meter-preenchimento) 0 0 / 100% 100% no-repeat;
 
-		// Textura recortada pelo formato da seta.
 		&::after {
 			content: "";
 			position: absolute;
@@ -182,17 +171,13 @@
 		}
 	}
 
-	// ---------------------------------------------------------------------------
-	// Proficiências e resistências: título, ícone e chips.
-	// Sem uso por enquanto: as seções estão ocultas até o agente guardar esses dados.
-	// ---------------------------------------------------------------------------
+	// Proficiências e resistências: sem uso até o agente guardar esses dados.
 	.op-sidebar-section {
 		--op-secao-titulo-altura: 19px;
 		--op-secao-divisor-y: 25px;
 		--op-secao-chips-y: 29px;
 
 		width: 100%;
-		// Dois divisores em gradiente: um no topo e outro sob o título.
 		background:
 			var(--op-divisor-secao) 0 0 / 207px 1px no-repeat,
 			var(--op-divisor-secao) 0 var(--op-secao-divisor-y) / 207px 1px no-repeat;
@@ -204,7 +189,6 @@
 		}
 	}
 
-	// Título com o ícone da mão girado à direita.
 	.op-sidebar-section__title {
 		position: relative;
 		width: 148px;

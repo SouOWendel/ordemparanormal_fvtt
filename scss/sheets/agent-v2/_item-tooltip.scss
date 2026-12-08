@@ -1,7 +1,6 @@
-// =============================================================================
-// Dica de item: tooltip nativo do Foundry com a classe
-// `op-agent-v2 op-item-tooltip`, que traz os tokens da ficha para o #tooltip.
-// =============================================================================
+// Tooltip nativo do Foundry com a classe `op-agent-v2 op-item-tooltip`, que traz os
+// tokens da ficha para o #tooltip.
+
 #tooltip.op-item-tooltip,
 .locked-tooltip.op-item-tooltip {
 	display: flex;
@@ -56,7 +55,6 @@
 		line-height: normal;
 	}
 
-	// Resumo: divisória e pares rótulo/valor em 3 colunas.
 	.op-item-tooltip__summary {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));

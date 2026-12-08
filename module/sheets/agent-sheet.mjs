@@ -10,9 +10,7 @@ const LIST_PARTS = ["list-filters", "item-list", "item-row"];
  * Nova ficha de agente.
  *
  * Herda toda a lógica de `OrdemActorSheet` (rolagens, contexto, drag & drop) e troca
- * apenas a apresentação: partes, templates e classes CSS. A integração com os dados
- * do ator é feita seção por seção; as abas ainda sem layout novo reaproveitam as
- * partes da ficha antiga.
+ * a apresentação: partes, templates e classes CSS.
  *
  * Registrada sem `makeDefault`: o usuário escolhe esta ficha em "Configurar Ficha".
  * @extends {OrdemActorSheet}
@@ -48,10 +46,9 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	#skillsView = { search: "", filter: "all" };
 
 	/**
-	 * Texto da pesquisa e filtro do inventário, guardados como os das perícias.
-	 * @type {{search: string, filter: string}}
+	 * Pesquisa e filtro de cada aba com listas, guardados como os das perícias.
+	 * @type {Record<string, {search: string, filter: string}>}
 	 */
-	/** Pesquisa e filtro de cada aba com listas; só mostram/escondem linhas. */
 	#listViews = { inventory: { search: "", filter: "all" }, rituals: { search: "", filter: "all" } };
 
 	/** Cartões da Biografia recolhidos nesta janela (não é salvo no ator). */

@@ -1,9 +1,8 @@
-{{! Perícias. Grau no indicador: treinado (+5), veterano (+10), expert (+15). }}
 <section class="op-skills">
 	<h2 class="op-skills__title">{{localize "op.tab.skills"}}</h2>
 	<div class="op-skills__icons" aria-hidden="true"></div>
 
-	{{! Pesquisa e Filtros. Só filtram a lista; não são campos do ator. }}
+	{{! Só filtram o que aparece; não são campos do ator. }}
 	<div class="op-skills__filters">
 		<label class="op-field op-field--search">
 			<input
@@ -23,7 +22,6 @@
 		</label>
 	</div>
 
-	{{! As Perícias: duas colunas, preenchidas de cima para baixo }}
 	<ul class="op-skills__list" style="--op-skills-linhas: {{skillRows}}">
 		{{#each skills as |skill|}}
 			<li class="op-skill" data-key="{{skill.key}}" data-label="{{skill.label}}" data-trained="{{skill.trained}}">
