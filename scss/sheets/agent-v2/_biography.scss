@@ -1,0 +1,170 @@
+// =============================================================================
+// Aba Biografia da nova ficha de agente — Figma 420:1765 "Biografia (frame)".
+// Cartões de papel (858:2169, 858:2184): forma com cortes, borda de 1,42px,
+// textura a 24% e sombra de 5,69px para baixo.
+// =============================================================================
+
+// Forma do Figma (máscara 864:2171, 402 × 101px). Os cortes ficam presos aos cantos,
+// então mantêm o tamanho em qualquer altura do cartão.
+$forma-papel: polygon(
+	3.6px 0,
+	calc(100% - 39.23px) 0,
+	calc(100% - 36.13px) 16.8px,
+	calc(100% - 31.33px) 0,
+	calc(100% - 3.6px) 0,
+	100% 4.2px,
+	100% 54.75px,
+	calc(100% - 8.6px) 57.95px,
+	100% 65.25px,
+	100% calc(100% - 4.2px),
+	calc(100% - 3.6px) 100%,
+	calc(100% - 21.44px) 100%,
+	calc(100% - 29.54px) calc(100% - 12.6px),
+	calc(100% - 37.24px) 100%,
+	57.06px 100%,
+	52.36px calc(100% - 9.5px),
+	49.76px 100%,
+	3.6px 100%,
+	0 calc(100% - 4.2px),
+	0 calc(100% - 20.8px),
+	5px calc(100% - 22.4px),
+	0 calc(100% - 29.3px),
+	0 4.2px
+);
+
+.op-agent-v2 {
+	.op-biography.active {
+		gap: 12px;
+		// A sombra fica no pai: o recorte do cartão cortaria a própria sombra.
+		filter: drop-shadow(0 5.69px 2.85px rgba(0, 0, 0, 0.25));
+	}
+
+	.op-paper {
+		position: relative;
+		isolation: isolate;
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		gap: 8.15px;
+		padding: 10.19px 0 14px;
+		background: var(--op-superficie-borda); // a borda é o fundo que sobra do recorte interno
+		clip-path: $forma-papel;
+
+		// Fundo do cartão, 1,42px para dentro (a borda do Figma).
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 1.42px;
+			z-index: -2;
+			background: var(--op-superficie-caixa);
+			clip-path: $forma-papel;
+		}
+
+		// Textura de papel a 24%.
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: var(--op-textura-papel) 0 0 / 53.97px 53.97px repeat;
+			opacity: 0.24;
+			pointer-events: none;
+		}
+	}
+
+	// Recolhido: só o cabeçalho, com a seta virada para o lado.
+	.op-paper--collapsed {
+		.op-paper__collapse {
+			transform: rotate(-90deg);
+		}
+
+		.op-paper__content {
+			display: none;
+		}
+	}
+
+	.op-paper__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 16px;
+	}
+
+	.op-paper__collapse,
+	.op-paper__edit {
+		all: unset;
+		flex: none;
+		border-radius: 2px;
+		background: center / contain no-repeat;
+		cursor: pointer;
+
+		&:focus-visible {
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	.op-paper__collapse {
+		width: 14.93px;
+		height: 8.53px;
+		background-image: var(--op-icone-seta-recolher);
+		transition: transform 150ms ease;
+	}
+
+	.op-paper__edit {
+		width: 14.22px;
+		height: 14.22px;
+		background-image: var(--op-icone-caneta);
+
+		&:hover {
+			filter: brightness(1.2);
+		}
+
+		&--placeholder {
+			background: none;
+			cursor: default;
+		}
+	}
+
+	.op-paper__title {
+		margin: 0;
+		border: none;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 14.22px;
+		font-weight: normal;
+		line-height: normal;
+		text-align: center;
+	}
+
+	.op-paper__content {
+		padding: 0 16px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 12px;
+		line-height: 1.45;
+
+		// Fechado, o editor segue a altura do texto; aberto, mantém o mínimo do Foundry.
+		prose-mirror.inactive {
+			min-height: 0;
+		}
+
+		p {
+			margin: 0 0 6px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		ul,
+		ol {
+			margin: 0;
+			padding-left: 18px;
+		}
+
+		// O editor do Foundry abre pela caneta do cabeçalho.
+		prose-mirror > button.toggle {
+			display: none;
+		}
+	}
+}

@@ -24,6 +24,7 @@
 	// no vermelho que a ficha antiga já usa para o sobrepeso.
 	--op-superficie-moldura: #1c1c1c;
 	--op-superficie-borda: #3b3b3b;
+	--op-superficie-caixa: #272727; // fundo dos cartões de papel da Biografia
 	--op-sobrecarga: #b1161a;
 
 	// Elementos (Figma: Elemento/*). Medo não tem cor no Figma; usa o branco sujinho.
@@ -97,6 +98,9 @@
 	--op-pericias-icones: url("../media/sheets/agent-v2/pericias-icones.svg");
 	--op-icone-pesquisa: url("../media/sheets/agent-v2/icone-pesquisa.svg");
 	--op-icone-seta: url("../media/sheets/agent-v2/icone-seta.svg");
+	--op-icone-seta-recolher: url("../media/sheets/agent-v2/icone-seta-recolher.svg");
+	--op-icone-caneta: url("../media/sheets/agent-v2/icone-caneta.svg");
+	--op-textura-papel: url("../media/sheets/agent-v2/textura-papel.webp");
 	--op-icone-armamentos: url("../media/sheets/agent-v2/icone-armamentos.svg");
 	--op-icone-equipamentos: url("../media/sheets/agent-v2/icone-equipamentos.svg");
 	--op-icone-protecoes: url("../media/sheets/agent-v2/icone-protecoes.svg");

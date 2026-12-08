@@ -1,0 +1,45 @@
+{{! Aba Biografia da nova ficha de agente — Figma 420:1765 "Biografia (frame)".
+	Cartões de papel (858:2169 e 858:2184) com seta para recolher e caneta para editar. }}
+<section class="tab op-biography {{tab.cssClass}}" data-group="primary" data-tab="biography">
+	{{#each biographyCards as |card|}}
+		<article class="op-paper {{ternary card.collapsed 'op-paper--collapsed' ''}}" data-paper="{{card.key}}">
+			<header class="op-paper__header">
+				<button
+					type="button"
+					class="op-paper__collapse"
+					data-paper-collapse
+					aria-expanded="{{ternary card.collapsed 'false' 'true'}}"
+					aria-label="{{card.title}}"
+				></button>
+				<h3 class="op-paper__title">{{card.title}}</h3>
+				{{#if @root.editable}}
+					<button
+						type="button"
+						class="op-paper__edit"
+						data-paper-edit
+						data-tooltip="{{localize 'op.edit'}}"
+						aria-label="{{localize 'op.edit'}}"
+					></button>
+				{{else}}
+					<span class="op-paper__edit op-paper__edit--placeholder" aria-hidden="true"></span>
+				{{/if}}
+			</header>
+
+			<div class="op-paper__content">
+				{{#if @root.editable}}
+					<prose-mirror
+						name="{{card.field}}"
+						data-document-uuid="{{@root.actor.uuid}}"
+						value="{{card.value}}"
+						collaborate="true"
+						toggled="true"
+					>
+						{{{card.enriched}}}
+					</prose-mirror>
+				{{else}}
+					{{{card.enriched}}}
+				{{/if}}
+			</div>
+		</article>
+	{{/each}}
+</section>

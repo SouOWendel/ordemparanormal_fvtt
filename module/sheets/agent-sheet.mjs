@@ -52,6 +52,9 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	/** Pesquisa e filtro de cada aba com listas; só mostram/escondem linhas. */
 	#listViews = { inventory: { search: "", filter: "all" }, rituals: { search: "", filter: "all" } };
 
+	/** Cartões da Biografia recolhidos nesta janela (não é salvo no ator). */
+	#collapsedPapers = new Set();
+
 	/** Filtro de cada aba: recebe o item e o valor do select. */
 	static LIST_FILTERS = {
 		inventory: (item, filter) => {
@@ -84,8 +87,8 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			template: "systems/ordemparanormal/templates/actor/agent-v2/rituals.hbs",
 			scrollable: [".op-item-lists"],
 		},
+		biography: { template: "systems/ordemparanormal/templates/actor/agent-v2/biography.hbs", scrollable: [""] },
 		// Abas ainda no layout antigo, até receberem o visual novo.
-		biography: super.PARTS.biography,
 		effects: super.PARTS.effects,
 	};
 
@@ -342,6 +345,30 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			}));
 		}
 		if (partId === "rituals") context.ritualTab = this._prepareRitualTab(context);
+		if (partId === "biography") {
+			// O texto enriquecido vem da ficha antiga (`enrichedBiography` e `enrichedGoals`).
+			const { system } = this.document;
+			context.biographyCards = [
+				{
+					key: "biography",
+					field: "system.biography",
+					title: "op.agentBiography",
+					value: system.biography,
+					enriched: context.enrichedBiography,
+				},
+				{
+					key: "goals",
+					field: "system.goals",
+					title: "op.missionGoals",
+					value: system.goals,
+					enriched: context.enrichedGoals,
+				},
+			].map((card) => ({
+				...card,
+				title: game.i18n.localize(card.title),
+				collapsed: this.#collapsedPapers.has(card.key),
+			}));
+		}
 		return context;
 	}
 
@@ -550,6 +577,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	async _onRender(context, options) {
 		await super._onRender(context, options);
 		for (const tabId of Object.keys(this.#listViews)) this._activateListView(tabId);
+		this._activatePapers();
 		this._activateItemTooltips();
 		for (const button of this.element.querySelectorAll("[data-item-options]")) {
 			button.addEventListener("click", ContextMenu5e.triggerEvent);
@@ -648,6 +676,29 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			"systems/ordemparanormal/templates/actor/agent-v2/item-tooltip.hbs",
 			{ item, subtitle: this._getItemSubtitle(item), summary, description }
 		);
+	}
+
+	/**
+	 * Cartões da Biografia: a seta recolhe o cartão (só nesta janela) e a caneta abre o
+	 * editor do próprio `<prose-mirror>`, cujo botão de editar fica escondido no CSS.
+	 * @protected
+	 */
+	_activatePapers() {
+		for (const paper of this.element.querySelectorAll(".op-paper[data-paper]")) {
+			const { paper: key } = paper.dataset;
+			paper.querySelector("[data-paper-collapse]")?.addEventListener("click", (event) => {
+				const collapsed = paper.classList.toggle("op-paper--collapsed");
+				event.currentTarget.setAttribute("aria-expanded", String(!collapsed));
+				if (collapsed) this.#collapsedPapers.add(key);
+				else this.#collapsedPapers.delete(key);
+			});
+			paper.querySelector("[data-paper-edit]")?.addEventListener("click", () => {
+				const editor = paper.querySelector("prose-mirror");
+				if (!editor) return;
+				if (paper.classList.contains("op-paper--collapsed")) paper.querySelector("[data-paper-collapse]").click();
+				editor.open = true;
+			});
+		}
 	}
 
 	/**
