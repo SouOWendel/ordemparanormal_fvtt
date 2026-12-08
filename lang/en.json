@@ -119,6 +119,8 @@
 		"appearance": "Appearance",
 		"personality": "Personality",
 		"history": "History",
+		"effectEnable": "Enable effect",
+		"effectDisable": "Disable effect",
 		"ritualSearch": "Search rituals",
 		"ritualFilterLabel": "Filter by element",
 		"allElements": "All elements",

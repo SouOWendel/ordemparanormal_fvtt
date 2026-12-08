@@ -119,6 +119,8 @@
 		"appearance": "Aparência",
 		"personality": "Personalidade",
 		"history": "Histórico",
+		"effectEnable": "Ativar efeito",
+		"effectDisable": "Desativar efeito",
 		"ritualSearch": "Pesquisar rituais",
 		"ritualFilterLabel": "Filtrar por elemento",
 		"allElements": "Todos os elementos",

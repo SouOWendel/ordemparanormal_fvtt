@@ -6439,3 +6439,20 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-paper__content prose-mirror > button.toggle {
 	display: none;
 }
+.system-ordemparanormal .op-agent-v2 .op-effects.active {
+	overflow: hidden;
+}
+.system-ordemparanormal .op-agent-v2 .op-item-list--effect {
+	--op-lista-colunas: 1fr 96px 22px;
+}
+.system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item-list__header {
+	grid-template-columns: 1fr 96px 25px;
+}
+.system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item-list__column,
+.system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item__value {
+	justify-self: center;
+}
+.system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item__text,
+.system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item__name {
+	max-width: 260px;
+}

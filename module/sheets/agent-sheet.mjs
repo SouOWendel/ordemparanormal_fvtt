@@ -88,8 +88,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			scrollable: [".op-item-lists"],
 		},
 		biography: { template: "systems/ordemparanormal/templates/actor/agent-v2/biography.hbs", scrollable: [""] },
-		// Abas ainda no layout antigo, até receberem o visual novo.
-		effects: super.PARTS.effects,
+		effects: {
+			template: "systems/ordemparanormal/templates/actor/agent-v2/effects.hbs",
+			scrollable: [".op-item-lists"],
+		},
 	};
 
 	/**
@@ -346,6 +348,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		}
 		if (partId === "rituals") context.ritualTab = this._prepareRitualTab(context);
 		if (partId === "biography") context.biographyCards = await this._prepareBiographyCards(context);
+		if (partId === "effects") context.effectLists = this._prepareEffectLists(context.effects);
 		return context;
 	}
 
@@ -494,7 +497,8 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	async _onFirstRender(context, options) {
 		await super._onFirstRender(context, options);
-		this._createContextMenu(this._getItemContextOptions, ".op-item-list .op-item", { fixed: true });
+		this._createContextMenu(this._getItemContextOptions, ".op-item-list .op-item[data-item-id]", { fixed: true });
+		this._createContextMenu(this._getEffectContextOptions, ".op-item-list .op-item[data-effect-id]", { fixed: true });
 	}
 
 	/**
@@ -535,6 +539,45 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				icon: '<i class="fa-solid fa-star"></i>',
 				visible: (target) => equippable(target) && equipped(target),
 				onClick: (event, target) => run("onMarkItem")(target),
+			},
+			{
+				label: "op.edit",
+				icon: '<i class="fa-solid fa-pen-to-square"></i>',
+				onClick: (event, target) => run("viewDoc")(target),
+			},
+			{
+				label: "op.delete",
+				icon: '<i class="fa-solid fa-trash"></i>',
+				visible: editable,
+				onClick: (event, target) => run("deleteDoc")(target),
+			},
+		];
+	}
+
+	/**
+	 * Menu de opções dos efeitos: ativar/desativar, editar e excluir.
+	 * @returns {ContextMenuEntry[]}
+	 * @protected
+	 */
+	_getEffectContextOptions() {
+		const run = (action) => (target) => {
+			const handler = this.options.actions[action];
+			return (handler.handler ?? handler).call(this, new PointerEvent("click"), target);
+		};
+		const disabled = (target) => this._getEmbeddedDocument(target)?.disabled === true;
+		const editable = () => this.isEditable;
+		return [
+			{
+				label: "op.sheetV2.effectEnable",
+				icon: '<i class="fa-solid fa-toggle-on"></i>',
+				visible: (target) => editable() && disabled(target),
+				onClick: (event, target) => run("toggleEffect")(target),
+			},
+			{
+				label: "op.sheetV2.effectDisable",
+				icon: '<i class="fa-solid fa-toggle-off"></i>',
+				visible: (target) => editable() && !disabled(target),
+				onClick: (event, target) => run("toggleEffect")(target),
 			},
 			{
 				label: "op.edit",
@@ -653,6 +696,28 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			"systems/ordemparanormal/templates/actor/agent-v2/item-tooltip.hbs",
 			{ item, subtitle: this._getItemSubtitle(item), summary, description }
 		);
+	}
+
+	/** Ícone do título de cada lista de efeitos (o Figma não tem tela de Efeitos). */
+	static EFFECT_ICONS = { temporary: "fa-hourglass-half", passive: "fa-infinity", inactive: "fa-power-off" };
+
+	/**
+	 * Listas da aba Efeitos, no mesmo componente de Listagem de Itens das outras abas.
+	 * @param {object} categories   Saída de `prepareActiveEffectCategories`.
+	 * @returns {object[]}
+	 * @protected
+	 */
+	_prepareEffectLists(categories) {
+		return Object.values(categories).map((section) => ({
+			section,
+			icon: this.constructor.EFFECT_ICONS[section.type],
+			rows: section.effects.map((effect) => ({
+				effect,
+				source: effect.origin ? effect.sourceName : effect.parent.name,
+				// Efeitos sem duração mostram o traço das outras listas, não o "None" do Foundry.
+				duration: (effect.isTemporary && effect.duration.label) || "—",
+			})),
+		}));
 	}
 
 	/**
