@@ -4263,6 +4263,7 @@ dialog.ordemparanormal.application {
 	--op-nex-ornamento: url("../media/sheets/agent-v2/nex-ornamento.webp");
 	--op-nex-circulo-externo: url("../media/sheets/agent-v2/nex-circulo-externo.svg");
 	--op-nex-circulo-interno: url("../media/sheets/agent-v2/nex-circulo-interno.svg");
+	--op-nivel-circulo: url("../media/sheets/agent-v2/nivel-circulo.svg");
 	--op-icone-uuid: url("../media/sheets/agent-v2/icone-uuid.svg");
 	--op-icone-opcoes: url("../media/sheets/agent-v2/icone-opcoes.svg");
 	--op-icone-fechar: url("../media/sheets/agent-v2/icone-fechar.svg");
@@ -4559,6 +4560,7 @@ dialog.ordemparanormal.application {
 	font-size: 13px;
 	font-weight: bold;
 	text-shadow: var(--op-sombra-titulo-secao);
+	text-transform: uppercase;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__value {
 	top: 31px;
@@ -4583,6 +4585,90 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__value:focus {
 	box-shadow: 0 0 8px rgba(238, 238, 238, 0.25);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial--nivel .op-progress-dial__ornament {
+	top: 60px;
+	left: -4px;
+	width: 66px;
+	height: 66px;
+	opacity: 0.5;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial--nivel .op-progress-dial__ring {
+	background:
+		var(--op-nex-circulo-interno) center/72px 72px no-repeat,
+		var(--op-nivel-circulo) center/80px 80px no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial--nivel::after {
+	content: "";
+	position: absolute;
+	top: 3.59px;
+	left: 23.59px;
+	width: 88.82px;
+	height: 88.82px;
+	background: var(--op-atributo-anel) center/100% 100% no-repeat;
+	opacity: 0.2;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex {
+	position: absolute;
+	top: 70px;
+	left: 6px;
+	width: 46px;
+	height: 46px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex::before,
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex::before {
+	inset: 0;
+	background: var(--op-nivel-circulo) center/100% 100% no-repeat;
+	opacity: 0.95;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex::after {
+	inset: 3px;
+	background: var(--op-nex-circulo-interno) center/100% 100% no-repeat;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex-label,
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex-value {
+	position: absolute;
+	z-index: 1;
+	left: 50%;
+	transform: translateX(-50%);
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-titulo);
+	line-height: normal;
+	text-align: center;
+	white-space: nowrap;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex-label {
+	top: 8px;
+	font-size: 9px;
+	font-weight: bold;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex-value {
+	top: 17px;
+	width: 34px;
+	height: 21px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	outline: none;
+	background: none;
+	box-shadow: none;
+	font-size: 17px;
+	appearance: textfield;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex-value::-webkit-inner-spin-button,
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex-value::-webkit-outer-spin-button {
+	margin: 0;
+	appearance: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-progress-dial__nex-value:focus {
+	box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
 }
 .system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header {
 	align-items: flex-start;

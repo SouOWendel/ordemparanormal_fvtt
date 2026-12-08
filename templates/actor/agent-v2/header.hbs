@@ -36,9 +36,25 @@
 		</nav>
 	</div>
 
-	{{! Mostrador de Experiência }}
-	<div class="op-progress-dial">
+	{{! Mostrador de Experiência. Na regra de Nível, o NEX fica num selo menor, por baixo do Nível. }}
+	<div class="op-progress-dial {{progressDial.cssClass}}">
 		<div class="op-progress-dial__ornament" aria-hidden="true"></div>
+		{{#with progressDial.nex as |nex|}}
+			<div class="op-progress-dial__nex">
+				<span class="op-progress-dial__nex-label" aria-hidden="true">{{nex.label}}</span>
+				<input
+					class="op-progress-dial__nex-value"
+					type="number"
+					name="{{nex.name}}"
+					value="{{nex.value}}"
+					min="0"
+					max="{{nex.max}}"
+					step="1"
+					aria-label="{{nex.label}}"
+					data-dtype="Number"
+				/>
+			</div>
+		{{/with}}
 		<div class="op-progress-dial__ring" aria-hidden="true"></div>
 		<span class="op-progress-dial__label" aria-hidden="true">{{progressDial.label}}</span>
 		<input

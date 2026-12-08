@@ -879,10 +879,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Dados do Mostrador de Experiência. Ele mostra um único valor, escolhido pela mesma
-	 * regra da ficha antiga: Estágio para sobreviventes, Nível na regra "NEX & Experiência"
-	 * e NEX nos demais casos.
-	 * @returns {{label: string, name: string, value: number, max: number}}
+	 * Dados do Mostrador de Experiência, escolhidos pela mesma regra da ficha antiga:
+	 * Estágio para sobreviventes, NEX na regra de NEX e Nível na regra "NEX & Experiência".
+	 * Nesta última o NEX continua valendo, então aparece num selo menor ao lado do Nível.
+	 * @returns {{label: string, name: string, value: number, max: number, nex?: object, cssClass?: string}}
 	 * @protected
 	 */
 	_prepareProgressDial() {
@@ -890,14 +890,17 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		if (this.isSurvivor) {
 			return { label: game.i18n.localize("op.stage"), name: "system.stage.value", value: system.stage.value, max: 5 };
 		}
-		if (this.progressRuleIsNivel) {
-			return { label: game.i18n.localize("op.nivel"), name: "system.nivel.value", value: system.nivel.value, max: 20 };
-		}
-		return {
+		const nex = {
 			label: game.i18n.format("op.sheetV2.nexPercent", { nex: game.i18n.localize("op.NEX") }),
 			name: "system.NEX.value",
 			value: system.NEX.value,
 			max: 99,
 		};
+		if (this.progressRuleIsNivel) {
+			const label = game.i18n.localize("op.nivel");
+			const cssClass = "op-progress-dial--nivel";
+			return { label, name: "system.nivel.value", value: system.nivel.value, max: 20, nex, cssClass };
+		}
+		return nex;
 	}
 }
