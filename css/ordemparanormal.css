@@ -4246,15 +4246,15 @@ dialog.ordemparanormal.application {
 	--op-borda-foco: inset 0 0 0 1px var(--op-neutro-branco-sujinho);
 	--op-ficha-fundo: #121212;
 	--op-ficha-borda: 1px solid var(--op-neutro-preto-definitivo);
-	--op-ficha-raio: 10px;
-	--op-ficha-sombra: 10px 4px 20px 0 rgba(0, 0, 0, 0.25);
+	--op-ficha-raio: 13px;
+	--op-ficha-sombra: 13px 5px 27px 0 rgba(0, 0, 0, 0.25);
 	--op-fonte-corpo: "Source Sans 3", "Source Sans Pro", sans-serif;
 	--op-fonte-titulo: "Libre Baskerville", serif;
-	--op-ficha-margem: 15px;
-	--op-ficha-cabecalho-altura: 208px;
-	--op-ficha-topo-conteudo: 134px;
-	--op-ficha-barra-lateral-largura: 157px;
-	--op-ficha-espaco-colunas: 11px;
+	--op-ficha-margem: 20px;
+	--op-ficha-cabecalho-altura: 277px;
+	--op-ficha-topo-conteudo: 179px;
+	--op-ficha-barra-lateral-largura: 209px;
+	--op-ficha-espaco-colunas: 15px;
 	--op-ficha-fundo-base: url("../media/sheets/agent-v2/fundo-base.webp");
 	--op-ficha-fundo-linhas: url("../media/sheets/agent-v2/fundo-linhas.webp");
 	--op-cabecalho-lua: url("../media/sheets/agent-v2/cabecalho-lua.webp");
@@ -4319,10 +4319,10 @@ dialog.ordemparanormal.application {
 		rgba(49, 48, 43, 0.2) 75%,
 		rgba(23, 23, 23, 0.2) 100%
 	);
-	--op-sombra-retrato: 0 0 10px 0 rgba(0, 0, 0, 0.25);
-	--op-sombra-caixa: 0 0 6px 0 rgba(0, 0, 0, 0.25);
-	--op-sombra-titulo-secao: 0 2.368px 2.368px rgba(0, 0, 0, 0.3);
-	--op-sombra-numero-grande: 0 4.737px 4.737px rgba(0, 0, 0, 0.25), 1.184px 1.184px 0 rgba(0, 0, 0, 0.3);
+	--op-sombra-retrato: 0 0 13px 0 rgba(0, 0, 0, 0.25);
+	--op-sombra-caixa: 0 0 8px 0 rgba(0, 0, 0, 0.25);
+	--op-sombra-titulo-secao: 0 3.16px 3.16px rgba(0, 0, 0, 0.3);
+	--op-sombra-numero-grande: 0 6.32px 6.32px rgba(0, 0, 0, 0.25), 1.58px 1.58px 0 rgba(0, 0, 0, 0.3);
 }
 .system-ordemparanormal .application.op-agent-v2 {
 	background: var(--op-ficha-fundo);
@@ -4360,7 +4360,7 @@ dialog.ordemparanormal.application {
 	grid-template-rows: var(--op-ficha-topo-conteudo) minmax(0, 1fr);
 	grid-template-areas: "header  header" "sidebar content";
 	column-gap: var(--op-ficha-espaco-colunas);
-	padding: 0 var(--op-ficha-margem) 21px;
+	padding: 0 var(--op-ficha-margem) 28px;
 	background: transparent;
 }
 .system-ordemparanormal .application.op-agent-v2 > .window-content::before {
@@ -4368,7 +4368,7 @@ dialog.ordemparanormal.application {
 	position: absolute;
 	inset: 0;
 	z-index: -3;
-	background: var(--op-ficha-fundo-base) -595px -71px/1689px 950px no-repeat;
+	background: var(--op-ficha-fundo-base) -595px -71px/2252px 1267px no-repeat;
 	pointer-events: none;
 }
 .system-ordemparanormal .application.op-agent-v2 > .window-content::after {
@@ -4377,10 +4377,10 @@ dialog.ordemparanormal.application {
 	top: 50%;
 	left: 50%;
 	z-index: -2;
-	width: 820px;
-	height: 600px;
-	background: var(--op-ficha-fundo-linhas) -73px 1px/1246px 599px no-repeat;
-	filter: blur(2px);
+	width: 1093px;
+	height: 800px;
+	background: var(--op-ficha-fundo-linhas) -73px 1px/1661px 799px no-repeat;
+	filter: blur(3px);
 	opacity: 0.7;
 	transform: translate(-50%, -50%) rotate(90deg);
 	pointer-events: none;
@@ -4393,7 +4393,7 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-content {
 	grid-area: content;
-	margin-top: 8px;
+	margin-top: 11px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-content.tab:not(.active) {
 	display: none;
@@ -4401,7 +4401,7 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .window-content > .tab:not(.op-sheet-content) {
 	grid-area: content;
 	min-height: 0;
-	margin-top: 8px;
+	margin-top: 11px;
 	overflow-y: auto;
 }
 .system-ordemparanormal .application.op-agent-v2 .window-content > .tab:not(.op-sheet-content).active {
@@ -4421,15 +4421,15 @@ dialog.ordemparanormal.application {
 	position: absolute;
 	top: -72px;
 	left: -302px;
-	width: 1009px;
-	height: 591px;
+	width: 1345px;
+	height: 788px;
 	background: var(--op-cabecalho-lua) center/cover no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-header__birds {
 	position: absolute;
 	top: -8px;
 	left: -191px;
-	width: 1028px;
+	width: 1371px;
 	aspect-ratio: 1920/1080;
 	background: var(--op-cabecalho-passaros) center/cover no-repeat;
 	transform: scaleX(-1);
@@ -4442,19 +4442,19 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-header__identity {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 5px;
 	min-width: 0;
-	margin: 59px 0 0 -1px;
+	margin: 79px 0 0 -1px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-header__name {
 	margin: 0;
 	border: none;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 36px;
+	font-size: 40px;
 	font-weight: bold;
-	line-height: 46px;
-	height: 34px;
+	line-height: 61px;
+	height: 45px;
 	display: flex;
 	align-items: center;
 	white-space: nowrap;
@@ -4483,7 +4483,7 @@ dialog.ordemparanormal.application {
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
-	gap: 12px;
+	gap: 16px;
 	border: none;
 	line-height: normal;
 }
@@ -4491,7 +4491,7 @@ dialog.ordemparanormal.application {
 	all: unset;
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 12px;
+	font-size: 14px;
 	line-height: normal;
 	white-space: nowrap;
 	cursor: pointer;
@@ -4504,7 +4504,7 @@ dialog.ordemparanormal.application {
 	color: var(--op-neutro-cinza-clarinho);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-tab:focus-visible {
-	border-radius: 2px;
+	border-radius: 3px;
 	outline: 2px solid var(--op-destaque-principal);
 	outline-offset: 0;
 }
@@ -4516,33 +4516,33 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial {
 	position: relative;
 	flex: none;
-	width: 89px;
-	height: 87px;
-	margin: 45px 8px 0 0;
+	width: 119px;
+	height: 116px;
+	margin: 60px 11px 0 0;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__ornament {
 	position: absolute;
 	top: -7px;
-	left: 6px;
-	width: 90px;
-	height: 90px;
+	left: 8px;
+	width: 120px;
+	height: 120px;
 	background: var(--op-nex-ornamento) center/cover no-repeat;
 	opacity: 0.25;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__ring {
 	position: absolute;
-	top: 6px;
-	left: 21px;
-	width: 60px;
-	height: 60px;
+	top: 8px;
+	left: 28px;
+	width: 80px;
+	height: 80px;
 	background:
-		var(--op-nex-circulo-interno) center/54px 54px no-repeat,
-		var(--op-nex-circulo-externo) center/60px 60px no-repeat;
+		var(--op-nex-circulo-interno) center/72px 72px no-repeat,
+		var(--op-nex-circulo-externo) center/80px 80px no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__label,
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__value {
 	position: absolute;
-	left: 51px;
+	left: 68px;
 	transform: translateX(-50%);
 	font-family: var(--op-fonte-titulo);
 	line-height: normal;
@@ -4550,16 +4550,16 @@ dialog.ordemparanormal.application {
 	white-space: nowrap;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__label {
-	top: 15px;
+	top: 20px;
 	color: var(--op-texto-secundario);
-	font-size: 10px;
+	font-size: 13px;
 	font-weight: bold;
 	text-shadow: var(--op-sombra-titulo-secao);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__value {
-	top: 23px;
-	width: 54px;
-	height: 35px;
+	top: 31px;
+	width: 72px;
+	height: 47px;
 	margin: 0;
 	padding: 0;
 	border: none;
@@ -4568,7 +4568,7 @@ dialog.ordemparanormal.application {
 	background: none;
 	box-shadow: none;
 	color: var(--op-neutro-branco-sujinho);
-	font-size: 28px;
+	font-size: 32px;
 	text-shadow: var(--op-sombra-numero-grande);
 	appearance: textfield;
 }
@@ -4578,13 +4578,13 @@ dialog.ordemparanormal.application {
 	appearance: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-progress-dial__value:focus {
-	box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
+	box-shadow: 0 0 8px rgba(238, 238, 238, 0.25);
 }
 .system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header {
 	align-items: flex-start;
 	height: auto;
-	gap: 8.926px;
-	padding: 11px 17px 0 0;
+	gap: 11.9px;
+	padding: 15px 23px 0 0;
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4597,15 +4597,15 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control[data-action="close"] {
 	--op-controle-cor: var(--op-neutro-branco-sujinho);
 	position: relative;
-	width: 22.314px;
-	height: 22.314px;
+	width: 29.75px;
+	height: 29.75px;
 	min-width: 0;
 	padding: 0;
 	border: none;
-	border-radius: 5.95px;
+	border-radius: 7.93px;
 	font-size: 0;
 	background: rgba(0, 0, 0, 0.2);
-	box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
+	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4653,7 +4653,7 @@ dialog.ordemparanormal.application {
 	.header-control[data-action="close"]:hover {
 	--op-controle-cor: #ffffff;
 	background: rgba(255, 255, 255, 0.08);
-	box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.18);
+	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.18);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4669,7 +4669,7 @@ dialog.ordemparanormal.application {
 	.header-control[data-action="close"]:active {
 	--op-controle-cor: var(--op-neutro-cinza-clarinho);
 	background: rgba(0, 0, 0, 0.45);
-	box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
+	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4705,12 +4705,12 @@ dialog.ordemparanormal.application {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 24px;
+	gap: 32px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-sidebar__portrait {
 	flex: none;
-	width: 109px;
-	height: 232px;
+	width: 145px;
+	height: 309px;
 	object-fit: contain;
 	border: none;
 	box-shadow: var(--op-sombra-retrato);
@@ -4722,9 +4722,9 @@ dialog.ordemparanormal.application {
 	display: flex;
 	flex: none;
 	flex-direction: column;
-	gap: 8px;
+	gap: 11px;
 	width: 100%;
-	height: 91px;
+	height: 121px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter {
 	--op-meter-valor: 100%;
@@ -4734,7 +4734,7 @@ dialog.ordemparanormal.application {
 	flex-direction: column;
 	gap: 1px;
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 13px;
 	font-weight: bold;
 	line-height: normal;
 	white-space: nowrap;
@@ -4757,12 +4757,13 @@ dialog.ordemparanormal.application {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding-right: 4px;
+	padding-right: 5px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__label {
 	min-width: 0;
 	overflow: hidden;
 	color: var(--op-texto-secundario);
+	font-size: 11px;
 	text-overflow: ellipsis;
 	text-transform: uppercase;
 }
@@ -4796,7 +4797,7 @@ dialog.ordemparanormal.application {
 	text-align: right;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__input:focus {
-	border-radius: 2px;
+	border-radius: 3px;
 	box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__input:disabled {
@@ -4809,7 +4810,7 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__bar {
 	position: relative;
-	height: 4px;
+	height: 5px;
 	background: var(--op-meter-trilho) 0 0 / var(--op-meter-trilho-largura) 100% no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__fill {
@@ -4817,13 +4818,13 @@ dialog.ordemparanormal.application {
 	top: -2px;
 	bottom: -2px;
 	left: -2px;
-	width: calc(var(--op-meter-valor) * 0.9763 + 4px);
+	width: calc(var(--op-meter-valor) * 0.9763 + 5px);
 	background: var(--op-meter-preenchimento) 0 0/100% 100% no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__fill::after {
 	content: "";
 	position: absolute;
-	inset: 2px;
+	inset: 3px;
 	background: var(--op-barra-textura) 0 0 / cover no-repeat;
 	mask: var(--op-meter-mascara) 0 0/100% 100% no-repeat;
 	opacity: 0.2;
@@ -4832,7 +4833,7 @@ dialog.ordemparanormal.application {
 	margin: -7px 0 0;
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: bold;
 	line-height: normal;
 	text-transform: uppercase;
@@ -4841,29 +4842,29 @@ dialog.ordemparanormal.application {
 	color: var(--op-neutro-branco-sujinho);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sidebar-section {
-	--op-secao-titulo-altura: 14px;
-	--op-secao-divisor-y: 19px;
-	--op-secao-chips-y: 22px;
+	--op-secao-titulo-altura: 19px;
+	--op-secao-divisor-y: 25px;
+	--op-secao-chips-y: 29px;
 	width: 100%;
 	background:
-		var(--op-divisor-secao) 0 0/155px 1px no-repeat,
-		var(--op-divisor-secao) 0 var(--op-secao-divisor-y) / 155px 1px no-repeat;
+		var(--op-divisor-secao) 0 0/207px 1px no-repeat,
+		var(--op-divisor-secao) 0 var(--op-secao-divisor-y) / 207px 1px no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sidebar-section--resistances {
-	--op-secao-titulo-altura: 18px;
-	--op-secao-divisor-y: 20px;
-	--op-secao-chips-y: 25px;
+	--op-secao-titulo-altura: 24px;
+	--op-secao-divisor-y: 27px;
+	--op-secao-chips-y: 33px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sidebar-section__title {
 	position: relative;
-	width: 111px;
+	width: 148px;
 	height: var(--op-secao-titulo-altura);
 	margin: 0 0 0 1px;
-	padding-top: 4px;
+	padding-top: 5px;
 	border: none;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 10px;
+	font-size: 13px;
 	font-weight: bold;
 	line-height: normal;
 	text-transform: uppercase;
@@ -4876,17 +4877,17 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sidebar-section--proficiencies .op-sidebar-section__title::after {
 	top: -14.46px;
-	left: 118.67px;
-	width: 25.868px;
-	height: 34.491px;
+	left: 158.23px;
+	width: 34.49px;
+	height: 45.99px;
 	background-image: var(--op-icone-proficiencias);
 	transform: rotate(-13.51deg);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sidebar-section--resistances .op-sidebar-section__title::after {
 	top: -10px;
-	left: 119.5px;
-	width: 25px;
-	height: 33px;
+	left: 159.33px;
+	width: 33px;
+	height: 44px;
 	background-image: var(--op-icone-resistencias);
 	transform: rotate(-8.2deg);
 }
@@ -4894,8 +4895,8 @@ dialog.ordemparanormal.application {
 	display: flex;
 	flex-wrap: wrap;
 	align-content: flex-start;
-	gap: 3px;
-	width: 156px;
+	gap: 4px;
+	width: 208px;
 	margin: calc(var(--op-secao-chips-y) - var(--op-secao-titulo-altura)) 0 0;
 	padding: 0;
 	list-style: none;
@@ -4904,14 +4905,14 @@ dialog.ordemparanormal.application {
 	display: flex;
 	align-items: center;
 	margin: 0;
-	padding: 2px 6px;
+	padding: 3px 8px;
 	overflow: hidden;
 	border: 1px solid var(--op-neutro-cinza-medio);
-	border-radius: 4px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-escuro);
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: bold;
 	line-height: normal;
 	text-align: center;
@@ -4919,15 +4920,15 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-sheet-content {
 	display: grid;
-	grid-template-columns: 224px 166px;
+	grid-template-columns: 299px 221px;
 	align-content: start;
-	column-gap: 12px;
+	column-gap: 16px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-summary,
 .system-ordemparanormal .application.op-agent-v2 .op-traits {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 13px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attributes {
 	display: flex;
@@ -4937,28 +4938,28 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-attribute {
 	position: relative;
 	flex: none;
-	width: 39px;
-	height: 43px;
+	width: 52px;
+	height: 57px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attribute::before {
 	content: "";
 	position: absolute;
-	top: 1.18px;
+	top: 1.57px;
 	left: -0.12px;
-	width: 39.273px;
-	height: 39.273px;
+	width: 52.36px;
+	height: 52.36px;
 	border: 0.545px solid rgba(70, 64, 62, 0.6);
 	border-radius: 50%;
 	background: var(--op-gradiente-radial), var(--op-neutro-cinza-escuro);
-	filter: drop-shadow(0 0 2.182px rgba(0, 0, 0, 0.25));
+	filter: drop-shadow(0 0 2.91px rgba(0, 0, 0, 0.25));
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attribute::after {
 	content: "";
 	position: absolute;
 	top: -1px;
 	left: -2.52px;
-	width: 43.636px;
-	height: 43.636px;
+	width: 58.18px;
+	height: 58.18px;
 	background: var(--op-atributo-anel) center/100% 100% no-repeat;
 	opacity: 0.07;
 	pointer-events: none;
@@ -4975,17 +4976,17 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attribute__value {
 	position: absolute;
-	top: 1.18px;
+	top: 1.57px;
 	left: -0.12px;
 	z-index: 1;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 39.273px;
-	height: 39.273px;
+	width: 52.36px;
+	height: 52.36px;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 20px;
+	font-size: 27px;
 	line-height: normal;
 	margin: 0;
 	padding: 0;
@@ -5014,14 +5015,14 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-attribute__abbr {
 	position: absolute;
-	top: 30.64px;
+	top: 40.85px;
 	left: -1.75px;
 	right: -1.79px;
 	z-index: 1;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 16.364px;
+	height: 21.82px;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
 	font-size: 12px;
@@ -5033,7 +5034,7 @@ dialog.ordemparanormal.application {
 	margin: 0;
 	padding: 0;
 	border: none;
-	border-radius: 4px;
+	border-radius: 5px;
 	background: none;
 	box-shadow: none;
 	cursor: pointer;
@@ -5047,10 +5048,10 @@ dialog.ordemparanormal.application {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	height: 42px;
-	padding: 0 12px;
+	height: 56px;
+	padding: 0 16px;
 	overflow: hidden;
-	border-radius: 4px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-escuro);
 	box-shadow: var(--op-sombra-caixa);
 }
@@ -5079,24 +5080,24 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-info__label {
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 11px;
 	font-style: italic;
 	line-height: normal;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-info__values {
 	display: flex;
 	align-items: center;
-	gap: 4px;
+	gap: 5px;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 10px;
+	font-size: 13px;
 	font-weight: bold;
 	line-height: normal;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-info__separator {
 	flex: none;
-	width: 4.151px;
-	height: 4.151px;
+	width: 5.53px;
+	height: 5.53px;
 	background: var(--op-separador-losango) center/100% 100% no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait {
@@ -5105,18 +5106,18 @@ dialog.ordemparanormal.application {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	height: 42px;
-	padding: 10px 11px 0 13px;
-	border-radius: 4px;
+	height: 56px;
+	padding: 13px 15px 0 17px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-escuro);
-	filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.25));
+	filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.25));
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	border-radius: 4px;
+	border-radius: 5px;
 	background: var(--op-caixa-textura) 0 0/100% 100% no-repeat;
 	mask: var(--op-caracteristica-mascara) 0 0/100% 100% no-repeat;
 	pointer-events: none;
@@ -5124,13 +5125,14 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-trait__text {
 	display: flex;
 	flex-direction: column;
-	width: 84px;
-	font-size: 10px;
+	width: 112px;
+	font-size: 13px;
 	line-height: normal;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait__label {
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
+	font-size: 11px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait__name {
 	color: var(--op-neutro-branco-sujinho);
@@ -5140,9 +5142,9 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-trait__image {
 	position: absolute;
 	top: 0;
-	left: 114px;
-	width: 41px;
-	height: 41px;
+	left: 152px;
+	width: 55px;
+	height: 55px;
 	border: none;
 	object-fit: cover;
 	clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
@@ -5152,9 +5154,9 @@ dialog.ordemparanormal.application {
 	content: "";
 	position: absolute;
 	top: -1.414px;
-	left: 112.586px;
-	width: 43.828px;
-	height: 43.828px;
+	left: 150.11px;
+	width: 58.44px;
+	height: 58.44px;
 	background: var(--op-caracteristica-moldura) center/100% 100% no-repeat;
 	pointer-events: none;
 	transition: opacity 0.15s;
@@ -5174,7 +5176,7 @@ dialog.ordemparanormal.application {
 	margin: 0;
 	padding: 0;
 	border: none;
-	border-radius: 4px;
+	border-radius: 5px;
 	background: none;
 	box-shadow: none;
 	cursor: pointer;
@@ -5190,26 +5192,26 @@ dialog.ordemparanormal.application {
 	transition: opacity 0.15s;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait__edit {
-	top: 14.1px;
-	left: 116px;
+	top: 18.8px;
+	left: 155px;
 	z-index: 1;
-	width: 14px;
-	height: 14px;
+	width: 19px;
+	height: 19px;
 	background: var(--op-neutro-cinza-clarinho);
 	mask: var(--op-icone-editar) center/100% 100% no-repeat;
 	pointer-events: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-trait__delete {
-	top: 11.7px;
-	left: 137.95px;
+	top: 15.6px;
+	left: 183.93px;
 	z-index: 2;
-	width: 18px;
+	width: 24px;
 	min-width: 0;
-	height: 18px;
+	height: 24px;
 	margin: 0;
 	padding: 0;
 	border: none;
-	border-radius: 4px;
+	border-radius: 5px;
 	background: none;
 	box-shadow: none;
 	cursor: pointer;
@@ -5217,7 +5219,7 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-trait__delete::before {
 	content: "";
 	position: absolute;
-	inset: 2.3px 3.3px;
+	inset: 3.07px 4.4px;
 	background: var(--op-neutro-cinza-clarinho);
 	mask: var(--op-icone-excluir) center/100% 100% no-repeat;
 }
@@ -5252,10 +5254,10 @@ dialog.ordemparanormal.application {
 	position: relative;
 	isolation: isolate;
 	grid-column: 1/-1;
-	width: 402px;
-	min-height: 498px;
-	margin-top: 12px;
-	padding: 38px 0 14px 35px;
+	width: 536px;
+	min-height: 664px;
+	margin-top: 16px;
+	padding: 51px 0 19px 47px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills::before {
 	content: "";
@@ -5263,33 +5265,33 @@ dialog.ordemparanormal.application {
 	top: 0;
 	left: -4.02px;
 	z-index: -2;
-	width: 410px;
-	height: 506px;
+	width: 547px;
+	height: 675px;
 	background: var(--op-pericias-fundo) 0 0/100% 100% no-repeat;
 	pointer-events: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills::after {
 	content: "";
 	position: absolute;
-	top: 30px;
+	top: 40px;
 	left: -18px;
 	z-index: -1;
-	width: 438px;
-	height: 439px;
+	width: 584px;
+	height: 585px;
 	background: var(--op-nex-ornamento) center/cover no-repeat;
-	mask: var(--op-pericias-mascara-ritual) 14px -30px/410px 506px no-repeat;
+	mask: var(--op-pericias-mascara-ritual) 19px -30px/547px 675px no-repeat;
 	opacity: 0.02;
 	pointer-events: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills__title {
 	position: absolute;
-	top: 13px;
-	left: 160px;
+	top: 17px;
+	left: 213px;
 	margin: 0;
 	border: none;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: bold;
 	line-height: normal;
 	text-transform: uppercase;
@@ -5297,38 +5299,38 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills__icons {
 	position: absolute;
-	top: 6px;
-	left: 364.93px;
-	width: 29px;
-	height: 13px;
+	top: 8px;
+	left: 486.57px;
+	width: 39px;
+	height: 17px;
 	background: var(--op-pericias-icones) 0 0/100% 100% no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills__filters {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	gap: 8px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-field {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	height: 24px;
-	padding: 6px 8px;
+	gap: 13px;
+	height: 32px;
+	padding: 8px 11px;
 	border: 0.5px solid var(--op-neutro-medio);
-	border-radius: 4px;
+	border-radius: 5px;
 	background: rgba(209, 207, 196, 0.04);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-field--search {
-	width: 162px;
+	width: 216px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-field--filter {
-	width: 96px;
+	width: 128px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-field input,
 .system-ordemparanormal .application.op-agent-v2 .op-field select {
 	flex: 1 0 0;
 	min-width: 1px;
-	height: 12px;
+	height: 16px;
 	margin: 0;
 	padding: 0;
 	border: none;
@@ -5337,8 +5339,8 @@ dialog.ordemparanormal.application {
 	box-shadow: none;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
-	line-height: 12px;
+	font-size: 13px;
+	line-height: 16px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-field input::placeholder,
 .system-ordemparanormal .application.op-agent-v2 .op-field select::placeholder {
@@ -5370,52 +5372,52 @@ dialog.ordemparanormal.application {
 	background: center/100% 100% no-repeat;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-field__icon--search {
-	width: 9.999px;
-	height: 10.001px;
+	width: 13.33px;
+	height: 13.33px;
 	background-image: var(--op-icone-pesquisa);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-field__icon--arrow {
-	width: 10px;
-	height: 6px;
+	width: 13px;
+	height: 8px;
 	background-image: var(--op-icone-seta);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills__list {
 	position: relative;
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	grid-template-rows: repeat(var(--op-skills-linhas, 14), 24px);
+	grid-template-rows: repeat(var(--op-skills-linhas, 14), 32px);
 	grid-auto-flow: column;
-	gap: 6px 16px;
-	width: 367px;
-	margin: 8px 0 0 -13px;
+	gap: 8px 21px;
+	width: 489px;
+	margin: 11px 0 0 -13px;
 	padding: 0;
 	list-style: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills__list::before {
 	content: "";
 	position: absolute;
-	top: 26.5px;
-	left: 4px;
-	width: 368px;
-	height: 385.5px;
+	top: 35.33px;
+	left: 5px;
+	width: 491px;
+	height: 514px;
 	background: var(--op-pericias-linhas) 0 0/100% 100% no-repeat;
 	pointer-events: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill {
 	position: relative;
-	height: 24px;
+	height: 32px;
 	margin: 0;
-	border-radius: 4px;
+	border-radius: 5px;
 	line-height: normal;
 	white-space: nowrap;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__degree {
 	all: unset;
 	position: absolute;
-	top: 4px;
+	top: 5px;
 	left: -5px;
-	width: 16px;
-	height: 16px;
+	width: 21px;
+	height: 21px;
 	background: center/100% 100% no-repeat;
 	cursor: pointer;
 }
@@ -5440,8 +5442,8 @@ dialog.ordemparanormal.application {
 	top: 0;
 	bottom: 0;
 	left: -8px;
-	width: 172px;
-	border-radius: 4px;
+	width: 229px;
+	border-radius: 5px;
 	pointer-events: none;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill:hover::before {
@@ -5457,22 +5459,23 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .application.op-agent-v2 .op-skill__attribute,
 .system-ordemparanormal .application.op-agent-v2 .op-skill__name {
 	position: absolute;
-	top: 5px;
+	top: 7px;
 	font-family: var(--op-fonte-corpo);
-	font-size: 11px;
+	font-size: 14px;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__attribute {
-	left: 9px;
-	width: 23px;
+	left: 12px;
+	width: 31px;
 	color: var(--op-texto-secundario);
+	font-size: 12px;
 	font-weight: bold;
 	text-align: center;
 	text-transform: uppercase;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__name {
-	left: 37.47px;
+	left: 49.96px;
 	display: block;
-	width: 88.115px;
+	width: 117.49px;
 	min-width: 0;
 	height: auto;
 	min-height: 0;
@@ -5495,11 +5498,11 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skill__value {
 	position: absolute;
-	top: 4px;
-	right: calc(100% - 158.2px);
+	top: 5px;
+	right: calc(100% - 210.93px);
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 12px;
+	font-size: 14px;
 	font-weight: bold;
 	text-align: right;
 }
@@ -5510,26 +5513,26 @@ dialog.ordemparanormal.application {
 	flex: 0 0 auto;
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
-	padding: 8px 9px;
-	border-radius: 4px;
+	gap: 5px;
+	padding: 11px 12px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-escuro);
-	filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+	filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__row {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	gap: 8px;
+	gap: 11px;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__prestige,
 .system-ordemparanormal .op-agent-v2 .op-patent__group {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__prestige {
-	width: 174px;
+	width: 232px;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__label-row {
 	display: flex;
@@ -5540,9 +5543,9 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-patent__points {
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: bold;
-	line-height: 13px;
+	line-height: 17px;
 	text-transform: uppercase;
 	white-space: nowrap;
 }
@@ -5570,7 +5573,7 @@ dialog.ordemparanormal.application {
 	text-align: right;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__points-input:focus {
-	border-radius: 2px;
+	border-radius: 3px;
 	box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__bar {
@@ -5578,8 +5581,8 @@ dialog.ordemparanormal.application {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 20px;
-	border-radius: 4px;
+	height: 27px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-medio);
 	overflow: hidden;
 }
@@ -5588,33 +5591,33 @@ dialog.ordemparanormal.application {
 	position: absolute;
 	inset: 0 auto 0 0;
 	width: var(--op-patente-progresso, 0%);
-	border-radius: 4px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-clarinho);
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__name {
 	position: relative;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 10px;
+	font-size: 13px;
 	font-weight: bold;
 	line-height: 1;
 	white-space: nowrap;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__categories {
 	display: flex;
-	gap: 4px;
+	gap: 5px;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__category {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 24px;
-	height: 20px;
-	border-radius: 4px;
+	width: 32px;
+	height: 27px;
+	border-radius: 5px;
 	background: var(--op-neutro-branco-sujinho);
 	color: rgb(from var(--op-neutro-cinza-medio) r g b/50%);
 	font-family: var(--op-fonte-titulo);
-	font-size: 10px;
+	font-size: 13px;
 	font-weight: bold;
 	line-height: 1;
 	cursor: help;
@@ -5623,18 +5626,18 @@ dialog.ordemparanormal.application {
 	opacity: 0.3;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__group--credit {
-	width: 85px;
+	width: 113px;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__credit {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 20px;
-	border-radius: 4px;
+	height: 27px;
+	border-radius: 5px;
 	background: var(--op-patente-credito-fundo);
 	color: var(--op-neutro-cinza-escuro);
 	font-family: var(--op-fonte-titulo);
-	font-size: 9px;
+	font-size: 12px;
 	font-weight: bold;
 	line-height: 1;
 	white-space: nowrap;
@@ -5643,8 +5646,8 @@ dialog.ordemparanormal.application {
 	margin: 0;
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
-	line-height: 13px;
+	font-size: 13px;
+	line-height: 17px;
 }
 .system-ordemparanormal .op-agent-v2 .op-patent__hint strong {
 	text-transform: lowercase;
@@ -5653,35 +5656,35 @@ dialog.ordemparanormal.application {
 	flex: 0 0 auto;
 	display: flex;
 	align-items: center;
-	gap: 7px;
-	margin-top: 10px;
+	gap: 9px;
+	margin-top: 13px;
 }
 .system-ordemparanormal .op-agent-v2 .op-inventory__filters .op-field--search {
 	flex: 1 1 auto;
 	width: auto;
 }
 .system-ordemparanormal .op-agent-v2 .op-inventory__filters .op-field--filter {
-	flex: 0 0 147px;
+	flex: 0 0 196px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-lists {
 	flex: 1 1 auto;
 	display: flex;
 	flex-direction: column;
-	gap: 9px;
+	gap: 12px;
 	min-height: 0;
-	margin-top: 10px;
+	margin-top: 13px;
 	overflow-y: auto;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list {
-	--op-lista-colunas: 162px 64px 61px 41px 1fr;
+	--op-lista-colunas: 216px 85px 81px 55px 1fr;
 	flex: none;
-	border-radius: 4px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-escuro);
-	filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+	filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--generalEquipment,
 .system-ordemparanormal .op-agent-v2 .op-item-list--protection {
-	--op-lista-colunas: 162px 22px 113px 41px 1fr;
+	--op-lista-colunas: 216px 29px 151px 55px 1fr;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--generalEquipment .op-item-list__column:nth-of-type(2),
 .system-ordemparanormal .op-agent-v2 .op-item-list--generalEquipment .op-item__value,
@@ -5696,11 +5699,11 @@ dialog.ordemparanormal.application {
 	align-items: center;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list__header {
-	height: 22px;
-	padding: 0 17px 0 10px;
-	border-radius: 4px 4px 0 0;
+	height: 29px;
+	padding: 0 23px 0 13px;
+	border-radius: 5px 5px 0 0;
 	background: var(--op-superficie-moldura);
-	filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+	filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list__title,
 .system-ordemparanormal .op-agent-v2 .op-item-list__column {
@@ -5708,16 +5711,16 @@ dialog.ordemparanormal.application {
 	border: none;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: bold;
-	line-height: 13px;
+	line-height: 17px;
 	text-transform: uppercase;
 	white-space: nowrap;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list__title {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: 11px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list__column:last-of-type {
 	justify-self: center;
@@ -5727,27 +5730,27 @@ dialog.ordemparanormal.application {
 	background: center/100% 100% no-repeat;
 }
 .system-ordemparanormal .op-item-list--armament .op-agent-v2 .op-item-list__icon {
-	width: 12.994px;
-	height: 10.11px;
+	width: 17.33px;
+	height: 13.48px;
 	background-image: var(--op-icone-armamentos);
 }
 .system-ordemparanormal .op-item-list--generalEquipment .op-agent-v2 .op-item-list__icon {
-	width: 10.453px;
-	height: 10.453px;
+	width: 13.94px;
+	height: 13.94px;
 	background-image: var(--op-icone-equipamentos);
 }
 .system-ordemparanormal .op-item-list--protection .op-agent-v2 .op-item-list__icon {
-	width: 10.453px;
-	height: 11.089px;
+	width: 13.94px;
+	height: 14.79px;
 	background-image: var(--op-icone-protecoes);
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list__create {
 	all: unset;
 	grid-column: -2;
 	justify-self: end;
-	width: 12px;
-	height: 12px;
-	border-radius: 2px;
+	width: 16px;
+	height: 16px;
+	border-radius: 3px;
 	background: var(--op-icone-adicionar) center/100% 100% no-repeat;
 	cursor: pointer;
 }
@@ -5763,15 +5766,15 @@ dialog.ordemparanormal.application {
 	list-style: none;
 }
 .system-ordemparanormal .op-agent-v2 .op-item {
-	min-height: 34px;
-	padding: 4px 20px 4px 10px;
+	min-height: 45px;
+	padding: 5px 27px 5px 13px;
 	background: var(--op-neutro-cinza-escuro);
 }
 .system-ordemparanormal .op-agent-v2 .op-item + .op-agent-v2 .op-item {
 	border-top: 1px solid var(--op-neutro-cinza-medio);
 }
 .system-ordemparanormal .op-agent-v2 .op-item:last-child {
-	border-radius: 0 0 4px 4px;
+	border-radius: 0 0 5px 5px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item[hidden] {
 	display: none;
@@ -5785,35 +5788,35 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-item__info {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: 11px;
 	min-width: 0;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__image {
 	flex: none;
-	width: 24px;
-	height: 24px;
+	width: 32px;
+	height: 32px;
 	border: 1px solid var(--op-neutro-cinza-medio);
-	border-radius: 2px;
+	border-radius: 3px;
 	object-fit: cover;
 	cursor: pointer;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__text {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
 	min-width: 0;
-	max-width: 130px;
+	max-width: 173px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__name {
 	all: unset;
 	display: block;
-	max-width: 98px;
+	max-width: 131px;
 	overflow: hidden;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 10px;
+	font-size: 13px;
 	font-weight: bold;
-	line-height: 13px;
+	line-height: 17px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	cursor: pointer;
@@ -5822,8 +5825,8 @@ dialog.ordemparanormal.application {
 	overflow: hidden;
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 9px;
-	line-height: 11px;
+	font-size: 12px;
+	line-height: 15px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -5831,17 +5834,17 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-item__space {
 	display: flex;
 	align-items: center;
-	gap: 4px;
+	gap: 5px;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
-	line-height: 13px;
+	font-size: 13px;
+	line-height: 17px;
 	white-space: nowrap;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__value-icon {
 	flex: none;
-	width: 10px;
-	height: 10.6px;
+	width: 13px;
+	height: 14.13px;
 	background: center/100% 100% no-repeat;
 }
 .system-ordemparanormal .op-item__value--critical .op-agent-v2 .op-item__value-icon {
@@ -5871,7 +5874,7 @@ dialog.ordemparanormal.application {
 	margin: 0;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__input:focus {
-	border-radius: 2px;
+	border-radius: 3px;
 	box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 }
 .system-ordemparanormal .op-agent-v2 .op-item__notes {
@@ -5879,31 +5882,31 @@ dialog.ordemparanormal.application {
 	justify-content: center;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__notes-icon {
-	width: 10px;
-	height: 10px;
+	width: 13px;
+	height: 13px;
 	background: var(--op-icone-observacao) center/100% 100% no-repeat;
 	cursor: help;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__space {
 	justify-content: center;
-	gap: 3px;
-	height: 19px;
-	border-radius: 4px;
+	gap: 4px;
+	height: 25px;
+	border-radius: 5px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__space-icon {
 	flex: none;
-	width: 10px;
-	height: 10px;
+	width: 13px;
+	height: 13px;
 	background: var(--op-icone-espaco) center/cover no-repeat;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__options {
 	all: unset;
 	justify-self: end;
-	width: 18px;
-	height: 18px;
+	width: 24px;
+	height: 24px;
 	margin-right: -4px;
-	border-radius: 2px;
-	background: var(--op-icone-mais-opcoes) center/10px 2px no-repeat;
+	border-radius: 3px;
+	background: var(--op-icone-mais-opcoes) center/13px 3px no-repeat;
 	cursor: pointer;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__options:hover {
@@ -5911,16 +5914,16 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .op-agent-v2 .op-item__description {
 	grid-column: 1/-1;
-	margin: 6px -10px 0 0;
-	padding: 7px 0 6px;
+	margin: 8px -10px 0 0;
+	padding: 9px 0 8px;
 	border-top: 1px solid var(--op-neutro-cinza-medio);
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
-	line-height: 14px;
+	font-size: 13px;
+	line-height: 19px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__description p {
-	margin: 0 0 4px;
+	margin: 0 0 5px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item__description p:last-child {
 	margin-bottom: 0;
@@ -5929,15 +5932,15 @@ dialog.ordemparanormal.application {
 	flex: 0 0 auto;
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	gap: 8px;
 	margin-top: auto;
-	padding-top: 10px;
+	padding-top: 13px;
 }
 .system-ordemparanormal .op-agent-v2 .op-spaces__row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	height: 13px;
+	height: 17px;
 }
 .system-ordemparanormal .op-agent-v2 .op-spaces__label,
 .system-ordemparanormal .op-agent-v2 .op-spaces__count {
@@ -5950,21 +5953,21 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-spaces__label {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-	font-size: 10px;
+	gap: 8px;
+	font-size: 13px;
 }
 .system-ordemparanormal .op-agent-v2 .op-spaces__icon {
-	width: 12px;
-	height: 10px;
+	width: 16px;
+	height: 13px;
 	background: var(--op-icone-espacos) center/100% 100% no-repeat;
 }
 .system-ordemparanormal .op-agent-v2 .op-spaces__count {
-	font-size: 12px;
+	font-size: 14px;
 	word-spacing: 0.3em;
 }
 .system-ordemparanormal .op-agent-v2 .op-spaces__bar {
 	position: relative;
-	height: 4px;
+	height: 5px;
 	border-radius: 1px;
 	background: var(--op-neutro-cinza-medio);
 }
@@ -5987,14 +5990,14 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .locked-tooltip.op-item-tooltip {
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
-	width: 292px;
-	max-width: 292px;
-	padding: 14px;
+	gap: 16px;
+	width: 389px;
+	max-width: 389px;
+	padding: 19px;
 	border: 1px solid var(--op-superficie-borda);
-	border-radius: 4px;
+	border-radius: 5px;
 	background: var(--op-superficie-moldura);
-	box-shadow: 0 6px 9px rgba(0, 0, 0, 0.5);
+	box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
 	text-align: left;
@@ -6003,22 +6006,22 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__header {
 	display: flex;
 	align-items: center;
-	gap: 12px;
+	gap: 16px;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__image,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__image {
 	flex: none;
-	width: 72px;
-	height: 72px;
+	width: 96px;
+	height: 96px;
 	border: 1px solid var(--op-superficie-borda);
-	border-radius: 3px;
+	border-radius: 4px;
 	object-fit: cover;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__titles,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__titles {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 5px;
 	min-width: 0;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__name,
@@ -6027,23 +6030,23 @@ dialog.ordemparanormal.application {
 	border: none;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 15px;
+	font-size: 20px;
 	font-weight: bold;
 	line-height: normal;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__subtitle,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__subtitle {
 	color: var(--op-texto-secundario);
-	font-size: 11px;
+	font-size: 13px;
 	line-height: normal;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__summary,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__summary {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 10px;
+	gap: 13px;
 	margin: 0;
-	padding-top: 12px;
+	padding-top: 16px;
 	border-top: 1px solid var(--op-superficie-borda);
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__entry,
@@ -6059,9 +6062,9 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__entry dt {
 	overflow: hidden;
 	color: var(--op-texto-secundario);
-	font-size: 9px;
+	font-size: 11px;
 	font-weight: 600;
-	letter-spacing: 0.54px;
+	letter-spacing: 0.72px;
 	text-overflow: ellipsis;
 	text-transform: uppercase;
 }
@@ -6069,17 +6072,17 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__entry dd {
 	margin: 0;
 	overflow: hidden;
-	font-size: 12px;
+	font-size: 13px;
 	text-overflow: ellipsis;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__description,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__description {
-	font-size: 12px;
+	font-size: 13px;
 	line-height: 1.4;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__description p,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__description p {
-	margin: 0 0 4px;
+	margin: 0 0 5px;
 }
 .system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__description p:last-child,
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__description p:last-child {
@@ -6089,15 +6092,15 @@ dialog.ordemparanormal.application {
 	overflow: hidden;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--ability {
-	--op-lista-colunas: 162px 70px 1fr 22px;
+	--op-lista-colunas: 216px 93px 1fr 29px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--ability .op-item-list__column,
 .system-ordemparanormal .op-agent-v2 .op-item-list--ability .op-item__value {
 	justify-self: center;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list__fa {
-	width: 12px;
-	font-size: 10px;
+	width: 16px;
+	font-size: 13px;
 	text-align: center;
 }
 .system-ordemparanormal .op-agent-v2 .op-abilities__toolbar {
@@ -6106,13 +6109,13 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .op-agent-v2 .op-abilities__toggle {
 	all: unset;
-	padding: 2px 6px;
-	border-radius: 4px;
+	padding: 3px 8px;
+	border-radius: 5px;
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: bold;
-	line-height: 13px;
+	line-height: 17px;
 	text-transform: uppercase;
 	cursor: pointer;
 }
@@ -6126,17 +6129,17 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-resources {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 9px;
-	margin-top: 6px;
-	padding: 8px 9px;
-	border-radius: 4px;
+	gap: 12px;
+	margin-top: 8px;
+	padding: 11px 12px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-escuro);
-	filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+	filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 }
 .system-ordemparanormal .op-agent-v2 .op-resources__group {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
 	min-width: 0;
 }
 .system-ordemparanormal .op-agent-v2 .op-resources__label,
@@ -6145,7 +6148,7 @@ dialog.ordemparanormal.application {
 	margin: 0;
 	padding: 0;
 	border: none;
-	border-radius: 2px;
+	border-radius: 3px;
 	outline: none;
 	background: none;
 	box-shadow: none;
@@ -6158,9 +6161,9 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-resources__label {
 	width: 100%;
 	color: var(--op-texto-secundario);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: bold;
-	line-height: 13px;
+	line-height: 17px;
 	text-transform: uppercase;
 }
 .system-ordemparanormal .op-agent-v2 .op-resources__label::placeholder {
@@ -6170,18 +6173,18 @@ dialog.ordemparanormal.application {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 4px;
-	height: 20px;
-	border-radius: 4px;
+	gap: 5px;
+	height: 27px;
+	border-radius: 5px;
 	background: var(--op-neutro-cinza-medio);
 	color: var(--op-neutro-branco-sujinho);
-	font-size: 11px;
+	font-size: 14px;
 }
 .system-ordemparanormal .op-agent-v2 .op-resources__box input {
 	field-sizing: content;
 	min-width: 2ch;
 	color: var(--op-neutro-branco-sujinho);
-	font-size: 11px;
+	font-size: 14px;
 	text-align: center;
 	appearance: textfield;
 }
@@ -6191,7 +6194,7 @@ dialog.ordemparanormal.application {
 	margin: 0;
 }
 .system-ordemparanormal .op-agent-v2 .op-abilities .op-item-lists {
-	margin-top: 6px;
+	margin-top: 8px;
 }
 .system-ordemparanormal .op-agent-v2 .op-rituals.active {
 	overflow: hidden;
@@ -6203,37 +6206,37 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-conjuration__group {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
 }
 .system-ordemparanormal .op-agent-v2 .op-conjuration__group .op-patent__credit {
-	width: 85px;
+	width: 113px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--ritual {
-	--op-lista-colunas: 186px 58px 52px 1fr 18px;
+	--op-lista-colunas: 248px 77px 69px 1fr 24px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--ritual .op-item-list__column:last-of-type {
 	justify-self: start;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--ritual .op-item-list__icon {
-	width: 10.453px;
-	height: 11.089px;
+	width: 13.94px;
+	height: 14.79px;
 	background-image: var(--op-icone-protecoes);
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--ritual .op-item__text,
 .system-ordemparanormal .op-agent-v2 .op-item-list--ritual .op-item__name {
-	max-width: 156px;
+	max-width: 208px;
 }
 .system-ordemparanormal .op-agent-v2 .op-element {
 	align-self: flex-start;
-	height: 10px;
-	padding: 0 2px;
+	height: 13px;
+	padding: 0 3px;
 	background: var(--op-elemento-cor, var(--op-neutro-cinza-medio));
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 9px;
+	font-size: 11px;
 	font-weight: bold;
-	line-height: 10px;
-	text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+	line-height: 13px;
+	text-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
 	text-transform: uppercase;
 	white-space: nowrap;
 }
@@ -6255,8 +6258,8 @@ dialog.ordemparanormal.application {
 	text-shadow: none;
 }
 .system-ordemparanormal .op-agent-v2 .op-biography.active {
-	gap: 12px;
-	filter: drop-shadow(0 5.69px 2.85px rgba(0, 0, 0, 0.25));
+	gap: 16px;
+	filter: drop-shadow(0 7.59px 3.8px rgba(0, 0, 0, 0.25));
 }
 .system-ordemparanormal .op-agent-v2 .op-paper {
 	position: relative;
@@ -6264,65 +6267,65 @@ dialog.ordemparanormal.application {
 	flex: none;
 	display: flex;
 	flex-direction: column;
-	gap: 8.15px;
-	padding: 10.19px 0 14px;
+	gap: 10.87px;
+	padding: 13.59px 0 19px;
 	background: var(--op-superficie-borda);
 	clip-path: polygon(
-		3.6px 0,
-		calc(100% - 39.23px) 0,
-		calc(100% - 36.13px) 16.8px,
-		calc(100% - 31.33px) 0,
-		calc(100% - 3.6px) 0,
-		100% 4.2px,
-		100% 54.75px,
-		calc(100% - 8.6px) 57.95px,
-		100% 65.25px,
-		100% calc(100% - 4.2px),
-		calc(100% - 3.6px) 100%,
-		calc(100% - 21.44px) 100%,
-		calc(100% - 29.54px) calc(100% - 12.6px),
-		calc(100% - 37.24px) 100%,
-		57.06px 100%,
-		52.36px calc(100% - 9.5px),
-		49.76px 100%,
-		3.6px 100%,
-		0 calc(100% - 4.2px),
-		0 calc(100% - 20.8px),
-		5px calc(100% - 22.4px),
-		0 calc(100% - 29.3px),
-		0 4.2px
+		4.8px 0,
+		calc(100% - 52.31px) 0,
+		calc(100% - 48.17px) 22.4px,
+		calc(100% - 41.77px) 0,
+		calc(100% - 4.8px) 0,
+		100% 5.6px,
+		100% 73px,
+		calc(100% - 11.47px) 77.27px,
+		100% 87px,
+		100% calc(100% - 5.6px),
+		calc(100% - 4.8px) 100%,
+		calc(100% - 28.59px) 100%,
+		calc(100% - 39.39px) calc(100% - 16.8px),
+		calc(100% - 49.65px) 100%,
+		76.08px 100%,
+		69.81px calc(100% - 12.67px),
+		66.35px 100%,
+		4.8px 100%,
+		0 calc(100% - 5.6px),
+		0 calc(100% - 27.73px),
+		7px calc(100% - 29.87px),
+		0 calc(100% - 39.07px),
+		0 5.6px
 	);
 }
 .system-ordemparanormal .op-agent-v2 .op-paper::before {
 	content: "";
 	position: absolute;
-	inset: 1.42px;
+	inset: 1.89px;
 	z-index: -2;
 	background: var(--op-superficie-caixa);
 	clip-path: polygon(
-		3.6px 0,
-		calc(100% - 39.23px) 0,
-		calc(100% - 36.13px) 16.8px,
-		calc(100% - 31.33px) 0,
-		calc(100% - 3.6px) 0,
-		100% 4.2px,
-		100% 54.75px,
-		calc(100% - 8.6px) 57.95px,
-		100% 65.25px,
-		100% calc(100% - 4.2px),
-		calc(100% - 3.6px) 100%,
-		calc(100% - 21.44px) 100%,
-		calc(100% - 29.54px) calc(100% - 12.6px),
-		calc(100% - 37.24px) 100%,
-		57.06px 100%,
-		52.36px calc(100% - 9.5px),
-		49.76px 100%,
-		3.6px 100%,
-		0 calc(100% - 4.2px),
-		0 calc(100% - 20.8px),
-		5px calc(100% - 22.4px),
-		0 calc(100% - 29.3px),
-		0 4.2px
+		4.8px 0,
+		calc(100% - 52.31px) 0,
+		calc(100% - 48.17px) 22.4px,
+		calc(100% - 41.77px) 0,
+		calc(100% - 4.8px) 0,
+		100% 5.6px,
+		100% 73px,
+		calc(100% - 11.47px) 77.27px,
+		100% 87px,
+		100% calc(100% - 5.6px),
+		calc(100% - 4.8px) 100%,
+		calc(100% - 28.59px) 100%,
+		calc(100% - 39.39px) calc(100% - 16.8px),
+		calc(100% - 49.65px) 100%,
+		76.08px 100%,
+		69.81px calc(100% - 12.67px),
+		66.35px 100%,
+		4.8px 100%,
+		0 calc(100% - 5.6px),
+		0 calc(100% - 27.73px),
+		7px calc(100% - 29.87px),
+		0 calc(100% - 39.07px),
+		0 5.6px
 	);
 }
 .system-ordemparanormal .op-agent-v2 .op-paper::after {
@@ -6330,7 +6333,7 @@ dialog.ordemparanormal.application {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: var(--op-textura-papel) 0 0/53.97px 53.97px repeat;
+	background: var(--op-textura-papel) 0 0/71.96px 71.96px repeat;
 	opacity: 0.24;
 	pointer-events: none;
 }
@@ -6344,14 +6347,14 @@ dialog.ordemparanormal.application {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0 16px;
+	padding: 0 21px;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__collapse,
 .system-ordemparanormal .op-agent-v2 .op-paper__edit,
 .system-ordemparanormal .op-agent-v2 .op-paper__section-edit {
 	all: unset;
 	flex: none;
-	border-radius: 2px;
+	border-radius: 3px;
 	background: center/contain no-repeat;
 	cursor: pointer;
 }
@@ -6361,14 +6364,14 @@ dialog.ordemparanormal.application {
 	box-shadow: var(--op-anel-foco);
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__collapse {
-	width: 14.93px;
-	height: 8.53px;
+	width: 19.91px;
+	height: 11.37px;
 	background-image: var(--op-icone-seta-recolher);
 	transition: transform 150ms ease;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__edit {
-	width: 14.22px;
-	height: 14.22px;
+	width: 18.96px;
+	height: 18.96px;
 	background-image: var(--op-icone-caneta);
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__edit:hover {
@@ -6379,8 +6382,8 @@ dialog.ordemparanormal.application {
 	cursor: default;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__section-edit {
-	width: 10px;
-	height: 10px;
+	width: 13px;
+	height: 13px;
 	background-image: var(--op-icone-caneta-secao);
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__section-edit:hover {
@@ -6391,7 +6394,7 @@ dialog.ordemparanormal.application {
 	border: none;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-titulo);
-	font-size: 14.22px;
+	font-size: 16px;
 	font-weight: normal;
 	line-height: normal;
 	text-align: center;
@@ -6399,32 +6402,32 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-paper__content {
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
-	padding: 0 16px;
+	gap: 8px;
+	padding: 0 21px;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
-	font-size: 12px;
+	font-size: 13px;
 	line-height: 1.45;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content .op-paper__section {
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	gap: 8px;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content .op-paper__subtitle {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	gap: 8px;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content .op-paper__label {
 	margin: 0;
 	border: none;
 	color: var(--op-texto-secundario);
 	font-family: var(--op-fonte-corpo);
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 600;
 	line-height: normal;
-	letter-spacing: 0.6px;
+	letter-spacing: 0.8px;
 	text-transform: uppercase;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content prose-mirror.inactive {
@@ -6434,7 +6437,7 @@ dialog.ordemparanormal.application {
 	position: static;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content p {
-	margin: 0 0 6px;
+	margin: 0 0 8px;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content p:last-child {
 	margin-bottom: 0;
@@ -6442,7 +6445,7 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .op-agent-v2 .op-paper__content ul,
 .system-ordemparanormal .op-agent-v2 .op-paper__content ol {
 	margin: 0;
-	padding-left: 18px;
+	padding-left: 24px;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content prose-mirror > button.toggle {
 	display: none;
@@ -6451,10 +6454,10 @@ dialog.ordemparanormal.application {
 	overflow: hidden;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--effect {
-	--op-lista-colunas: 1fr 96px 22px;
+	--op-lista-colunas: 1fr 128px 29px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item-list__header {
-	grid-template-columns: 1fr 96px 25px;
+	grid-template-columns: 1fr 128px 33px;
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item-list__column,
 .system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item__value {
@@ -6462,5 +6465,5 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item__text,
 .system-ordemparanormal .op-agent-v2 .op-item-list--effect .op-item__name {
-	max-width: 260px;
+	max-width: 347px;
 }

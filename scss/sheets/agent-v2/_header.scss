@@ -22,8 +22,8 @@
 		position: absolute;
 		top: -72px;
 		left: -302px;
-		width: 1009px;
-		height: 591px;
+		width: 1345px;
+		height: 788px;
 		background: var(--op-cabecalho-lua) center / cover no-repeat;
 	}
 
@@ -32,7 +32,7 @@
 		position: absolute;
 		top: -8px;
 		left: -191px;
-		width: 1028px;
+		width: 1371px;
 		aspect-ratio: 1920 / 1080;
 		background: var(--op-cabecalho-passaros) center / cover no-repeat;
 		transform: scaleX(-1);
@@ -51,9 +51,9 @@
 	.op-sheet-header__identity {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
+		gap: 5px;
 		min-width: 0;
-		margin: 59px 0 0 -1px;
+		margin: 79px 0 0 -1px;
 	}
 
 	.op-sheet-header__name {
@@ -61,10 +61,10 @@
 		border: none;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
-		font-size: 36px;
+		font-size: 40px;
 		font-weight: bold;
-		line-height: 46px;
-		height: 34px;
+		line-height: 61px;
+		height: 45px;
 		display: flex;
 		align-items: center;
 		white-space: nowrap;
@@ -99,7 +99,7 @@
 		display: flex;
 		justify-content: flex-start;
 		align-items: center;
-		gap: 12px;
+		gap: 16px;
 		border: none;
 		line-height: normal;
 	}
@@ -110,7 +110,7 @@
 		all: unset;
 		color: var(--op-texto-secundario);
 		font-family: var(--op-fonte-corpo);
-		font-size: 12px;
+		font-size: 14px;
 		line-height: normal;
 		white-space: nowrap;
 		cursor: pointer;
@@ -125,7 +125,7 @@
 		}
 
 		&:focus-visible {
-			border-radius: 2px;
+			border-radius: 3px;
 			outline: 2px solid var(--op-destaque-principal);
 			outline-offset: 0;
 		}
@@ -144,18 +144,18 @@
 	.op-progress-dial {
 		position: relative;
 		flex: none;
-		width: 89px;
-		height: 87px;
-		margin: 45px 8px 0 0;
+		width: 119px;
+		height: 116px;
+		margin: 60px 11px 0 0;
 	}
 
 	// Símbolo do ritual ao fundo, 25% de opacidade.
 	.op-progress-dial__ornament {
 		position: absolute;
 		top: -7px;
-		left: 6px;
-		width: 90px;
-		height: 90px;
+		left: 8px;
+		width: 120px;
+		height: 120px;
 		background: var(--op-nex-ornamento) center / cover no-repeat;
 		opacity: 0.25;
 	}
@@ -163,19 +163,19 @@
 	// Círculo externo (60px) com o anel interno (54px) sobreposto.
 	.op-progress-dial__ring {
 		position: absolute;
-		top: 6px;
-		left: 21px;
-		width: 60px;
-		height: 60px;
+		top: 8px;
+		left: 28px;
+		width: 80px;
+		height: 80px;
 		background:
-			var(--op-nex-circulo-interno) center / 54px 54px no-repeat,
-			var(--op-nex-circulo-externo) center / 60px 60px no-repeat;
+			var(--op-nex-circulo-interno) center / 72px 72px no-repeat,
+			var(--op-nex-circulo-externo) center / 80px 80px no-repeat;
 	}
 
 	.op-progress-dial__label,
 	.op-progress-dial__value {
 		position: absolute;
-		left: 51px;
+		left: 68px;
 		transform: translateX(-50%);
 		font-family: var(--op-fonte-titulo);
 		line-height: normal;
@@ -185,18 +185,18 @@
 
 	// Título/Seção: Libre Baskerville Bold 10px.
 	.op-progress-dial__label {
-		top: 15px;
+		top: 20px;
 		color: var(--op-texto-secundario);
-		font-size: 10px;
+		font-size: 13px;
 		font-weight: bold;
 		text-shadow: var(--op-sombra-titulo-secao);
 	}
 
 	// Campo numérico editável, sem setas, com a aparência do número do Figma.
 	.op-progress-dial__value {
-		top: 23px;
-		width: 54px;
-		height: 35px;
+		top: 31px;
+		width: 72px;
+		height: 47px;
 		margin: 0;
 		padding: 0;
 		border: none;
@@ -205,7 +205,7 @@
 		background: none;
 		box-shadow: none;
 		color: var(--op-neutro-branco-sujinho);
-		font-size: 28px;
+		font-size: 32px;
 		text-shadow: var(--op-sombra-numero-grande);
 		appearance: textfield;
 
@@ -216,7 +216,7 @@
 		}
 
 		&:focus {
-			box-shadow: 0 0 6px rgba(238, 238, 238, 0.25);
+			box-shadow: 0 0 8px rgba(238, 238, 238, 0.25);
 		}
 	}
 
@@ -227,8 +227,8 @@
 	&:not(.minimized) > .window-header {
 		align-items: flex-start;
 		height: auto;
-		gap: 8.926px;
-		padding: 11px 17px 0 0;
+		gap: 11.9px;
+		padding: 15px 23px 0 0;
 
 		// Botão de Ícone (Figma 808:188): o fundo e a borda são do CSS, e o ícone é uma máscara
 		// pintada com --op-controle-cor, para que cada estado troque as cores.
@@ -237,15 +237,15 @@
 		.header-control[data-action="close"] {
 			--op-controle-cor: var(--op-neutro-branco-sujinho);
 			position: relative;
-			width: 22.314px;
-			height: 22.314px;
+			width: 29.75px;
+			height: 29.75px;
 			min-width: 0;
 			padding: 0;
 			border: none;
-			border-radius: 5.95px;
+			border-radius: 7.93px;
 			font-size: 0;
 			background: rgba(0, 0, 0, 0.2);
-			box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
+			box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
 
 			&::before {
 				display: none;
@@ -262,13 +262,13 @@
 			&:hover {
 				--op-controle-cor: #ffffff;
 				background: rgba(255, 255, 255, 0.08);
-				box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.18);
+				box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.18);
 			}
 
 			&:active {
 				--op-controle-cor: var(--op-neutro-cinza-clarinho);
 				background: rgba(0, 0, 0, 0.45);
-				box-shadow: inset 0 0 0 0.744px rgba(255, 255, 255, 0.06);
+				box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
 			}
 
 			&:focus-visible {

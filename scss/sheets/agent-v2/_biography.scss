@@ -7,36 +7,36 @@
 // Forma do Figma (máscara 864:2171, 402 × 101px). Os cortes ficam presos aos cantos,
 // então mantêm o tamanho em qualquer altura do cartão.
 $forma-papel: polygon(
-	3.6px 0,
-	calc(100% - 39.23px) 0,
-	calc(100% - 36.13px) 16.8px,
-	calc(100% - 31.33px) 0,
-	calc(100% - 3.6px) 0,
-	100% 4.2px,
-	100% 54.75px,
-	calc(100% - 8.6px) 57.95px,
-	100% 65.25px,
-	100% calc(100% - 4.2px),
-	calc(100% - 3.6px) 100%,
-	calc(100% - 21.44px) 100%,
-	calc(100% - 29.54px) calc(100% - 12.6px),
-	calc(100% - 37.24px) 100%,
-	57.06px 100%,
-	52.36px calc(100% - 9.5px),
-	49.76px 100%,
-	3.6px 100%,
-	0 calc(100% - 4.2px),
-	0 calc(100% - 20.8px),
-	5px calc(100% - 22.4px),
-	0 calc(100% - 29.3px),
-	0 4.2px
+	4.8px 0,
+	calc(100% - 52.31px) 0,
+	calc(100% - 48.17px) 22.4px,
+	calc(100% - 41.77px) 0,
+	calc(100% - 4.8px) 0,
+	100% 5.6px,
+	100% 73px,
+	calc(100% - 11.47px) 77.27px,
+	100% 87px,
+	100% calc(100% - 5.6px),
+	calc(100% - 4.8px) 100%,
+	calc(100% - 28.59px) 100%,
+	calc(100% - 39.39px) calc(100% - 16.8px),
+	calc(100% - 49.65px) 100%,
+	76.08px 100%,
+	69.81px calc(100% - 12.67px),
+	66.35px 100%,
+	4.8px 100%,
+	0 calc(100% - 5.6px),
+	0 calc(100% - 27.73px),
+	7px calc(100% - 29.87px),
+	0 calc(100% - 39.07px),
+	0 5.6px
 );
 
 .op-agent-v2 {
 	.op-biography.active {
-		gap: 12px;
+		gap: 16px;
 		// A sombra fica no pai: o recorte do cartão cortaria a própria sombra.
-		filter: drop-shadow(0 5.69px 2.85px rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0 7.59px 3.8px rgba(0, 0, 0, 0.25));
 	}
 
 	.op-paper {
@@ -45,8 +45,8 @@ $forma-papel: polygon(
 		flex: none;
 		display: flex;
 		flex-direction: column;
-		gap: 8.15px;
-		padding: 10.19px 0 14px;
+		gap: 10.87px;
+		padding: 13.59px 0 19px;
 		background: var(--op-superficie-borda); // a borda é o fundo que sobra do recorte interno
 		clip-path: $forma-papel;
 
@@ -54,7 +54,7 @@ $forma-papel: polygon(
 		&::before {
 			content: "";
 			position: absolute;
-			inset: 1.42px;
+			inset: 1.89px;
 			z-index: -2;
 			background: var(--op-superficie-caixa);
 			clip-path: $forma-papel;
@@ -66,7 +66,7 @@ $forma-papel: polygon(
 			position: absolute;
 			inset: 0;
 			z-index: -1;
-			background: var(--op-textura-papel) 0 0 / 53.97px 53.97px repeat;
+			background: var(--op-textura-papel) 0 0 / 71.96px 71.96px repeat;
 			opacity: 0.24;
 			pointer-events: none;
 		}
@@ -87,7 +87,7 @@ $forma-papel: polygon(
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0 16px;
+		padding: 0 21px;
 	}
 
 	.op-paper__collapse,
@@ -95,7 +95,7 @@ $forma-papel: polygon(
 	.op-paper__section-edit {
 		all: unset;
 		flex: none;
-		border-radius: 2px;
+		border-radius: 3px;
 		background: center / contain no-repeat;
 		cursor: pointer;
 
@@ -105,15 +105,15 @@ $forma-papel: polygon(
 	}
 
 	.op-paper__collapse {
-		width: 14.93px;
-		height: 8.53px;
+		width: 19.91px;
+		height: 11.37px;
 		background-image: var(--op-icone-seta-recolher);
 		transition: transform 150ms ease;
 	}
 
 	.op-paper__edit {
-		width: 14.22px;
-		height: 14.22px;
+		width: 18.96px;
+		height: 18.96px;
 		background-image: var(--op-icone-caneta);
 
 		&:hover {
@@ -128,8 +128,8 @@ $forma-papel: polygon(
 
 	// Caneta de cada seção (Figma 859:2170), menor e na cor do subtítulo.
 	.op-paper__section-edit {
-		width: 10px;
-		height: 10px;
+		width: 13px;
+		height: 13px;
 		background-image: var(--op-icone-caneta-secao);
 
 		&:hover {
@@ -142,7 +142,7 @@ $forma-papel: polygon(
 		border: none;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
-		font-size: 14.22px;
+		font-size: 16px;
 		font-weight: normal;
 		line-height: normal;
 		text-align: center;
@@ -151,24 +151,24 @@ $forma-papel: polygon(
 	.op-paper__content {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
-		padding: 0 16px;
+		gap: 8px;
+		padding: 0 21px;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 12px;
+		font-size: 13px;
 		line-height: 1.45;
 
 		// Seção: subtítulo com caneta e o texto, a 6px (Figma 858:2177).
 		.op-paper__section {
 			display: flex;
 			flex-direction: column;
-			gap: 6px;
+			gap: 8px;
 		}
 
 		.op-paper__subtitle {
 			display: flex;
 			align-items: center;
-			gap: 6px;
+			gap: 8px;
 		}
 
 		.op-paper__label {
@@ -176,10 +176,10 @@ $forma-papel: polygon(
 			border: none;
 			color: var(--op-texto-secundario);
 			font-family: var(--op-fonte-corpo);
-			font-size: 10px;
+			font-size: 11px;
 			font-weight: 600;
 			line-height: normal;
-			letter-spacing: 0.6px;
+			letter-spacing: 0.8px;
 			text-transform: uppercase;
 		}
 
@@ -194,7 +194,7 @@ $forma-papel: polygon(
 		}
 
 		p {
-			margin: 0 0 6px;
+			margin: 0 0 8px;
 
 			&:last-child {
 				margin-bottom: 0;
@@ -204,7 +204,7 @@ $forma-papel: polygon(
 		ul,
 		ol {
 			margin: 0;
-			padding-left: 18px;
+			padding-left: 24px;
 		}
 
 		// O editor do Foundry abre pela caneta do cabeçalho.

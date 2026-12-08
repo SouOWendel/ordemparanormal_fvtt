@@ -9,12 +9,12 @@
 	}
 
 	.op-item-list--effect {
-		--op-lista-colunas: 1fr 96px 22px;
+		--op-lista-colunas: 1fr 128px 29px;
 
 		// O cabeçalho tem 3px a menos de recuo à direita que as linhas (17px × 20px). Aqui a
 		// primeira coluna é a flexível, então a última ganha esses 3px para a duração alinhar.
 		.op-item-list__header {
-			grid-template-columns: 1fr 96px 25px;
+			grid-template-columns: 1fr 128px 33px;
 		}
 
 		.op-item-list__column,
@@ -26,7 +26,7 @@
 		// dos 130px das listas com mais colunas.
 		.op-item__text,
 		.op-item__name {
-			max-width: 260px;
+			max-width: 347px;
 		}
 	}
 }

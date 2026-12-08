@@ -1,4 +1,8 @@
 // Nova ficha de agente (OrdemAgentSheet). Tudo escopado em `.op-agent-v2`.
+//
+// Escala do dnd5e: janela de 800px, medidas do Figma de 600px × 4/3 e fontes em números
+// inteiros (rótulos em caixa-alta 11px). As medidas citadas nos comentários dos arquivos
+// ainda são as do Figma de 600px (arquivado em 916:2169); multiplique por 4/3.
 @use "tokens";
 @use "shell";
 @use "header";

@@ -54,7 +54,7 @@
 			"header  header"
 			"sidebar content";
 		column-gap: var(--op-ficha-espaco-colunas);
-		padding: 0 var(--op-ficha-margem) 21px;
+		padding: 0 var(--op-ficha-margem) 28px;
 		background: transparent;
 
 		// Camada 1: imagem base (Figma 71:485), ampliada e deslocada como no frame.
@@ -63,7 +63,7 @@
 			position: absolute;
 			inset: 0;
 			z-index: -3;
-			background: var(--op-ficha-fundo-base) -595px -71px / 1689px 950px no-repeat;
+			background: var(--op-ficha-fundo-base) -595px -71px / 2252px 1267px no-repeat;
 			pointer-events: none;
 		}
 
@@ -74,10 +74,10 @@
 			top: 50%;
 			left: 50%;
 			z-index: -2; // abaixo da arte do cabeçalho (-1)
-			width: 820px;
-			height: 600px;
-			background: var(--op-ficha-fundo-linhas) -73px 1px / 1246px 599px no-repeat;
-			filter: blur(2px);
+			width: 1093px;
+			height: 800px;
+			background: var(--op-ficha-fundo-linhas) -73px 1px / 1661px 799px no-repeat;
+			filter: blur(3px);
 			opacity: 0.7;
 			transform: translate(-50%, -50%) rotate(90deg);
 			pointer-events: none;
@@ -95,7 +95,7 @@
 
 	.op-sheet-content {
 		grid-area: content;
-		margin-top: 8px; // conteúdo começa em y = 142px, 8px abaixo da barra lateral
+		margin-top: 11px; // conteúdo começa em y = 142px, 8px abaixo da barra lateral
 
 		// O `display: grid` do resumo venceria a regra do core que esconde abas inativas.
 		&.tab:not(.active) {
@@ -108,7 +108,7 @@
 	.window-content > .tab:not(.op-sheet-content) {
 		grid-area: content;
 		min-height: 0;
-		margin-top: 8px;
+		margin-top: 11px;
 		overflow-y: auto;
 
 		&.active {

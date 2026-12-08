@@ -8,10 +8,10 @@
 		position: relative;
 		isolation: isolate;
 		grid-column: 1 / -1;
-		width: 402px;
-		min-height: 498px; // cresce se a Perícia Livre adicionar uma linha
-		margin-top: 12px;
-		padding: 38px 0 14px 35px;
+		width: 536px;
+		min-height: 664px; // cresce se a Perícia Livre adicionar uma linha
+		margin-top: 16px;
+		padding: 51px 0 19px 47px;
 
 		// Fundo do painel (o SVG traz a sombra de 4px para baixo).
 		&::before {
@@ -20,8 +20,8 @@
 			top: 0;
 			left: -4.02px;
 			z-index: -2;
-			width: 410px;
-			height: 506px;
+			width: 547px;
+			height: 675px;
 			background: var(--op-pericias-fundo) 0 0 / 100% 100% no-repeat;
 			pointer-events: none;
 		}
@@ -30,13 +30,13 @@
 		&::after {
 			content: "";
 			position: absolute;
-			top: 30px;
+			top: 40px;
 			left: -18px;
 			z-index: -1;
-			width: 438px;
-			height: 439px;
+			width: 584px;
+			height: 585px;
 			background: var(--op-nex-ornamento) center / cover no-repeat;
-			mask: var(--op-pericias-mascara-ritual) 14px -30px / 410px 506px no-repeat;
+			mask: var(--op-pericias-mascara-ritual) 19px -30px / 547px 675px no-repeat;
 			opacity: 0.02;
 			pointer-events: none;
 		}
@@ -44,13 +44,13 @@
 
 	.op-skills__title {
 		position: absolute;
-		top: 13px;
-		left: 160px;
+		top: 17px;
+		left: 213px;
 		margin: 0;
 		border: none;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
-		font-size: 12px;
+		font-size: 13px;
 		font-weight: bold;
 		line-height: normal;
 		text-transform: uppercase;
@@ -60,10 +60,10 @@
 	// Ícones de informação e configuração no canto superior direito.
 	.op-skills__icons {
 		position: absolute;
-		top: 6px;
-		left: 364.93px;
-		width: 29px;
-		height: 13px;
+		top: 8px;
+		left: 486.57px;
+		width: 39px;
+		height: 17px;
 		background: var(--op-pericias-icones) 0 0 / 100% 100% no-repeat;
 	}
 
@@ -73,32 +73,32 @@
 	.op-skills__filters {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
 	}
 
 	.op-field {
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		height: 24px;
-		padding: 6px 8px;
+		gap: 13px;
+		height: 32px;
+		padding: 8px 11px;
 		border: 0.5px solid var(--op-neutro-medio);
-		border-radius: 4px;
+		border-radius: 5px;
 		background: rgba(209, 207, 196, 0.04);
 
 		&--search {
-			width: 162px;
+			width: 216px;
 		}
 
 		&--filter {
-			width: 96px;
+			width: 128px;
 		}
 
 		input,
 		select {
 			flex: 1 0 0;
 			min-width: 1px;
-			height: 12px;
+			height: 16px;
 			margin: 0;
 			padding: 0;
 			border: none;
@@ -107,8 +107,8 @@
 			box-shadow: none;
 			color: var(--op-neutro-branco-sujinho);
 			font-family: var(--op-fonte-corpo);
-			font-size: 10px;
-			line-height: 12px;
+			font-size: 13px;
+			line-height: 16px;
 
 			&::placeholder {
 				color: var(--op-texto-secundario);
@@ -147,14 +147,14 @@
 		background: center / 100% 100% no-repeat;
 
 		&--search {
-			width: 9.999px;
-			height: 10.001px;
+			width: 13.33px;
+			height: 13.33px;
 			background-image: var(--op-icone-pesquisa);
 		}
 
 		&--arrow {
-			width: 10px;
-			height: 6px;
+			width: 13px;
+			height: 8px;
 			background-image: var(--op-icone-seta);
 		}
 	}
@@ -167,11 +167,11 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		// Preenche a primeira coluna inteira antes da segunda, como no Figma.
-		grid-template-rows: repeat(var(--op-skills-linhas, 14), 24px);
+		grid-template-rows: repeat(var(--op-skills-linhas, 14), 32px);
 		grid-auto-flow: column;
-		gap: 6px 16px;
-		width: 367px;
-		margin: 8px 0 0 -13px;
+		gap: 8px 21px;
+		width: 489px;
+		margin: 11px 0 0 -13px;
 		padding: 0;
 		list-style: none;
 
@@ -179,10 +179,10 @@
 		&::before {
 			content: "";
 			position: absolute;
-			top: 26.5px;
-			left: 4px;
-			width: 368px;
-			height: 385.5px;
+			top: 35.33px;
+			left: 5px;
+			width: 491px;
+			height: 514px;
 			background: var(--op-pericias-linhas) 0 0 / 100% 100% no-repeat;
 			pointer-events: none;
 		}
@@ -191,9 +191,9 @@
 	// Perícia (Figma 25:488): área útil de 158 × 24.
 	.op-skill {
 		position: relative;
-		height: 24px;
+		height: 32px;
 		margin: 0;
-		border-radius: 4px;
+		border-radius: 5px;
 		line-height: normal;
 		white-space: nowrap;
 	}
@@ -202,10 +202,10 @@
 	.op-skill__degree {
 		all: unset;
 		position: absolute;
-		top: 4px;
+		top: 5px;
 		left: -5px;
-		width: 16px;
-		height: 16px;
+		width: 21px;
+		height: 21px;
 		background: center / 100% 100% no-repeat;
 		cursor: pointer;
 
@@ -238,8 +238,8 @@
 		top: 0;
 		bottom: 0;
 		left: -8px;
-		width: 172px;
-		border-radius: 4px;
+		width: 229px;
+		border-radius: 5px;
 		pointer-events: none;
 	}
 
@@ -259,15 +259,16 @@
 	.op-skill__attribute,
 	.op-skill__name {
 		position: absolute;
-		top: 5px;
+		top: 7px;
 		font-family: var(--op-fonte-corpo);
-		font-size: 11px;
+		font-size: 14px;
 	}
 
 	.op-skill__attribute {
-		left: 9px;
-		width: 23px;
+		left: 12px;
+		width: 31px;
 		color: var(--op-texto-secundario);
+		font-size: 12px;
 		font-weight: bold;
 		text-align: center;
 		text-transform: uppercase;
@@ -275,9 +276,9 @@
 
 	// Nome: botão que rola a perícia, sem a aparência de botão do core.
 	.op-skill__name {
-		left: 37.47px;
+		left: 49.96px;
 		display: block;
-		width: 88.115px;
+		width: 117.49px;
 		min-width: 0;
 		height: auto;
 		// Sem o mínimo de 22px dos botões do core, que descia o nome 3,5px abaixo da sigla.
@@ -304,11 +305,11 @@
 	// Valor alinhado à direita, terminando em x = 158px.
 	.op-skill__value {
 		position: absolute;
-		top: 4px;
-		right: calc(100% - 158.2px);
+		top: 5px;
+		right: calc(100% - 210.93px);
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 12px;
+		font-size: 14px;
 		font-weight: bold;
 		text-align: right;
 	}

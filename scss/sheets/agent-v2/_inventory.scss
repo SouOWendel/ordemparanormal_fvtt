@@ -14,29 +14,29 @@
 		flex: 0 0 auto;
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
-		padding: 8px 9px;
-		border-radius: 4px;
+		gap: 5px;
+		padding: 11px 12px;
+		border-radius: 5px;
 		background: var(--op-neutro-cinza-escuro);
-		filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 	}
 
 	.op-patent__row {
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
-		gap: 8px;
+		gap: 11px;
 	}
 
 	.op-patent__prestige,
 	.op-patent__group {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: 3px;
 	}
 
 	.op-patent__prestige {
-		width: 174px;
+		width: 232px;
 	}
 
 	.op-patent__label-row {
@@ -49,9 +49,9 @@
 	.op-patent__points {
 		color: var(--op-texto-secundario);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: bold;
-		line-height: 13px;
+		line-height: 17px;
 		text-transform: uppercase;
 		white-space: nowrap;
 	}
@@ -83,7 +83,7 @@
 		text-align: right;
 
 		&:focus {
-			border-radius: 2px;
+			border-radius: 3px;
 			box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 		}
 	}
@@ -94,8 +94,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		height: 20px;
-		border-radius: 4px;
+		height: 27px;
+		border-radius: 5px;
 		background: var(--op-neutro-cinza-medio);
 		overflow: hidden;
 
@@ -104,7 +104,7 @@
 			position: absolute;
 			inset: 0 auto 0 0;
 			width: var(--op-patente-progresso, 0%);
-			border-radius: 4px;
+			border-radius: 5px;
 			background: var(--op-neutro-cinza-clarinho);
 		}
 	}
@@ -113,7 +113,7 @@
 		position: relative;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
-		font-size: 10px;
+		font-size: 13px;
 		font-weight: bold;
 		line-height: 1;
 		white-space: nowrap;
@@ -121,7 +121,7 @@
 
 	.op-patent__categories {
 		display: flex;
-		gap: 4px;
+		gap: 5px;
 	}
 
 	// Limite de Categoria (Figma 415:1383). Sem limite na patente atual, fica esmaecido.
@@ -129,13 +129,13 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 24px;
-		height: 20px;
-		border-radius: 4px;
+		width: 32px;
+		height: 27px;
+		border-radius: 5px;
 		background: var(--op-neutro-branco-sujinho);
 		color: rgb(from var(--op-neutro-cinza-medio) r g b / 50%);
 		font-family: var(--op-fonte-titulo);
-		font-size: 10px;
+		font-size: 13px;
 		font-weight: bold;
 		line-height: 1;
 		cursor: help;
@@ -146,19 +146,19 @@
 	}
 
 	.op-patent__group--credit {
-		width: 85px;
+		width: 113px;
 	}
 
 	.op-patent__credit {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		height: 20px;
-		border-radius: 4px;
+		height: 27px;
+		border-radius: 5px;
 		background: var(--op-patente-credito-fundo);
 		color: var(--op-neutro-cinza-escuro);
 		font-family: var(--op-fonte-titulo);
-		font-size: 9px;
+		font-size: 12px;
 		font-weight: bold;
 		line-height: 1;
 		white-space: nowrap;
@@ -168,8 +168,8 @@
 		margin: 0;
 		color: var(--op-texto-secundario);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
-		line-height: 13px;
+		font-size: 13px;
+		line-height: 17px;
 
 		// Nome da patente no meio da frase: "patente de operador."
 		strong {
@@ -183,8 +183,8 @@
 	flex: 0 0 auto;
 	display: flex;
 	align-items: center;
-	gap: 7px;
-	margin-top: 10px;
+	gap: 9px;
+	margin-top: 13px;
 
 	.op-field--search {
 		flex: 1 1 auto;
@@ -192,7 +192,7 @@
 	}
 
 	.op-field--filter {
-		flex: 0 0 147px;
+		flex: 0 0 196px;
 	}
 }
 
@@ -204,26 +204,26 @@
 		flex: 1 1 auto;
 		display: flex;
 		flex-direction: column;
-		gap: 9px;
+		gap: 12px;
 		min-height: 0;
-		margin-top: 10px;
+		margin-top: 13px;
 		overflow-y: auto;
 	}
 
 	.op-item-list {
 		// Colunas: informações, coluna A, coluna B, espaço e ações. Medidas do Figma
 		// (a partir da margem de 10px): crítico em 172px, alcance em 236px, espaço em 297px.
-		--op-lista-colunas: 162px 64px 61px 41px 1fr;
+		--op-lista-colunas: 216px 85px 81px 55px 1fr;
 
 		flex: none;
-		border-radius: 4px;
+		border-radius: 5px;
 		background: var(--op-neutro-cinza-escuro);
-		filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 
 		// Equipamentos e Proteções: "Obs." estreita e a coluna B centralizada.
 		&--generalEquipment,
 		&--protection {
-			--op-lista-colunas: 162px 22px 113px 41px 1fr;
+			--op-lista-colunas: 216px 29px 151px 55px 1fr;
 
 			.op-item-list__column:nth-of-type(2),
 			.op-item__value {
@@ -241,11 +241,11 @@
 
 	// Topo da Lista
 	.op-item-list__header {
-		height: 22px;
-		padding: 0 17px 0 10px;
-		border-radius: 4px 4px 0 0;
+		height: 29px;
+		padding: 0 23px 0 13px;
+		border-radius: 5px 5px 0 0;
 		background: var(--op-superficie-moldura);
-		filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 	}
 
 	.op-item-list__title,
@@ -254,9 +254,9 @@
 		border: none;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: bold;
-		line-height: 13px;
+		line-height: 17px;
 		text-transform: uppercase;
 		white-space: nowrap;
 	}
@@ -264,7 +264,7 @@
 	.op-item-list__title {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: 11px;
 	}
 
 	// "Espaço" fica centralizado sobre a caixa de espaço das linhas.
@@ -277,20 +277,20 @@
 		background: center / 100% 100% no-repeat;
 
 		.op-item-list--armament & {
-			width: 12.994px;
-			height: 10.11px;
+			width: 17.33px;
+			height: 13.48px;
 			background-image: var(--op-icone-armamentos);
 		}
 
 		.op-item-list--generalEquipment & {
-			width: 10.453px;
-			height: 10.453px;
+			width: 13.94px;
+			height: 13.94px;
 			background-image: var(--op-icone-equipamentos);
 		}
 
 		.op-item-list--protection & {
-			width: 10.453px;
-			height: 11.089px;
+			width: 13.94px;
+			height: 14.79px;
 			background-image: var(--op-icone-protecoes);
 		}
 	}
@@ -299,9 +299,9 @@
 		all: unset;
 		grid-column: -2; // sempre a última coluna, seja qual for a lista
 		justify-self: end;
-		width: 12px;
-		height: 12px;
-		border-radius: 2px;
+		width: 16px;
+		height: 16px;
+		border-radius: 3px;
 		background: var(--op-icone-adicionar) center / 100% 100% no-repeat;
 		cursor: pointer;
 
@@ -322,8 +322,8 @@
 
 	// Item (Figma 557:1613)
 	.op-item {
-		min-height: 34px;
-		padding: 4px 20px 4px 10px;
+		min-height: 45px;
+		padding: 5px 27px 5px 13px;
 		background: var(--op-neutro-cinza-escuro);
 
 		& + & {
@@ -331,7 +331,7 @@
 		}
 
 		&:last-child {
-			border-radius: 0 0 4px 4px;
+			border-radius: 0 0 5px 5px;
 		}
 
 		&[hidden] {
@@ -352,16 +352,16 @@
 	.op-item__info {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: 11px;
 		min-width: 0;
 	}
 
 	.op-item__image {
 		flex: none;
-		width: 24px;
-		height: 24px;
+		width: 32px;
+		height: 32px;
 		border: 1px solid var(--op-neutro-cinza-medio);
-		border-radius: 2px;
+		border-radius: 3px;
 		object-fit: cover;
 		cursor: pointer;
 	}
@@ -369,21 +369,21 @@
 	.op-item__text {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: 3px;
 		min-width: 0;
-		max-width: 130px; // a coluna de 162px menos a imagem e o espaço
+		max-width: 173px; // a coluna de 162px menos a imagem e o espaço
 	}
 
 	.op-item__name {
 		all: unset;
 		display: block;
-		max-width: 98px; // só o nome trunca; o subtítulo usa a coluna toda, como no Figma
+		max-width: 131px; // só o nome trunca; o subtítulo usa a coluna toda, como no Figma
 		overflow: hidden;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
-		font-size: 10px;
+		font-size: 13px;
 		font-weight: bold;
-		line-height: 13px;
+		line-height: 17px;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		cursor: pointer;
@@ -393,8 +393,8 @@
 		overflow: hidden;
 		color: var(--op-texto-secundario);
 		font-family: var(--op-fonte-corpo);
-		font-size: 9px;
-		line-height: 11px;
+		font-size: 12px;
+		line-height: 15px;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
@@ -403,18 +403,18 @@
 	.op-item__space {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: 5px;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
-		line-height: 13px;
+		font-size: 13px;
+		line-height: 17px;
 		white-space: nowrap;
 	}
 
 	.op-item__value-icon {
 		flex: none;
-		width: 10px;
-		height: 10.6px;
+		width: 13px;
+		height: 14.13px;
 		background: center / 100% 100% no-repeat;
 
 		.op-item__value--critical & {
@@ -449,7 +449,7 @@
 		}
 
 		&:focus {
-			border-radius: 2px;
+			border-radius: 3px;
 			box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 		}
 	}
@@ -460,23 +460,23 @@
 	}
 
 	.op-item__notes-icon {
-		width: 10px;
-		height: 10px;
+		width: 13px;
+		height: 13px;
 		background: var(--op-icone-observacao) center / 100% 100% no-repeat;
 		cursor: help;
 	}
 
 	.op-item__space {
 		justify-content: center;
-		gap: 3px;
-		height: 19px;
-		border-radius: 4px;
+		gap: 4px;
+		height: 25px;
+		border-radius: 5px;
 	}
 
 	.op-item__space-icon {
 		flex: none;
-		width: 10px;
-		height: 10px;
+		width: 13px;
+		height: 13px;
 		background: var(--op-icone-espaco) center / cover no-repeat;
 	}
 
@@ -484,11 +484,11 @@
 	.op-item__options {
 		all: unset;
 		justify-self: end;
-		width: 18px;
-		height: 18px;
+		width: 24px;
+		height: 24px;
 		margin-right: -4px;
-		border-radius: 2px;
-		background: var(--op-icone-mais-opcoes) center / 10px 2px no-repeat;
+		border-radius: 3px;
+		background: var(--op-icone-mais-opcoes) center / 13px 3px no-repeat;
 		cursor: pointer;
 
 		&:hover {
@@ -500,16 +500,16 @@
 	// A margem negativa estende a divisória até 10px da borda direita, como no Figma.
 	.op-item__description {
 		grid-column: 1 / -1;
-		margin: 6px -10px 0 0;
-		padding: 7px 0 6px;
+		margin: 8px -10px 0 0;
+		padding: 9px 0 8px;
 		border-top: 1px solid var(--op-neutro-cinza-medio);
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
-		line-height: 14px;
+		font-size: 13px;
+		line-height: 19px;
 
 		p {
-			margin: 0 0 4px;
+			margin: 0 0 5px;
 
 			&:last-child {
 				margin-bottom: 0;
@@ -526,16 +526,16 @@
 		flex: 0 0 auto;
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 8px;
 		margin-top: auto;
-		padding-top: 10px;
+		padding-top: 13px;
 	}
 
 	.op-spaces__row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		height: 13px;
+		height: 17px;
 	}
 
 	.op-spaces__label,
@@ -550,24 +550,24 @@
 	.op-spaces__label {
 		display: flex;
 		align-items: center;
-		gap: 6px;
-		font-size: 10px;
+		gap: 8px;
+		font-size: 13px;
 	}
 
 	.op-spaces__icon {
-		width: 12px;
-		height: 10px;
+		width: 16px;
+		height: 13px;
 		background: var(--op-icone-espacos) center / 100% 100% no-repeat;
 	}
 
 	.op-spaces__count {
-		font-size: 12px;
+		font-size: 14px;
 		word-spacing: 0.3em;
 	}
 
 	.op-spaces__bar {
 		position: relative;
-		height: 4px;
+		height: 5px;
 		border-radius: 1px;
 		background: var(--op-neutro-cinza-medio);
 
@@ -602,14 +602,14 @@
 .locked-tooltip.op-item-tooltip {
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
-	width: 292px;
-	max-width: 292px;
-	padding: 14px;
+	gap: 16px;
+	width: 389px;
+	max-width: 389px;
+	padding: 19px;
 	border: 1px solid var(--op-superficie-borda);
-	border-radius: 4px;
+	border-radius: 5px;
 	background: var(--op-superficie-moldura);
-	box-shadow: 0 6px 9px rgba(0, 0, 0, 0.5);
+	box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
 	text-align: left;
@@ -617,22 +617,22 @@
 	.op-item-tooltip__header {
 		display: flex;
 		align-items: center;
-		gap: 12px;
+		gap: 16px;
 	}
 
 	.op-item-tooltip__image {
 		flex: none;
-		width: 72px;
-		height: 72px;
+		width: 96px;
+		height: 96px;
 		border: 1px solid var(--op-superficie-borda);
-		border-radius: 3px;
+		border-radius: 4px;
 		object-fit: cover;
 	}
 
 	.op-item-tooltip__titles {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
+		gap: 5px;
 		min-width: 0;
 	}
 
@@ -641,14 +641,14 @@
 		border: none;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
-		font-size: 15px;
+		font-size: 20px;
 		font-weight: bold;
 		line-height: normal;
 	}
 
 	.op-item-tooltip__subtitle {
 		color: var(--op-texto-secundario);
-		font-size: 11px;
+		font-size: 13px;
 		line-height: normal;
 	}
 
@@ -656,9 +656,9 @@
 	.op-item-tooltip__summary {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 10px;
+		gap: 13px;
 		margin: 0;
-		padding-top: 12px;
+		padding-top: 16px;
 		border-top: 1px solid var(--op-superficie-borda);
 	}
 
@@ -673,9 +673,9 @@
 		dt {
 			overflow: hidden;
 			color: var(--op-texto-secundario);
-			font-size: 9px;
+			font-size: 11px;
 			font-weight: 600;
-			letter-spacing: 0.54px;
+			letter-spacing: 0.72px;
 			text-overflow: ellipsis;
 			text-transform: uppercase;
 		}
@@ -683,17 +683,17 @@
 		dd {
 			margin: 0;
 			overflow: hidden;
-			font-size: 12px;
+			font-size: 13px;
 			text-overflow: ellipsis;
 		}
 	}
 
 	.op-item-tooltip__description {
-		font-size: 12px;
+		font-size: 13px;
 		line-height: 1.4;
 
 		p {
-			margin: 0 0 4px;
+			margin: 0 0 5px;
 
 			&:last-child {
 				margin-bottom: 0;

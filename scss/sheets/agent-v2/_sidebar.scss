@@ -7,14 +7,14 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 24px;
+		gap: 32px;
 	}
 
 	// Portrait Token (Figma 475:1405)
 	.op-sheet-sidebar__portrait {
 		flex: none;
-		width: 109px;
-		height: 232px;
+		width: 145px;
+		height: 309px;
 		// `contain`: imagens quadradas (o comum em atores) não são cortadas.
 		object-fit: contain;
 		border: none;
@@ -32,9 +32,9 @@
 		display: flex;
 		flex: none;
 		flex-direction: column;
-		gap: 8px;
+		gap: 11px;
 		width: 100%;
-		height: 91px;
+		height: 121px;
 	}
 
 	// Barra de Medição (Figma 413:1127). A fração preenchida vem de --op-meter-valor.
@@ -47,7 +47,7 @@
 		flex-direction: column;
 		gap: 1px;
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
+		font-size: 13px;
 		font-weight: bold;
 		line-height: normal;
 		white-space: nowrap;
@@ -74,13 +74,14 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding-right: 4px;
+		padding-right: 5px;
 	}
 
 	.op-meter__label {
 		min-width: 0;
 		overflow: hidden;
 		color: var(--op-texto-secundario);
+		font-size: 11px; // rótulo em caixa-alta; o valor ao lado segue os 13px da barra
 		text-overflow: ellipsis;
 		text-transform: uppercase;
 	}
@@ -122,7 +123,7 @@
 		}
 
 		&:focus {
-			border-radius: 2px;
+			border-radius: 3px;
 			box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 		}
 
@@ -142,7 +143,7 @@
 	// Trilho (Fundo): seta cinza que ocupa quase toda a largura.
 	.op-meter__bar {
 		position: relative;
-		height: 4px;
+		height: 5px;
 		background: var(--op-meter-trilho) 0 0 / var(--op-meter-trilho-largura) 100% no-repeat;
 	}
 
@@ -153,14 +154,14 @@
 		top: -2px;
 		bottom: -2px;
 		left: -2px;
-		width: calc(var(--op-meter-valor) * 0.9763 + 4px);
+		width: calc(var(--op-meter-valor) * 0.9763 + 5px);
 		background: var(--op-meter-preenchimento) 0 0 / 100% 100% no-repeat;
 
 		// Textura sobre a seta, recortada pelo formato dela, com 20% de opacidade.
 		&::after {
 			content: "";
 			position: absolute;
-			inset: 2px;
+			inset: 3px;
 			background: var(--op-barra-textura) 0 0 / cover no-repeat;
 			mask: var(--op-meter-mascara) 0 0 / 100% 100% no-repeat;
 			opacity: 0.2;
@@ -173,7 +174,7 @@
 		margin: -7px 0 0;
 		color: var(--op-texto-secundario);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: bold;
 		line-height: normal;
 		text-transform: uppercase;
@@ -188,34 +189,34 @@
 	// Sem uso por enquanto: as seções estão ocultas até o agente guardar esses dados.
 	// ---------------------------------------------------------------------------
 	.op-sidebar-section {
-		--op-secao-titulo-altura: 14px;
-		--op-secao-divisor-y: 19px;
-		--op-secao-chips-y: 22px;
+		--op-secao-titulo-altura: 19px;
+		--op-secao-divisor-y: 25px;
+		--op-secao-chips-y: 29px;
 
 		width: 100%;
 		// Dois divisores em gradiente: um no topo e outro sob o título.
 		background:
-			var(--op-divisor-secao) 0 0 / 155px 1px no-repeat,
-			var(--op-divisor-secao) 0 var(--op-secao-divisor-y) / 155px 1px no-repeat;
+			var(--op-divisor-secao) 0 0 / 207px 1px no-repeat,
+			var(--op-divisor-secao) 0 var(--op-secao-divisor-y) / 207px 1px no-repeat;
 
 		&--resistances {
-			--op-secao-titulo-altura: 18px;
-			--op-secao-divisor-y: 20px;
-			--op-secao-chips-y: 25px;
+			--op-secao-titulo-altura: 24px;
+			--op-secao-divisor-y: 27px;
+			--op-secao-chips-y: 33px;
 		}
 	}
 
 	// Título/Seção: Libre Baskerville Bold 10px, com o ícone da mão girado à direita.
 	.op-sidebar-section__title {
 		position: relative;
-		width: 111px;
+		width: 148px;
 		height: var(--op-secao-titulo-altura);
 		margin: 0 0 0 1px;
-		padding-top: 4px;
+		padding-top: 5px;
 		border: none;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-titulo);
-		font-size: 10px;
+		font-size: 13px;
 		font-weight: bold;
 		line-height: normal;
 		text-transform: uppercase;
@@ -230,18 +231,18 @@
 
 	.op-sidebar-section--proficiencies .op-sidebar-section__title::after {
 		top: -14.46px;
-		left: 118.67px;
-		width: 25.868px;
-		height: 34.491px;
+		left: 158.23px;
+		width: 34.49px;
+		height: 45.99px;
 		background-image: var(--op-icone-proficiencias);
 		transform: rotate(-13.51deg);
 	}
 
 	.op-sidebar-section--resistances .op-sidebar-section__title::after {
 		top: -10px;
-		left: 119.5px;
-		width: 25px;
-		height: 33px;
+		left: 159.33px;
+		width: 33px;
+		height: 44px;
 		background-image: var(--op-icone-resistencias);
 		transform: rotate(-8.2deg);
 	}
@@ -251,8 +252,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-content: flex-start;
-		gap: 3px;
-		width: 156px;
+		gap: 4px;
+		width: 208px;
 		margin: calc(var(--op-secao-chips-y) - var(--op-secao-titulo-altura)) 0 0;
 		padding: 0;
 		list-style: none;
@@ -262,14 +263,14 @@
 		display: flex;
 		align-items: center;
 		margin: 0;
-		padding: 2px 6px;
+		padding: 3px 8px;
 		overflow: hidden;
 		border: 1px solid var(--op-neutro-cinza-medio);
-		border-radius: 4px;
+		border-radius: 5px;
 		background: var(--op-neutro-cinza-escuro);
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: bold;
 		line-height: normal;
 		text-align: center;

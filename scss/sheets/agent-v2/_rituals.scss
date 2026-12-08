@@ -18,46 +18,46 @@
 	.op-conjuration__group {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: 3px;
 
 		.op-patent__credit {
-			width: 85px;
+			width: 113px;
 		}
 	}
 
 	// Colunas do Figma (a partir da margem de 10px): execução em 196px, alcance em
 	// 254px e duração em 306px; o nome do ritual tem até 156px.
 	.op-item-list--ritual {
-		--op-lista-colunas: 186px 58px 52px 1fr 18px;
+		--op-lista-colunas: 248px 77px 69px 1fr 24px;
 
 		.op-item-list__column:last-of-type {
 			justify-self: start;
 		}
 
 		.op-item-list__icon {
-			width: 10.453px;
-			height: 11.089px;
+			width: 13.94px;
+			height: 14.79px;
 			background-image: var(--op-icone-protecoes);
 		}
 
 		.op-item__text,
 		.op-item__name {
-			max-width: 156px;
+			max-width: 208px;
 		}
 	}
 
 	// Badge de Elemento (Figma 584:1979): elemento e círculo sob o nome.
 	.op-element {
 		align-self: flex-start;
-		height: 10px;
-		padding: 0 2px;
+		height: 13px;
+		padding: 0 3px;
 		background: var(--op-elemento-cor, var(--op-neutro-cinza-medio));
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
-		font-size: 9px;
+		font-size: 11px;
 		font-weight: bold;
-		line-height: 10px;
-		text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+		line-height: 13px;
+		text-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
 		text-transform: uppercase;
 		white-space: nowrap;
 

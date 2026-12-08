@@ -10,7 +10,7 @@
 	}
 
 	.op-item-list--ability {
-		--op-lista-colunas: 162px 70px 1fr 22px;
+		--op-lista-colunas: 216px 93px 1fr 29px;
 
 		.op-item-list__column,
 		.op-item__value {
@@ -20,8 +20,8 @@
 
 	// Ícone do título: os poderes não têm um ícone próprio no Figma.
 	.op-item-list__fa {
-		width: 12px;
-		font-size: 10px;
+		width: 16px;
+		font-size: 13px;
 		text-align: center;
 	}
 
@@ -33,13 +33,13 @@
 
 	.op-abilities__toggle {
 		all: unset;
-		padding: 2px 6px;
-		border-radius: 4px;
+		padding: 3px 8px;
+		border-radius: 5px;
 		color: var(--op-texto-secundario);
 		font-family: var(--op-fonte-corpo);
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: bold;
-		line-height: 13px;
+		line-height: 17px;
 		text-transform: uppercase;
 		cursor: pointer;
 
@@ -57,18 +57,18 @@
 	.op-resources {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 9px;
-		margin-top: 6px;
-		padding: 8px 9px;
-		border-radius: 4px;
+		gap: 12px;
+		margin-top: 8px;
+		padding: 11px 12px;
+		border-radius: 5px;
 		background: var(--op-neutro-cinza-escuro);
-		filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.25));
 	}
 
 	.op-resources__group {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: 3px;
 		min-width: 0;
 	}
 
@@ -78,7 +78,7 @@
 		margin: 0;
 		padding: 0;
 		border: none;
-		border-radius: 2px;
+		border-radius: 3px;
 		outline: none;
 		background: none;
 		box-shadow: none;
@@ -92,9 +92,9 @@
 	.op-resources__label {
 		width: 100%;
 		color: var(--op-texto-secundario);
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: bold;
-		line-height: 13px;
+		line-height: 17px;
 		text-transform: uppercase;
 
 		&::placeholder {
@@ -106,18 +106,18 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 4px;
-		height: 20px;
-		border-radius: 4px;
+		gap: 5px;
+		height: 27px;
+		border-radius: 5px;
 		background: var(--op-neutro-cinza-medio);
 		color: var(--op-neutro-branco-sujinho);
-		font-size: 11px;
+		font-size: 14px;
 
 		input {
 			field-sizing: content;
 			min-width: 2ch;
 			color: var(--op-neutro-branco-sujinho);
-			font-size: 11px;
+			font-size: 14px;
 			text-align: center;
 			appearance: textfield;
 
@@ -130,6 +130,6 @@
 	}
 
 	.op-abilities .op-item-lists {
-		margin-top: 6px;
+		margin-top: 8px;
 	}
 }

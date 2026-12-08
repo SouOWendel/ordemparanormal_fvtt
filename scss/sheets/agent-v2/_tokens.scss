@@ -43,19 +43,19 @@
 	// Superfícies
 	--op-ficha-fundo: #121212;
 	--op-ficha-borda: 1px solid var(--op-neutro-preto-definitivo);
-	--op-ficha-raio: 10px;
-	--op-ficha-sombra: 10px 4px 20px 0 rgba(0, 0, 0, 0.25);
+	--op-ficha-raio: 13px;
+	--op-ficha-sombra: 13px 5px 27px 0 rgba(0, 0, 0, 0.25);
 
 	// Tipografia ("Source Sans Pro" no Figma = Source Sans 3, já carregada pelo sistema)
 	--op-fonte-corpo: "Source Sans 3", "Source Sans Pro", sans-serif;
 	--op-fonte-titulo: "Libre Baskerville", serif;
 
 	// Layout (medidas do frame de 600 × 820)
-	--op-ficha-margem: 15px;
-	--op-ficha-cabecalho-altura: 208px;
-	--op-ficha-topo-conteudo: 134px;
-	--op-ficha-barra-lateral-largura: 157px;
-	--op-ficha-espaco-colunas: 11px;
+	--op-ficha-margem: 20px;
+	--op-ficha-cabecalho-altura: 277px;
+	--op-ficha-topo-conteudo: 179px;
+	--op-ficha-barra-lateral-largura: 209px;
+	--op-ficha-espaco-colunas: 15px;
 
 	// Assets
 	--op-ficha-fundo-base: url("../media/sheets/agent-v2/fundo-base.webp");
@@ -128,10 +128,10 @@
 	);
 
 	// Sombras
-	--op-sombra-retrato: 0 0 10px 0 rgba(0, 0, 0, 0.25);
-	--op-sombra-caixa: 0 0 6px 0 rgba(0, 0, 0, 0.25);
+	--op-sombra-retrato: 0 0 13px 0 rgba(0, 0, 0, 0.25);
+	--op-sombra-caixa: 0 0 8px 0 rgba(0, 0, 0, 0.25);
 
 	// Sombras de texto
-	--op-sombra-titulo-secao: 0 2.368px 2.368px rgba(0, 0, 0, 0.3);
-	--op-sombra-numero-grande: 0 4.737px 4.737px rgba(0, 0, 0, 0.25), 1.184px 1.184px 0 rgba(0, 0, 0, 0.3);
+	--op-sombra-titulo-secao: 0 3.16px 3.16px rgba(0, 0, 0, 0.3);
+	--op-sombra-numero-grande: 0 6.32px 6.32px rgba(0, 0, 0, 0.25), 1.58px 1.58px 0 rgba(0, 0, 0, 0.3);
 }
