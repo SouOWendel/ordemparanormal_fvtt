@@ -4295,6 +4295,7 @@ dialog.ordemparanormal.application {
 	--op-icone-seta: url("../media/sheets/agent-v2/icone-seta.svg");
 	--op-icone-seta-recolher: url("../media/sheets/agent-v2/icone-seta-recolher.svg");
 	--op-icone-caneta: url("../media/sheets/agent-v2/icone-caneta.svg");
+	--op-icone-caneta-secao: url("../media/sheets/agent-v2/icone-caneta-secao.svg");
 	--op-textura-papel: url("../media/sheets/agent-v2/textura-papel.webp");
 	--op-icone-armamentos: url("../media/sheets/agent-v2/icone-armamentos.svg");
 	--op-icone-equipamentos: url("../media/sheets/agent-v2/icone-equipamentos.svg");
@@ -6338,7 +6339,8 @@ dialog.ordemparanormal.application {
 	padding: 0 16px;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__collapse,
-.system-ordemparanormal .op-agent-v2 .op-paper__edit {
+.system-ordemparanormal .op-agent-v2 .op-paper__edit,
+.system-ordemparanormal .op-agent-v2 .op-paper__section-edit {
 	all: unset;
 	flex: none;
 	border-radius: 2px;
@@ -6346,7 +6348,8 @@ dialog.ordemparanormal.application {
 	cursor: pointer;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__collapse:focus-visible,
-.system-ordemparanormal .op-agent-v2 .op-paper__edit:focus-visible {
+.system-ordemparanormal .op-agent-v2 .op-paper__edit:focus-visible,
+.system-ordemparanormal .op-agent-v2 .op-paper__section-edit:focus-visible {
 	box-shadow: var(--op-anel-foco);
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__collapse {
@@ -6367,6 +6370,14 @@ dialog.ordemparanormal.application {
 	background: none;
 	cursor: default;
 }
+.system-ordemparanormal .op-agent-v2 .op-paper__section-edit {
+	width: 10px;
+	height: 10px;
+	background-image: var(--op-icone-caneta-secao);
+}
+.system-ordemparanormal .op-agent-v2 .op-paper__section-edit:hover {
+	filter: brightness(1.4);
+}
 .system-ordemparanormal .op-agent-v2 .op-paper__title {
 	margin: 0;
 	border: none;
@@ -6378,14 +6389,41 @@ dialog.ordemparanormal.application {
 	text-align: center;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
 	padding: 0 16px;
 	color: var(--op-neutro-branco-sujinho);
 	font-family: var(--op-fonte-corpo);
 	font-size: 12px;
 	line-height: 1.45;
 }
+.system-ordemparanormal .op-agent-v2 .op-paper__content .op-paper__section {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.system-ordemparanormal .op-agent-v2 .op-paper__content .op-paper__subtitle {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.system-ordemparanormal .op-agent-v2 .op-paper__content .op-paper__label {
+	margin: 0;
+	border: none;
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 10px;
+	font-weight: 600;
+	line-height: normal;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+}
 .system-ordemparanormal .op-agent-v2 .op-paper__content prose-mirror.inactive {
 	min-height: 0;
+}
+.system-ordemparanormal .op-agent-v2 .op-paper__content prose-mirror.inactive .editor-content {
+	position: static;
 }
 .system-ordemparanormal .op-agent-v2 .op-paper__content p {
 	margin: 0 0 6px;

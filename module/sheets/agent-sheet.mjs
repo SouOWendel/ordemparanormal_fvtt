@@ -345,30 +345,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			}));
 		}
 		if (partId === "rituals") context.ritualTab = this._prepareRitualTab(context);
-		if (partId === "biography") {
-			// O texto enriquecido vem da ficha antiga (`enrichedBiography` e `enrichedGoals`).
-			const { system } = this.document;
-			context.biographyCards = [
-				{
-					key: "biography",
-					field: "system.biography",
-					title: "op.agentBiography",
-					value: system.biography,
-					enriched: context.enrichedBiography,
-				},
-				{
-					key: "goals",
-					field: "system.goals",
-					title: "op.missionGoals",
-					value: system.goals,
-					enriched: context.enrichedGoals,
-				},
-			].map((card) => ({
-				...card,
-				title: game.i18n.localize(card.title),
-				collapsed: this.#collapsedPapers.has(card.key),
-			}));
-		}
+		if (partId === "biography") context.biographyCards = await this._prepareBiographyCards(context);
 		return context;
 	}
 
@@ -679,8 +656,52 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Cartões da Biografia: a seta recolhe o cartão (só nesta janela) e a caneta abre o
-	 * editor do próprio `<prose-mirror>`, cujo botão de editar fica escondido no CSS.
+	 * Cartões da Biografia (Figma 858:2169 e 858:2184). A Biografia do Agente tem três
+	 * seções editáveis em separado (o histórico é o antigo `biography`); os Objetivos têm
+	 * uma seção só, editada pela caneta do cabeçalho.
+	 * @param {object} context
+	 * @returns {Promise<object[]>}
+	 * @protected
+	 */
+	async _prepareBiographyCards(context) {
+		const { system } = this.document;
+		const enrich = (html) =>
+			foundry.applications.ux.TextEditor.implementation.enrichHTML(html, {
+				secrets: this.document.isOwner,
+				rollData: this.actor.getRollData(),
+				relativeTo: this.actor,
+			});
+		const section = async (key, label, enriched) => ({
+			key,
+			field: `system.${key}`,
+			label: label && game.i18n.localize(label),
+			value: system[key],
+			enriched: enriched ?? (await enrich(system[key])),
+		});
+		const cards = [
+			{
+				key: "biography",
+				title: "op.agentBiography",
+				sections: [
+					await section("appearance", "op.sheetV2.appearance"),
+					await section("personality", "op.sheetV2.personality"),
+					await section("biography", "op.sheetV2.history", context.enrichedBiography),
+				],
+			},
+			{ key: "goals", title: "op.missionGoals", sections: [await section("goals", null, context.enrichedGoals)] },
+		];
+		return cards.map((card) => ({
+			...card,
+			title: game.i18n.localize(card.title),
+			collapsed: this.#collapsedPapers.has(card.key),
+			// Seções com subtítulo têm a própria caneta; sem subtítulo, a caneta fica no cabeçalho.
+			headerEdit: !card.sections[0].label,
+		}));
+	}
+
+	/**
+	 * Cartões da Biografia: a seta recolhe o cartão (só nesta janela) e cada caneta abre o
+	 * `<prose-mirror>` da sua seção, cujo botão de editar fica escondido no CSS.
 	 * @protected
 	 */
 	_activatePapers() {
@@ -692,12 +713,14 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				if (collapsed) this.#collapsedPapers.add(key);
 				else this.#collapsedPapers.delete(key);
 			});
-			paper.querySelector("[data-paper-edit]")?.addEventListener("click", () => {
-				const editor = paper.querySelector("prose-mirror");
-				if (!editor) return;
-				if (paper.classList.contains("op-paper--collapsed")) paper.querySelector("[data-paper-collapse]").click();
-				editor.open = true;
-			});
+			for (const button of paper.querySelectorAll("[data-paper-edit]")) {
+				button.addEventListener("click", () => {
+					const editor = paper.querySelector(`prose-mirror[name="system.${button.dataset.paperEdit}"]`);
+					if (!editor) return;
+					if (paper.classList.contains("op-paper--collapsed")) paper.querySelector("[data-paper-collapse]").click();
+					editor.open = true;
+				});
+			}
 		}
 	}
 

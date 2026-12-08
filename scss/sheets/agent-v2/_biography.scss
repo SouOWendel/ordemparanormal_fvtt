@@ -91,7 +91,8 @@ $forma-papel: polygon(
 	}
 
 	.op-paper__collapse,
-	.op-paper__edit {
+	.op-paper__edit,
+	.op-paper__section-edit {
 		all: unset;
 		flex: none;
 		border-radius: 2px;
@@ -125,6 +126,17 @@ $forma-papel: polygon(
 		}
 	}
 
+	// Caneta de cada seção (Figma 859:2170), menor e na cor do subtítulo.
+	.op-paper__section-edit {
+		width: 10px;
+		height: 10px;
+		background-image: var(--op-icone-caneta-secao);
+
+		&:hover {
+			filter: brightness(1.4);
+		}
+	}
+
 	.op-paper__title {
 		margin: 0;
 		border: none;
@@ -137,15 +149,48 @@ $forma-papel: polygon(
 	}
 
 	.op-paper__content {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
 		padding: 0 16px;
 		color: var(--op-neutro-branco-sujinho);
 		font-family: var(--op-fonte-corpo);
 		font-size: 12px;
 		line-height: 1.45;
 
+		// Seção: subtítulo com caneta e o texto, a 6px (Figma 858:2177).
+		.op-paper__section {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.op-paper__subtitle {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.op-paper__label {
+			margin: 0;
+			border: none;
+			color: var(--op-texto-secundario);
+			font-family: var(--op-fonte-corpo);
+			font-size: 10px;
+			font-weight: 600;
+			line-height: normal;
+			letter-spacing: 0.6px;
+			text-transform: uppercase;
+		}
+
 		// Fechado, o editor segue a altura do texto; aberto, mantém o mínimo do Foundry.
+		// O Foundry posiciona o texto em absoluto, então ele volta ao fluxo para dar altura.
 		prose-mirror.inactive {
 			min-height: 0;
+
+			.editor-content {
+				position: static;
+			}
 		}
 
 		p {

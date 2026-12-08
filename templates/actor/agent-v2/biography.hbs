@@ -1,5 +1,6 @@
 {{! Aba Biografia da nova ficha de agente — Figma 420:1765 "Biografia (frame)".
-	Cartões de papel (858:2169 e 858:2184) com seta para recolher e caneta para editar. }}
+	Cartões de papel (858:2169 e 858:2184) com seta para recolher. A Biografia do Agente tem
+	Aparência, Personalidade e Histórico, cada um com sua caneta; os Objetivos usam a caneta do cabeçalho. }}
 <section class="tab op-biography {{tab.cssClass}}" data-group="primary" data-tab="biography">
 	{{#each biographyCards as |card|}}
 		<article class="op-paper {{ternary card.collapsed 'op-paper--collapsed' ''}}" data-paper="{{card.key}}">
@@ -12,11 +13,11 @@
 					aria-label="{{card.title}}"
 				></button>
 				<h3 class="op-paper__title">{{card.title}}</h3>
-				{{#if @root.editable}}
+				{{#if (and @root.editable card.headerEdit)}}
 					<button
 						type="button"
 						class="op-paper__edit"
-						data-paper-edit
+						data-paper-edit="{{card.sections.0.key}}"
 						data-tooltip="{{localize 'op.edit'}}"
 						aria-label="{{localize 'op.edit'}}"
 					></button>
@@ -26,19 +27,37 @@
 			</header>
 
 			<div class="op-paper__content">
-				{{#if @root.editable}}
-					<prose-mirror
-						name="{{card.field}}"
-						data-document-uuid="{{@root.actor.uuid}}"
-						value="{{card.value}}"
-						collaborate="true"
-						toggled="true"
-					>
-						{{{card.enriched}}}
-					</prose-mirror>
-				{{else}}
-					{{{card.enriched}}}
-				{{/if}}
+				{{#each card.sections as |section|}}
+					<div class="op-paper__section" data-paper-section="{{section.key}}">
+						{{#if section.label}}
+							<div class="op-paper__subtitle">
+								<h4 class="op-paper__label">{{section.label}}</h4>
+								{{#if @root.editable}}
+									<button
+										type="button"
+										class="op-paper__section-edit"
+										data-paper-edit="{{section.key}}"
+										data-tooltip="{{localize 'op.edit'}}"
+										aria-label="{{localize 'op.edit'}}: {{section.label}}"
+									></button>
+								{{/if}}
+							</div>
+						{{/if}}
+						{{#if @root.editable}}
+							<prose-mirror
+								name="{{section.field}}"
+								data-document-uuid="{{@root.actor.uuid}}"
+								value="{{section.value}}"
+								collaborate="true"
+								toggled="true"
+							>
+								{{{section.enriched}}}
+							</prose-mirror>
+						{{else}}
+							{{{section.enriched}}}
+						{{/if}}
+					</div>
+				{{/each}}
 			</div>
 		</article>
 	{{/each}}

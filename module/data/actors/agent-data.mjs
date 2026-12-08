@@ -185,6 +185,9 @@ export class AgentData extends foundry.abstract.TypeDataModel {
 					label: new fields.StringField({ initial: "" }),
 				}),
 			}),
+			// Biografia do Agente: aparência e personalidade; `biography` é o histórico.
+			appearance: new fields.HTMLField({ initial: "" }),
+			personality: new fields.HTMLField({ initial: "" }),
 			biography: new fields.HTMLField({ initial: game.i18n.localize("op.biographyPlaceholder") }),
 			goals: new fields.HTMLField({ initial: game.i18n.localize("op.goalsPlaceholder") }),
 			ritual: new fields.SchemaField({
