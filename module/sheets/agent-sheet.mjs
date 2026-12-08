@@ -49,7 +49,17 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 * Texto da pesquisa e filtro do inventário, guardados como os das perícias.
 	 * @type {{search: string, filter: string}}
 	 */
-	#inventoryView = { search: "", filter: "all" };
+	/** Pesquisa e filtro de cada aba com listas; só mostram/escondem linhas. */
+	#listViews = { inventory: { search: "", filter: "all" }, rituals: { search: "", filter: "all" } };
+
+	/** Filtro de cada aba: recebe o item e o valor do select. */
+	static LIST_FILTERS = {
+		inventory: (item, filter) => {
+			const equipped = item.system.using?.state === true;
+			return filter === "all" || (filter === "equipped" ? equipped : !equipped);
+		},
+		rituals: (item, filter) => filter === "all" || item.system.element === filter,
+	};
 
 	/**
 	 * Pontos de prestígio em que cada patente começa, na ordem de `calculatePatent`.
@@ -70,8 +80,11 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			template: "systems/ordemparanormal/templates/actor/agent-v2/abilities.hbs",
 			scrollable: [".op-item-lists"],
 		},
+		rituals: {
+			template: "systems/ordemparanormal/templates/actor/agent-v2/rituals.hbs",
+			scrollable: [".op-item-lists"],
+		},
 		// Abas ainda no layout antigo, até receberem o visual novo.
-		rituals: super.PARTS.rituals,
 		biography: super.PARTS.biography,
 		effects: super.PARTS.effects,
 	};
@@ -140,7 +153,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			trained: "op.sheetV2.skillFilter.trained",
 			untrained: "op.sheetV2.skillFilter.untrained",
 		};
-		context.inventoryView = this.#inventoryView;
+		context.inventoryView = this.#listViews.inventory;
 		context.inventoryFilters = {
 			all: "op.sheetV2.inventoryFilter.all",
 			equipped: "op.sheetV2.inventoryFilter.equipped",
@@ -328,7 +341,64 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				placeholder: `${game.i18n.localize("op.resource")} ${index + 1}`,
 			}));
 		}
+		if (partId === "rituals") context.ritualTab = this._prepareRitualTab(context);
 		return context;
+	}
+
+	/**
+	 * Aba Rituais (Figma 584:1986): bloco de Conjuração e uma lista por círculo.
+	 * Os rituais já vêm separados por círculo em `_prepareItems` da ficha antiga.
+	 * @param {object} context
+	 * @returns {object}
+	 * @protected
+	 */
+	_prepareRitualTab(context) {
+		const { system } = this.document;
+		const cost = context.costLabel;
+		const circleCost = { 1: 1, 2: 3, 3: 6, 4: 10 };
+		const choice = (group, value) => (value ? game.i18n.localize(`op.${group}Choices.${value}`) : "—");
+		const rows = (items = []) =>
+			items.map((item) => {
+				const { element, circle } = item.system;
+				return {
+					item,
+					element: element && {
+						key: element,
+						label: `${game.i18n.localize(CONFIG.op.dropdownElement[element] ?? element)} ${circle ?? ""}`.trim(),
+					},
+					execution: choice("execution", item.system.execution),
+					range: choice("range", item.system.range),
+					duration: choice("duration", item.system.duration),
+				};
+			});
+		const createLabel = (circle) => `${game.i18n.localize("op.createRitualCircle")} ${circle}`;
+		const lists = Object.entries(context.rituals?.valid ?? {}).map(([circle, items]) => ({
+			circle,
+			label: game.i18n.format("op.sheetV2.ritualCircle", { circle, cost: `${circleCost[circle]} ${cost}` }),
+			createLabel: createLabel(circle),
+			rows: rows(items),
+		}));
+		if (context.rituals?.invalid.length) {
+			lists.push({ circle: "", label: game.i18n.localize("op.otherRituals"), rows: rows(context.rituals.invalid) });
+		}
+		const known = this.document.itemTypes.ritual.length;
+		return {
+			stats: [
+				{ label: game.i18n.localize("op.sheetV2.ritualDT"), value: system.ritual?.DT ?? 0 },
+				{
+					label: game.i18n.format("op.sheetV2.costLimit", { cost }),
+					value: game.i18n.format("op.sheetV2.perRoundValue", { value: context.perRound.value }),
+				},
+				{ label: game.i18n.localize("op.sheetV2.ritualsKnown"), value: known },
+			],
+			hint: game.i18n.format(system._isSurvivor ? "op.sheetV2.ritualHintSurvivor" : "op.sheetV2.ritualHint", { cost }),
+			view: this.#listViews.rituals,
+			filters: {
+				all: "op.sheetV2.allElements",
+				...CONFIG.op.dropdownElement,
+			},
+			lists,
+		};
 	}
 
 	/**
@@ -400,6 +470,11 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	_getItemSubtitle(item) {
 		const { proficiency, category } = item.system;
+		if (item.type === "ritual") {
+			const element = CONFIG.op.dropdownElement[item.system.element];
+			const circle = game.i18n.format("op.sheetV2.circle", { circle: item.system.circle });
+			return element ? `${game.i18n.localize(element)} • ${circle}` : circle;
+		}
 		const kind =
 			item.type === "armament" && proficiency
 				? game.i18n.localize(`op.proficiencyChoices.${proficiency}`)
@@ -474,7 +549,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	/** @override */
 	async _onRender(context, options) {
 		await super._onRender(context, options);
-		this._activateInventoryView();
+		for (const tabId of Object.keys(this.#listViews)) this._activateListView(tabId);
 		this._activateItemTooltips();
 		for (const button of this.element.querySelectorAll("[data-item-options]")) {
 			button.addEventListener("click", ContextMenu5e.triggerEvent);
@@ -551,6 +626,12 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			add("op.defense", `+${system.defense}`);
 			add("op.space", system.weight);
 			add("op.sheetV2.penalty", system.penalty);
+		} else if (item.type === "ritual") {
+			const choice = (group, value) => value && game.i18n.localize(`op.${group}Choices.${value}`);
+			add("op.execution", choice("execution", system.execution));
+			add("op.range", choice("range", system.range));
+			add("op.duration", choice("duration", system.duration));
+			add("op.resistance", choice("resistance", system.resistance));
 		} else if (item.type === "ability") {
 			add("op.cost", item.displayCost);
 			add("op.execution", item.activationLabel);
@@ -570,44 +651,46 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Liga a pesquisa e o filtro do inventário (Figma 576:1974). Como os das perícias,
-	 * só mostram/escondem linhas e não salvam nada no ator.
+	 * Liga a pesquisa e o filtro de uma aba com listas (Inventário, Rituais). Como os das
+	 * perícias, só mostram/escondem linhas e não salvam nada no ator.
+	 * @param {string} tabId
 	 * @protected
 	 */
-	_activateInventoryView() {
-		const tab = this.element.querySelector(".op-inventory");
+	_activateListView(tabId) {
+		const tab = this.element.querySelector(`.tab[data-tab="${tabId}"]`);
 		if (!tab) return;
-		const search = tab.querySelector("[data-inventory-search]");
-		const filter = tab.querySelector("[data-inventory-filter]");
+		const view = this.#listViews[tabId];
+		const search = tab.querySelector("[data-list-search]");
+		const filter = tab.querySelector("[data-list-filter]");
 		search?.addEventListener("change", (event) => event.stopPropagation()); // não é um campo do ator
 		search?.addEventListener("input", (event) => {
-			this.#inventoryView.search = event.currentTarget.value;
-			this._applyInventoryView(tab);
+			view.search = event.currentTarget.value;
+			this._applyListView(tab, tabId);
 		});
 		filter?.addEventListener("change", (event) => {
 			event.stopPropagation(); // não é um campo do ator
-			this.#inventoryView.filter = event.currentTarget.value;
-			this._applyInventoryView(tab);
+			view.filter = event.currentTarget.value;
+			this._applyListView(tab, tabId);
 		});
-		this._applyInventoryView(tab);
+		this._applyListView(tab, tabId);
 	}
 
 	/**
-	 * Esconde os itens que não batem com a pesquisa pelo nome (sem acentos e sem caixa)
-	 * e com o filtro de equipados, que usa a marcação de estrela das listas.
+	 * Esconde as linhas que não batem com a pesquisa pelo nome (sem acentos e sem caixa)
+	 * e com o filtro da aba (`LIST_FILTERS`).
 	 * @param {HTMLElement} tab
+	 * @param {string} tabId
 	 * @protected
 	 */
-	_applyInventoryView(tab) {
-		const query = OrdemAgentSheet.#normalize(this.#inventoryView.search.trim());
-		const { filter } = this.#inventoryView;
+	_applyListView(tab, tabId) {
+		const { search, filter } = this.#listViews[tabId];
+		const query = OrdemAgentSheet.#normalize(search.trim());
+		const matchesFilter = OrdemAgentSheet.LIST_FILTERS[tabId];
 		for (const row of tab.querySelectorAll(".op-item[data-item-id]")) {
 			const item = this.document.items.get(row.dataset.itemId);
 			if (!item) continue;
 			const matchesSearch = !query || OrdemAgentSheet.#normalize(item.name).includes(query);
-			const equipped = item.system.using?.state === true;
-			const matchesFilter = filter === "all" || (filter === "equipped" ? equipped : !equipped);
-			row.hidden = !(matchesSearch && matchesFilter);
+			row.hidden = !(matchesSearch && matchesFilter(item, filter));
 		}
 	}
 

@@ -109,7 +109,18 @@
 		"itemEquip": "Marcar como equipado",
 		"itemUnequip": "Desmarcar equipado",
 		"availableSpaces": "Espaços disponíveis",
-		"penalty": "Penalidade"
+		"penalty": "Penalidade",
+		"ritualDT": "DT de Rituais",
+		"costLimit": "Limite de {cost}",
+		"perRoundValue": "{value} por rodada",
+		"ritualsKnown": "Rituais Conhecidos",
+		"ritualHint": "DT = 10 + limite de {cost} + Presença. Custo por círculo: 1º 1 {cost} · 2º 3 {cost} · 3º 6 {cost} · 4º 10 {cost}.",
+		"ritualHintSurvivor": "DT = 10 + Presença. Custo por círculo: 1º 1 {cost} · 2º 3 {cost} · 3º 6 {cost} · 4º 10 {cost}.",
+		"ritualSearch": "Pesquisar rituais",
+		"ritualFilterLabel": "Filtrar por elemento",
+		"allElements": "Todos os elementos",
+		"ritualCircle": "{circle}º Círculo · {cost}",
+		"circle": "{circle}º Círculo"
 	},
 
 	"op.sheetClass": {

@@ -1,0 +1,88 @@
+// =============================================================================
+// Aba Rituais da nova ficha de agente — Figma 584:1986 "Rituais (conteúdo)".
+// Conjuração (856:2135) no estilo do bloco de patente, filtros (856:2174) e
+// listas por círculo (856:2201) com a Listagem de Itens do Inventário.
+// =============================================================================
+
+.op-agent-v2 {
+	.op-rituals.active {
+		overflow: hidden;
+	}
+
+	// Conjuração: três grupos iguais (DT, limite por rodada, rituais conhecidos).
+	.op-conjuration__row {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.op-conjuration__group {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+
+		.op-patent__credit {
+			width: 85px;
+		}
+	}
+
+	// Colunas do Figma (a partir da margem de 10px): execução em 196px, alcance em
+	// 254px e duração em 306px; o nome do ritual tem até 156px.
+	.op-item-list--ritual {
+		--op-lista-colunas: 186px 58px 52px 1fr 18px;
+
+		.op-item-list__column:last-of-type {
+			justify-self: start;
+		}
+
+		.op-item-list__icon {
+			width: 10.453px;
+			height: 11.089px;
+			background-image: var(--op-icone-protecoes);
+		}
+
+		.op-item__text,
+		.op-item__name {
+			max-width: 156px;
+		}
+	}
+
+	// Badge de Elemento (Figma 584:1979): elemento e círculo sob o nome.
+	.op-element {
+		align-self: flex-start;
+		height: 10px;
+		padding: 0 2px;
+		background: var(--op-elemento-cor, var(--op-neutro-cinza-medio));
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 9px;
+		font-weight: bold;
+		line-height: 10px;
+		text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+		text-transform: uppercase;
+		white-space: nowrap;
+
+		&--blood {
+			--op-elemento-cor: var(--op-elemento-sangue);
+		}
+
+		&--death {
+			--op-elemento-cor: var(--op-elemento-morte);
+		}
+
+		&--knowledge {
+			--op-elemento-cor: var(--op-elemento-conhecimento);
+		}
+
+		&--energy {
+			--op-elemento-cor: var(--op-elemento-energia);
+		}
+
+		// Medo não tem cor no Figma: fundo claro com texto escuro.
+		&--fear {
+			--op-elemento-cor: var(--op-elemento-medo);
+
+			color: var(--op-neutro-cinza-escuro);
+			text-shadow: none;
+		}
+	}
+}

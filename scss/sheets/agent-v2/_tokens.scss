@@ -26,6 +26,13 @@
 	--op-superficie-borda: #3b3b3b;
 	--op-sobrecarga: #b1161a;
 
+	// Elementos (Figma: Elemento/*). Medo não tem cor no Figma; usa o branco sujinho.
+	--op-elemento-sangue: #b1161a;
+	--op-elemento-morte: #000000;
+	--op-elemento-conhecimento: #bf9100;
+	--op-elemento-energia: #9a00fd;
+	--op-elemento-medo: #eeeeee;
+
 	// Destaque (Figma: Destaque/Principal) e anel de foco dos componentes.
 	// Anel = sombra de 2px por fora; os campos e botões ganham também a borda clara de 1px.
 	--op-destaque-principal: #baa268;

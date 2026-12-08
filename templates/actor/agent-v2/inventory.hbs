@@ -56,12 +56,12 @@
 				value="{{inventoryView.search}}"
 				placeholder="{{localize 'op.sheetV2.inventorySearch'}}"
 				aria-label="{{localize 'op.sheetV2.inventorySearch'}}"
-				data-inventory-search
+				data-list-search
 			/>
 			<span class="op-field__icon op-field__icon--search" aria-hidden="true"></span>
 		</label>
 		<label class="op-field op-field--filter">
-			<select aria-label="{{localize 'op.sheetV2.inventoryFilterLabel'}}" data-inventory-filter>
+			<select aria-label="{{localize 'op.sheetV2.inventoryFilterLabel'}}" data-list-filter>
 				{{selectOptions inventoryFilters selected=inventoryView.filter localize=true}}
 			</select>
 			<span class="op-field__icon op-field__icon--arrow" aria-hidden="true"></span>

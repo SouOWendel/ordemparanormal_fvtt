@@ -109,7 +109,18 @@
 		"itemEquip": "Mark as equipped",
 		"itemUnequip": "Unmark equipped",
 		"availableSpaces": "Available spaces",
-		"penalty": "Penalty"
+		"penalty": "Penalty",
+		"ritualDT": "Ritual DC",
+		"costLimit": "{cost} Limit",
+		"perRoundValue": "{value} per round",
+		"ritualsKnown": "Known Rituals",
+		"ritualHint": "DC = 10 + {cost} limit + Presence. Cost per circle: 1st 1 {cost} · 2nd 3 {cost} · 3rd 6 {cost} · 4th 10 {cost}.",
+		"ritualHintSurvivor": "DC = 10 + Presence. Cost per circle: 1st 1 {cost} · 2nd 3 {cost} · 3rd 6 {cost} · 4th 10 {cost}.",
+		"ritualSearch": "Search rituals",
+		"ritualFilterLabel": "Filter by element",
+		"allElements": "All elements",
+		"ritualCircle": "Circle {circle} · {cost}",
+		"circle": "Circle {circle}"
 	},
 
 	"op.sheetClass": {

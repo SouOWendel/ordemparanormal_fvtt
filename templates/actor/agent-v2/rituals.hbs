@@ -1,0 +1,107 @@
+{{! Aba Rituais da nova ficha de agente — Figma 584:1986 "Rituais (conteúdo)" }}
+<section class="tab op-rituals {{tab.cssClass}}" data-group="primary" data-tab="rituals">
+	{{! Conjuração — Figma 856:2135: DT, limite por rodada e rituais conhecidos (só leitura). }}
+	<div class="op-patent op-conjuration">
+		<div class="op-conjuration__row">
+			{{#each ritualTab.stats as |stat|}}
+				<div class="op-conjuration__group">
+					<span class="op-patent__label">{{stat.label}}</span>
+					<span class="op-patent__credit">{{stat.value}}</span>
+				</div>
+			{{/each}}
+		</div>
+		<p class="op-patent__hint">{{ritualTab.hint}}</p>
+	</div>
+
+	{{! Filtros e Pesquisa — Figma 856:2174. Só filtram as listas; não são campos do ator. }}
+	<div class="op-inventory__filters">
+		<label class="op-field op-field--search">
+			<input
+				type="search"
+				value="{{ritualTab.view.search}}"
+				placeholder="{{localize 'op.sheetV2.ritualSearch'}}"
+				aria-label="{{localize 'op.sheetV2.ritualSearch'}}"
+				data-list-search
+			/>
+			<span class="op-field__icon op-field__icon--search" aria-hidden="true"></span>
+		</label>
+		<label class="op-field op-field--filter">
+			<select aria-label="{{localize 'op.sheetV2.ritualFilterLabel'}}" data-list-filter>
+				{{selectOptions ritualTab.filters selected=ritualTab.view.filter localize=true}}
+			</select>
+			<span class="op-field__icon op-field__icon--arrow" aria-hidden="true"></span>
+		</label>
+	</div>
+
+	{{! Rituais por círculo — Figma 856:2201 }}
+	<div class="op-item-lists">
+		{{#each ritualTab.lists as |list|}}
+			<section class="op-item-list op-item-list--ritual">
+				<header class="op-item-list__header">
+					<h3 class="op-item-list__title">
+						<span class="op-item-list__icon" aria-hidden="true"></span>
+						{{list.label}}
+					</h3>
+					<span class="op-item-list__column">{{localize "op.execution"}}</span>
+					<span class="op-item-list__column">{{localize "op.range"}}</span>
+					<span class="op-item-list__column">{{localize "op.duration"}}</span>
+					{{#if (and @root.editable list.circle)}}
+						<button
+							type="button"
+							class="op-item-list__create"
+							data-action="createDoc"
+							data-document-class="Item"
+							data-type="ritual"
+							data-system.circle="{{list.circle}}"
+							data-tooltip="{{list.createLabel}}"
+							aria-label="{{list.createLabel}}"
+						></button>
+					{{/if}}
+				</header>
+
+				<ol class="op-item-list__items">
+					{{#each list.rows as |row|}}
+						<li
+							class="item op-item draggable"
+							data-document-class="Item"
+							data-item-id="{{row.item.id}}"
+							data-roll-type="item"
+						>
+							<div class="op-item__info">
+								<img class="op-item__image item-toggle" src="{{row.item.img}}" alt="" />
+								<div class="op-item__text">
+									<button
+										type="button"
+										class="op-item__name item-toggle"
+										aria-expanded="{{ternary row.item.isExpanded 'true' 'false'}}"
+										data-tooltip="{{row.item.name}}"
+									>{{row.item.name}}</button>
+									{{! Badge de Elemento — Figma 584:1979 }}
+									{{#if row.element}}
+										<span class="op-element op-element--{{row.element.key}}">{{row.element.label}}</span>
+									{{/if}}
+								</div>
+							</div>
+
+							<span class="op-item__value">{{row.execution}}</span>
+							<span class="op-item__value">{{row.range}}</span>
+							<span class="op-item__value">{{row.duration}}</span>
+
+							<button
+								type="button"
+								class="op-item__options"
+								data-item-options
+								aria-label="{{localize 'op.sheetV2.itemOptions'}}"
+								data-tooltip="{{localize 'op.sheetV2.itemOptions'}}"
+							></button>
+
+							{{#if row.item.isExpanded}}
+								<div class="op-item__description">{{{row.item.enrichedDescription}}}</div>
+							{{/if}}
+						</li>
+					{{/each}}
+				</ol>
+			</section>
+		{{/each}}
+	</div>
+</section>
