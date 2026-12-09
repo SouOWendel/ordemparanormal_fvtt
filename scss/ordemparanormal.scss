@@ -27,7 +27,4 @@
 
 	@include meta.load-css("components/inventory");
 	@include meta.load-css("components/biography");
-
-	/* Nova ficha de agente */
-	@include meta.load-css("sheets/agent-v2/index");
 }

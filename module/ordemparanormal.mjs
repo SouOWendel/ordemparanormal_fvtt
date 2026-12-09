@@ -15,7 +15,6 @@ import { OrdemCombat } from "./documents/combat.mjs";
 import { OrdemActorSheet } from "./sheets/actor-sheet.mjs";
 import { OrdemItemSheet } from "./sheets/item-sheet.mjs";
 import { OrdemThreatSheet } from "./sheets/threat-sheet.mjs";
-import { OrdemAgentSheet } from "./sheets/agent-sheet.mjs";
 
 import { op } from "./helpers/config.mjs";
 import displayMessages from "./components/message-system.mjs";
@@ -95,10 +94,6 @@ Hooks.once("init", function () {
 	collections.Actors.registerSheet("ordemparanormal", OrdemActorSheet, {
 		types: ["agent"],
 		makeDefault: true,
-	});
-	collections.Actors.registerSheet("ordemparanormal", OrdemAgentSheet, {
-		types: ["agent"],
-		label: "op.sheetClass.agentV2",
 	});
 	collections.Actors.registerSheet("ordemparanormal", OrdemThreatSheet, {
 		types: ["threat"],

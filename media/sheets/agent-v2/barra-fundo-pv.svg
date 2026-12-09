@@ -1,9 +1,0 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="142.574" height="4" viewBox="0 0 142.574 4" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path id="Fundo" d="M0 1C0 0.447715 0.447715 0 1 0H137.236C137.311 0 137.386 0.00857075 137.46 0.025548L141.799 1.02555C142.833 1.26384 142.833 2.73616 141.799 2.97445L137.46 3.97445C137.386 3.99143 137.311 4 137.236 4H1C0.447715 4 0 3.55228 0 3V1Z" fill="url(#paint0_linear_0_193)"/>
-<defs>
-<linearGradient id="paint0_linear_0_193" x1="0" y1="2" x2="137.349" y2="2" gradientUnits="userSpaceOnUse">
-<stop stop-color="#656565"/>
-<stop offset="1" stop-color="#3F3F3F"/>
-</linearGradient>
-</defs>
-</svg>

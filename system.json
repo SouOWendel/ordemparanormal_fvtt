@@ -287,6 +287,18 @@
 			"path": "lang/pt-BR.json"
 		}
 	],
+	"relationships": {
+		"requires": [
+			{
+				"id": "barbrawl",
+				"type": "module",
+				"manifest": "https://gitlab.com/api/v4/projects/22486994/repository/files/src%2Fmodule.json/raw?ref=3b5857f4d970d49c176395806a29df502563e364",
+				"compatibility": {
+					"verified": "1.9.0"
+				}
+			}
+		]
+	},
 	"media": [
 		{
 			"type": "cover",

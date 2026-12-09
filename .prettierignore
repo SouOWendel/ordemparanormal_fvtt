@@ -1,11 +1,3 @@
 node_modules/
 media/
 packs/
-# Templates com partials do Handlebars ({{> }}), que o Prettier não consegue ler.
-templates/actor/agent-v2/tabs/overview.hbs
-templates/actor/agent-v2/tabs/inventory.hbs
-templates/actor/agent-v2/tabs/abilities.hbs
-templates/actor/agent-v2/tabs/rituals.hbs
-templates/actor/agent-v2/tabs/effects.hbs
-templates/actor/agent-v2/parts/item-list.hbs
-templates/actor/agent-v2/parts/item-row.hbs

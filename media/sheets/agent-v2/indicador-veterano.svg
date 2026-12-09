@@ -1,6 +1,0 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Indicador">
-<circle id="Anel" cx="8" cy="8" r="3.25" stroke-width="1.5" stroke="#EEEEEE"/>
-<path id="Meia bolinha" d="M8 12C6.93913 12 5.92172 11.5786 5.17157 10.8284C4.42143 10.0783 4 9.06087 4 8C4 6.93913 4.42143 5.92172 5.17157 5.17157C5.92172 4.42143 6.93913 4 8 4V8L8 12Z" fill="#EEEEEE"/>
-</g>
-</svg>

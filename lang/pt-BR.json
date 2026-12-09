@@ -55,7 +55,6 @@
 	"op.sidebar.twitter": "Siga-me no Twitter",
 
 	"op.tab": {
-		"overview": "Visão Geral",
 		"skills": "Perícias",
 		"inventory": "Inventário",
 		"abilities": "Habilidades",
@@ -64,70 +63,6 @@
 		"effects": "Efeitos",
 		"attacks": "Ataques",
 		"enigmas": "Enigmas"
-	},
-
-	"op.sheetV2": {
-		"editPortrait": "Trocar imagem",
-		"skillSearch": "Pesquisa",
-		"skillFilterLabel": "Filtrar perícias",
-		"rollSkill": "Rolar {skill}",
-		"skillFilter": {
-			"all": "Todas",
-			"trained": "Treinadas",
-			"untrained": "Destreinadas"
-		},
-		"addTrait": "Adicionar",
-		"base": "Base",
-		"specialReactions": "Reações Especiais",
-		"block": "Bloqueio",
-		"difficultTerrain": "Terreno Difícil",
-		"grid": "Grade",
-		"meters": "{value} metros",
-		"squares": "{value} quadrados",
-		"rollAttribute": "Rolar teste de {attribute}",
-		"nexPercent": "{nex} (%)",
-		"perRound": "{cost} por rodada",
-		"max": "máximo",
-		"categoryLimit": "Limite de Categorias",
-		"categoryLimitValue": "Categoria {category}: até {value} itens",
-		"categoryUnavailable": "Categoria {category}: indisponível nesta patente",
-		"creditLimit": "Limite de Crédito",
-		"nextPatent": "Sua próxima promoção te levará a patente de <strong>{patent}.</strong>",
-		"highestPatent": "Você alcançou a patente mais alta.",
-		"inventorySearch": "Pesquisar no inventário",
-		"inventoryFilterLabel": "Filtrar itens",
-		"inventoryFilter": {
-			"all": "Todos",
-			"equipped": "Equipados",
-			"unequipped": "Não equipados"
-		},
-		"generalEquipment": "Equipamentos Gerais",
-		"notesAbbr": "Obs.",
-		"itemOptions": "Opções do item",
-		"itemRoll": "Rolar",
-		"itemChat": "Enviar para o chat",
-		"itemEquip": "Marcar como equipado",
-		"itemUnequip": "Desmarcar equipado",
-		"availableSpaces": "Espaços disponíveis",
-		"penalty": "Penalidade",
-		"ritualDT": "DT de Rituais",
-		"costLimit": "Limite de {cost}",
-		"perRoundValue": "{value} por rodada",
-		"ritualsKnown": "Rituais conhecidos",
-		"appearance": "Aparência",
-		"personality": "Personalidade",
-		"history": "Histórico",
-		"effectEnable": "Ativar efeito",
-		"effectDisable": "Desativar efeito",
-		"ritualSearch": "Pesquisar rituais",
-		"ritualFilterLabel": "Filtrar por elemento",
-		"allElements": "Todos os elementos",
-		"ritualCircle": "{circle}º Círculo · {cost}",
-		"circle": "{circle}º Círculo"
-	},
-
-	"op.sheetClass": {
-		"agentV2": "Ficha de Agente (Nova)"
 	},
 
 	"op.item.tab": {
