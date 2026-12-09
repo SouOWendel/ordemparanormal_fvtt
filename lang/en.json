@@ -55,6 +55,7 @@
 	"op.sidebar.twitter": "Follow me on Twitter",
 
 	"op.tab": {
+		"overview": "Overview",
 		"skills": "Skills",
 		"inventory": "Inventory",
 		"abilities": "Abilities",
@@ -63,6 +64,70 @@
 		"effects": "Effects",
 		"attacks": "Attacks",
 		"enigmas": "Enigmas"
+	},
+
+	"op.sheetV2": {
+		"editPortrait": "Change image",
+		"skillSearch": "Search",
+		"skillFilterLabel": "Filter skills",
+		"rollSkill": "Roll {skill}",
+		"skillFilter": {
+			"all": "All",
+			"trained": "Trained",
+			"untrained": "Untrained"
+		},
+		"addTrait": "Add",
+		"base": "Base",
+		"specialReactions": "Special Reactions",
+		"block": "Block",
+		"difficultTerrain": "Difficult Terrain",
+		"grid": "Grid",
+		"meters": "{value} meters",
+		"squares": "{value} squares",
+		"rollAttribute": "Roll {attribute} test",
+		"nexPercent": "{nex} (%)",
+		"perRound": "{cost} per round",
+		"max": "maximum",
+		"categoryLimit": "Category Limit",
+		"categoryLimitValue": "Category {category}: up to {value} items",
+		"categoryUnavailable": "Category {category}: unavailable at this rank",
+		"creditLimit": "Credit Limit",
+		"nextPatent": "Your next promotion will take you to the rank of <strong>{patent}.</strong>",
+		"highestPatent": "You have reached the highest rank.",
+		"inventorySearch": "Search inventory",
+		"inventoryFilterLabel": "Filter items",
+		"inventoryFilter": {
+			"all": "All",
+			"equipped": "Equipped",
+			"unequipped": "Unequipped"
+		},
+		"generalEquipment": "General Equipment",
+		"notesAbbr": "Notes",
+		"itemOptions": "Item options",
+		"itemRoll": "Roll",
+		"itemChat": "Send to chat",
+		"itemEquip": "Mark as equipped",
+		"itemUnequip": "Unmark equipped",
+		"availableSpaces": "Available spaces",
+		"penalty": "Penalty",
+		"ritualDT": "Ritual DC",
+		"costLimit": "{cost} Limit",
+		"perRoundValue": "{value} per round",
+		"ritualsKnown": "Known Rituals",
+		"appearance": "Appearance",
+		"personality": "Personality",
+		"history": "History",
+		"effectEnable": "Enable effect",
+		"effectDisable": "Disable effect",
+		"ritualSearch": "Search rituals",
+		"ritualFilterLabel": "Filter by element",
+		"allElements": "All elements",
+		"ritualCircle": "Circle {circle} · {cost}",
+		"circle": "Circle {circle}"
+	},
+
+	"op.sheetClass": {
+		"agentV2": "Agent Sheet (New)"
 	},
 
 	"op.item.tab": {

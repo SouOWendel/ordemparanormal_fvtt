@@ -1,0 +1,41 @@
+<section class="op-sheet-content tab {{tabs.overview.cssClass}}" data-group="primary" data-tab="overview">
+	<div class="op-summary">
+		{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/attributes.hbs"}}
+
+		<div class="op-info-box">
+			<div class="op-info">
+				<span class="op-info__label">{{localize "op.sheetV2.base"}}</span>
+				<span class="op-info__values">{{localize "op.defense"}} {{summary.defense}}</span>
+			</div>
+			<div class="op-info">
+				<span class="op-info__label">{{localize "op.sheetV2.specialReactions"}}</span>
+				<span class="op-info__values">
+					{{localize "op.dodge"}}
+					{{summary.dodge}}
+					<span class="op-info__separator" aria-hidden="true"></span>
+					{{localize "op.sheetV2.block"}}
+					{{summary.block}}
+				</span>
+			</div>
+		</div>
+
+		<div class="op-info-box op-info-box--extra-texture">
+			<div class="op-info">
+				<span class="op-info__label">{{localize "op.deslocamento"}}</span>
+				<span class="op-info__values">{{localize "op.sheetV2.meters" value=summary.movement}}</span>
+			</div>
+			<div class="op-info">
+				<span class="op-info__label">{{localize "op.sheetV2.difficultTerrain"}}</span>
+				<span class="op-info__values">{{localize "op.sheetV2.meters" value=summary.difficultTerrain}}</span>
+			</div>
+			<div class="op-info">
+				<span class="op-info__label">{{localize "op.sheetV2.grid"}}</span>
+				<span class="op-info__values">{{localize "op.sheetV2.squares" value=summary.squares}}</span>
+			</div>
+		</div>
+	</div>
+
+	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/traits.hbs"}}
+
+	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/skills.hbs"}}
+</section>
