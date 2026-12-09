@@ -1,0 +1,176 @@
+.application.op-agent-v2 {
+	.op-trait {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		height: 56px;
+		padding: 13px 15px 0 17px;
+		border-radius: 5px;
+		background: var(--op-neutro-cinza-escuro);
+		filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.25));
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			border-radius: 5px;
+			background: var(--op-caixa-textura) 0 0 / 100% 100% no-repeat;
+			mask: var(--op-caracteristica-mascara) 0 0 / 100% 100% no-repeat;
+			pointer-events: none;
+		}
+	}
+
+	.op-trait__text {
+		display: flex;
+		flex-direction: column;
+		width: 112px;
+		font-size: 13px;
+		line-height: normal;
+	}
+
+	.op-trait__label {
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 11px;
+	}
+
+	.op-trait__name {
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-weight: bold;
+	}
+
+	.op-trait__image {
+		position: absolute;
+		top: 0;
+		left: 152px;
+		width: 55px;
+		height: 55px;
+		border: none;
+		object-fit: cover;
+		clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+		transition: opacity 0.15s;
+	}
+
+	// Moldura do losango: o traço fica centrado na borda, por isso a caixa começa um
+	// pouco antes (a ponta do traço passa da ponta do losango).
+	.op-trait:has(.op-trait__image)::after {
+		content: "";
+		position: absolute;
+		top: -1.414px;
+		left: 150.11px;
+		width: 58.44px;
+		height: 58.44px;
+		background: var(--op-caracteristica-moldura) center / 100% 100% no-repeat;
+		pointer-events: none;
+		transition: opacity 0.15s;
+	}
+
+	.op-trait__name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	// Botão transparente sobre o cartão inteiro: abre o item ou o compêndio.
+	.op-trait__open {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		width: auto;
+		min-width: 0;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 5px;
+		background: none;
+		box-shadow: none;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	// Hover e pressionado: a imagem quase some e aparecem o lápis (abrir) e a lixeira
+	// (remover) no lugar dela.
+	.op-trait__edit,
+	.op-trait__delete {
+		position: absolute;
+		opacity: 0;
+		transition: opacity 0.15s;
+	}
+
+	.op-trait__edit {
+		top: 18.8px;
+		left: 155px;
+		z-index: 1;
+		width: 19px;
+		height: 19px;
+		background: var(--op-neutro-cinza-clarinho);
+		mask: var(--op-icone-editar) center / 100% 100% no-repeat;
+		pointer-events: none;
+	}
+
+	// A lixeira fica dentro de um botão maior para facilitar o clique.
+	.op-trait__delete {
+		top: 15.6px;
+		left: 183.93px;
+		z-index: 2;
+		width: 24px;
+		min-width: 0;
+		height: 24px;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 5px;
+		background: none;
+		box-shadow: none;
+		cursor: pointer;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 3.07px 4.4px;
+			background: var(--op-neutro-cinza-clarinho);
+			mask: var(--op-icone-excluir) center / 100% 100% no-repeat;
+		}
+
+		&:hover::before {
+			background: var(--op-neutro-branco-sujinho);
+		}
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	.op-trait:hover,
+	.op-trait:focus-within {
+		.op-trait__image,
+		&::after {
+			opacity: 0.1;
+		}
+
+		.op-trait__edit,
+		.op-trait__delete {
+			opacity: 1;
+		}
+	}
+
+	.op-trait:has(.op-trait__open:active) {
+		background: var(--op-neutro-preto-definitivo);
+		filter: none;
+	}
+
+	.op-trait--empty .op-trait__name {
+		color: var(--op-texto-secundario);
+		font-style: italic;
+	}
+}

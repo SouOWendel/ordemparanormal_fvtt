@@ -1,0 +1,116 @@
+//  ┌──────────────────────────────┐ ← cabeçalho (arte atrás de tudo)
+//  │ header (nome, abas, NEX)     │
+//  ├─────────┬────────────────────┤
+//  │ sidebar │ content            │
+//  └─────────┴────────────────────┘
+
+.application.op-agent-v2 {
+	background: var(--op-ficha-fundo);
+	border: var(--op-ficha-borda);
+	border-radius: var(--op-ficha-raio);
+	box-shadow: var(--op-ficha-sombra);
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	overflow: hidden;
+
+	// Barra de título do Foundry flutua sobre a arte do cabeçalho, mantendo os
+	// controles nativos. Minimizada, a janela volta ao visual padrão (como no dnd5e).
+	&:not(.minimized) > .window-header {
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: 2;
+		background: transparent;
+		border: none;
+
+		.window-icon {
+			display: none;
+		}
+
+		// O título fica invisível, mas ocupa o espaço e é forçado para o início,
+		// empurrando todos os controles (inclusive o de UUID) para a direita.
+		.window-title {
+			order: -1;
+			flex: 1;
+			height: 0;
+			margin: 0;
+			overflow: hidden;
+			visibility: hidden;
+		}
+	}
+
+	> .window-content {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		display: grid;
+		grid-template-columns: var(--op-ficha-barra-lateral-largura) 1fr;
+		grid-template-rows: var(--op-ficha-topo-conteudo) minmax(0, 1fr);
+		grid-template-areas:
+			"header  header"
+			"sidebar content";
+		column-gap: var(--op-ficha-espaco-colunas);
+		padding: 0 var(--op-ficha-margem) 28px;
+		background: transparent;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -3;
+			background: var(--op-ficha-fundo-base) -595px -71px / 2252px 1267px no-repeat;
+			pointer-events: none;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			z-index: -2; // abaixo da arte do cabeçalho (-1)
+			width: 1093px;
+			height: 800px;
+			background: var(--op-ficha-fundo-linhas) -73px 1px / 1661px 799px no-repeat;
+			filter: blur(3px);
+			opacity: 0.7;
+			transform: translate(-50%, -50%) rotate(90deg);
+			pointer-events: none;
+		}
+	}
+
+	.op-sheet-header {
+		grid-area: header;
+	}
+
+	.op-sheet-sidebar {
+		grid-area: sidebar;
+	}
+
+	.op-sheet-content {
+		grid-area: content;
+		min-height: 0;
+		// Em telas baixas, as perícias rolam em vez de ficarem escondidas. A área de rolagem
+		// avança um pouco sobre as margens para não cortar a sombra do painel de perícias.
+		margin: 11px -12px 0 -4px;
+		padding: 0 12px 12px 4px;
+		overflow-x: hidden;
+		overflow-y: auto;
+
+		// O `display: grid` do resumo venceria a regra do core que esconde abas inativas.
+		&.tab:not(.active) {
+			display: none;
+		}
+	}
+
+	// As outras abas ocupam a mesma área do conteúdo; o core esconde as inativas.
+	.window-content > .tab:not(.op-sheet-content) {
+		grid-area: content;
+		min-height: 0;
+		margin-top: 11px;
+		overflow-y: auto;
+
+		&.active {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+}
