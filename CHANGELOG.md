@@ -1,5 +1,57 @@
 # Changelog
 
+## [8.1.0](https://github.com/SouOWendel/ordemparanormal_fvtt/compare/v8.0.4...v8.1.0) (2026-12-09)
+
+
+### Features
+
+* **sheets:** add attributes, info boxes and trait cards to the new agent sheet ([15ed4d2](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/15ed4d2c1a0c3829537e0a1634237365507b0145))
+* **sheets:** add figma conjuration block and ritual lists to the new agent sheet ([49723b0](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/49723b04efa5021ae00cf6abcf350c4f52c1f735))
+* **sheets:** add figma focus rings to the new agent sheet controls ([ce4b4cd](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/ce4b4cd85d76b39624ea5a4259e952d72d9277ef))
+* **sheets:** add figma hover and pressed states to new agent sheet trait cards ([e5d8843](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/e5d88436dfa8befb4e75e1a9128019dcafb907ad))
+* **sheets:** add figma hover and pressed states to the new agent sheet controls ([85331af](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/85331affd9d67e6a72991c92f1b7e5532dd2cd04))
+* **sheets:** add figma hover, focus and expanded states to the new agent sheet items ([41bebd0](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/41bebd05742248560a85e7acec7d4fe7bb4ea0bb))
+* **sheets:** add figma item lists and spaces bar to the new agent sheet inventory ([d81c916](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/d81c91645cac51959184e8b2a5382d9b38e15b79))
+* **sheets:** add figma item lists to the new agent sheet abilities tab ([55ef2d0](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/55ef2d09fb68a655bcd585c993a103ffad89b3d9))
+* **sheets:** add figma paper cards to the new agent sheet biography tab ([480d50d](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/480d50d755809205fc08ae2307da4606b256f405))
+* **sheets:** add figma search and filter to the new agent sheet inventory ([b9c9540](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/b9c9540ea709cf3bb35e167c8b82d5f10795db84))
+* **sheets:** add figma states to the new agent sheet window buttons ([aec75b0](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/aec75b0365319d5fbf3b6ba1ac5046e48b5483f4))
+* **sheets:** add header with name, tabs and nex dial to the new agent sheet ([e4df7e2](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/e4df7e241017303919fa1517bff394c2bcb8d242))
+* **sheets:** add item list layout to the new agent sheet effects tab ([d579fa6](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/d579fa6fc22de7b079b446fcddd806a55ea5a63d))
+* **sheets:** add optional new agent sheet based on the figma design ([4ff3597](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/4ff3597ad948570b5491a9b387e8a7c579dfa3a7))
+* **sheets:** add optional new agent sheet with dark layout shell ([d0d559d](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/d0d559dd9d4731b406cc6b1a7e91827b441ef9f9))
+* **sheets:** add sidebar with portrait, resource meters and chips to the new agent sheet ([fab4dd3](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/fab4dd3f479ea60c0f82590430c3c5fe76ae86c7))
+* **sheets:** add skills panel to the new agent sheet ([6c6d938](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/6c6d938660b3618205d9892a70dd3b649e745352))
+* **sheets:** add the figma item tooltip to the new agent sheet inventory ([728bbf5](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/728bbf511ffd582027feaa82ca8181cd67e824d9))
+* **sheets:** add the figma rank block to the new agent sheet inventory ([6a72a14](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/6a72a142bbc6b71ae44bb6d9b05135eb9bfb0361))
+* **sheets:** connect new agent sheet attributes and info boxes to actor data ([27b470c](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/27b470c037ab06f6e09cadc8d3758e72d21f0765))
+* **sheets:** connect new agent sheet header to actor data and tabs ([f256737](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/f256737fd52ba77bb98b86f90f9530f2a757fcb4))
+* **sheets:** connect new agent sheet portrait to the actor image ([f1cd9ec](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/f1cd9ecdd4634a98854dd0402419850403c9b63e))
+* **sheets:** connect new agent sheet resource meters to actor data ([b5d3f2c](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/b5d3f2c9e509650d613299b77aa83675061317b3))
+* **sheets:** connect new agent sheet skills panel to actor data ([2dc26ca](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/2dc26ca4ffca3018e8a448d1cdd6d1b565eaa593))
+* **sheets:** connect new agent sheet trait cards to actor items ([f9a22b3](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/f9a22b3343813ae5484e2f59cfd38f9651f21065))
+* **sheets:** frame new agent sheet trait images in the figma diamond ([f3345b3](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/f3345b3803deb221c6960b355dc01fe84813d8ca))
+* **sheets:** make new agent sheet tabs keyboard focusable ([6b088c8](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/6b088c89c70d53a2b391691c32818df12abf6c97))
+* **sheets:** scale the new agent sheet to the dnd5e size ([9d02e2d](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/9d02e2d2727f6f7967f5499b375bb58fefc21f3e))
+* **sheets:** show level and nex together on the new agent sheet dial ([a783bbf](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/a783bbffd191bd496d352ac48b5cc4a1feef87c7))
+* **sheets:** show the new agent sheet conjuration stats in an info box ([e4bb7d0](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/e4bb7d024185ab6b92376d10e86920b55fc987a9))
+* **sheets:** split the new agent sheet biography into appearance, personality and history ([62285a3](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/62285a3aaeac36eb332cb446b72833aa2cb83408))
+* **sheets:** use the figma untrained indicator in the new agent sheet skills ([b7d2d9d](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/b7d2d9df37b3763c55af54856e620a126618abcf))
+
+
+### Bug Fixes
+
+* **sheets:** align new agent sheet skill names with their attribute ([23f189e](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/23f189e5431a1da3b9f647289a7a91f08e81b94a))
+* **sheets:** compact the new agent sheet skill rows so the overview fits without scrolling ([6011b5c](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/6011b5c94f23e30ce821c7707efeb0d7f9d4cb80))
+* **sheets:** keep legacy actor form styles out of the new agent sheet ([562b654](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/562b654e1d378a810782d7d0ec7e46ae5211c324))
+* **sheets:** keep three-digit status bar values whole on the new agent sheet ([8d1eb7a](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/8d1eb7a1e16db881adb22313f2ae6de39b2eb462))
+* **sheets:** scroll the new agent sheet overview and open it at the dnd5e height ([2db5c1a](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/2db5c1a3d94b5cd256e46f563321d6335cb602da))
+
+
+### Reverts
+
+* undo the accidental merge of the new agent sheet ([#117](https://github.com/SouOWendel/ordemparanormal_fvtt/issues/117)) ([8287c8a](https://github.com/SouOWendel/ordemparanormal_fvtt/commit/8287c8a8a595ee765286fa9ad1a065e56545ee42))
+
 ## [8.0.4](https://github.com/SouOWendel/ordemparanormal_fvtt/compare/v8.0.3...v8.0.4) (2026-12-07)
 
 
