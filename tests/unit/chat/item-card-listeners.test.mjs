@@ -49,6 +49,7 @@ describe("item card actions on rendered messages", () => {
 		Hooks._hooks = {};
 		registerHooks();
 		weapon = {
+			system: {},
 			rollAttack: vi.fn().mockResolvedValue({ criticalStatus: false, hitResult: null }),
 			rollDamage: vi.fn().mockResolvedValue({}),
 			rollVolleyDamage: vi.fn().mockResolvedValue({}),
@@ -91,7 +92,9 @@ describe("item card actions on rendered messages", () => {
 		const popup = makeMessageView("damage");
 		render(popup);
 		const event = popup.click();
-		await vi.waitFor(() => expect(weapon.rollVolleyDamage).toHaveBeenCalledExactlyOnceWith(attacks, { event }));
+		await vi.waitFor(() =>
+			expect(weapon.rollVolleyDamage).toHaveBeenCalledExactlyOnceWith(attacks, { event, nonLethal: false })
+		);
 		expect(weapon.rollDamage).not.toHaveBeenCalled();
 	});
 
