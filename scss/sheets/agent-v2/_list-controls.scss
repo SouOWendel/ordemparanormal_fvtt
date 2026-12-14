@@ -113,6 +113,21 @@
 		border: none;
 	}
 
+	.op-list-menu__panel--sort {
+		width: 180px;
+	}
+
+	// Rótulos da direção conforme o tipo da ordem; a manual não tem direção.
+	.op-sort-number,
+	[data-sort-kind="number"] .op-sort-text,
+	[data-sort-kind="manual"] .op-list-menu__group--direction {
+		display: none;
+	}
+
+	[data-sort-kind="number"] .op-sort-number {
+		display: inline;
+	}
+
 	.op-list-menu__group + .op-list-menu__group,
 	.op-list-menu__footer {
 		padding-top: 14px;
@@ -192,6 +207,21 @@
 			}
 		}
 
+		// Rádio: círculo com um ponto no meio quando escolhido.
+		&--radio input {
+			border-radius: 50%;
+
+			&:checked {
+				background: none;
+				box-shadow: inset 0 0 0 3px var(--op-superficie-moldura);
+				background-color: var(--op-neutro-branco-sujinho);
+
+				&::after {
+					content: none;
+				}
+			}
+		}
+
 		// Etiqueta: a caixa some e a própria etiqueta mostra se está marcada.
 		&--pill {
 			gap: 0;
@@ -202,7 +232,7 @@
 				pointer-events: none;
 			}
 
-			span {
+			> span {
 				padding: 0 8px;
 				border: 1px solid var(--op-neutro-medio);
 				border-radius: 4px;

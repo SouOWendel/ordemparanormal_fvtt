@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { countActiveGroups, createListView, matchesListView } from "../../../module/sheets/agent-v2/list-filters.mjs";
+import {
+	compareListItems,
+	countActiveGroups,
+	createListView,
+	matchesListView,
+} from "../../../module/sheets/agent-v2/list-filters.mjs";
 
 const item = (name, type, system = {}) => ({ name, type, system });
 
@@ -39,5 +44,34 @@ describe("list filters of the new agent sheet", () => {
 
 	it("counts groups with something checked, not options", () => {
 		expect(countActiveGroups({ filters: { type: ["armament", "protection"], state: [], category: ["0"] } })).toBe(2);
+	});
+});
+
+describe("list sorting of the new agent sheet", () => {
+	const items = [
+		{ name: "Corda", sort: 300, system: { category: 0, weight: 1 } },
+		{ name: "Algemas", sort: 100, system: { category: 1, weight: 2 } },
+		{ name: "Binóculos", sort: 200, system: { category: 1, weight: 1 } },
+	];
+	const order = (by, desc = false) =>
+		[...items].sort(compareListItems("inventory", { sort: { by, desc } })).map((item) => item.name);
+
+	it("keeps the manual order and ignores the direction for it", () => {
+		expect(order("manual")).toEqual(["Algemas", "Binóculos", "Corda"]);
+		expect(order("manual", true)).toEqual(["Algemas", "Binóculos", "Corda"]);
+	});
+
+	it("sorts by name in both directions", () => {
+		expect(order("name")).toEqual(["Algemas", "Binóculos", "Corda"]);
+		expect(order("name", true)).toEqual(["Corda", "Binóculos", "Algemas"]);
+	});
+
+	it("sorts by category and breaks ties by name", () => {
+		expect(order("category")).toEqual(["Corda", "Algemas", "Binóculos"]);
+		expect(order("space", true)).toEqual(["Algemas", "Corda", "Binóculos"]);
+	});
+
+	it("falls back to the manual order for an unknown choice", () => {
+		expect(order("weight")).toEqual(["Algemas", "Binóculos", "Corda"]);
 	});
 });

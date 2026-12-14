@@ -107,6 +107,13 @@
 			"one": "1 active filter",
 			"many": "{count} active filters"
 		},
+		"sort": {
+			"by": "Sort by",
+			"direction": "Direction",
+			"manual": "Manual order",
+			"name": "Name",
+			"space": "Space"
+		},
 		"circleShort": "{circle}",
 		"inventorySearch": "Search inventory",
 		"inventoryFilter": {

@@ -73,12 +73,68 @@ export const LIST_FILTER_GROUPS = {
 	],
 };
 
+const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
+const elementName = (item) => game.i18n.localize(CONFIG.op.dropdownElement[item.system.element] ?? "");
+
 /**
- * Estado inicial da pesquisa e dos filtros de uma aba.
- * @returns {{search: string, filters: Record<string, string[]>}}
+ * Ordenações por aba. A primeira é a ordem manual, a que o jogador monta arrastando.
+ * `value` dá um número e `text` um texto para comparar; sem nenhum dos dois, vale o nome.
+ * `kind` decide os rótulos da direção: texto (A → Z) ou número (1 → 9); a ordem manual
+ * não tem direção. Empates caem para o nome.
+ */
+export const LIST_SORTS = {
+	inventory: [
+		{ id: "manual", label: "op.sheetV2.sort.manual", kind: "manual", value: (item) => item.sort ?? 0 },
+		{ id: "name", label: "op.sheetV2.sort.name", kind: "text" },
+		{
+			id: "category",
+			label: "op.sheetV2.filterGroup.category",
+			kind: "number",
+			value: (item) => item.system.category ?? 0,
+		},
+		{ id: "space", label: "op.sheetV2.sort.space", kind: "number", value: (item) => item.system.weight ?? 0 },
+	],
+	rituals: [
+		{ id: "manual", label: "op.sheetV2.sort.manual", kind: "manual", value: (item) => item.sort ?? 0 },
+		{ id: "name", label: "op.sheetV2.sort.name", kind: "text" },
+		{ id: "element", label: "op.sheetV2.filterGroup.element", kind: "text", text: elementName },
+	],
+};
+
+/**
+ * Estado inicial da pesquisa, dos filtros e da ordem de uma aba.
+ * @returns {{search: string, filters: Record<string, string[]>, sort: {by: string, desc: boolean}}}
  */
 export function createListView() {
-	return { search: "", filters: {} };
+	return { search: "", filters: {}, sort: { by: "manual", desc: false } };
+}
+
+/**
+ * A ordenação escolhida numa aba, ou a manual se a escolha não existir mais.
+ * @param {string} tabId
+ * @param {{sort: {by: string}}} view
+ * @returns {object}
+ */
+export function getListSort(tabId, view) {
+	const sorts = LIST_SORTS[tabId] ?? [];
+	return sorts.find((sort) => sort.id === view.sort.by) ?? sorts[0];
+}
+
+/**
+ * Função de comparação de itens para a ordem escolhida na aba.
+ * @param {string} tabId
+ * @param {{sort: {by: string, desc: boolean}}} view
+ * @returns {(a: Item, b: Item) => number}
+ */
+export function compareListItems(tabId, view) {
+	const sort = getListSort(tabId, view);
+	const sign = view.sort.desc && sort?.kind !== "manual" ? -1 : 1;
+	return (a, b) => {
+		let diff = 0;
+		if (sort?.value) diff = sort.value(a) - sort.value(b);
+		else if (sort?.text) diff = sort.text(a).localeCompare(sort.text(b), game.i18n.lang);
+		return sign * (diff || byName(a, b));
+	};
 }
 
 /**
@@ -110,7 +166,18 @@ export function prepareListControls(tabId, view) {
 			})),
 		};
 	});
-	return { search: view.search, groups };
+	const current = getListSort(tabId, view);
+	const sorts = (LIST_SORTS[tabId] ?? []).map((sort) => ({
+		id: sort.id,
+		label: game.i18n.localize(sort.label),
+		checked: sort.id === current?.id,
+	}));
+	return {
+		search: view.search,
+		groups,
+		sorts,
+		sort: { label: game.i18n.localize(current?.label ?? ""), kind: current?.kind, desc: view.sort.desc },
+	};
 }
 
 /**
@@ -119,7 +186,10 @@ export function prepareListControls(tabId, view) {
  * @returns {string}
  */
 export function normalizeText(text) {
-	return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+	return text
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.toLowerCase();
 }
 
 /**

@@ -3,8 +3,10 @@ import { calculatePatent } from "../helpers/actor-calculations.mjs";
 import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
 import {
+	compareListItems,
 	countActiveGroups,
 	createListView,
+	getListSort,
 	matchesListView,
 	normalizeText,
 	prepareListControls,
@@ -816,57 +818,65 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	_activateListView(tabId) {
 		const tab = this.element.querySelector(`.tab[data-tab="${tabId}"]`);
-		if (!tab) return;
-		const view = this.#listViews[tabId];
-		const controls = tab.querySelector(".op-list-controls");
+		const controls = tab?.querySelector(".op-list-controls");
 		if (!controls) return;
-		const search = controls.querySelector("[data-list-search]");
-		const menu = controls.querySelector("[data-list-menu]");
-		const toggle = menu.querySelector("[data-list-menu-toggle]");
-		const panel = menu.querySelector("[data-list-menu-panel]");
-		const setOpen = (open) => {
-			panel.hidden = !open;
-			toggle.setAttribute("aria-expanded", String(open));
-			if (!open) return;
-			// A aba rola por conta própria e cortaria o painel: ele para na borda de baixo dela.
-			const space = tab.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - 8;
-			panel.style.maxHeight = `${Math.max(space, 120)}px`;
-		};
+		const view = this.#listViews[tabId];
+		const { signal } = this.#menuListeners;
+
+		for (const menu of controls.querySelectorAll("[data-list-menu]")) {
+			const toggle = menu.querySelector("[data-list-menu-toggle]");
+			const panel = menu.querySelector("[data-list-menu-panel]");
+			const setOpen = (open) => {
+				panel.hidden = !open;
+				toggle.setAttribute("aria-expanded", String(open));
+				if (!open) return;
+				// A aba rola por conta própria e cortaria o painel: ele para na borda de baixo dela.
+				const space = tab.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - 8;
+				panel.style.maxHeight = `${Math.max(space, 120)}px`;
+			};
+			toggle.addEventListener("click", () => setOpen(panel.hidden));
+			document.addEventListener("pointerdown", (event) => !menu.contains(event.target) && setOpen(false), {
+				signal,
+			});
+			menu.addEventListener("keydown", (event) => {
+				if (event.key !== "Escape" || panel.hidden) return;
+				event.stopPropagation(); // sem isso, o Escape também fecharia a ficha
+				setOpen(false);
+				toggle.focus();
+			});
+		}
 
 		// Nenhum destes campos é do ator: a mudança não pode chegar ao formulário da ficha.
-		controls.addEventListener("change", (event) => event.stopPropagation());
-		search.addEventListener("input", (event) => {
+		controls.addEventListener("change", (event) => {
+			event.stopPropagation();
+			const input = event.target;
+			if (input.dataset.filterGroup) {
+				const group = input.dataset.filterGroup;
+				view.filters[group] = [...controls.querySelectorAll(`[data-filter-group="${group}"]:checked`)].map(
+					(option) => option.value
+				);
+			} else if ("listSort" in input.dataset) {
+				view.sort.by = input.value;
+			} else if ("listSortDirection" in input.dataset) {
+				view.sort.desc = input.value === "desc";
+			} else return;
+			this._applyListView(tab, tabId);
+		});
+		controls.querySelector("[data-list-search]").addEventListener("input", (event) => {
 			view.search = event.currentTarget.value;
 			this._applyListView(tab, tabId);
 		});
-		toggle.addEventListener("click", () => setOpen(panel.hidden));
-		panel.addEventListener("change", (event) => {
-			const group = event.target.dataset.filterGroup;
-			if (!group) return;
-			view.filters[group] = [...panel.querySelectorAll(`[data-filter-group="${group}"]:checked`)].map(
-				(input) => input.value
-			);
-			this._applyListView(tab, tabId);
-		});
-		panel.querySelector("[data-list-filter-clear]").addEventListener("click", () => {
+		controls.querySelector("[data-list-filter-clear]").addEventListener("click", () => {
 			view.filters = {};
-			for (const input of panel.querySelectorAll("[data-filter-group]")) input.checked = false;
+			for (const input of controls.querySelectorAll("[data-filter-group]")) input.checked = false;
 			this._applyListView(tab, tabId);
-		});
-		const { signal } = this.#menuListeners;
-		document.addEventListener("pointerdown", (event) => !menu.contains(event.target) && setOpen(false), { signal });
-		menu.addEventListener("keydown", (event) => {
-			if (event.key !== "Escape" || panel.hidden) return;
-			event.stopPropagation(); // sem isso, o Escape também fecharia a ficha
-			setOpen(false);
-			toggle.focus();
 		});
 		this._applyListView(tab, tabId);
 	}
 
 	/**
 	 * Esconde as linhas que não batem com a pesquisa e os filtros, e as listas que ficam
-	 * vazias por isso. Também atualiza a contagem do botão e o rodapé do menu.
+	 * vazias por isso; põe as linhas na ordem escolhida. Também atualiza os botões e menus.
 	 * @param {HTMLElement} tab
 	 * @param {string} tabId
 	 * @protected
@@ -875,15 +885,16 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		const view = this.#listViews[tabId];
 		const active = countActiveGroups(view);
 		const filtering = active > 0 || view.search.trim() !== "";
+		const compare = compareListItems(tabId, view);
 		for (const list of tab.querySelectorAll(".op-item-list")) {
-			let visible = 0;
-			for (const row of list.querySelectorAll(".op-item[data-item-id]")) {
-				const item = this.document.items.get(row.dataset.itemId);
-				if (!item) continue;
-				row.hidden = !matchesListView(item, tabId, view);
-				if (!row.hidden) visible++;
-			}
-			list.hidden = filtering && visible === 0;
+			const rows = [...list.querySelectorAll(".op-item[data-item-id]")]
+				.map((row) => ({ row, item: this.document.items.get(row.dataset.itemId) }))
+				.filter(({ item }) => item);
+			for (const { row, item } of rows) row.hidden = !matchesListView(item, tabId, view);
+			rows.sort((a, b) => compare(a.item, b.item));
+			// Mover as linhas não as recria: descrições abertas continuam abertas.
+			for (const { row } of rows) row.parentElement.append(row);
+			list.hidden = filtering && rows.every(({ row }) => row.hidden);
 		}
 
 		const toggle = tab.querySelector("[data-list-menu-toggle]");
@@ -897,6 +908,19 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		}
 		const clear = tab.querySelector("[data-list-filter-clear]");
 		if (clear) clear.disabled = active === 0;
+
+		// Rádios sem `name` (o nome os mandaria ao formulário do ator): a escolha única fica aqui.
+		const sort = getListSort(tabId, view);
+		for (const input of tab.querySelectorAll("[data-list-sort]")) input.checked = input.value === sort?.id;
+		for (const input of tab.querySelectorAll("[data-list-sort-direction]")) {
+			input.checked = (input.value === "desc") === view.sort.desc;
+		}
+		const sortMenu = tab.querySelector("[data-sort-kind]");
+		if (sortMenu && sort) {
+			sortMenu.dataset.sortKind = sort.kind;
+			sortMenu.querySelector("[data-list-sort-label]").textContent = game.i18n.localize(sort.label);
+			sortMenu.querySelector("[data-list-menu-toggle]").classList.toggle("op-list-button--active", sort.kind !== "manual");
+		}
 	}
 
 	/**

@@ -41,4 +41,40 @@
 			</div>
 		</div>
 	</div>
+
+	<div class="op-list-menu" data-list-menu data-sort-kind="{{controls.sort.kind}}">
+		<button type="button" class="op-list-button" aria-expanded="false" data-list-menu-toggle>
+			<i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+			<span data-list-sort-label>{{controls.sort.label}}</span>
+			<span class="op-field__icon op-field__icon--arrow" aria-hidden="true"></span>
+		</button>
+
+		<div class="op-list-menu__panel op-list-menu__panel--sort" hidden data-list-menu-panel>
+			<fieldset class="op-list-menu__group">
+				<legend class="op-list-menu__title">{{localize "op.sheetV2.sort.by"}}</legend>
+				<div class="op-list-menu__options op-list-menu__options--check">
+					{{#each controls.sorts as |sort|}}
+						<label class="op-list-option op-list-option--radio">
+							<input type="radio" value="{{sort.id}}" data-list-sort {{checked sort.checked}} />
+							<span>{{sort.label}}</span>
+						</label>
+					{{/each}}
+				</div>
+			</fieldset>
+			{{! A ordem manual não tem direção: o grupo some por CSS. }}
+			<fieldset class="op-list-menu__group op-list-menu__group--direction">
+				<legend class="op-list-menu__title">{{localize "op.sheetV2.sort.direction"}}</legend>
+				<div class="op-list-menu__options op-list-menu__options--pill">
+					<label class="op-list-option op-list-option--pill">
+						<input type="radio" value="asc" data-list-sort-direction {{checked (not controls.sort.desc)}} />
+						<span><span class="op-sort-text">A → Z</span><span class="op-sort-number">1 → 9</span></span>
+					</label>
+					<label class="op-list-option op-list-option--pill">
+						<input type="radio" value="desc" data-list-sort-direction {{checked controls.sort.desc}} />
+						<span><span class="op-sort-text">Z → A</span><span class="op-sort-number">9 → 1</span></span>
+					</label>
+				</div>
+			</fieldset>
+		</div>
+	</div>
 </div>
