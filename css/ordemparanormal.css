@@ -4869,6 +4869,8 @@ dialog.ordemparanormal.application {
 }
 .system-ordemparanormal .application.op-agent-v2 .op-meter__input {
 	field-sizing: content;
+	flex: none;
+	width: auto;
 	min-width: 1ch;
 	height: auto;
 	margin: 0;

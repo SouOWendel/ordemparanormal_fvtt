@@ -95,6 +95,8 @@
 	// `field-sizing: content` faz o campo ter a largura do número digitado.
 	.op-meter__input {
 		field-sizing: content;
+		flex: none;
+		width: auto; // o core dá 100% a todo input de texto, e o campo encolhia
 		min-width: 1ch;
 		height: auto;
 		margin: 0;
