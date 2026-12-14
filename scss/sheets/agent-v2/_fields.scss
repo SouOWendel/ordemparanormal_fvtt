@@ -63,6 +63,27 @@
 			background: rgba(238, 238, 238, 0.07);
 			box-shadow: var(--op-anel-foco);
 		}
+
+		// Quem marca o erro é o código, com aria-invalid; `:invalid` acenderia o campo
+		// antes de a pessoa digitar qualquer coisa.
+		&:has([aria-invalid="true"]) {
+			border: 1px solid var(--op-erro);
+			background: rgba(177, 22, 26, 0.15);
+		}
+
+		// Desabilitado vem por último para o hover e o foco não o acenderem.
+		&:has(:disabled) {
+			border-color: var(--op-neutro-medio);
+			background: rgba(209, 207, 196, 0.04);
+			box-shadow: none;
+			opacity: 0.4;
+			cursor: not-allowed;
+
+			input,
+			select {
+				cursor: not-allowed;
+			}
+		}
 	}
 
 	.op-field__icon {
