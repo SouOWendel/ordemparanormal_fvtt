@@ -5597,19 +5597,223 @@ dialog.ordemparanormal.application {
 	font-weight: bold;
 	text-align: right;
 }
-.system-ordemparanormal .op-agent-v2 .op-list-filters {
+.system-ordemparanormal .application.op-agent-v2 .op-list-controls {
 	flex: 0 0 auto;
 	display: flex;
 	align-items: center;
 	gap: 9px;
 	margin-top: 13px;
 }
-.system-ordemparanormal .op-agent-v2 .op-list-filters .op-field--search {
+.system-ordemparanormal .application.op-agent-v2 .op-list-controls .op-field--search {
 	flex: 1 1 auto;
 	width: auto;
 }
-.system-ordemparanormal .op-agent-v2 .op-list-filters .op-field--filter {
-	flex: 0 0 196px;
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu {
+	position: relative;
+	flex: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 32px;
+	padding: 0 11px;
+	border: 0.5px solid var(--op-neutro-medio);
+	border-radius: 5px;
+	background: rgba(209, 207, 196, 0.04);
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 13px;
+	cursor: pointer;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button i {
+	color: var(--op-neutro-cinza-clarinho);
+	font-size: 11px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button:hover {
+	border-color: var(--op-neutro-cinza-clarinho);
+	background: rgba(238, 238, 238, 0.07);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button:focus-visible {
+	border-color: var(--op-neutro-branco-sujinho);
+	box-shadow: var(--op-anel-foco);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button--active,
+.system-ordemparanormal .application.op-agent-v2 .op-list-button[aria-expanded="true"] {
+	color: var(--op-neutro-branco-sujinho);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button--active i,
+.system-ordemparanormal .application.op-agent-v2 .op-list-button[aria-expanded="true"] i {
+	color: inherit;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button[aria-expanded="true"] {
+	border: 1px solid var(--op-neutro-branco-sujinho);
+	background: rgba(238, 238, 238, 0.07);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button[aria-expanded="true"] .op-field__icon--arrow {
+	rotate: 180deg;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button__count {
+	display: grid;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--op-neutro-branco-sujinho);
+	color: var(--op-neutro-cinza-escuro);
+	font-size: 11px;
+	font-weight: bold;
+	line-height: 1;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-button__count:empty {
+	display: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__panel {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	width: 220px;
+	padding: 12px 14px;
+	border: 1px solid var(--op-superficie-borda);
+	border-radius: 5px;
+	background: var(--op-superficie-moldura);
+	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+	overflow-y: auto;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__panel[hidden] {
+	display: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__group {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__group + .op-list-menu__group,
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__footer {
+	padding-top: 14px;
+	border-top: 1px solid var(--op-superficie-borda);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__title {
+	margin-bottom: 6px;
+	padding: 0;
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__options {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__options--pill {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	font-size: 13px;
+	line-height: 21px;
+	cursor: pointer;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option input {
+	appearance: none;
+	flex: none;
+	display: grid;
+	place-content: center;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	border: 1px solid var(--op-neutro-cinza-clarinho);
+	border-radius: 3px;
+	background: none;
+	cursor: pointer;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option input::before {
+	content: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option input:checked {
+	border-color: var(--op-neutro-branco-sujinho);
+	background: var(--op-neutro-branco-sujinho);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option input:checked::after {
+	content: "\f00c";
+	width: auto;
+	height: auto;
+	line-height: 1;
+	color: var(--op-neutro-cinza-escuro);
+	font: var(--fa-font-solid);
+	font-size: 10px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option input:focus-visible {
+	outline: none;
+	box-shadow: var(--op-anel-foco);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option--pill {
+	gap: 0;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option--pill input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option--pill span {
+	padding: 0 8px;
+	border: 1px solid var(--op-neutro-medio);
+	border-radius: 4px;
+	color: var(--op-texto-secundario);
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 20px;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option--pill input:checked + span {
+	border-color: var(--op-neutro-branco-sujinho);
+	background: var(--op-neutro-branco-sujinho);
+	color: var(--op-neutro-cinza-escuro);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-option--pill input:focus-visible + span {
+	box-shadow: var(--op-anel-foco);
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__summary {
+	color: var(--op-texto-secundario);
+	font-family: var(--op-fonte-corpo);
+	font-size: 11px;
+	font-style: italic;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__clear {
+	all: unset;
+	color: var(--op-neutro-branco-sujinho);
+	font-family: var(--op-fonte-corpo);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__clear:disabled {
+	color: var(--op-texto-secundario);
+	cursor: default;
+}
+.system-ordemparanormal .application.op-agent-v2 .op-list-menu__clear:focus-visible {
+	border-radius: 3px;
+	box-shadow: var(--op-anel-foco);
 }
 .system-ordemparanormal .application.op-agent-v2 .op-patent {
 	flex: none;

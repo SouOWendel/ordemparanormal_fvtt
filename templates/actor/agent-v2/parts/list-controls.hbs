@@ -1,0 +1,44 @@
+{{! Só filtram o que aparece; não são campos do ator. }}
+<div class="op-list-controls">
+	<label class="op-field op-field--search">
+		<input
+			type="search"
+			value="{{controls.search}}"
+			placeholder="{{searchLabel}}"
+			aria-label="{{searchLabel}}"
+			data-list-search
+		/>
+		<span class="op-field__icon op-field__icon--search" aria-hidden="true"></span>
+	</label>
+
+	<div class="op-list-menu" data-list-menu>
+		<button type="button" class="op-list-button" aria-expanded="false" data-list-menu-toggle>
+			<i class="fa-solid fa-filter" aria-hidden="true"></i>
+			<span>{{localize "op.sheetV2.filters"}}</span>
+			<span class="op-list-button__count" data-list-filter-count></span>
+			<span class="op-field__icon op-field__icon--arrow" aria-hidden="true"></span>
+		</button>
+
+		<div class="op-list-menu__panel" hidden data-list-menu-panel>
+			{{#each controls.groups as |group|}}
+				<fieldset class="op-list-menu__group">
+					<legend class="op-list-menu__title">{{group.label}}</legend>
+					<div class="op-list-menu__options op-list-menu__options--{{group.style}}">
+						{{#each group.options as |option|}}
+							<label class="op-list-option op-list-option--{{group.style}}">
+								<input type="checkbox" value="{{option.value}}" data-filter-group="{{group.id}}" {{checked option.checked}} />
+								<span>{{option.label}}</span>
+							</label>
+						{{/each}}
+					</div>
+				</fieldset>
+			{{/each}}
+			<div class="op-list-menu__footer">
+				<span class="op-list-menu__summary" data-list-filter-summary></span>
+				<button type="button" class="op-list-menu__clear" data-list-filter-clear>
+					{{localize "op.sheetV2.clearFilters"}}
+				</button>
+			</div>
+		</div>
+	</div>
+</div>

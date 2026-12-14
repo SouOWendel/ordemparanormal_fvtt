@@ -1,11 +1,9 @@
 <section class="tab op-inventory {{tab.cssClass}}" data-group="primary" data-tab="inventory">
 	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/patent.hbs"}}
 
-	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/list-filters.hbs"
-		view=inventoryView
-		filters=inventoryFilters
+	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/list-controls.hbs"
+		controls=inventoryControls
 		searchLabel=(localize "op.sheetV2.inventorySearch")
-		filterLabel=(localize "op.sheetV2.inventoryFilterLabel")
 	}}
 
 	<div class="op-item-lists">

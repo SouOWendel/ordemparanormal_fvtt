@@ -92,10 +92,24 @@
 		"categoryLimitValue": "Categoria {category}: até {value} itens",
 		"categoryUnavailable": "Categoria {category}: indisponível nesta patente",
 		"creditLimit": "Limite de crédito",
+		"filters": "Filtros",
+		"clearFilters": "Limpar",
+		"filterGroup": {
+			"type": "Tipo",
+			"category": "Categoria",
+			"state": "Estado",
+			"element": "Elemento",
+			"circle": "Círculo",
+			"execution": "Execução"
+		},
+		"activeFilters": {
+			"none": "Nenhum filtro ativo",
+			"one": "1 filtro ativo",
+			"many": "{count} filtros ativos"
+		},
+		"circleShort": "{circle}º",
 		"inventorySearch": "Pesquisar no inventário",
-		"inventoryFilterLabel": "Filtrar itens",
 		"inventoryFilter": {
-			"all": "Todos",
 			"equipped": "Equipados",
 			"unequipped": "Não equipados"
 		},
@@ -118,8 +132,6 @@
 		"effectEnable": "Ativar efeito",
 		"effectDisable": "Desativar efeito",
 		"ritualSearch": "Pesquisar rituais",
-		"ritualFilterLabel": "Filtrar por elemento",
-		"allElements": "Todos os elementos",
 		"ritualCircle": "{circle}º Círculo · {cost}",
 		"circle": "{circle}º Círculo"
 	},

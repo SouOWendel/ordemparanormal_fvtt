@@ -92,10 +92,24 @@
 		"categoryLimitValue": "Category {category}: up to {value} items",
 		"categoryUnavailable": "Category {category}: unavailable at this rank",
 		"creditLimit": "Credit limit",
+		"filters": "Filters",
+		"clearFilters": "Clear",
+		"filterGroup": {
+			"type": "Type",
+			"category": "Category",
+			"state": "State",
+			"element": "Element",
+			"circle": "Circle",
+			"execution": "Execution"
+		},
+		"activeFilters": {
+			"none": "No active filters",
+			"one": "1 active filter",
+			"many": "{count} active filters"
+		},
+		"circleShort": "{circle}",
 		"inventorySearch": "Search inventory",
-		"inventoryFilterLabel": "Filter items",
 		"inventoryFilter": {
-			"all": "All",
 			"equipped": "Equipped",
 			"unequipped": "Unequipped"
 		},
@@ -118,8 +132,6 @@
 		"effectEnable": "Enable effect",
 		"effectDisable": "Disable effect",
 		"ritualSearch": "Search rituals",
-		"ritualFilterLabel": "Filter by element",
-		"allElements": "All elements",
 		"ritualCircle": "Circle {circle} · {cost}",
 		"circle": "Circle {circle}"
 	},

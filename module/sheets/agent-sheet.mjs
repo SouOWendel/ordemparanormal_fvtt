@@ -2,9 +2,16 @@ import ContextMenu5e from "../applications/context-menu.mjs";
 import { calculatePatent } from "../helpers/actor-calculations.mjs";
 import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
+import {
+	countActiveGroups,
+	createListView,
+	matchesListView,
+	normalizeText,
+	prepareListControls,
+} from "./agent-v2/list-filters.mjs";
 
 const TEMPLATES = "systems/ordemparanormal/templates/actor/agent-v2";
-const LIST_PARTS = ["list-filters", "item-list", "item-row"];
+const LIST_PARTS = ["list-controls", "item-list", "item-row"];
 
 /**
  * Nova ficha de agente.
@@ -46,22 +53,16 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	#skillsView = { search: "", filter: "all" };
 
 	/**
-	 * Pesquisa e filtro de cada aba com listas, guardados como os das perícias.
-	 * @type {Record<string, {search: string, filter: string}>}
+	 * Pesquisa e filtros de cada aba com listas, guardados como os das perícias.
+	 * @type {Record<string, {search: string, filters: Record<string, string[]>}>}
 	 */
-	#listViews = { inventory: { search: "", filter: "all" }, rituals: { search: "", filter: "all" } };
+	#listViews = { inventory: createListView(), rituals: createListView() };
+
+	/** Fecha os menus de filtro ao clicar fora; renovado a cada renderização. */
+	#menuListeners = null;
 
 	/** Cartões da Biografia recolhidos nesta janela (não é salvo no ator). */
 	#collapsedPapers = new Set();
-
-	/** Filtro de cada aba: recebe o item e o valor do select. */
-	static LIST_FILTERS = {
-		inventory: (item, filter) => {
-			const equipped = item.system.using?.state === true;
-			return filter === "all" || (filter === "equipped" ? equipped : !equipped);
-		},
-		rituals: (item, filter) => filter === "all" || item.system.element === filter,
-	};
 
 	/**
 	 * Pontos de prestígio em que cada patente começa, na ordem de `calculatePatent`.
@@ -165,12 +166,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			trained: "op.sheetV2.skillFilter.trained",
 			untrained: "op.sheetV2.skillFilter.untrained",
 		};
-		context.inventoryView = this.#listViews.inventory;
-		context.inventoryFilters = {
-			all: "op.sheetV2.inventoryFilter.all",
-			equipped: "op.sheetV2.inventoryFilter.equipped",
-			unequipped: "op.sheetV2.inventoryFilter.unequipped",
-		};
+		context.inventoryControls = prepareListControls("inventory", this.#listViews.inventory);
 		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
 		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
 		context.perRound = { value: this.document.system[perRoundKey]?.perRound ?? 0, cost: context.costLabel };
@@ -411,11 +407,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				},
 				{ label: game.i18n.localize("op.sheetV2.ritualsKnown"), value: known },
 			],
-			view: this.#listViews.rituals,
-			filters: {
-				all: "op.sheetV2.allElements",
-				...CONFIG.op.dropdownElement,
-			},
+			controls: prepareListControls("rituals", this.#listViews.rituals),
 			lists,
 		};
 	}
@@ -610,8 +602,16 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/** @override */
+	_onClose(options) {
+		this.#menuListeners?.abort();
+		super._onClose(options);
+	}
+
+	/** @override */
 	async _onRender(context, options) {
 		await super._onRender(context, options);
+		this.#menuListeners?.abort();
+		this.#menuListeners = new AbortController();
 		for (const tabId of Object.keys(this.#listViews)) this._activateListView(tabId);
 		this._activatePapers();
 		this._activateItemTooltips();
@@ -809,8 +809,8 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Liga a pesquisa e o filtro de uma aba com listas (Inventário, Rituais). Como os das
-	 * perícias, só mostram/escondem linhas e não salvam nada no ator.
+	 * Liga a pesquisa e o menu de filtro de uma aba com listas (Inventário, Rituais). Como os
+	 * das perícias, só mostram/escondem linhas e não salvam nada no ator.
 	 * @param {string} tabId
 	 * @protected
 	 */
@@ -818,50 +818,85 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		const tab = this.element.querySelector(`.tab[data-tab="${tabId}"]`);
 		if (!tab) return;
 		const view = this.#listViews[tabId];
-		const search = tab.querySelector("[data-list-search]");
-		const filter = tab.querySelector("[data-list-filter]");
-		search?.addEventListener("change", (event) => event.stopPropagation()); // não é um campo do ator
-		search?.addEventListener("input", (event) => {
+		const controls = tab.querySelector(".op-list-controls");
+		if (!controls) return;
+		const search = controls.querySelector("[data-list-search]");
+		const menu = controls.querySelector("[data-list-menu]");
+		const toggle = menu.querySelector("[data-list-menu-toggle]");
+		const panel = menu.querySelector("[data-list-menu-panel]");
+		const setOpen = (open) => {
+			panel.hidden = !open;
+			toggle.setAttribute("aria-expanded", String(open));
+			if (!open) return;
+			// A aba rola por conta própria e cortaria o painel: ele para na borda de baixo dela.
+			const space = tab.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - 8;
+			panel.style.maxHeight = `${Math.max(space, 120)}px`;
+		};
+
+		// Nenhum destes campos é do ator: a mudança não pode chegar ao formulário da ficha.
+		controls.addEventListener("change", (event) => event.stopPropagation());
+		search.addEventListener("input", (event) => {
 			view.search = event.currentTarget.value;
 			this._applyListView(tab, tabId);
 		});
-		filter?.addEventListener("change", (event) => {
-			event.stopPropagation(); // não é um campo do ator
-			view.filter = event.currentTarget.value;
+		toggle.addEventListener("click", () => setOpen(panel.hidden));
+		panel.addEventListener("change", (event) => {
+			const group = event.target.dataset.filterGroup;
+			if (!group) return;
+			view.filters[group] = [...panel.querySelectorAll(`[data-filter-group="${group}"]:checked`)].map(
+				(input) => input.value
+			);
 			this._applyListView(tab, tabId);
+		});
+		panel.querySelector("[data-list-filter-clear]").addEventListener("click", () => {
+			view.filters = {};
+			for (const input of panel.querySelectorAll("[data-filter-group]")) input.checked = false;
+			this._applyListView(tab, tabId);
+		});
+		const { signal } = this.#menuListeners;
+		document.addEventListener("pointerdown", (event) => !menu.contains(event.target) && setOpen(false), { signal });
+		menu.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape" || panel.hidden) return;
+			event.stopPropagation(); // sem isso, o Escape também fecharia a ficha
+			setOpen(false);
+			toggle.focus();
 		});
 		this._applyListView(tab, tabId);
 	}
 
 	/**
-	 * Esconde as linhas que não batem com a pesquisa pelo nome (sem acentos e sem caixa)
-	 * e com o filtro da aba (`LIST_FILTERS`).
+	 * Esconde as linhas que não batem com a pesquisa e os filtros, e as listas que ficam
+	 * vazias por isso. Também atualiza a contagem do botão e o rodapé do menu.
 	 * @param {HTMLElement} tab
 	 * @param {string} tabId
 	 * @protected
 	 */
 	_applyListView(tab, tabId) {
-		const { search, filter } = this.#listViews[tabId];
-		const query = OrdemAgentSheet.#normalize(search.trim());
-		const matchesFilter = OrdemAgentSheet.LIST_FILTERS[tabId];
-		for (const row of tab.querySelectorAll(".op-item[data-item-id]")) {
-			const item = this.document.items.get(row.dataset.itemId);
-			if (!item) continue;
-			const matchesSearch = !query || OrdemAgentSheet.#normalize(item.name).includes(query);
-			row.hidden = !(matchesSearch && matchesFilter(item, filter));
+		const view = this.#listViews[tabId];
+		const active = countActiveGroups(view);
+		const filtering = active > 0 || view.search.trim() !== "";
+		for (const list of tab.querySelectorAll(".op-item-list")) {
+			let visible = 0;
+			for (const row of list.querySelectorAll(".op-item[data-item-id]")) {
+				const item = this.document.items.get(row.dataset.itemId);
+				if (!item) continue;
+				row.hidden = !matchesListView(item, tabId, view);
+				if (!row.hidden) visible++;
+			}
+			list.hidden = filtering && visible === 0;
 		}
-	}
 
-	/**
-	 * Texto sem acentos e em minúsculas, para comparar pesquisas.
-	 * @param {string} text
-	 * @returns {string}
-	 */
-	static #normalize(text) {
-		return text
-			.normalize("NFD")
-			.replace(/[\u0300-\u036f]/g, "")
-			.toLowerCase();
+		const toggle = tab.querySelector("[data-list-menu-toggle]");
+		toggle?.classList.toggle("op-list-button--active", active > 0);
+		const count = tab.querySelector("[data-list-filter-count]");
+		if (count) count.textContent = active ? String(active) : "";
+		const summary = tab.querySelector("[data-list-filter-summary]");
+		if (summary) {
+			const key = { 0: "none", 1: "one" }[active] ?? "many";
+			summary.textContent = game.i18n.format(`op.sheetV2.activeFilters.${key}`, { count: active });
+		}
+		const clear = tab.querySelector("[data-list-filter-clear]");
+		if (clear) clear.disabled = active === 0;
 	}
 
 	/**
@@ -870,11 +905,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 * @protected
 	 */
 	_applySkillsView(panel) {
-		const normalize = OrdemAgentSheet.#normalize;
-		const query = normalize(this.#skillsView.search.trim());
+		const query = normalizeText(this.#skillsView.search.trim());
 		const { filter } = this.#skillsView;
 		for (const row of panel.querySelectorAll(".op-skill")) {
-			const matchesSearch = !query || normalize(row.dataset.label).includes(query);
+			const matchesSearch = !query || normalizeText(row.dataset.label).includes(query);
 			const trained = row.dataset.trained === "true";
 			const matchesFilter = filter === "all" || (filter === "trained" ? trained : !trained);
 			row.hidden = !(matchesSearch && matchesFilter);

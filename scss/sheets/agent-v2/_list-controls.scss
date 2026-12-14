@@ -1,0 +1,258 @@
+// Pesquisa e menu de filtro das abas com listas. O botão segue o visual do campo de pesquisa.
+.application.op-agent-v2 {
+	.op-list-controls {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		margin-top: 13px;
+
+		.op-field--search {
+			flex: 1 1 auto;
+			width: auto;
+		}
+	}
+
+	.op-list-menu {
+		position: relative;
+		flex: none;
+	}
+
+	.op-list-button {
+		all: unset;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		height: 32px;
+		padding: 0 11px;
+		border: 0.5px solid var(--op-neutro-medio);
+		border-radius: 5px;
+		background: rgba(209, 207, 196, 0.04);
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 13px;
+		cursor: pointer;
+
+		i {
+			color: var(--op-neutro-cinza-clarinho);
+			font-size: 11px;
+		}
+
+		&:hover {
+			border-color: var(--op-neutro-cinza-clarinho);
+			background: rgba(238, 238, 238, 0.07);
+		}
+
+		&:focus-visible {
+			border-color: var(--op-neutro-branco-sujinho);
+			box-shadow: var(--op-anel-foco);
+		}
+
+		&--active,
+		&[aria-expanded="true"] {
+			color: var(--op-neutro-branco-sujinho);
+
+			i {
+				color: inherit;
+			}
+		}
+
+		&[aria-expanded="true"] {
+			border: 1px solid var(--op-neutro-branco-sujinho);
+			background: rgba(238, 238, 238, 0.07);
+
+			.op-field__icon--arrow {
+				rotate: 180deg;
+			}
+		}
+	}
+
+	.op-list-button__count {
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: var(--op-neutro-branco-sujinho);
+		color: var(--op-neutro-cinza-escuro);
+		font-size: 11px;
+		font-weight: bold;
+		line-height: 1;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	.op-list-menu__panel {
+		position: absolute;
+		top: calc(100% + 6px);
+		right: 0;
+		z-index: 10;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		width: 220px;
+		padding: 12px 14px;
+		border: 1px solid var(--op-superficie-borda);
+		border-radius: 5px;
+		background: var(--op-superficie-moldura);
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+		overflow-y: auto;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.op-list-menu__group {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: none;
+	}
+
+	.op-list-menu__group + .op-list-menu__group,
+	.op-list-menu__footer {
+		padding-top: 14px;
+		border-top: 1px solid var(--op-superficie-borda);
+	}
+
+	.op-list-menu__title {
+		margin-bottom: 6px;
+		padding: 0;
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.op-list-menu__options {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
+		&--pill {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 5px;
+		}
+	}
+
+	.op-list-option {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 13px;
+		line-height: 21px;
+		cursor: pointer;
+
+		input {
+			appearance: none;
+			flex: none;
+			display: grid;
+			place-content: center;
+			width: 16px;
+			height: 16px;
+			margin: 0;
+			border: 1px solid var(--op-neutro-cinza-clarinho);
+			border-radius: 3px;
+			background: none;
+			cursor: pointer;
+
+			// O core desenha a própria caixa no ::before; aqui a marca é um ícone.
+			&::before {
+				content: none;
+			}
+
+			&:checked {
+				border-color: var(--op-neutro-branco-sujinho);
+				background: var(--op-neutro-branco-sujinho);
+
+				// O core dá 20px às pseudo-caixas; a marca precisa caber nos 16px da caixa.
+				&::after {
+					content: "\f00c";
+					width: auto;
+					height: auto;
+					line-height: 1;
+					color: var(--op-neutro-cinza-escuro);
+					font: var(--fa-font-solid);
+					font-size: 10px;
+				}
+			}
+
+			&:focus-visible {
+				outline: none;
+				box-shadow: var(--op-anel-foco);
+			}
+		}
+
+		// Etiqueta: a caixa some e a própria etiqueta mostra se está marcada.
+		&--pill {
+			gap: 0;
+
+			input {
+				position: absolute;
+				opacity: 0;
+				pointer-events: none;
+			}
+
+			span {
+				padding: 0 8px;
+				border: 1px solid var(--op-neutro-medio);
+				border-radius: 4px;
+				color: var(--op-texto-secundario);
+				font-size: 12px;
+				font-weight: bold;
+				line-height: 20px;
+			}
+
+			input:checked + span {
+				border-color: var(--op-neutro-branco-sujinho);
+				background: var(--op-neutro-branco-sujinho);
+				color: var(--op-neutro-cinza-escuro);
+			}
+
+			input:focus-visible + span {
+				box-shadow: var(--op-anel-foco);
+			}
+		}
+	}
+
+	.op-list-menu__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.op-list-menu__summary {
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 11px;
+		font-style: italic;
+	}
+
+	.op-list-menu__clear {
+		all: unset;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 12px;
+		font-weight: 600;
+		cursor: pointer;
+
+		&:disabled {
+			color: var(--op-texto-secundario);
+			cursor: default;
+		}
+
+		&:focus-visible {
+			border-radius: 3px;
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+}
