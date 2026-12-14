@@ -5467,10 +5467,9 @@ dialog.ordemparanormal.application {
 	height: 17px;
 	background: var(--op-pericias-icones) 0 0/100% 100% no-repeat;
 }
-.system-ordemparanormal .application.op-agent-v2 .op-skills__filters {
-	display: flex;
-	align-items: center;
+.system-ordemparanormal .application.op-agent-v2 .op-skills .op-list-controls {
 	gap: 8px;
+	margin-top: 0;
 }
 .system-ordemparanormal .application.op-agent-v2 .op-skills__list {
 	position: relative;

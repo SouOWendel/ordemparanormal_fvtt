@@ -3,6 +3,8 @@ import {
 	compareListItems,
 	countActiveGroups,
 	createListView,
+	getEffectOrigin,
+	isDefaultSort,
 	loadListViews,
 	matchesListView,
 	saveListViews,
@@ -44,6 +46,30 @@ describe("list filters of the new agent sheet", () => {
 		expect(matchesListView(ritual, "rituals", { search: "", filters: { circle: ["2"] } })).toBe(false);
 	});
 
+	it("filters skills by degree and attribute", () => {
+		const skill = { name: "Luta", degree: "trained", attribute: "str", total: 5 };
+		expect(matchesListView(skill, "skills", { search: "", filters: { degree: ["trained", "expert"] } })).toBe(true);
+		expect(matchesListView(skill, "skills", { search: "", filters: { attribute: ["dex"] } })).toBe(false);
+	});
+
+	it("filters abilities by cost", () => {
+		const paid = item("Ataque Especial", "ability", { abilityType: "class", cost: 2 });
+		const free = item("Pensamento Ágil", "ability", { abilityType: "general", cost: 0 });
+		const view = { search: "", filters: { cost: ["free"] } };
+		expect(matchesListView(paid, "abilities", view)).toBe(false);
+		expect(matchesListView(free, "abilities", view)).toBe(true);
+	});
+
+	it("tells where an effect comes from", () => {
+		const actor = { uuid: "Actor.a1", documentName: "Actor" };
+		const fromItem = { parent: { documentName: "Item", parent: actor } };
+		expect(getEffectOrigin({ parent: actor, origin: null })).toBe("actor");
+		expect(getEffectOrigin({ parent: actor, origin: "Actor.a1" })).toBe("actor");
+		expect(getEffectOrigin({ parent: actor, origin: "Actor.a1.Item.i1" })).toBe("item");
+		expect(getEffectOrigin(fromItem)).toBe("item");
+		expect(getEffectOrigin({ parent: actor, origin: "Actor.b2.Item.i9" })).toBe("other");
+	});
+
 	it("counts groups with something checked, not options", () => {
 		expect(countActiveGroups({ filters: { type: ["armament", "protection"], state: [], category: ["0"] } })).toBe(2);
 	});
@@ -75,6 +101,33 @@ describe("list sorting of the new agent sheet", () => {
 
 	it("falls back to the manual order for an unknown choice", () => {
 		expect(order("weight")).toEqual(["Algemas", "Binóculos", "Corda"]);
+	});
+
+	it("starts skills by name and sorts them by total", () => {
+		const skills = [
+			{ name: "Luta", attribute: "str", total: 5 },
+			{ name: "Atletismo", attribute: "str", total: 0 },
+			{ name: "Pontaria", attribute: "dex", total: 10 },
+		];
+		const view = createListView("skills");
+		expect(view.sort.by).toBe("name");
+		const names = (sort) => [...skills].sort(compareListItems("skills", { sort })).map((skill) => skill.name);
+		expect(names(view.sort)).toEqual(["Atletismo", "Luta", "Pontaria"]);
+		expect(names({ by: "total", desc: true })).toEqual(["Pontaria", "Luta", "Atletismo"]);
+	});
+
+	it("puts effects without duration last", () => {
+		const effect = (name, remaining) => ({ name, isTemporary: remaining != null, duration: { remaining } });
+		const effects = [effect("Sem fim"), effect("Longo", 10), effect("Curto", 2)];
+		const sorted = effects.sort(compareListItems("effects", { sort: { by: "duration", desc: false } }));
+		expect(sorted.map((e) => e.name)).toEqual(["Curto", "Longo", "Sem fim"]);
+	});
+
+	it("only highlights an order other than the first one going up", () => {
+		expect(isDefaultSort("inventory", { sort: { by: "manual", desc: true } })).toBe(true);
+		expect(isDefaultSort("inventory", { sort: { by: "name", desc: false } })).toBe(false);
+		expect(isDefaultSort("skills", { sort: { by: "name", desc: false } })).toBe(true);
+		expect(isDefaultSort("skills", { sort: { by: "name", desc: true } })).toBe(false);
 	});
 });
 

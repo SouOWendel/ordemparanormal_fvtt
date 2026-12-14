@@ -5,12 +5,44 @@
  */
 
 const CATEGORIES = ["0", "I", "II", "III", "IV"];
+const ATTRIBUTES = ["dex", "str", "int", "pre", "vit"];
+const ABILITY_TYPES = ["origin", "class", "path", "general", "paranormal", "ability"];
+
+/**
+ * De onde vem um efeito: do próprio agente, de um item dele ou de outra fonte (um ritual
+ * de outro personagem, por exemplo). Efeitos sem origem foram criados direto no agente.
+ * @param {ActiveEffect} effect
+ * @returns {"actor"|"item"|"other"}
+ */
+export function getEffectOrigin(effect) {
+	if (effect.parent?.documentName === "Item") return "item";
+	const actor = effect.parent;
+	if (!effect.origin || effect.origin === actor?.uuid) return "actor";
+	return effect.origin.startsWith(`${actor?.uuid}.Item.`) ? "item" : "other";
+}
 
 /**
  * Grupos de filtro por aba. `style` escolhe a aparência no menu: caixas de seleção
  * ("check") ou etiquetas em linha ("pill"), para listas curtas como categorias.
  */
 export const LIST_FILTER_GROUPS = {
+	// Perícias não são itens: recebem um resumo com `degree`, `attribute` e `total`.
+	skills: [
+		{
+			id: "degree",
+			label: "op.sheetV2.filterGroup.degree",
+			style: "check",
+			options: () => Object.entries(CONFIG.op.dropdownDegree).map(([value, label]) => ({ value, label })),
+			value: (skill) => skill.degree,
+		},
+		{
+			id: "attribute",
+			label: "op.sheetV2.filterGroup.attribute",
+			style: "pill",
+			options: () => ATTRIBUTES.map((value) => ({ value, label: `op.${value}Abv` })),
+			value: (skill) => skill.attribute,
+		},
+	],
 	inventory: [
 		{
 			id: "type",
@@ -71,21 +103,71 @@ export const LIST_FILTER_GROUPS = {
 			value: (item) => item.system.execution,
 		},
 	],
+	abilities: [
+		{
+			id: "abilityType",
+			label: "op.sheetV2.filterGroup.abilityType",
+			style: "check",
+			options: () => ABILITY_TYPES.map((value) => ({ value, label: `op.abilitiesAbv.${value}` })),
+			value: (item) => item.system.abilityType,
+		},
+		{
+			id: "cost",
+			label: "op.sheetV2.filterGroup.cost",
+			style: "pill",
+			options: () => [
+				{ value: "paid", label: "op.sheetV2.costFilter.paid" },
+				{ value: "free", label: "op.sheetV2.costFilter.free" },
+			],
+			value: (item) => (item.system.cost > 0 ? "paid" : "free"),
+		},
+		{
+			id: "execution",
+			label: "op.sheetV2.filterGroup.execution",
+			style: "pill",
+			options: () => Object.entries(CONFIG.op.dropdownExecution).map(([value, label]) => ({ value, label })),
+			value: (item) => item.system.activation,
+		},
+	],
+	effects: [
+		{
+			id: "origin",
+			label: "op.sheetV2.filterGroup.origin",
+			style: "check",
+			options: () => ["actor", "item", "other"].map((value) => ({ value, label: `op.sheetV2.effectOrigin.${value}` })),
+			value: getEffectOrigin,
+		},
+	],
 };
 
 const byName = (a, b) => a.name.localeCompare(b.name, game.i18n.lang);
 const elementName = (item) => game.i18n.localize(CONFIG.op.dropdownElement[item.system.element] ?? "");
+const manualSort = { id: "manual", label: "op.sheetV2.sort.manual", kind: "manual", value: (doc) => doc.sort ?? 0 };
+const nameSort = { id: "name", label: "op.sheetV2.sort.name", kind: "text" };
+// Efeitos sem duração ficam depois dos que acabam, na ordem crescente.
+const remaining = (effect) => (effect.isTemporary ? effect.duration.remaining ?? Infinity : Infinity);
 
 /**
  * Ordenações por aba. A primeira é a ordem manual, a que o jogador monta arrastando.
  * `value` dá um número e `text` um texto para comparar; sem nenhum dos dois, vale o nome.
  * `kind` decide os rótulos da direção: texto (A → Z) ou número (1 → 9); a ordem manual
- * não tem direção. Empates caem para o nome.
+ * não tem direção. Empates caem para o nome. As perícias não se arrastam, então começam
+ * pelo nome.
  */
 export const LIST_SORTS = {
+	skills: [
+		nameSort,
+		{
+			id: "attribute",
+			label: "op.sheetV2.filterGroup.attribute",
+			kind: "text",
+			text: (skill) => game.i18n.localize(`op.${skill.attribute}Abv`),
+		},
+		{ id: "total", label: "op.sheetV2.sort.total", kind: "number", value: (skill) => skill.total },
+	],
 	inventory: [
-		{ id: "manual", label: "op.sheetV2.sort.manual", kind: "manual", value: (item) => item.sort ?? 0 },
-		{ id: "name", label: "op.sheetV2.sort.name", kind: "text" },
+		manualSort,
+		nameSort,
 		{
 			id: "category",
 			label: "op.sheetV2.filterGroup.category",
@@ -95,18 +177,29 @@ export const LIST_SORTS = {
 		{ id: "space", label: "op.sheetV2.sort.space", kind: "number", value: (item) => item.system.weight ?? 0 },
 	],
 	rituals: [
-		{ id: "manual", label: "op.sheetV2.sort.manual", kind: "manual", value: (item) => item.sort ?? 0 },
-		{ id: "name", label: "op.sheetV2.sort.name", kind: "text" },
+		manualSort,
+		nameSort,
 		{ id: "element", label: "op.sheetV2.filterGroup.element", kind: "text", text: elementName },
+	],
+	abilities: [
+		manualSort,
+		nameSort,
+		{ id: "cost", label: "op.sheetV2.filterGroup.cost", kind: "number", value: (item) => item.system.cost ?? 0 },
+	],
+	effects: [
+		manualSort,
+		nameSort,
+		{ id: "duration", label: "op.sheetV2.sort.duration", kind: "number", value: remaining },
 	],
 };
 
 /**
- * Estado inicial da pesquisa, dos filtros e da ordem de uma aba.
+ * Estado inicial da pesquisa, dos filtros e da ordem de uma aba: a primeira ordenação dela.
+ * @param {string} [tabId]
  * @returns {{search: string, filters: Record<string, string[]>, sort: {by: string, desc: boolean}}}
  */
-export function createListView() {
-	return { search: "", filters: {}, sort: { by: "manual", desc: false } };
+export function createListView(tabId) {
+	return { search: "", filters: {}, sort: { by: LIST_SORTS[tabId]?.[0].id ?? "manual", desc: false } };
 }
 
 /**
@@ -118,6 +211,17 @@ export function createListView() {
 export function getListSort(tabId, view) {
 	const sorts = LIST_SORTS[tabId] ?? [];
 	return sorts.find((sort) => sort.id === view.sort.by) ?? sorts[0];
+}
+
+/**
+ * Se a aba está na ordem de sempre (a primeira, crescente), para o botão não se destacar.
+ * @param {string} tabId
+ * @param {{sort: {by: string, desc: boolean}}} view
+ * @returns {boolean}
+ */
+export function isDefaultSort(tabId, view) {
+	const sort = getListSort(tabId, view);
+	return sort === LIST_SORTS[tabId]?.[0] && (sort.kind === "manual" || !view.sort.desc);
 }
 
 /**
@@ -234,7 +338,7 @@ export function loadListViews(actor, tabIds) {
 	}
 	return Object.fromEntries(
 		tabIds.map((tabId) => {
-			const view = createListView();
+			const view = createListView(tabId);
 			const stored = saved[tabId] ?? {};
 			for (const group of LIST_FILTER_GROUPS[tabId] ?? []) {
 				const allowed = new Set(group.options().map((option) => option.value));

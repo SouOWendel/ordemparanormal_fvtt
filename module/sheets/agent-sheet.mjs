@@ -6,9 +6,9 @@ import {
 	compareListItems,
 	countActiveGroups,
 	getListSort,
+	isDefaultSort,
 	loadListViews,
 	matchesListView,
-	normalizeText,
 	prepareListControls,
 	saveListViews,
 } from "./agent-v2/list-filters.mjs";
@@ -49,18 +49,15 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	};
 
 	/**
-	 * Texto da pesquisa e filtro do painel de perícias. Ficam na instância para
-	 * sobreviver às re-renderizações causadas por edições na ficha.
-	 * @type {{search: string, filter: string}}
-	 */
-	#skillsView = { search: "", filter: "all" };
-
-	/**
-	 * Pesquisa, filtros e ordem de cada aba com listas. Filtros e ordem ficam guardados
-	 * neste navegador, por usuário e por ator; não são dados do ator.
+	 * Pesquisa, filtros e ordem das perícias e de cada aba com listas. Ficam na instância
+	 * para sobreviver às re-renderizações; filtros e ordem também ficam guardados neste
+	 * navegador, por usuário e por ator. Não são dados do ator.
 	 * @type {Record<string, {search: string, filters: Record<string, string[]>, sort: {by: string, desc: boolean}}>}
 	 */
-	#listViews = loadListViews(this.document, ["inventory", "rituals"]);
+	#listViews = loadListViews(this.document, ["skills", "inventory", "abilities", "rituals", "effects"]);
+
+	/** Perícias da última renderização, por chave, para filtrar e ordenar as linhas. */
+	#skills = new Map();
 
 	/** Fecha os menus de filtro ao clicar fora; renovado a cada renderização. */
 	#menuListeners = null;
@@ -164,12 +161,8 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		context.traits = this._prepareTraits(context.details);
 		context.skills = this._prepareSkills(context.skillTotals);
 		context.skillRows = Math.ceil(context.skills.length / 2);
-		context.skillsView = this.#skillsView;
-		context.skillFilters = {
-			all: "op.sheetV2.skillFilter.all",
-			trained: "op.sheetV2.skillFilter.trained",
-			untrained: "op.sheetV2.skillFilter.untrained",
-		};
+		context.skillControls = prepareListControls("skills", this.#listViews.skills);
+		this.#skills = new Map(context.skills.map((skill) => [skill.key, skill]));
 		context.inventoryControls = prepareListControls("inventory", this.#listViews.inventory);
 		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
 		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
@@ -295,18 +288,20 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			.map(([key, skill]) => {
 				const degree = skill.degree?.label in degrees ? skill.degree.label : "untrained";
 				const attribute = skill.attr?.[0] ?? "dex";
+				const total = totals[key] ?? 0;
 				return {
 					key,
-					label: skill.label,
-					attribute: game.i18n.localize(`op.${attribute}Abv`),
+					name: skill.label,
+					attribute,
+					attributeLabel: game.i18n.localize(`op.${attribute}Abv`),
 					degree,
 					degreeClass: `op-skill__degree--${degrees[degree]}`,
 					degreeLabel: game.i18n.localize(CONFIG.op.dropdownDegree[degree]),
-					trained: degree !== "untrained",
-					total: (totals[key] ?? 0).signedString(),
+					total,
+					totalLabel: total.signedString(),
 				};
 			});
-		return skills.sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+		return skills.sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
 	}
 
 	/**
@@ -345,6 +340,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		context = await super._preparePartContext(partId, context, options);
 		if (partId === "inventory") context.inventory = { lists: this._prepareInventoryLists(context) };
 		if (partId === "abilities") {
+			context.abilityControls = prepareListControls("abilities", this.#listViews.abilities);
 			context.abilityLists = this._prepareAbilityLists(context);
 			context.abilityResources = ["res1", "res2", "res3"].map((key, index) => ({
 				key,
@@ -354,7 +350,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		}
 		if (partId === "rituals") context.ritualTab = this._prepareRitualTab(context);
 		if (partId === "biography") context.biographyCards = await this._prepareBiographyCards(context);
-		if (partId === "effects") context.effectLists = this._prepareEffectLists(context.effects);
+		if (partId === "effects") {
+			context.effectControls = prepareListControls("effects", this.#listViews.effects);
+			context.effectLists = this._prepareEffectLists(context.effects);
+		}
 		return context;
 	}
 
@@ -622,31 +621,13 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		for (const button of this.element.querySelectorAll("[data-item-options]")) {
 			button.addEventListener("click", ContextMenu5e.triggerEvent);
 		}
-		const panel = this.element.querySelector(".op-skills");
-		if (!panel) return;
-
 		// Botão direito no indicador volta um grau.
-		for (const button of panel.querySelectorAll(".op-skill__degree")) {
+		for (const button of this.element.querySelectorAll(".op-skill__degree")) {
 			button.addEventListener("contextmenu", (event) => {
 				event.preventDefault();
 				this._cycleSkillDegree(event.currentTarget, -1);
 			});
 		}
-
-		// Pesquisa e filtro só mostram/escondem linhas: não salvam nada no ator.
-		const search = panel.querySelector("[data-skills-search]");
-		const filter = panel.querySelector("[data-skills-filter]");
-		search?.addEventListener("change", (event) => event.stopPropagation()); // não é um campo do ator
-		search?.addEventListener("input", (event) => {
-			this.#skillsView.search = event.currentTarget.value;
-			this._applySkillsView(panel);
-		});
-		filter?.addEventListener("change", (event) => {
-			event.stopPropagation(); // não é um campo do ator
-			this.#skillsView.filter = event.currentTarget.value;
-			this._applySkillsView(panel);
-		});
-		this._applySkillsView(panel);
 	}
 
 	/**
@@ -813,15 +794,16 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
-	 * Liga a pesquisa e o menu de filtro de uma aba com listas (Inventário, Rituais). Como os
-	 * das perícias, só mostram/escondem linhas e não salvam nada no ator.
+	 * Liga a pesquisa e os menus de filtro e ordem das perícias ou de uma aba com listas.
+	 * Só mostram, escondem e reordenam linhas: não salvam nada no ator.
 	 * @param {string} tabId
 	 * @protected
 	 */
 	_activateListView(tabId) {
-		const tab = this.element.querySelector(`.tab[data-tab="${tabId}"]`);
+		const tab = this.element.querySelector(`[data-list-view="${tabId}"]`);
 		const controls = tab?.querySelector(".op-list-controls");
 		if (!controls) return;
+		const scroller = tab.closest(".tab") ?? tab;
 		const view = this.#listViews[tabId];
 		const { signal } = this.#menuListeners;
 
@@ -833,7 +815,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				toggle.setAttribute("aria-expanded", String(open));
 				if (!open) return;
 				// A aba rola por conta própria e cortaria o painel: ele para na borda de baixo dela.
-				const space = tab.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - 8;
+				const space = scroller.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - 8;
 				panel.style.maxHeight = `${Math.max(space, 120)}px`;
 			};
 			toggle.addEventListener("click", () => setOpen(panel.hidden));
@@ -879,6 +861,18 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	}
 
 	/**
+	 * O que uma linha mostra: um item, um efeito (do agente ou de um item dele) ou uma perícia.
+	 * @param {HTMLElement} row
+	 * @returns {Item|ActiveEffect|object|undefined}
+	 * @protected
+	 */
+	_getListEntry(row) {
+		if (row.dataset.itemId) return this.document.items.get(row.dataset.itemId);
+		if (row.dataset.effectId) return this._getEmbeddedDocument(row);
+		return this.#skills.get(row.dataset.key);
+	}
+
+	/**
 	 * Esconde as linhas que não batem com a pesquisa e os filtros, e as listas que ficam
 	 * vazias por isso; põe as linhas na ordem escolhida. Também atualiza os botões e menus.
 	 * @param {HTMLElement} tab
@@ -890,9 +884,9 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		const active = countActiveGroups(view);
 		const filtering = active > 0 || view.search.trim() !== "";
 		const compare = compareListItems(tabId, view);
-		for (const list of tab.querySelectorAll(".op-item-list")) {
-			const rows = [...list.querySelectorAll(".op-item[data-item-id]")]
-				.map((row) => ({ row, item: this.document.items.get(row.dataset.itemId) }))
+		for (const list of tab.querySelectorAll(".op-item-list, .op-skills__list")) {
+			const rows = [...list.querySelectorAll(".op-item[data-item-id], .op-item[data-effect-id], .op-skill")]
+				.map((row) => ({ row, item: this._getListEntry(row) }))
 				.filter(({ item }) => item);
 			for (const { row, item } of rows) row.hidden = !matchesListView(item, tabId, view);
 			rows.sort((a, b) => compare(a.item, b.item));
@@ -923,23 +917,9 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		if (sortMenu && sort) {
 			sortMenu.dataset.sortKind = sort.kind;
 			sortMenu.querySelector("[data-list-sort-label]").textContent = game.i18n.localize(sort.label);
-			sortMenu.querySelector("[data-list-menu-toggle]").classList.toggle("op-list-button--active", sort.kind !== "manual");
-		}
-	}
-
-	/**
-	 * Esconde as perícias que não batem com a pesquisa (sem acentos e sem caixa) e o filtro.
-	 * @param {HTMLElement} panel
-	 * @protected
-	 */
-	_applySkillsView(panel) {
-		const query = normalizeText(this.#skillsView.search.trim());
-		const { filter } = this.#skillsView;
-		for (const row of panel.querySelectorAll(".op-skill")) {
-			const matchesSearch = !query || normalizeText(row.dataset.label).includes(query);
-			const trained = row.dataset.trained === "true";
-			const matchesFilter = filter === "all" || (filter === "trained" ? trained : !trained);
-			row.hidden = !(matchesSearch && matchesFilter);
+			sortMenu
+				.querySelector("[data-list-menu-toggle]")
+				.classList.toggle("op-list-button--active", !isDefaultSort(tabId, view));
 		}
 	}
 

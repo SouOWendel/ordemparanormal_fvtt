@@ -1,4 +1,4 @@
-<section class="tab op-abilities {{tab.cssClass}}" data-group="primary" data-tab="abilities">
+<section class="tab op-abilities {{tab.cssClass}}" data-group="primary" data-tab="abilities" data-list-view="abilities">
 	<div class="op-abilities__toolbar">
 		<button
 			type="button"
@@ -45,6 +45,11 @@
 			{{/each}}
 		</div>
 	{{/if}}
+
+	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/list-controls.hbs"
+		controls=abilityControls
+		searchLabel=(localize "op.sheetV2.abilitySearch")
+	}}
 
 	<div class="op-item-lists">
 		{{#each abilityLists}}

@@ -69,13 +69,7 @@
 	"op.sheetV2": {
 		"editPortrait": "Change image",
 		"skillSearch": "Search",
-		"skillFilterLabel": "Filter skills",
 		"rollSkill": "Roll {skill}",
-		"skillFilter": {
-			"all": "All",
-			"trained": "Trained",
-			"untrained": "Untrained"
-		},
 		"addTrait": "Add",
 		"base": "Base",
 		"specialReactions": "Special Reactions",
@@ -100,7 +94,21 @@
 			"state": "State",
 			"element": "Element",
 			"circle": "Circle",
-			"execution": "Execution"
+			"execution": "Execution",
+			"degree": "Degree",
+			"attribute": "Attribute",
+			"abilityType": "Power type",
+			"cost": "Cost",
+			"origin": "Source"
+		},
+		"costFilter": {
+			"paid": "With cost",
+			"free": "No cost"
+		},
+		"effectOrigin": {
+			"actor": "From the agent",
+			"item": "From items",
+			"other": "From other sources"
 		},
 		"activeFilters": {
 			"none": "No active filters",
@@ -112,10 +120,14 @@
 			"direction": "Direction",
 			"manual": "Manual order",
 			"name": "Name",
-			"space": "Space"
+			"space": "Space",
+			"total": "Total bonus",
+			"duration": "Time remaining"
 		},
 		"circleShort": "{circle}",
 		"inventorySearch": "Search inventory",
+		"abilitySearch": "Search abilities",
+		"effectSearch": "Search effects",
 		"inventoryFilter": {
 			"equipped": "Equipped",
 			"unequipped": "Unequipped"

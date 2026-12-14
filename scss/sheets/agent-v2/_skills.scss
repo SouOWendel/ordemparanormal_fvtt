@@ -61,10 +61,9 @@
 		background: var(--op-pericias-icones) 0 0 / 100% 100% no-repeat;
 	}
 
-	.op-skills__filters {
-		display: flex;
-		align-items: center;
+	.op-skills .op-list-controls {
 		gap: 8px;
+		margin-top: 0;
 	}
 
 	.op-skills__list {

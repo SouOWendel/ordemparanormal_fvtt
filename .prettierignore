@@ -9,3 +9,4 @@ templates/actor/agent-v2/tabs/rituals.hbs
 templates/actor/agent-v2/tabs/effects.hbs
 templates/actor/agent-v2/parts/item-list.hbs
 templates/actor/agent-v2/parts/item-row.hbs
+templates/actor/agent-v2/parts/skills.hbs

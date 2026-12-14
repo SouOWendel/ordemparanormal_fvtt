@@ -69,13 +69,7 @@
 	"op.sheetV2": {
 		"editPortrait": "Trocar imagem",
 		"skillSearch": "Pesquisa",
-		"skillFilterLabel": "Filtrar perícias",
 		"rollSkill": "Rolar {skill}",
-		"skillFilter": {
-			"all": "Todas",
-			"trained": "Treinadas",
-			"untrained": "Destreinadas"
-		},
 		"addTrait": "Adicionar",
 		"base": "Base",
 		"specialReactions": "Reações Especiais",
@@ -100,7 +94,21 @@
 			"state": "Estado",
 			"element": "Elemento",
 			"circle": "Círculo",
-			"execution": "Execução"
+			"execution": "Execução",
+			"degree": "Grau",
+			"attribute": "Atributo",
+			"abilityType": "Tipo de poder",
+			"cost": "Custo",
+			"origin": "Origem"
+		},
+		"costFilter": {
+			"paid": "Com custo",
+			"free": "Sem custo"
+		},
+		"effectOrigin": {
+			"actor": "Do agente",
+			"item": "De itens",
+			"other": "De outras fontes"
 		},
 		"activeFilters": {
 			"none": "Nenhum filtro ativo",
@@ -112,10 +120,14 @@
 			"direction": "Direção",
 			"manual": "Ordem manual",
 			"name": "Nome",
-			"space": "Espaço"
+			"space": "Espaço",
+			"total": "Bônus total",
+			"duration": "Duração restante"
 		},
 		"circleShort": "{circle}º",
 		"inventorySearch": "Pesquisar no inventário",
+		"abilitySearch": "Pesquisar habilidades",
+		"effectSearch": "Pesquisar efeitos",
 		"inventoryFilter": {
 			"equipped": "Equipados",
 			"unequipped": "Não equipados"
