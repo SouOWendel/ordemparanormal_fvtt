@@ -135,6 +135,7 @@
 		"generalEquipment": "General Equipment",
 		"notesAbbr": "Notes",
 		"itemOptions": "Item options",
+		"itemTooltipHint": "Click to show the description · Drag to the hotbar",
 		"itemRoll": "Roll",
 		"itemChat": "Send to chat",
 		"itemEquip": "Mark as equipped",

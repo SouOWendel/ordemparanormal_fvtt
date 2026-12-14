@@ -135,6 +135,7 @@
 		"generalEquipment": "Equipamentos Gerais",
 		"notesAbbr": "Obs.",
 		"itemOptions": "Opções do item",
+		"itemTooltipHint": "Clique para ver a descrição · Arraste para a barra de atalhos",
 		"itemRoll": "Rolar",
 		"itemChat": "Enviar para o chat",
 		"itemEquip": "Marcar como equipado",

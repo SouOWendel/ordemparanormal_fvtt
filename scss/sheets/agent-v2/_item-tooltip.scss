@@ -102,4 +102,12 @@
 			}
 		}
 	}
+
+	// Diz o que dá para fazer com a linha, que não mostra isso em lugar nenhum.
+	.op-item-tooltip__hint {
+		margin: 12px 0 0;
+		color: var(--op-texto-secundario);
+		font-size: 12px;
+		font-style: italic;
+	}
 }

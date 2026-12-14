@@ -6324,6 +6324,13 @@ dialog.ordemparanormal.application {
 .system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__description p:last-child {
 	margin-bottom: 0;
 }
+.system-ordemparanormal #tooltip.op-item-tooltip .op-item-tooltip__hint,
+.system-ordemparanormal .locked-tooltip.op-item-tooltip .op-item-tooltip__hint {
+	margin: 12px 0 0;
+	color: var(--op-texto-secundario);
+	font-size: 12px;
+	font-style: italic;
+}
 .system-ordemparanormal .op-agent-v2 .op-abilities.active {
 	overflow: hidden;
 }
