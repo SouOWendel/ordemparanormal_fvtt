@@ -5,11 +5,12 @@ import { OrdemActorSheet } from "./actor-sheet.mjs";
 import {
 	compareListItems,
 	countActiveGroups,
-	createListView,
 	getListSort,
+	loadListViews,
 	matchesListView,
 	normalizeText,
 	prepareListControls,
+	saveListViews,
 } from "./agent-v2/list-filters.mjs";
 
 const TEMPLATES = "systems/ordemparanormal/templates/actor/agent-v2";
@@ -55,10 +56,11 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	#skillsView = { search: "", filter: "all" };
 
 	/**
-	 * Pesquisa e filtros de cada aba com listas, guardados como os das perícias.
-	 * @type {Record<string, {search: string, filters: Record<string, string[]>}>}
+	 * Pesquisa, filtros e ordem de cada aba com listas. Filtros e ordem ficam guardados
+	 * neste navegador, por usuário e por ator; não são dados do ator.
+	 * @type {Record<string, {search: string, filters: Record<string, string[]>, sort: {by: string, desc: boolean}}>}
 	 */
-	#listViews = { inventory: createListView(), rituals: createListView() };
+	#listViews = loadListViews(this.document, ["inventory", "rituals"]);
 
 	/** Fecha os menus de filtro ao clicar fora; renovado a cada renderização. */
 	#menuListeners = null;
@@ -860,6 +862,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			} else if ("listSortDirection" in input.dataset) {
 				view.sort.desc = input.value === "desc";
 			} else return;
+			saveListViews(this.document, this.#listViews);
 			this._applyListView(tab, tabId);
 		});
 		controls.querySelector("[data-list-search]").addEventListener("input", (event) => {
@@ -869,6 +872,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		controls.querySelector("[data-list-filter-clear]").addEventListener("click", () => {
 			view.filters = {};
 			for (const input of controls.querySelectorAll("[data-filter-group]")) input.checked = false;
+			saveListViews(this.document, this.#listViews);
 			this._applyListView(tab, tabId);
 		});
 		this._applyListView(tab, tabId);

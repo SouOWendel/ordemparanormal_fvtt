@@ -207,3 +207,59 @@ export function matchesListView(item, tabId, view) {
 		return !selected?.length || selected.includes(group.value(item));
 	});
 }
+
+/**
+ * Chave do `localStorage` com os filtros e a ordem de um ator. Inclui o usuário porque
+ * o mesmo navegador pode ser usado por mais de um jogador (ou pelo mestre testando).
+ * @param {Actor} actor
+ * @returns {string}
+ */
+function storageKey(actor) {
+	return `ordemparanormal.sheetV2.lists.${game.userId}.${actor.id}`;
+}
+
+/**
+ * Visões das abas com o que ficou guardado neste navegador. A pesquisa não é guardada:
+ * é uma busca do momento. Grupos, opções e ordens que não existem mais são descartados.
+ * @param {Actor} actor
+ * @param {string[]} tabIds
+ * @returns {Record<string, {search: string, filters: Record<string, string[]>, sort: {by: string, desc: boolean}}>}
+ */
+export function loadListViews(actor, tabIds) {
+	let saved = {};
+	try {
+		saved = JSON.parse(localStorage.getItem(storageKey(actor))) ?? {};
+	} catch {
+		saved = {};
+	}
+	return Object.fromEntries(
+		tabIds.map((tabId) => {
+			const view = createListView();
+			const stored = saved[tabId] ?? {};
+			for (const group of LIST_FILTER_GROUPS[tabId] ?? []) {
+				const allowed = new Set(group.options().map((option) => option.value));
+				const values = Array.isArray(stored.filters?.[group.id]) ? stored.filters[group.id] : [];
+				const kept = values.filter((value) => allowed.has(value));
+				if (kept.length) view.filters[group.id] = kept;
+			}
+			if (LIST_SORTS[tabId]?.some((sort) => sort.id === stored.sort?.by)) {
+				view.sort = { by: stored.sort.by, desc: stored.sort.desc === true };
+			}
+			return [tabId, view];
+		})
+	);
+}
+
+/**
+ * Guarda neste navegador os filtros e a ordem das abas de um ator.
+ * @param {Actor} actor
+ * @param {Record<string, {filters: Record<string, string[]>, sort: {by: string, desc: boolean}}>} views
+ */
+export function saveListViews(actor, views) {
+	const data = Object.fromEntries(Object.entries(views).map(([tabId, { filters, sort }]) => [tabId, { filters, sort }]));
+	try {
+		localStorage.setItem(storageKey(actor), JSON.stringify(data));
+	} catch {
+		// Armazenamento cheio ou bloqueado: a ficha segue funcionando, só não lembra.
+	}
+}

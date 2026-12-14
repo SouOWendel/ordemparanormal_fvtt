@@ -1,9 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	compareListItems,
 	countActiveGroups,
 	createListView,
+	loadListViews,
 	matchesListView,
+	saveListViews,
 } from "../../../module/sheets/agent-v2/list-filters.mjs";
 
 const item = (name, type, system = {}) => ({ name, type, system });
@@ -73,5 +75,57 @@ describe("list sorting of the new agent sheet", () => {
 
 	it("falls back to the manual order for an unknown choice", () => {
 		expect(order("weight")).toEqual(["Algemas", "Binóculos", "Corda"]);
+	});
+});
+
+describe("remembered list views of the new agent sheet", () => {
+	const actor = { id: "actor1" };
+	let store;
+
+	beforeEach(() => {
+		store = new Map();
+		vi.stubGlobal("localStorage", {
+			getItem: (key) => store.get(key) ?? null,
+			setItem: (key, value) => store.set(key, value),
+		});
+		game.userId = "user1";
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		delete game.userId;
+	});
+
+	it("starts empty when nothing was saved", () => {
+		expect(loadListViews(actor, ["inventory"]).inventory).toEqual(createListView());
+	});
+
+	it("saves filters and order but not the search", () => {
+		const views = loadListViews(actor, ["inventory"]);
+		views.inventory.search = "corda";
+		views.inventory.filters.type = ["armament"];
+		views.inventory.sort = { by: "space", desc: true };
+		saveListViews(actor, views);
+		const loaded = loadListViews(actor, ["inventory"]).inventory;
+		expect(loaded).toEqual({ search: "", filters: { type: ["armament"] }, sort: { by: "space", desc: true } });
+	});
+
+	it("keeps each user apart", () => {
+		saveListViews(actor, { inventory: { filters: { type: ["armament"] }, sort: { by: "name", desc: false } } });
+		game.userId = "user2";
+		expect(loadListViews(actor, ["inventory"]).inventory.filters).toEqual({});
+	});
+
+	it("drops options and orders that no longer exist", () => {
+		const data = { inventory: { filters: { type: ["armament", "vehicle"], gone: ["x"] }, sort: { by: "weight" } } };
+		store.set("ordemparanormal.sheetV2.lists.user1.actor1", JSON.stringify(data));
+		const loaded = loadListViews(actor, ["inventory"]).inventory;
+		expect(loaded.filters).toEqual({ type: ["armament"] });
+		expect(loaded.sort).toEqual({ by: "manual", desc: false });
+	});
+
+	it("ignores broken saved data", () => {
+		store.set("ordemparanormal.sheetV2.lists.user1.actor1", "{not json");
+		expect(loadListViews(actor, ["inventory"]).inventory).toEqual(createListView());
 	});
 });
