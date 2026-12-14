@@ -1,43 +1,41 @@
-<div class="op-patent">
-	<div class="op-patent__row">
-		<div class="op-patent__prestige">
-			<div class="op-patent__label-row">
-				<span class="op-patent__label">{{localize "op.prestigePoints"}}</span>
-				<span class="op-patent__points">
-					<input
-						class="op-patent__points-input"
-						type="text"
-						name="system.patent.prestigePoints"
-						value="{{patent.points}}"
-						data-dtype="Number"
-						aria-label="{{localize 'op.prestigePoints'}}"
-					/>
-					{{#if patent.next}}<span class="op-patent__points-next">/ {{patent.next}}</span>{{/if}}
-				</span>
-			</div>
-			<div class="op-patent__bar" style="--op-patente-progresso: {{patent.pct}}%">
-				<span class="op-patent__name">{{patent.name}}</span>
-			</div>
-		</div>
-
-		<div class="op-patent__group">
-			<span class="op-patent__label">{{localize "op.sheetV2.categoryLimit"}}</span>
-			<div class="op-patent__categories">
-				{{#each patent.categories as |category|}}
-					<span
-						class="op-patent__category {{category.cssClass}}"
-						data-tooltip="{{category.tooltip}}"
-						aria-label="{{category.tooltip}}"
-					>{{category.label}}</span>
-				{{/each}}
-			</div>
-		</div>
-
-		<div class="op-patent__group op-patent__group--credit">
-			<span class="op-patent__label">{{localize "op.sheetV2.creditLimit"}}</span>
-			<span class="op-patent__credit">{{patent.credit}}</span>
-		</div>
+<div class="op-info-box op-patent">
+	<div class="op-info op-patent__rank">
+		<span class="op-info__label">{{localize "op.patent"}}</span>
+		<span class="op-patent__values">
+			<span class="op-info__values">{{patent.name}}</span>
+			<span class="op-patent__points">
+				<input
+					class="op-patent__points-input"
+					type="text"
+					name="system.patent.prestigePoints"
+					value="{{patent.points}}"
+					data-dtype="Number"
+					aria-label="{{localize 'op.prestigePoints'}}"
+					data-tooltip="{{localize 'op.prestigePoints'}}"
+				/>
+				{{#if patent.next}}<span>/ {{patent.next}}</span>
+					<span class="op-patent__next" data-tooltip="{{patent.nextName}}">→ {{patent.nextName}}</span>{{/if}}
+			</span>
+		</span>
+		<span class="op-patent__bar" style="--op-patente-progresso: {{patent.pct}}%"></span>
 	</div>
 
-	<p class="op-patent__hint">{{{patent.hint}}}</p>
+	<div class="op-info">
+		<span class="op-info__label">{{localize "op.sheetV2.categoryLimit"}}</span>
+		<span class="op-info__values op-patent__categories">
+			{{#each patent.categories as |category|}}
+				{{#unless @first}}<span class="op-patent__separator" aria-hidden="true">·</span>{{/unless}}
+				<span
+					class="op-patent__category {{category.cssClass}}"
+					data-tooltip="{{category.tooltip}}"
+					aria-label="{{category.tooltip}}"
+				>{{category.label}} {{category.value}}</span>
+			{{/each}}
+		</span>
+	</div>
+
+	<div class="op-info">
+		<span class="op-info__label">{{localize "op.sheetV2.creditLimit"}}</span>
+		<span class="op-info__values">{{patent.credit}}</span>
+	</div>
 </div>

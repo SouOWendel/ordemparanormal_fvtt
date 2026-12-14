@@ -194,7 +194,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 
 	/**
 	 * Bloco de patente do Inventário. Nome, limites e crédito já vêm
-	 * calculados em `system.patent`; aqui só se acha a próxima patente para a barra e a frase.
+	 * calculados em `system.patent`; aqui só se acha a próxima patente para a barra.
 	 * @returns {object}
 	 * @protected
 	 */
@@ -203,21 +203,20 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		const points = Number(patent.prestigePoints) || 0;
 		const next = OrdemAgentSheet.PATENT_THRESHOLDS.find((threshold) => threshold > points);
 		const pct = next ? Math.clamp((points / next) * 100, 0, 100) : 100;
-		const hint = next
-			? game.i18n.format("op.sheetV2.nextPatent", { patent: calculatePatent(next).name })
-			: game.i18n.localize("op.sheetV2.highestPatent");
+		const nextName = next ? calculatePatent(next).name : null;
 		const categories = ["I", "II", "III", "IV"].map((label, index) => {
 			const value = patent[`itemLimit${index + 1}`];
 			const available = Number.isFinite(value);
 			return {
 				label,
+				value: available ? value : 0,
 				cssClass: available ? "" : "op-patent__category--unavailable",
 				tooltip: available
 					? game.i18n.format("op.sheetV2.categoryLimitValue", { category: label, value })
 					: game.i18n.format("op.sheetV2.categoryUnavailable", { category: label }),
 			};
 		});
-		return { points, next, pct, name: patent.name, credit: patent.creditLimit, hint, categories };
+		return { points, next, nextName, pct, name: patent.name, credit: patent.creditLimit, categories };
 	}
 
 	/**
