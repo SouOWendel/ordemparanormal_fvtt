@@ -369,6 +369,17 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		const cost = context.costLabel;
 		const circleCost = { 1: 1, 2: 3, 3: 6, 4: 10 };
 		const choice = (group, value) => (value ? game.i18n.localize(`op.${group}Choices.${value}`) : "—");
+		const details = (data) => {
+			const target = data.target && game.i18n.localize(`op.targetChoices.${data.target}`);
+			const skill = data.skillResis && game.i18n.localize(`op.skill.${data.skillResis}`);
+			const effect = data.resistance && game.i18n.localize(`op.resistanceChoices.${data.resistance}`);
+			return [
+				target && `${game.i18n.localize("op.target")}: ${[data.targetQtd, target].filter(Boolean).join(" ")}`,
+				skill && `${game.i18n.localize("op.resistance")}: ${[skill, effect?.toLowerCase()].filter(Boolean).join(" ")}`,
+			]
+				.filter(Boolean)
+				.join(" · ");
+		};
 		const rows = (items = []) =>
 			items.map((item) => {
 				const { element, circle } = item.system;
@@ -381,6 +392,8 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 					execution: choice("execution", item.system.execution),
 					range: choice("range", item.system.range),
 					duration: choice("duration", item.system.duration),
+					// Alvo e resistência não cabem nas colunas: aparecem ao abrir a descrição.
+					details: details(item.system),
 				};
 			});
 		const columns = ["op.execution", "op.range", "op.duration"];

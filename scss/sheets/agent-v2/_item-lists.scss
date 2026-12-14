@@ -291,6 +291,12 @@
 		}
 	}
 
+	// Alvo e resistência do ritual, antes da descrição.
+	.op-item__details {
+		color: var(--op-texto-secundario);
+		font-size: 12px;
+	}
+
 	// Expandido: divisória e descrição abaixo da linha. A margem negativa estende a
 	// divisória até perto da borda direita.
 	.op-item__description {

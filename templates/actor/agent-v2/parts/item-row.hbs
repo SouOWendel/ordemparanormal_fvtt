@@ -31,6 +31,9 @@
 	></button>
 
 	{{#if row.item.isExpanded}}
-		<div class="op-item__description">{{{row.item.enrichedDescription}}}</div>
+		<div class="op-item__description">
+			{{#if row.details}}<p class="op-item__details">{{row.details}}</p>{{/if}}
+			{{{row.item.enrichedDescription}}}
+		</div>
 	{{/if}}
 </li>
