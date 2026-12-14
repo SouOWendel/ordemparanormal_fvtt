@@ -4675,6 +4675,37 @@ dialog.ordemparanormal.application {
 	gap: 11.9px;
 	padding: 15px 23px 0 0;
 }
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control {
+	--op-controle-cor: var(--op-neutro-branco-sujinho);
+	position: relative;
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 29.75px;
+	height: 29.75px;
+	min-width: 0;
+	padding: 0;
+	border: none;
+	border-radius: 7.93px;
+	font-size: 14px;
+	color: var(--op-controle-cor);
+	background: rgba(0, 0, 0, 0.2);
+	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
+}
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control:hover {
+	--op-controle-cor: #ffffff;
+	background: rgba(255, 255, 255, 0.08);
+	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.18);
+}
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control:active {
+	--op-controle-cor: var(--op-neutro-cinza-clarinho);
+	background: rgba(0, 0, 0, 0.45);
+	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
+}
+.system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control:focus-visible {
+	outline: none;
+	box-shadow: var(--op-borda-foco), var(--op-anel-foco);
+}
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
 	> .window-header
@@ -4684,17 +4715,7 @@ dialog.ordemparanormal.application {
 	> .window-header
 	.header-control[data-action="toggleControls"],
 .system-ordemparanormal .application.op-agent-v2:not(.minimized) > .window-header .header-control[data-action="close"] {
-	--op-controle-cor: var(--op-neutro-branco-sujinho);
-	position: relative;
-	width: 29.75px;
-	height: 29.75px;
-	min-width: 0;
-	padding: 0;
-	border: none;
-	border-radius: 7.93px;
 	font-size: 0;
-	background: rgba(0, 0, 0, 0.2);
-	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)
@@ -4727,53 +4748,6 @@ dialog.ordemparanormal.application {
 	inset: 0;
 	background: var(--op-controle-cor);
 	mask: var(--op-controle-icone) center/100% 100% no-repeat;
-}
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="copyUuid"]:hover,
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="toggleControls"]:hover,
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="close"]:hover {
-	--op-controle-cor: #ffffff;
-	background: rgba(255, 255, 255, 0.08);
-	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.18);
-}
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="copyUuid"]:active,
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="toggleControls"]:active,
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="close"]:active {
-	--op-controle-cor: var(--op-neutro-cinza-clarinho);
-	background: rgba(0, 0, 0, 0.45);
-	box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
-}
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="copyUuid"]:focus-visible,
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="toggleControls"]:focus-visible,
-.system-ordemparanormal
-	.application.op-agent-v2:not(.minimized)
-	> .window-header
-	.header-control[data-action="close"]:focus-visible {
-	outline: none;
-	box-shadow: var(--op-borda-foco), var(--op-anel-foco);
 }
 .system-ordemparanormal
 	.application.op-agent-v2:not(.minimized)

@@ -297,7 +297,7 @@
 		}
 	}
 
-	// Ícones do cabeçalho: os controles nativos da janela recebem a arte da ficha.
+	// Ícones do cabeçalho: os controles da janela recebem a arte da ficha.
 	// UUID → copyUuid, Opções → toggleControls, Fechar → close.
 	&:not(.minimized) > .window-header {
 		align-items: flex-start;
@@ -305,34 +305,25 @@
 		gap: 11.9px;
 		padding: 15px 23px 0 0;
 
-		// O fundo e a borda vêm do CSS, e o ícone é uma máscara
-		// pintada com --op-controle-cor, para que cada estado troque as cores.
-		.header-control[data-action="copyUuid"],
-		.header-control[data-action="toggleControls"],
-		.header-control[data-action="close"] {
+		// Todo controle da janela ganha a caixa da ficha, inclusive os que módulos
+		// adicionam (como o Data Inspector): esses mantêm o próprio ícone do Font Awesome,
+		// pintado com --op-controle-cor para acompanhar os estados.
+		.header-control {
 			--op-controle-cor: var(--op-neutro-branco-sujinho);
 			position: relative;
+			display: grid;
+			place-items: center;
+			flex: none; // o core fixa a base em --button-size (24px), que venceria a largura
 			width: 29.75px;
 			height: 29.75px;
 			min-width: 0;
 			padding: 0;
 			border: none;
 			border-radius: 7.93px;
-			font-size: 0;
+			font-size: 14px;
+			color: var(--op-controle-cor);
 			background: rgba(0, 0, 0, 0.2);
 			box-shadow: inset 0 0 0 0.99px rgba(255, 255, 255, 0.06);
-
-			&::before {
-				display: none;
-			}
-
-			&::after {
-				content: "";
-				position: absolute;
-				inset: 0;
-				background: var(--op-controle-cor);
-				mask: var(--op-controle-icone) center / 100% 100% no-repeat;
-			}
 
 			&:hover {
 				--op-controle-cor: #ffffff;
@@ -349,6 +340,26 @@
 			&:focus-visible {
 				outline: none;
 				box-shadow: var(--op-borda-foco), var(--op-anel-foco);
+			}
+		}
+
+		// Os controles com arte própria trocam o ícone por uma máscara, para que cada
+		// estado troque as cores.
+		.header-control[data-action="copyUuid"],
+		.header-control[data-action="toggleControls"],
+		.header-control[data-action="close"] {
+			font-size: 0;
+
+			&::before {
+				display: none;
+			}
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: var(--op-controle-cor);
+				mask: var(--op-controle-icone) center / 100% 100% no-repeat;
 			}
 		}
 
