@@ -1,0 +1,71 @@
+.op-agent-v2 {
+	.op-rituals.active {
+		overflow: hidden;
+	}
+
+	// Conjuração: a caixa acompanha a largura das três informações, alinhada à esquerda.
+	.op-conjuration {
+		flex: none;
+		align-self: flex-start;
+		justify-content: flex-start;
+		gap: 19px;
+	}
+
+	.op-item-list--ritual {
+		--op-lista-colunas: 248px 77px 69px 1fr 24px;
+
+		.op-item-list__column:last-of-type {
+			justify-self: start;
+		}
+
+		.op-item-list__icon {
+			width: 13.94px;
+			height: 14.79px;
+			background-image: var(--op-icone-protecoes);
+		}
+
+		.op-item__text,
+		.op-item__name {
+			max-width: 208px;
+		}
+	}
+
+	.op-element {
+		align-self: flex-start;
+		height: 13px;
+		padding: 0 3px;
+		background: var(--op-elemento-cor, var(--op-neutro-cinza-medio));
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 11px;
+		font-weight: bold;
+		line-height: 13px;
+		text-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
+		text-transform: uppercase;
+		white-space: nowrap;
+
+		&--blood {
+			--op-elemento-cor: var(--op-elemento-sangue);
+		}
+
+		&--death {
+			--op-elemento-cor: var(--op-elemento-morte);
+		}
+
+		&--knowledge {
+			--op-elemento-cor: var(--op-elemento-conhecimento);
+		}
+
+		&--energy {
+			--op-elemento-cor: var(--op-elemento-energia);
+		}
+
+		// Medo não tem cor própria: fundo claro com texto escuro.
+		&--fear {
+			--op-elemento-cor: var(--op-elemento-medo);
+
+			color: var(--op-neutro-cinza-escuro);
+			text-shadow: none;
+		}
+	}
+}

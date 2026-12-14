@@ -1,0 +1,33 @@
+<section class="op-skills" data-list-view="skills">
+	<h2 class="op-skills__title">{{localize "op.tab.skills"}}</h2>
+	<div class="op-skills__icons" aria-hidden="true"></div>
+
+	{{> "systems/ordemparanormal/templates/actor/agent-v2/parts/list-controls.hbs"
+		controls=skillControls
+		searchLabel=(localize "op.sheetV2.skillSearch")
+	}}
+
+	<ul class="op-skills__list" style="--op-skills-linhas: {{skillRows}}">
+		{{#each skills as |skill|}}
+			<li class="op-skill {{#if (eq skill.degree 'untrained')}}op-skill--untrained{{/if}}" data-key="{{skill.key}}">
+				<button
+					type="button"
+					class="op-skill__degree {{skill.degreeClass}}"
+					data-action="cycleSkillDegree"
+					data-tooltip="{{skill.degreeLabel}}"
+					aria-label="{{skill.degreeLabel}}"
+				></button>
+				<span class="op-skill__attribute">{{skill.attributeLabel}}</span>
+				<button
+					type="button"
+					class="op-skill__name"
+					data-action="onRollSkillCheck"
+					data-tooltip="{{localize 'op.sheetV2.rollSkill' skill=skill.name}}"
+				>
+					{{skill.name}}
+				</button>
+				<span class="op-skill__value">{{skill.totalLabel}}</span>
+			</li>
+		{{/each}}
+	</ul>
+</section>

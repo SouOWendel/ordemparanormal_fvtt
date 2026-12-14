@@ -1,0 +1,105 @@
+// O bloco usa a caixa de informação (_info-boxes); aqui ficam só as partes da patente.
+.application.op-agent-v2 {
+	.op-patent {
+		flex: none;
+		justify-content: flex-start;
+		gap: 28px;
+	}
+
+	.op-patent__rank {
+		gap: 2px;
+		width: 200px;
+	}
+
+	.op-patent__values {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		max-width: 100%;
+	}
+
+	.op-patent__values > .op-info__values {
+		flex: none;
+	}
+
+	.op-patent__points {
+		display: flex;
+		min-width: 0;
+		align-items: baseline;
+		gap: 0.6ch;
+		color: var(--op-texto-secundario);
+		font-family: var(--op-fonte-corpo);
+		font-size: 11px;
+		white-space: nowrap;
+
+		&:hover {
+			color: var(--op-neutro-branco-sujinho);
+		}
+	}
+
+	// Nomes longos como "Oficial de Operações" não cabem na coluna; o tooltip mostra o nome todo.
+	.op-patent__next {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	// Valor editável, com aparência de texto, como os medidores da barra lateral.
+	.op-patent__points-input {
+		field-sizing: content;
+		flex: none;
+		width: auto; // o core dá 100% a todo input de texto
+		min-width: 1ch;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		outline: none;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+
+		&:focus {
+			border-radius: 3px;
+			box-shadow: var(--op-borda-foco), var(--op-anel-foco);
+		}
+	}
+
+	.op-patent__bar {
+		position: relative;
+		width: 100%;
+		height: 3px;
+		overflow: hidden;
+		border-radius: 2px;
+		background: var(--op-neutro-cinza-medio);
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0 auto 0 0;
+			width: var(--op-patente-progresso, 0%);
+			border-radius: 2px;
+			background: var(--op-neutro-cinza-clarinho);
+		}
+	}
+
+	.op-patent__categories {
+		gap: 0;
+	}
+
+	.op-patent__separator {
+		padding: 0 0.5ch;
+		color: var(--op-texto-secundario);
+	}
+
+	.op-patent__category {
+		cursor: help;
+
+		// A textura clareia à direita, então o esmaecido não pode descer muito.
+		&--unavailable {
+			opacity: 0.5;
+		}
+	}
+}

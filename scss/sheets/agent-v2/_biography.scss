@@ -1,0 +1,204 @@
+// Os cortes ficam presos aos cantos, então mantêm o tamanho em qualquer altura do cartão.
+$forma-papel: polygon(
+	4.8px 0,
+	calc(100% - 52.31px) 0,
+	calc(100% - 48.17px) 22.4px,
+	calc(100% - 41.77px) 0,
+	calc(100% - 4.8px) 0,
+	100% 5.6px,
+	100% 73px,
+	calc(100% - 11.47px) 77.27px,
+	100% 87px,
+	100% calc(100% - 5.6px),
+	calc(100% - 4.8px) 100%,
+	calc(100% - 28.59px) 100%,
+	calc(100% - 39.39px) calc(100% - 16.8px),
+	calc(100% - 49.65px) 100%,
+	76.08px 100%,
+	69.81px calc(100% - 12.67px),
+	66.35px 100%,
+	4.8px 100%,
+	0 calc(100% - 5.6px),
+	0 calc(100% - 27.73px),
+	7px calc(100% - 29.87px),
+	0 calc(100% - 39.07px),
+	0 5.6px
+);
+
+.op-agent-v2 {
+	.op-biography.active {
+		gap: 16px;
+		// A sombra fica no pai: o recorte do cartão cortaria a própria sombra.
+		filter: drop-shadow(0 7.59px 3.8px rgba(0, 0, 0, 0.25));
+	}
+
+	.op-paper {
+		position: relative;
+		isolation: isolate;
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		gap: 10.87px;
+		padding: 13.59px 0 19px;
+		background: var(--op-superficie-borda); // a borda é o fundo que sobra do recorte interno
+		clip-path: $forma-papel;
+
+		// Fundo do cartão, recuado para deixar aparecer a borda.
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 1.89px;
+			z-index: -2;
+			background: var(--op-superficie-caixa);
+			clip-path: $forma-papel;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: var(--op-textura-papel) 0 0 / 71.96px 71.96px repeat;
+			opacity: 0.24;
+			pointer-events: none;
+		}
+	}
+
+	.op-paper--collapsed {
+		.op-paper__collapse {
+			transform: rotate(-90deg);
+		}
+
+		.op-paper__content {
+			display: none;
+		}
+	}
+
+	.op-paper__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 21px;
+	}
+
+	.op-paper__collapse,
+	.op-paper__edit,
+	.op-paper__section-edit {
+		all: unset;
+		flex: none;
+		border-radius: 3px;
+		background: center / contain no-repeat;
+		cursor: pointer;
+
+		&:focus-visible {
+			box-shadow: var(--op-anel-foco);
+		}
+	}
+
+	.op-paper__collapse {
+		width: 19.91px;
+		height: 11.37px;
+		background-image: var(--op-icone-seta-recolher);
+		transition: transform 150ms ease;
+	}
+
+	.op-paper__edit {
+		width: 18.96px;
+		height: 18.96px;
+		background-image: var(--op-icone-caneta);
+
+		&:hover {
+			filter: brightness(1.2);
+		}
+
+		&--placeholder {
+			background: none;
+			cursor: default;
+		}
+	}
+
+	.op-paper__section-edit {
+		width: 13px;
+		height: 13px;
+		background-image: var(--op-icone-caneta-secao);
+
+		&:hover {
+			filter: brightness(1.4);
+		}
+	}
+
+	.op-paper__title {
+		margin: 0;
+		border: none;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-titulo);
+		font-size: 16px;
+		font-weight: normal;
+		line-height: normal;
+		text-align: center;
+	}
+
+	.op-paper__content {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 0 21px;
+		color: var(--op-neutro-branco-sujinho);
+		font-family: var(--op-fonte-corpo);
+		font-size: 13px;
+		line-height: 1.45;
+
+		.op-paper__section {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.op-paper__subtitle {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.op-paper__label {
+			margin: 0;
+			border: none;
+			color: var(--op-texto-secundario);
+			font-family: var(--op-fonte-corpo);
+			font-size: 11px;
+			font-weight: 600;
+			line-height: normal;
+			letter-spacing: 0.8px;
+			text-transform: uppercase;
+		}
+
+		// Fechado, o editor segue a altura do texto; aberto, mantém o mínimo do Foundry.
+		// O Foundry posiciona o texto em absoluto, então ele volta ao fluxo para dar altura.
+		prose-mirror.inactive {
+			min-height: 0;
+
+			.editor-content {
+				position: static;
+			}
+		}
+
+		p {
+			margin: 0 0 8px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		ul,
+		ol {
+			margin: 0;
+			padding-left: 24px;
+		}
+
+		// O editor do Foundry abre pela caneta do cabeçalho.
+		prose-mirror > button.toggle {
+			display: none;
+		}
+	}
+}

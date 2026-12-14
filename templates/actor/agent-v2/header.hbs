@@ -1,0 +1,68 @@
+<header class="op-sheet-header">
+	<div class="op-sheet-header__art" aria-hidden="true">
+		<div class="op-sheet-header__moon"></div>
+		<div class="op-sheet-header__birds"></div>
+	</div>
+
+	<div class="op-sheet-header__identity">
+		<h1 class="op-sheet-header__name">
+			<input
+				type="text"
+				name="name"
+				value="{{actor.name}}"
+				placeholder="{{localize 'op.agentNamePlaceholder'}}"
+				aria-label="{{localize 'op.agentNamePlaceholder'}}"
+			/>
+		</h1>
+
+		{{! A classe "tabs" é usada pelo changeTab do ApplicationV2. Botões, e não links, }}
+		{{! recebem foco e abrem com Enter ou Espaço; o ApplicationV2 marca a ativa com aria-pressed. }}
+		<nav class="op-tabs tabs">
+			{{#each tabs as |tab|}}
+				<button
+					type="button"
+					class="op-tab {{tab.cssClass}}"
+					data-action="tab"
+					data-group="{{tab.group}}"
+					data-tab="{{tab.id}}"
+				>
+					{{localize tab.label}}
+				</button>
+			{{/each}}
+		</nav>
+	</div>
+
+	{{! Na regra de Nível, o NEX fica num selo menor, por baixo do Nível. }}
+	<div class="op-progress-dial {{progressDial.cssClass}}">
+		<div class="op-progress-dial__ornament" aria-hidden="true"></div>
+		{{#with progressDial.nex as |nex|}}
+			<div class="op-progress-dial__nex">
+				<span class="op-progress-dial__nex-label" aria-hidden="true">{{nex.label}}</span>
+				<input
+					class="op-progress-dial__nex-value"
+					type="number"
+					name="{{nex.name}}"
+					value="{{nex.value}}"
+					min="0"
+					max="{{nex.max}}"
+					step="1"
+					aria-label="{{nex.label}}"
+					data-dtype="Number"
+				/>
+			</div>
+		{{/with}}
+		<div class="op-progress-dial__ring" aria-hidden="true"></div>
+		<span class="op-progress-dial__label" aria-hidden="true">{{progressDial.label}}</span>
+		<input
+			class="op-progress-dial__value"
+			type="number"
+			name="{{progressDial.name}}"
+			value="{{progressDial.value}}"
+			min="0"
+			max="{{progressDial.max}}"
+			step="1"
+			aria-label="{{progressDial.label}}"
+			data-dtype="Number"
+		/>
+	</div>
+</header>

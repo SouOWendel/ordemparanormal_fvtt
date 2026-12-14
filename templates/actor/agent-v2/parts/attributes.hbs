@@ -1,0 +1,22 @@
+<div class="op-attributes">
+	{{#each attributes as |attribute|}}
+		<div class="op-attribute {{attribute.cssClass}}" data-key="{{attribute.key}}">
+			<input
+				class="op-attribute__value"
+				type="text"
+				name="system.attributes.{{attribute.key}}.value"
+				value="{{attribute.value}}"
+				data-dtype="Number"
+				aria-label="{{attribute.label}}"
+			/>
+			<button
+				type="button"
+				class="op-attribute__abbr"
+				data-action="onRollAttributeTest"
+				data-tooltip="{{localize 'op.sheetV2.rollAttribute' attribute=attribute.label}}"
+			>
+				{{attribute.abbr}}
+			</button>
+		</div>
+	{{/each}}
+</div>

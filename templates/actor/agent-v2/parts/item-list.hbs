@@ -1,0 +1,25 @@
+{{!
+	Lista de itens usada no Inventário, Poderes, Rituais e Efeitos.
+	Recebe type, title, icon (Font Awesome; sem ele usa o ícone da lista) e columns.
+	Quem chama define o botão de criar no partial inline "create" e passa as linhas no bloco.
+}}
+<section class="op-item-list op-item-list--{{type}}">
+	<header class="op-item-list__header">
+		<h3 class="op-item-list__title">
+			{{#if icon}}
+				<i class="op-item-list__fa fa-solid {{icon}}" aria-hidden="true"></i>
+			{{else}}
+				<span class="op-item-list__icon" aria-hidden="true"></span>
+			{{/if}}
+			{{title}}
+		</h3>
+		{{#each columns as |column|}}
+			<span class="op-item-list__column">{{localize column}}</span>
+		{{/each}}
+		{{#if @root.editable}}{{> create}}{{/if}}
+	</header>
+
+	<ol class="op-item-list__items">
+		{{> @partial-block}}
+	</ol>
+</section>

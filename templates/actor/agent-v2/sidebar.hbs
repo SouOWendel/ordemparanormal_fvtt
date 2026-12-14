@@ -1,0 +1,49 @@
+<aside class="op-sheet-sidebar">
+	<img
+		class="op-sheet-sidebar__portrait"
+		src="{{actor.img}}"
+		alt="{{actor.name}}"
+		data-edit="img"
+		data-action="{{portrait.action}}"
+		data-tooltip="{{portrait.tooltip}}"
+	/>
+
+	{{! --op-meter-valor é a fração preenchida de cada barra. }}
+	<div class="op-sheet-sidebar__resources">
+		{{#each meters as |meter|}}
+			<div class="op-meter op-meter--{{meter.variant}}" style="--op-meter-valor: {{meter.percent}}%">
+				<div class="op-meter__legend">
+					<span class="op-meter__label">{{meter.label}}</span>
+					<span class="op-meter__value">
+						<input
+							class="op-meter__input op-meter__input--value"
+							type="text"
+							name="system.{{meter.key}}.value"
+							value="{{meter.value}}"
+							data-dtype="Number"
+							aria-label="{{meter.label}}"
+						/>
+						/
+						<input
+							class="op-meter__input"
+							type="text"
+							name="system.{{meter.key}}.max"
+							value="{{meter.max}}"
+							data-dtype="Number"
+							aria-label="{{meter.label}} ({{localize 'op.sheetV2.max'}})"
+							{{disabled @root.system.isDerivatedCalcsActive}}
+						/>
+					</span>
+				</div>
+				<div class="op-meter__bar"><div class="op-meter__fill"></div></div>
+			</div>
+		{{/each}}
+
+		<p class="op-sheet-sidebar__per-round">
+			<strong>{{perRound.value}}</strong>
+			{{localize "op.sheetV2.perRound" cost=perRound.cost}}
+		</p>
+	</div>
+
+	{{! Proficiências e resistências ficam de fora até o agente guardar esses dados; o estilo já existe. }}
+</aside>

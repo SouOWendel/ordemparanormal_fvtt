@@ -55,6 +55,7 @@
 	"op.sidebar.twitter": "Follow me on Twitter",
 
 	"op.tab": {
+		"overview": "Overview",
 		"skills": "Skills",
 		"inventory": "Inventory",
 		"abilities": "Abilities",
@@ -63,6 +64,100 @@
 		"effects": "Effects",
 		"attacks": "Attacks",
 		"enigmas": "Enigmas"
+	},
+
+	"op.sheetV2": {
+		"editPortrait": "Change image",
+		"skillSearch": "Search",
+		"rollSkill": "Roll {skill}",
+		"addTrait": "Add",
+		"base": "Base",
+		"specialReactions": "Special Reactions",
+		"block": "Block",
+		"difficultTerrain": "Difficult Terrain",
+		"grid": "Grid",
+		"meters": "{value} meters",
+		"squares": "{value} squares",
+		"rollAttribute": "Roll {attribute} test",
+		"nexPercent": "{nex} (%)",
+		"perRound": "{cost} per round",
+		"max": "maximum",
+		"categoryLimit": "Limit per category",
+		"categoryLimitValue": "Category {category}: up to {value} items",
+		"categoryUnavailable": "Category {category}: unavailable at this rank",
+		"creditLimit": "Credit limit",
+		"filters": "Filters",
+		"clearFilters": "Clear",
+		"filterGroup": {
+			"type": "Type",
+			"category": "Category",
+			"state": "State",
+			"element": "Element",
+			"circle": "Circle",
+			"execution": "Execution",
+			"degree": "Degree",
+			"attribute": "Attribute",
+			"abilityType": "Power type",
+			"cost": "Cost",
+			"origin": "Source"
+		},
+		"costFilter": {
+			"paid": "With cost",
+			"free": "No cost"
+		},
+		"effectOrigin": {
+			"actor": "From the agent",
+			"item": "From items",
+			"other": "From other sources"
+		},
+		"activeFilters": {
+			"none": "No active filters",
+			"one": "1 active filter",
+			"many": "{count} active filters"
+		},
+		"sort": {
+			"by": "Sort by",
+			"direction": "Direction",
+			"manual": "Manual order",
+			"name": "Name",
+			"space": "Space",
+			"total": "Total bonus",
+			"duration": "Time remaining"
+		},
+		"circleShort": "{circle}",
+		"inventorySearch": "Search inventory",
+		"abilitySearch": "Search abilities",
+		"effectSearch": "Search effects",
+		"inventoryFilter": {
+			"equipped": "Equipped",
+			"unequipped": "Unequipped"
+		},
+		"generalEquipment": "General Equipment",
+		"notesAbbr": "Notes",
+		"itemOptions": "Item options",
+		"itemTooltipHint": "Click to show the description · Drag to the hotbar",
+		"itemRoll": "Roll",
+		"itemChat": "Send to chat",
+		"itemEquip": "Mark as equipped",
+		"itemUnequip": "Unmark equipped",
+		"availableSpaces": "Available spaces",
+		"penalty": "Penalty",
+		"ritualDT": "Ritual DC",
+		"costLimit": "{cost} Limit",
+		"perRoundValue": "{value} per round",
+		"ritualsKnown": "Known Rituals",
+		"appearance": "Appearance",
+		"personality": "Personality",
+		"history": "History",
+		"effectEnable": "Enable effect",
+		"effectDisable": "Disable effect",
+		"ritualSearch": "Search rituals",
+		"ritualCircle": "Circle {circle} · {cost}",
+		"circle": "Circle {circle}"
+	},
+
+	"op.sheetClass": {
+		"agentV2": "Agent Sheet (New)"
 	},
 
 	"op.item.tab": {

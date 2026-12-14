@@ -5,7 +5,9 @@
 /* ========================================================= */
 /* --- TEMA E ESTRUTURA GLOBAL LEGADA --- */
 /* ========================================================= */
-.application.theme-light {
+// A nova ficha de agente (.op-agent-v2) tem tema e estrutura próprios: as regras
+// legadas abaixo são mais específicas que as dela e quebrariam o layout.
+.application.theme-light:not(.op-agent-v2) {
 	background: url("../media/parchment.jpg") repeat;
 	--color-header-background: #333;
 	--color-border: #302831;
@@ -25,7 +27,7 @@
 }
 
 section.itemsheet,
-form.ordemparanormal.actor {
+form.ordemparanormal.actor:not(.op-agent-v2) {
 	overflow: hidden;
 	color: colors.$dark-gray;
 
