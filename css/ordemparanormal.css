@@ -5570,6 +5570,10 @@ dialog.ordemparanormal.application {
 	font-weight: bold;
 	text-align: right;
 }
+.system-ordemparanormal .application.op-agent-v2 .op-skill--untrained .op-skill__name,
+.system-ordemparanormal .application.op-agent-v2 .op-skill--untrained .op-skill__value {
+	color: var(--op-texto-secundario);
+}
 .system-ordemparanormal .application.op-agent-v2 .op-list-controls {
 	flex: 0 0 auto;
 	display: flex;

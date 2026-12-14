@@ -9,7 +9,7 @@
 
 	<ul class="op-skills__list" style="--op-skills-linhas: {{skillRows}}">
 		{{#each skills as |skill|}}
-			<li class="op-skill" data-key="{{skill.key}}">
+			<li class="op-skill {{#if (eq skill.degree 'untrained')}}op-skill--untrained{{/if}}" data-key="{{skill.key}}">
 				<button
 					type="button"
 					class="op-skill__degree {{skill.degreeClass}}"

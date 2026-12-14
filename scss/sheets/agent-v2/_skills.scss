@@ -212,4 +212,12 @@
 		font-weight: bold;
 		text-align: right;
 	}
+
+	// Sem treino, o nome e o bônus ficam na cor da sigla do atributo, um pouco apagados.
+	.op-skill--untrained {
+		.op-skill__name,
+		.op-skill__value {
+			color: var(--op-texto-secundario);
+		}
+	}
 }
