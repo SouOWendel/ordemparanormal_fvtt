@@ -9,28 +9,10 @@
         "value": 70,
         "max": 70
       },
-      "dex": {
-        "value": 3
-      },
-      "int": {
-        "value": 4
-      },
-      "pre": {
-        "value": 2
-      },
-      "str": {
-        "value": 0
-      },
-      "vit": {
-        "value": 1
-      },
       "movement": {
         "walk": 8,
         "squares": 0,
         "units": "m"
-      },
-      "vd": {
-        "value": 0
       },
       "ac": {
         "value": 19
@@ -41,125 +23,95 @@
         "immuneNex": 0
       }
     },
-    "attacks": {},
     "skills": {
       "fighting": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "veteran",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "str"
       },
       "aim": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "dex"
       },
       "resilience": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "trained",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "vit"
       },
       "reflexes": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "trained",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "dex"
       },
       "will": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "pre"
       },
       "initiative": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "dex"
       },
       "perception": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "pre"
       },
       "freeSkill": {
         "value": 0,
         "name": "",
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0,
           "override": null
-        }
+        },
+        "ability": "int"
       }
     },
-    "elements": {
-      "main": "energy",
-      "others": ""
-    },
-    "abilities": [],
-    "senses": [],
-    "defense": {
-      "skillResistances": [],
-      "damageResistances": ""
-    },
-    "vulnerabilities": "",
-    "actions": [],
     "details": {
-      "description": "",
       "fearRiddle": "<p>ENIGMA DO MEDO.</p><p>A fonte de seu terror está no som, então para torná-lo fraco, é preciso acabar com sua música, destruindo os cinco rádios que se espalharam no momento de sua invocação, será necessário localiza-los com teste de Percepção ou Investigação e resistir a sua música encantadora com um teste de Vontade DT 20, se passar, pode agir e conseguir atacar o rádio para destruí-lo, cada rádio tem 5 de PV e 5 RD a dano.</p><p>Ao destruir um o primeiro rádio, Ele fica Atordoado e perde sua habilidade Falsa Nostalgia por uma rodada.</p><p>Ao destruir os segundo ele perde a habilidade Mal sintonizado por uma rodada.</p><p>Ao destruir o terceiro perde a habilidade Falsa Nostalgia por três rodadas rodada.</p><p>Ao destruir o quarto perde 5 PV.</p><p>Ao destruir o último perde sua Imunidade a Dano.</p>",
-      "creatureType": "creature"
-    },
-    "temporary": {
-      "abilities": "<p>Música para os ouvidos.</p><p>Ao ser invocado ele transforma cinco aparelhos eletrônicos em rádios de diversas eras da tecnologia diferentes, os rádio se espalham no local em que foi invocado, a cada dia, os rádios vão se afastando cada vez mais, aqueles que escutam a melodia de sua música pelos rádios, fica Fascinado, a música dá sentimentos bons, uma tranquilidade, como se você se perdesse em seu próprio mundo sem problemas. Quanto mais escuta, mais você quer ouvir, passando mais tempo só ouvindo a música, podendo ficar horas, até dias, eventualmente você entrará em transe se encaminhando até Ele, para ser consumido como mais uma memória.</p><p>Está mesmo lá?.</p><p>Assim como a dúvida implantada de uma memória falsa, a sua própria existência é incerta. Ele é incorpóreo.</p>",
-      "senses": "",
-      "defense": {
-        "skillResistances": "",
-        "damageResistances": ""
+      "creatureType": "creature",
+      "vd": {
+        "value": 0
       },
-      "vulnerabilities": "",
-      "actions": "",
-      "characteristics": ""
+      "elements": {
+        "main": "energy",
+        "others": ""
+      },
+      "biography": {
+        "value": ""
+      },
+      "notes": "<p>Música para os ouvidos.</p><p>Ao ser invocado ele transforma cinco aparelhos eletrônicos em rádios de diversas eras da tecnologia diferentes, os rádio se espalham no local em que foi invocado, a cada dia, os rádios vão se afastando cada vez mais, aqueles que escutam a melodia de sua música pelos rádios, fica Fascinado, a música dá sentimentos bons, uma tranquilidade, como se você se perdesse em seu próprio mundo sem problemas. Quanto mais escuta, mais você quer ouvir, passando mais tempo só ouvindo a música, podendo ficar horas, até dias, eventualmente você entrará em transe se encaminhando até Ele, para ser consumido como mais uma memória.</p><p>Está mesmo lá?.</p><p>Assim como a dúvida implantada de uma memória falsa, a sua própria existência é incerta. Ele é incorpóreo.</p>"
     },
     "traits": {
       "smell": false,
@@ -236,6 +188,23 @@
         }
       },
       "size": "medium"
+    },
+    "abilities": {
+      "dex": {
+        "value": 3
+      },
+      "str": {
+        "value": 0
+      },
+      "int": {
+        "value": 4
+      },
+      "pre": {
+        "value": 2
+      },
+      "vit": {
+        "value": 1
+      }
     }
   },
   "prototypeToken": {

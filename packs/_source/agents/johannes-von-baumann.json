@@ -4,35 +4,12 @@
   "_id": "HgvLWE3AY7EHaQ6p",
   "img": "systems/ordemparanormal/media/assets/sheets/token-johannes-von-baumann.webp",
   "system": {
-    "NEX": {
-      "value": 50
-    },
-    "stage": {
-      "value": 1
-    },
-    "nivel": {
-      "value": 1
-    },
-    "biography": "<p><em>Personagem criado por @souowendel (discord).</em></p><p><span style=\"font-style:italic\" data-token-index=\"0\" class=\"notion-enable-hover\"><em>Johannes von Baumann</em></span>, um nórdico de 32 anos, ex-militar do exército alemão, nascido na Noruega, de estatura grande e forte, com boas habilidades de sobrevivência e luta, desajeitado e com baixa destreza, no entanto, ainda com uma boa capacidade de análise e um corpo treinado.</p><p>Dessa forma, para apoiar a família financeiramente, abandonou a faculdade de história na Universidade de Heidelberg da Alemanha, para seguir o caminho militar. O que eventualmente o fez bater de frente com o paranormal, um evento que fez seus amigos desaparecerem. Buscando pistas sobre o acontecimento, veio ao Brasil, onde encontrou a base da Ordo Realitas.</p><p>Passados 2 anos combatendo o paranormal junto a equipe Corvo, possuí vasta experiência como Agente Especial da Ordem, e também, as cicatrizes e os traumas de um agente linha de frente.</p><p>Sua personalidade costuma ser descontraída, com piadas de tiozão, e, ao mesmo tempo altruísta, se esforçando ao máximo para fazer um trabalho bem feito, pode esquecer de si mesmo para salvar alguém de perigo.</p>",
-    "goals": "<ul><li><p>Encontrar seus amigos desaparecidos.</p></li><li><p>Cuidar de sua família, que mesmo longe, é o que há de mais importante em sua vida.</p></li></ul>",
     "class": "",
     "origin": "",
     "trilha": "",
-    "patent": {
-      "name": "",
-      "prestigePoints": 50,
-      "creditLimit": "",
-      "itemLimit1": null,
-      "itemLimit2": null,
-      "itemLimit3": null,
-      "itemLimit4": null
-    },
     "skills": {
       "acrobatics": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -41,13 +18,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "animal": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -56,13 +31,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "arts": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -71,13 +44,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "athleticism": {
         "value": 0,
-        "attr": [
-          "str"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -86,13 +57,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "str"
       },
       "relevance": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -101,13 +70,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "sciences": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -116,13 +83,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "crime": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -131,13 +96,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "diplomacy": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -146,13 +109,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "deception": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -161,13 +122,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "resilience": {
         "value": 0,
-        "attr": [
-          "vit"
-        ],
         "degree": {
           "label": "veteran",
           "value": 0
@@ -176,13 +135,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 2
+        "mod": 2,
+        "ability": "vit"
       },
       "stealth": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -191,13 +148,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "initiative": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -206,13 +161,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "intimidation": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -221,13 +174,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "intuition": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -236,13 +187,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "investigation": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -251,13 +200,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "fighting": {
         "value": 0,
-        "attr": [
-          "str"
-        ],
         "degree": {
           "label": "veteran",
           "value": 0
@@ -266,13 +213,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "str"
       },
       "medicine": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -281,13 +226,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "occultism": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -296,13 +239,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "perception": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -311,13 +252,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "driving": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -326,13 +265,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "aim": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -341,13 +278,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "reflexes": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "veteran",
           "value": 0
@@ -356,13 +291,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "religion": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -371,13 +304,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "survival": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -386,13 +317,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "tactics": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -401,13 +330,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "technology": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -416,13 +343,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "will": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "veteran",
           "value": 0
@@ -431,14 +356,12 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "freeSkill": {
         "value": 0,
         "name": "",
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -448,30 +371,11 @@
           "trained": false,
           "open": true
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       }
     },
     "attributes": {
-      "dex": {
-        "value": 0,
-        "bonus": 0
-      },
-      "int": {
-        "value": 2,
-        "bonus": 0
-      },
-      "vit": {
-        "value": 4,
-        "bonus": 0
-      },
-      "pre": {
-        "value": 2,
-        "bonus": 0
-      },
-      "str": {
-        "value": 3,
-        "bonus": 0
-      },
       "hp": {
         "value": 126,
         "max": 10,
@@ -528,6 +432,52 @@
         "max": 0,
         "label": ""
       }
+    },
+    "abilities": {
+      "dex": {
+        "value": 0,
+        "bonus": 0
+      },
+      "str": {
+        "value": 3,
+        "bonus": 0
+      },
+      "int": {
+        "value": 2,
+        "bonus": 0
+      },
+      "pre": {
+        "value": 2,
+        "bonus": 0
+      },
+      "vit": {
+        "value": 4,
+        "bonus": 0
+      }
+    },
+    "details": {
+      "nex": {
+        "value": 50
+      },
+      "level": {
+        "value": 1
+      },
+      "stage": {
+        "value": 1
+      },
+      "patent": {
+        "name": "",
+        "creditLimit": "",
+        "itemLimit1": null,
+        "itemLimit2": null,
+        "itemLimit3": null,
+        "itemLimit4": null
+      },
+      "prestige": 50,
+      "biography": {
+        "value": "<p><em>Personagem criado por @souowendel (discord).</em></p><p><span style=\"font-style:italic\" data-token-index=\"0\" class=\"notion-enable-hover\"><em>Johannes von Baumann</em></span>, um nórdico de 32 anos, ex-militar do exército alemão, nascido na Noruega, de estatura grande e forte, com boas habilidades de sobrevivência e luta, desajeitado e com baixa destreza, no entanto, ainda com uma boa capacidade de análise e um corpo treinado.</p><p>Dessa forma, para apoiar a família financeiramente, abandonou a faculdade de história na Universidade de Heidelberg da Alemanha, para seguir o caminho militar. O que eventualmente o fez bater de frente com o paranormal, um evento que fez seus amigos desaparecerem. Buscando pistas sobre o acontecimento, veio ao Brasil, onde encontrou a base da Ordo Realitas.</p><p>Passados 2 anos combatendo o paranormal junto a equipe Corvo, possuí vasta experiência como Agente Especial da Ordem, e também, as cicatrizes e os traumas de um agente linha de frente.</p><p>Sua personalidade costuma ser descontraída, com piadas de tiozão, e, ao mesmo tempo altruísta, se esforçando ao máximo para fazer um trabalho bem feito, pode esquecer de si mesmo para salvar alguém de perigo.</p>"
+      },
+      "goals": "<ul><li><p>Encontrar seus amigos desaparecidos.</p></li><li><p>Cuidar de sua família, que mesmo longe, é o que há de mais importante em sua vida.</p></li></ul>"
     }
   },
   "prototypeToken": {

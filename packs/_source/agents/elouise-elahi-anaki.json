@@ -4,35 +4,12 @@
   "_id": "IwJae37HUCjpYDkC",
   "img": "systems/ordemparanormal/media/assets/sheets/token-elouise-elahi-anaki.webp",
   "system": {
-    "NEX": {
-      "value": 25
-    },
-    "stage": {
-      "value": 1
-    },
-    "nivel": {
-      "value": 1
-    },
-    "biography": "<p><em>Personagem criado por @souowendel (discord).</em></p><p>Com apenas 10 anos de idade, Elouise Elahi Anaki é uma garotinha quieta e bastante pensativa que vive em Campos do Jorjão, no interior de São Paulo. Filha de pai paquistanês e mãe indiana, ela cresce em uma casa cheia de misturas culturais, mas não costuma ter muitos amigos por perto para brincar. Por ser mais reservada, Elouise acaba passando bastante tempo em seu quarto verde-pastel, tendo como seu grande companheiro diário o cãozinho da família, o Borzoi Bestto Frendo.</p><p>Com a falta de amizades, a pequena nerd mergulha de cabeça nos estudos, motivada também pela mãe exigente. Apaixonada por entender como as coisas funcionam, ela adora pesquisar curiosidades sobre física, química e fenômenos da natureza. É nessa busca por respostas simples — como entender a composição de uma melancia, sua fruta favorita — que Elouise encontra sua forma preferida de se conectar com o mundo e se divertir.</p><p>Elouise é medrosa, mas isso a obriga a ser esperta, procura saber qual a melhor opção para sobreviver. Também timida, não se dá muito bem com interações sociais, quase sempre retraída, se encolhe no canto e fala baixo até juntar coragem para compartilhar suas ideias.</p>",
-    "goals": "<ul><li><p>Ajudar o grupo com tudo que puder.</p></li><li><p>Fazer amigos.</p></li></ul>",
     "class": "",
     "origin": "",
     "trilha": "",
-    "patent": {
-      "name": "",
-      "prestigePoints": 29,
-      "creditLimit": "",
-      "itemLimit1": null,
-      "itemLimit2": null,
-      "itemLimit3": null,
-      "itemLimit4": null
-    },
     "skills": {
       "acrobatics": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -41,13 +18,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "animal": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -56,13 +31,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "arts": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -71,13 +44,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "athleticism": {
         "value": 0,
-        "attr": [
-          "str"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -86,13 +57,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "str"
       },
       "relevance": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -101,13 +70,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "sciences": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -116,13 +83,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "crime": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -131,13 +96,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "diplomacy": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -146,13 +109,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "deception": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -161,13 +122,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "resilience": {
         "value": 0,
-        "attr": [
-          "vit"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -176,13 +135,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "vit"
       },
       "stealth": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -191,13 +148,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "initiative": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -206,13 +161,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "intimidation": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -221,13 +174,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "intuition": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -236,13 +187,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "investigation": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -251,13 +200,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "fighting": {
         "value": 0,
-        "attr": [
-          "str"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -266,13 +213,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "str"
       },
       "medicine": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -281,13 +226,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "occultism": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -296,13 +239,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "perception": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -311,13 +252,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "driving": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -326,13 +265,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "aim": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -341,13 +278,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "reflexes": {
         "value": 0,
-        "attr": [
-          "dex"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -356,13 +291,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "dex"
       },
       "religion": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -371,13 +304,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "survival": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -386,13 +317,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "tactics": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -401,13 +330,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "technology": {
         "value": 0,
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -416,13 +343,11 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       },
       "will": {
         "value": 0,
-        "attr": [
-          "pre"
-        ],
         "degree": {
           "label": "trained",
           "value": 0
@@ -431,14 +356,12 @@
           "load": false,
           "trained": false
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "pre"
       },
       "freeSkill": {
         "value": 0,
         "name": "",
-        "attr": [
-          "int"
-        ],
         "degree": {
           "label": "untrained",
           "value": 0
@@ -448,30 +371,11 @@
           "trained": false,
           "open": true
         },
-        "mod": 0
+        "mod": 0,
+        "ability": "int"
       }
     },
     "attributes": {
-      "dex": {
-        "value": 2,
-        "bonus": 0
-      },
-      "int": {
-        "value": 3,
-        "bonus": 0
-      },
-      "vit": {
-        "value": 0,
-        "bonus": 0
-      },
-      "pre": {
-        "value": 2,
-        "bonus": 0
-      },
-      "str": {
-        "value": 0,
-        "bonus": 0
-      },
       "hp": {
         "value": 28,
         "max": 10,
@@ -528,6 +432,52 @@
         "max": 0,
         "label": ""
       }
+    },
+    "abilities": {
+      "dex": {
+        "value": 2,
+        "bonus": 0
+      },
+      "str": {
+        "value": 0,
+        "bonus": 0
+      },
+      "int": {
+        "value": 3,
+        "bonus": 0
+      },
+      "pre": {
+        "value": 2,
+        "bonus": 0
+      },
+      "vit": {
+        "value": 0,
+        "bonus": 0
+      }
+    },
+    "details": {
+      "nex": {
+        "value": 25
+      },
+      "level": {
+        "value": 1
+      },
+      "stage": {
+        "value": 1
+      },
+      "patent": {
+        "name": "",
+        "creditLimit": "",
+        "itemLimit1": null,
+        "itemLimit2": null,
+        "itemLimit3": null,
+        "itemLimit4": null
+      },
+      "prestige": 29,
+      "biography": {
+        "value": "<p><em>Personagem criado por @souowendel (discord).</em></p><p>Com apenas 10 anos de idade, Elouise Elahi Anaki é uma garotinha quieta e bastante pensativa que vive em Campos do Jorjão, no interior de São Paulo. Filha de pai paquistanês e mãe indiana, ela cresce em uma casa cheia de misturas culturais, mas não costuma ter muitos amigos por perto para brincar. Por ser mais reservada, Elouise acaba passando bastante tempo em seu quarto verde-pastel, tendo como seu grande companheiro diário o cãozinho da família, o Borzoi Bestto Frendo.</p><p>Com a falta de amizades, a pequena nerd mergulha de cabeça nos estudos, motivada também pela mãe exigente. Apaixonada por entender como as coisas funcionam, ela adora pesquisar curiosidades sobre física, química e fenômenos da natureza. É nessa busca por respostas simples — como entender a composição de uma melancia, sua fruta favorita — que Elouise encontra sua forma preferida de se conectar com o mundo e se divertir.</p><p>Elouise é medrosa, mas isso a obriga a ser esperta, procura saber qual a melhor opção para sobreviver. Também timida, não se dá muito bem com interações sociais, quase sempre retraída, se encolhe no canto e fala baixo até juntar coragem para compartilhar suas ideias.</p>"
+      },
+      "goals": "<ul><li><p>Ajudar o grupo com tudo que puder.</p></li><li><p>Fazer amigos.</p></li></ul>"
     }
   },
   "prototypeToken": {
