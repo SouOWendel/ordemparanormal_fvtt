@@ -1,4 +1,5 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+import { descriptionField } from "../fields/item-description.mjs";
 
 export class RitualData extends OrdemDataModel {
 	static migrationTarget = { documentName: "Item", type: "ritual" };
@@ -6,8 +7,7 @@ export class RitualData extends OrdemDataModel {
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {
-			description: new fields.HTMLField({ initial: game.i18n.localize("op.itemDescriptionPlaceholder") }),
-			chatDescription: new fields.HTMLField({ initial: "" }),
+			description: descriptionField(),
 			circle: new fields.NumberField({ required: true, integer: true, initial: 1 }),
 			element: new fields.StringField({ initial: "" }),
 			target: new fields.StringField({ initial: "" }),

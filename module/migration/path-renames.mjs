@@ -16,6 +16,19 @@ import { SKILL_DEFINITIONS } from "../helpers/skill-definitions.mjs";
 // Perícias que existem na ficha de ameaça (as demais são só do agente).
 const THREAT_SKILLS = ["fighting", "aim", "resilience", "reflexes", "will", "initiative", "perception", "freeSkill"];
 
+const ITEM_TYPES = [
+	"ability",
+	"ammunition",
+	"armament",
+	"class",
+	"generalEquipment",
+	"origin",
+	"path",
+	"protection",
+	"ritual",
+];
+const PHYSICAL_ITEM_TYPES = ["ammunition", "armament", "generalEquipment", "protection"];
+
 const ABILITY_KEYS = ["dex", "str", "int", "pre", "vit"];
 
 /**
@@ -32,7 +45,9 @@ const ABILITY_KEYS = ["dex", "str", "int", "pre", "vit"];
  * @property {(value: *) => boolean} [when] Só aplica se o valor antigo passar neste teste.
  *
  * Só as entradas simples (sem `transform`, `merge` nem `to: null`) valem para chaves de efeitos,
- * barras de token e macros: as outras mudam o formato do valor, não só o caminho.
+ * barras de token e macros: as outras mudam o formato do valor, não só o caminho. Uma entrada que
+ * move o campo para dentro dele mesmo (`description` → `description.value`) também não é simples:
+ * o caminho novo começa com o antigo, e reescrevê-lo de novo daria `description.value.value`.
  */
 
 /**
@@ -128,6 +143,15 @@ export const PATH_RENAMES = [
 		transform: (value) => skillAbilityFromAttr(key, value),
 		inverse: (value) => (value ? [value] : []),
 	})),
+
+	// Fase 3 — itens. A descrição vira um objeto com o texto da ficha e o do chat, como no DND5e.
+	{ ...itemRename(ITEM_TYPES, "description", "description.value"), when: (value) => typeof value === "string" },
+	itemRename(ITEM_TYPES, "chatDescription", "description.chat"),
+	// Itens físicos: `using.state` vira `equipped`; `using.class` era só o ícone, que sai de `equipped`.
+	itemRename(PHYSICAL_ITEM_TYPES, "using.state", "equipped"),
+	itemRename(PHYSICAL_ITEM_TYPES, "using", null),
+	// Número sem uso; classe, origem e trilha têm `identifier`.
+	itemRename(["ability", "class", "origin", "path"], "id", null),
 ];
 
 /**
@@ -146,6 +170,10 @@ export function skillAbilityFromAttr(key, value) {
 
 function actorRename(types, from, to) {
 	return { version: "9.0.0", documentName: "Actor", types, from, to };
+}
+
+function itemRename(types, from, to) {
+	return { version: "9.0.0", documentName: "Item", types, from, to };
 }
 
 /* -------------------------------------------- */
@@ -240,8 +268,13 @@ export function isNewerVersion(target, current) {
  * @param {PathRename} rename
  * @returns {boolean}
  */
+export function isNestedRename(rename) {
+	return Boolean(rename.to?.startsWith(`${rename.from}.`));
+}
+
+/** Entrada que só troca o caminho (vale para efeitos, barras de token e macros). */
 export function isSimpleRename(rename) {
-	return Boolean(rename.to) && !rename.transform && !rename.merge;
+	return Boolean(rename.to) && !rename.transform && !rename.merge && !isNestedRename(rename);
 }
 
 export function renamesFor(documentName, type = null, { sinceVersion, renames = PATH_RENAMES } = {}) {
@@ -273,7 +306,13 @@ export function migrateSourcePaths(source, renames) {
 		if (value === undefined) continue;
 		if (rename.when && !rename.when(value)) continue;
 		if (to && rename.merge) _mergeText(source, to, value, rename.label);
-		else if (to) {
+		else if (to && isNestedRename(rename)) {
+			// O valor antigo ocupa o lugar do pai do caminho novo: apaga antes de gravar.
+			deletePath(source, from);
+			setPath(source, to, rename.transform ? rename.transform(value) : value);
+			changed = true;
+			continue;
+		} else if (to) {
 			const next = rename.transform ? rename.transform(value) : value;
 			const current = getPath(source, to);
 			if (current === undefined) setPath(source, to, next);
@@ -363,6 +402,12 @@ export function buildRenameUpdate(rawSystem, migratedSystem, renames) {
 			inDatabase = getPath(rawSystem, from) !== undefined;
 			migrateSourcePaths(staged, [rename]);
 			stagedValue = to ? getPath(staged, to) : undefined;
+		}
+		if (isNestedRename(rename)) {
+			// `description` → `description.value`: grava o objeto novo inteiro no lugar do valor antigo.
+			const value = getPath(migratedSystem ?? {}, from) ?? (staged ? getPath(staged, from) : undefined);
+			if (value !== undefined) update[`system.${from}`] = value;
+			continue;
 		}
 		// Sem os dados crus, a versão do documento já garantiu que ele tem o formato antigo.
 		if (inDatabase) _deleteInUpdate(update, `system.${from}`);

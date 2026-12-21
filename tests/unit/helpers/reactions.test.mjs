@@ -7,7 +7,7 @@ function makeWeapon({ id, name = "Weapon", equipped = true, melee = true } = {})
 		name,
 		type: "armament",
 		system: {
-			using: { state: equipped },
+			equipped,
 			types: { rangeType: { name: melee ? "melee" : "ranged" } },
 			formulas: { attack: { skill: melee ? "fighting" : "aim" } },
 		},
@@ -15,7 +15,7 @@ function makeWeapon({ id, name = "Weapon", equipped = true, melee = true } = {})
 }
 
 function makeNonArmament(id) {
-	return { id, type: "generalEquipment", system: { using: { state: true } } };
+	return { id, type: "generalEquipment", system: { equipped: true } };
 }
 
 function makeDefender(items) {
@@ -54,7 +54,7 @@ describe("listCounterAttackWeapons", () => {
 			id: "x",
 			type: "armament",
 			system: {
-				using: { state: true },
+				equipped: true,
 				types: { rangeType: { name: "" } },
 				formulas: { attack: { skill: "fighting" } },
 			},

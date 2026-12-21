@@ -118,6 +118,24 @@ Hooks.once("quenchReady", (quench) => {
 					});
 				});
 
+				it("um item criado com a descrição e o equipado da 8.x fica com os caminhos da 9.0", async () => {
+					const items = [
+						{
+							name: "[Quench] Faca antiga",
+							type: "armament",
+							system: { description: "<p>Faca</p>", chatDescription: "<p>Chat</p>", using: { state: false } },
+						},
+					];
+					await withActor({ name: "[Quench] Item 8.x", type: "agent", items }, async (actor) => {
+						const [item] = actor.items;
+						assert.equal(item.system.description.value, "<p>Faca</p>");
+						assert.equal(item.system.description.chat, "<p>Chat</p>");
+						assert.isFalse(item.system.equipped);
+						assert.notProperty(item._source.system, "using");
+						assert.notProperty(item._source.system, "chatDescription");
+					});
+				});
+
 				it("details.class traz o identifier do item de classe", async () => {
 					const items = [{ name: "Combatente", type: "class" }];
 					await withActor({ name: "[Quench] Identificador", type: "agent", items }, async (actor) => {

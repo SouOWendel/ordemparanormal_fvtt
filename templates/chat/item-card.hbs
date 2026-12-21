@@ -57,7 +57,7 @@
 	<h4>
 		<details>
 			<summary>{{localize "op.description"}}</summary>
-			{{{ternary data.chatDescription data.chatDescription data.description}}}
+			{{{ternary data.description.chat data.description.chat data.description.value}}}
 		</details>
 	</h4>
 	{{#ifEquals item.type "armament"}}

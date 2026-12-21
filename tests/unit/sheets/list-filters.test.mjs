@@ -13,7 +13,7 @@ import {
 const item = (name, type, system = {}) => ({ name, type, system });
 
 describe("list filters of the new agent sheet", () => {
-	const pistol = item("Pistola Pesada", "armament", { category: 1, using: { state: true } });
+	const pistol = item("Pistola Pesada", "armament", { category: 1, equipped: true });
 	const amulet = item("Amuleto Sagrado", "generalEquipment", { category: 2 });
 
 	it("shows everything with an empty view", () => {

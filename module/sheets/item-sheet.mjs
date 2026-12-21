@@ -190,15 +190,15 @@ export class OrdemItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSh
 			case "description":
 				context.tab = context.tabs[partId];
 				context.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-					this.item.system.description,
+					this.item.system.description.value,
 					{
 						secrets: this.document.isOwner,
 						relativeTo: this.item,
 						rollData: this.item.getRollData(),
 					}
 				);
-				context.enrichedChatDescription = this.item.system.chatDescription
-					? await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.chatDescription, {
+				context.enrichedChatDescription = this.item.system.description.chat
+					? await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.item.system.description.chat, {
 							secrets: this.document.isOwner,
 							relativeTo: this.item,
 							rollData: this.item.getRollData(),

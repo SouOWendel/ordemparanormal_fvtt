@@ -324,20 +324,18 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 			// Sinaliza para o HTML se este item está aberto
 			i.isExpanded = this.expanded.has(i.id);
 
-			if (i.isExpanded && i.system.description) {
-				if (!i.enrichedDescription || i._cachedDescriptionText !== i.system.description) {
-					i.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(i.system.description, {
+			const description = i.system.description?.value;
+			if (i.isExpanded && description) {
+				if (!i.enrichedDescription || i._cachedDescriptionText !== description) {
+					i.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(description, {
 						secrets: this.document.isOwner,
 						rollData: this.actor.getRollData(),
 						relativeTo: this.actor,
 					});
 
-					i._cachedDescriptionText = i.system.description;
+					i._cachedDescriptionText = description;
 				}
 			}
-
-			// Creating the data to use an item
-			i.system.using = !i.system.using ? [true, "fas"] : i.system.using;
 
 			// Append to protections.
 			if (i.type === "protection") {
@@ -807,7 +805,8 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 		const itemId = target.closest(".item").dataset.itemId;
 		const item = this.actor.items.get(itemId);
 
-		if (item.system.description) ChatMessage.create({ content: item.system.chatDescription || item.system.description });
+		const { value, chat } = item.system.description ?? {};
+		if (value) ChatMessage.create({ content: chat || value });
 	}
 
 	/**
@@ -821,11 +820,7 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 		const itemId = target.closest(".item").dataset.itemId;
 		const item = this.actor.items.get(itemId);
 
-		if (!item.system.using || item.system.using.state === false) {
-			return item.update({ "system.using": { state: true, class: "fas" } });
-		} else {
-			return item.update({ "system.using": { state: false, class: "far" } });
-		}
+		return item.update({ "system.equipped": !item.system.equipped });
 	}
 
 	/**

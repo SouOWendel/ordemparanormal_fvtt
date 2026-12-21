@@ -141,7 +141,15 @@ export const LEGACY_ITEMS = [
 		type: "generalEquipment",
 		_stats: { systemVersion: "7.0.0" },
 		img: "systems/ordemparanormal/media/icons/general%20equipments/Lanterna.png",
-		system: { description: "" },
+		system: { description: "<p>Ilumina.</p>", chatDescription: "<p>Clique.</p>", using: { state: false, class: "far" } },
+		effects: [],
+	},
+	{
+		_id: "itemhabilidade00",
+		name: "Golpe",
+		type: "ability",
+		_stats: { systemVersion: "8.0.4" },
+		system: { id: 3, description: "<p>Um golpe.</p>", abilityType: "class" },
 		effects: [],
 	},
 ];

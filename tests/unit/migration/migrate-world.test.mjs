@@ -320,6 +320,28 @@ describe("migrateWorld — class, origin and path become items", () => {
 	});
 });
 
+describe("migrateWorld — phase 3 item paths", () => {
+	it("moves description, chat description and equipped state of world items", async () => {
+		const { game: fake } = install();
+		await migrateWorld();
+		expect(fake.items.get("itemmundo0000000").raw.system).toEqual({
+			description: { value: "<p>Ilumina.</p>", chat: "<p>Clique.</p>" },
+			equipped: false,
+		});
+		expect(fake.items.get("itemhabilidade00").raw.system).toEqual({
+			description: { value: "<p>Um golpe.</p>" },
+			abilityType: "class",
+		});
+	});
+
+	it("moves the description of items inside actors", async () => {
+		const { game: fake } = install();
+		await migrateWorld();
+		const [faca] = fake.actors.get("agent710000000000").raw.items;
+		expect(faca.system.description).toEqual({ value: "<p>Faca</p>" });
+	});
+});
+
 describe("findCompendiumItem", () => {
 	it("matches legacy keys, Portuguese names and names without accents", async () => {
 		install();

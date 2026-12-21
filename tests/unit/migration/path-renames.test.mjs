@@ -462,3 +462,35 @@ describe("phase 2 rename features", () => {
 		);
 	});
 });
+
+describe("phase 3 item renames", () => {
+	const renames = renamesFor("Item", "armament");
+
+	it("moves a value into a child of its own path", () => {
+		const source = { description: "<p>x</p>", chatDescription: "<p>c</p>", using: { state: true, class: "fas" } };
+		migrateSourcePaths(source, renames);
+		expect(source).toEqual({ description: { value: "<p>x</p>", chat: "<p>c</p>" }, equipped: true });
+		// Já migrado: nada muda.
+		expect(migrateSourcePaths(source, renames)).toBe(false);
+	});
+
+	it("persists the nested move as the whole new object, without deleting it", () => {
+		const raw = { description: "<p>x</p>", chatDescription: "<p>c</p>", using: { state: false, class: "far" } };
+		const migrated = structuredClone(raw);
+		migrateSourcePaths(migrated, renames);
+		expect(buildRenameUpdate(raw, migrated, renames)).toEqual({
+			"system.description": { value: "<p>x</p>", chat: "<p>c</p>" },
+			"system.description.chat": "<p>c</p>",
+			"system.-=chatDescription": null,
+			"system.equipped": false,
+			"system.-=using": null,
+		});
+		expect(buildRenameUpdate(migrated, migrated, renames)).toEqual({});
+	});
+
+	it("nested moves are not rewritten in effect keys or macros", () => {
+		expect(renameEffectKey("system.description.value", renames)).toBe("system.description.value");
+		expect(renamePath("description", renames)).toBe("description");
+		expect(renamePath("using.state", renames)).toBe("equipped");
+	});
+});

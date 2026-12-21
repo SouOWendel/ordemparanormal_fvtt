@@ -15,11 +15,10 @@ afterEach(() => {
 });
 
 describe("OrdemItem.getChatData", () => {
-	it("enriches description and chatDescription with the item roll data", async () => {
+	it("enriches description.value and description.chat with the item roll data", async () => {
 		const enrichHTML = vi.fn().mockImplementation(async (content) => `<p>${content}</p>`);
 		const item = makeItem({
-			description: "<p>description</p>",
-			chatDescription: "<p>chat description</p>",
+			description: { value: "<p>description</p>", chat: "<p>chat description</p>" },
 		});
 		item.getRollData = () => ({ item: { damage: { formula: "1d8" } } });
 
@@ -51,8 +50,10 @@ describe("OrdemItem.getChatData", () => {
 					preserveLinks: true,
 				})
 			);
-			expect(data.description).toBe("<p><p>description</p></p>");
-			expect(data.chatDescription).toBe("<p><p>chat description</p></p>");
+			expect(data.description).toEqual({
+				value: "<p><p>description</p></p>",
+				chat: "<p><p>chat description</p></p>",
+			});
 		} finally {
 			foundry.applications.ux.TextEditor.implementation = originalTextEditor;
 		}

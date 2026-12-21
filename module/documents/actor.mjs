@@ -129,7 +129,7 @@ export class OrdemActor extends Actor {
 		const weight = ActorData.items.reduce((w, i) => {
 			if (!physicalItems.includes(i.type)) return w;
 			const q = i.system.quantity || 0;
-			const iw = i.system.using.state ? i.system.weight || 0 : 0;
+			const iw = i.system.equipped ? i.system.weight || 0 : 0;
 			return w + q * iw;
 		}, 0);
 
@@ -159,7 +159,7 @@ export class OrdemActor extends Actor {
 	_prepareItemsDerivedData(actorData, system) {
 		const protections = actorData.items.filter((item) => item.type === "protection");
 		for (const p of protections) {
-			if (typeof p.system.defense === "number" && p.system.using.state === true) {
+			if (typeof p.system.defense === "number" && p.system.equipped === true) {
 				system.attributes.ac.value += p.system.defense;
 			}
 		}

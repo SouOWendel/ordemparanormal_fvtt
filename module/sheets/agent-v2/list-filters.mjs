@@ -70,7 +70,7 @@ export const LIST_FILTER_GROUPS = {
 				{ value: "equipped", label: "op.sheetV2.inventoryFilter.equipped" },
 				{ value: "unequipped", label: "op.sheetV2.inventoryFilter.unequipped" },
 			],
-			value: (item) => (item.system.using?.state === true ? "equipped" : "unequipped"),
+			value: (item) => (item.system.equipped === true ? "equipped" : "unequipped"),
 		},
 	],
 	rituals: [

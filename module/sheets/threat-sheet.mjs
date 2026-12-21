@@ -584,11 +584,14 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 			div.style.fontSize = "0.9em";
 			div.style.borderTop = "1px dashed #ccc";
 			div.style.marginTop = "5px";
-			div.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.description, {
-				secrets: this.document.isOwner,
-				rollData: this.actor.getRollData(),
-				async: true,
-			});
+			div.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+				item.system.description?.value ?? "",
+				{
+					secrets: this.document.isOwner,
+					rollData: this.actor.getRollData(),
+					async: true,
+				}
+			);
 			li.appendChild(div);
 		}
 	}
@@ -761,7 +764,7 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 				actionType: data.actionType ?? "standard",
 				numberOfAttacks: Number(data.numberOfAttacks) || 1,
 				rangeCategory: data.rangeCategory ?? "",
-				using: { state: true },
+				equipped: true,
 				quantity: 1,
 				weight: 0,
 			},

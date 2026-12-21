@@ -14,10 +14,11 @@ describe("ArmamentData.defineSchema()", () => {
 		const schema = ArmamentData.defineSchema();
 		const keys = Object.keys(schema);
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 		expect(keys).toContain("weight");
 		expect(keys).toContain("category");
-		expect(keys).toContain("using");
+		expect(keys).toContain("equipped");
+		expect(keys).not.toContain("using");
 		expect(keys).toContain("quantity");
 		expect(keys).toContain("proficiency");
 		expect(keys).toContain("types");
@@ -64,10 +65,11 @@ describe("GeneralEquipmentData.defineSchema()", () => {
 		const schema = GeneralEquipmentData.defineSchema();
 		const keys = Object.keys(schema);
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 		expect(keys).toContain("weight");
 		expect(keys).toContain("category");
-		expect(keys).toContain("using");
+		expect(keys).toContain("equipped");
+		expect(keys).not.toContain("using");
 		expect(keys).toContain("type");
 		expect(keys).toContain("quantity");
 	});
@@ -78,10 +80,11 @@ describe("ProtectionData.defineSchema()", () => {
 		const schema = ProtectionData.defineSchema();
 		const keys = Object.keys(schema);
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 		expect(keys).toContain("weight");
 		expect(keys).toContain("category");
-		expect(keys).toContain("using");
+		expect(keys).toContain("equipped");
+		expect(keys).not.toContain("using");
 		expect(keys).toContain("defense");
 		expect(keys).toContain("penalty");
 		expect(keys).toContain("quantity");
@@ -92,11 +95,11 @@ describe("AbilityData.defineSchema()", () => {
 	it("returns all top-level keys", () => {
 		const schema = AbilityData.defineSchema();
 		const keys = Object.keys(schema);
-		expect(keys).toContain("id");
+		expect(keys).not.toContain("id");
 		expect(keys).toContain("abilityType");
 		expect(keys).toContain("preRequisite");
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 		expect(keys).toContain("activation");
 	});
 
@@ -113,7 +116,7 @@ describe("RitualData.defineSchema()", () => {
 		const schema = RitualData.defineSchema();
 		const keys = Object.keys(schema);
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 		expect(keys).toContain("circle");
 		expect(keys).toContain("element");
 		expect(keys).toContain("target");
@@ -146,9 +149,9 @@ describe("ClassData.defineSchema()", () => {
 	it("returns all top-level keys", () => {
 		const schema = ClassData.defineSchema();
 		const keys = Object.keys(schema);
-		expect(keys).toContain("id");
+		expect(keys).not.toContain("id");
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 		expect(keys).toContain("hpInitial");
 		expect(keys).toContain("hpPerLevel");
 		expect(keys).toContain("peInitial");
@@ -169,9 +172,9 @@ describe("OriginData.defineSchema()", () => {
 	it("returns all top-level keys", () => {
 		const schema = OriginData.defineSchema();
 		const keys = Object.keys(schema);
-		expect(keys).toContain("id");
+		expect(keys).not.toContain("id");
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 	});
 
 	it("has singleton metadata enabled", () => {
@@ -183,9 +186,9 @@ describe("PathData.defineSchema()", () => {
 	it("returns all top-level keys", () => {
 		const schema = PathData.defineSchema();
 		const keys = Object.keys(schema);
-		expect(keys).toContain("id");
+		expect(keys).not.toContain("id");
 		expect(keys).toContain("description");
-		expect(keys).toContain("chatDescription");
+		expect(keys).not.toContain("chatDescription");
 	});
 
 	it("has singleton metadata enabled", () => {
@@ -200,7 +203,8 @@ describe("PathData.defineSchema()", () => {
 // 		expect(keys).toContain("description");
 //		expect(keys).toContain("weight");
 // 		expect(keys).toContain("category");
-// 		expect(keys).toContain("using");
+// 		expect(keys).toContain("equipped");
+// 		expect(keys).not.toContain("using");
 // 		expect(keys).toContain("type");
 // 		expect(keys).toContain("defense");
 // 		expect(keys).toContain("quantity");
@@ -211,3 +215,22 @@ describe("PathData.defineSchema()", () => {
 // 		expect(AmmunitionData.migrateData(data)).toBe(data);
 // 	});
 // });
+
+describe("item description schema", () => {
+	it("every item type stores description.value and description.chat", async () => {
+		const models = await import("../../../module/data/_module.mjs");
+		for (const name of [
+			"AbilityData",
+			"ArmamentData",
+			"ClassData",
+			"GeneralEquipmentData",
+			"OriginData",
+			"PathData",
+			"ProtectionData",
+			"RitualData",
+		]) {
+			const schema = models[name].defineSchema();
+			expect(Object.keys(schema.description.fields), name).toEqual(["value", "chat"]);
+		}
+	});
+});

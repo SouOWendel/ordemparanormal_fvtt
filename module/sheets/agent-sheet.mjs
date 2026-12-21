@@ -538,10 +538,10 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			return (handler.handler ?? handler).call(this, new PointerEvent("click"), target);
 		};
 		const getItem = (target) => this.document.items.get(target.dataset.itemId);
-		const equipped = (target) => getItem(target)?.system.using?.state === true;
+		const equipped = (target) => getItem(target)?.system.equipped === true;
 		// Só itens de inventário têm o estado de equipado no modelo de dados. O template.json
 		// antigo dá `using` a todos os itens, por isso a checagem é pelo schema.
-		const equippable = (target) => this.isEditable && !!getItem(target)?.system.schema?.fields.using;
+		const equippable = (target) => this.isEditable && !!getItem(target)?.system.schema?.fields.equipped;
 		const editable = () => this.isEditable;
 		return [
 			{
@@ -552,7 +552,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			{
 				label: "op.sheetV2.itemChat",
 				icon: '<i class="fa-solid fa-message"></i>',
-				visible: (target) => !!getItem(target)?.system.description,
+				visible: (target) => !!getItem(target)?.system.description?.value,
 				onClick: (event, target) => run("onSendChat")(target),
 			},
 			{
@@ -705,10 +705,13 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			add("op.quantity", system.quantity);
 			add("op.space", system.weight);
 		}
-		const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.description, {
-			relativeTo: item,
-			secrets: item.isOwner,
-		});
+		const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+			system.description?.value ?? "",
+			{
+				relativeTo: item,
+				secrets: item.isOwner,
+			}
+		);
 		return foundry.applications.handlebars.renderTemplate(`${TEMPLATES}/parts/item-tooltip.hbs`, {
 			item,
 			subtitle: this._getItemSubtitle(item),

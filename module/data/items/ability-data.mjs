@@ -1,4 +1,5 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+import { descriptionField } from "../fields/item-description.mjs";
 
 export class AbilityData extends OrdemDataModel {
 	static migrationTarget = { documentName: "Item", type: "ability" };
@@ -6,9 +7,7 @@ export class AbilityData extends OrdemDataModel {
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {
-			id: new fields.NumberField({ required: true, integer: true, initial: 0 }),
-			description: new fields.HTMLField({ initial: game.i18n.localize("op.itemDescriptionPlaceholder") }),
-			chatDescription: new fields.HTMLField({ initial: "" }),
+			description: descriptionField(),
 			abilityType: new fields.StringField({ initial: "" }),
 			cost: new fields.NumberField({ integer: true, initial: 0 }),
 			preRequisite: new fields.StringField({ initial: "" }),

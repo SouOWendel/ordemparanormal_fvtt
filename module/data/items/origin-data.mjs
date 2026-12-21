@@ -1,4 +1,5 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+import { descriptionField } from "../fields/item-description.mjs";
 import { toIdentifier } from "../../helpers/identifier.mjs";
 
 export class OriginData extends OrdemDataModel {
@@ -7,11 +8,9 @@ export class OriginData extends OrdemDataModel {
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {
-			id: new fields.NumberField({ required: true, integer: true, initial: 0 }),
 			// Nome estável para módulos e regras (ex.: "fighter"); vazio = gerado a partir do nome.
 			identifier: new fields.StringField({ initial: "" }),
-			description: new fields.HTMLField({ initial: game.i18n.localize("op.itemDescriptionPlaceholder") }),
-			chatDescription: new fields.HTMLField({ initial: "" }),
+			description: descriptionField(),
 		};
 	}
 

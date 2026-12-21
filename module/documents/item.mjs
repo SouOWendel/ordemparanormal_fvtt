@@ -242,19 +242,14 @@ export class OrdemItem extends Item {
 	async getChatData(htmlOptions = {}) {
 		const data = this.toObject().system;
 
-		// Rich text description
-		data.description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.description, {
-			relativeTo: this,
-			rollData: this.getRollData(),
-			...htmlOptions,
-		});
-
-		// Rich text description
-		data.chatDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.chatDescription, {
-			relativeTo: this,
-			rollData: this.getRollData(),
-			...htmlOptions,
-		});
+		// Descrições da ficha e do chat, já com os enriquecimentos.
+		const enrich = (text) =>
+			foundry.applications.ux.TextEditor.implementation.enrichHTML(text ?? "", {
+				relativeTo: this,
+				rollData: this.getRollData(),
+				...htmlOptions,
+			});
+		data.description = { value: await enrich(data.description?.value), chat: await enrich(data.description?.chat) };
 
 		return data;
 	}

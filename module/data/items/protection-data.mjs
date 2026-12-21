@@ -1,4 +1,5 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+import { descriptionField } from "../fields/item-description.mjs";
 
 export class ProtectionData extends OrdemDataModel {
 	static migrationTarget = { documentName: "Item", type: "protection" };
@@ -6,14 +7,10 @@ export class ProtectionData extends OrdemDataModel {
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {
-			description: new fields.HTMLField({ initial: game.i18n.localize("op.itemDescriptionPlaceholder") }),
-			chatDescription: new fields.HTMLField({ initial: "" }),
+			description: descriptionField(),
 			weight: new fields.NumberField({ required: true, integer: false, initial: 1 }),
 			category: new fields.NumberField({ required: true, integer: true, initial: 0 }),
-			using: new fields.SchemaField({
-				state: new fields.BooleanField({ initial: true }),
-				class: new fields.StringField({ initial: "fas" }),
-			}),
+			equipped: new fields.BooleanField({ initial: true }),
 			defense: new fields.NumberField({ required: true, integer: true, initial: 0 }),
 			penalty: new fields.StringField({ initial: "" }),
 			quantity: new fields.NumberField({ required: true, integer: true, initial: 1 }),

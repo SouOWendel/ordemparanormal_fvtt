@@ -419,7 +419,7 @@ function resolveAttackerToken(attackerActor) {
 }
 
 /**
- * List the defender's melee weapons that are equipped (using.state === true) and
+ * List the defender's melee weapons that are equipped (`system.equipped`) and
  * therefore eligible to perform a counter-attack.
  *
  * @param {object} defender
@@ -427,9 +427,7 @@ function resolveAttackerToken(attackerActor) {
  */
 export function listCounterAttackWeapons(defender) {
 	const items = defender?.items?.contents ?? defender?.items ?? [];
-	return [...items].filter(
-		(item) => item.type === "armament" && item.system?.using?.state === true && isMeleeAttack(item)
-	);
+	return [...items].filter((item) => item.type === "armament" && item.system?.equipped === true && isMeleeAttack(item));
 }
 
 /**
