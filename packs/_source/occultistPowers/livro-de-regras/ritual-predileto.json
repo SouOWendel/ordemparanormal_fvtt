@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Ritual%20Predileto.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Escolha um ritual que você conhece. Você reduz em –1 PE o custo do ritual. Essa redução se acumula com reduções fornecidas por outras fontes.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Escolha um ritual que você conhece. Você reduz em –1 PE o custo do ritual. Essa redução se acumula com reduções fornecidas por outras fontes.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

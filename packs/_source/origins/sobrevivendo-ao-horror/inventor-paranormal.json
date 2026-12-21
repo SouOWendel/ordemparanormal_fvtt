@@ -5,10 +5,11 @@
   "_id": "1vMoy6zPGSphglYA",
   "img": "systems/ordemparanormal/media/icons/origins/inventor-paranormal.webp",
   "system": {
-    "id": 0,
     "identifier": "inventor-paranormal",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 10-11 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 10-11 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

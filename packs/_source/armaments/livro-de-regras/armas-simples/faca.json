@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/faca.svg",
   "system": {
-    "description": "<p>Uma l&acirc;mina longa e afiada, como uma navalha, uma faca de churrasco ou uma faca militar (facas de cozinha pequenas causam apenas 1d3 pontos de dano). &Eacute; uma arma &aacute;gil e pode ser arremessada.</p>",
     "weight": 1,
     "category": "0",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Uma l&acirc;mina longa e afiada, como uma navalha, uma faca de churrasco ou uma faca militar (facas de cozinha pequenas causam apenas 1d3 pontos de dano). &Eacute; uma arma &aacute;gil e pode ser arremessada.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

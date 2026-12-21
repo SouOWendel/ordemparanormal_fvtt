@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Prote%C3%A7%C3%A3o%20Pesada.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "NEX 30%",
-    "description": "<p>Voc&ecirc; recebe profici&ecirc;ncia com Prote&ccedil;&otilde;es Pesadas.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; recebe profici&ecirc;ncia com Prote&ccedil;&otilde;es Pesadas.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

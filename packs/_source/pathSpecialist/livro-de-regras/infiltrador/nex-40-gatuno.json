@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Infiltrador/Gatuno.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; recebe +5 em Atletismo e Crime e pode percorrer seu deslocamento normal quando se esconder sem penalidade (veja a per&iacute;cia Furtividade).</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; recebe +5 em Atletismo e Crime e pode percorrer seu deslocamento normal quando se esconder sem penalidade (veja a per&iacute;cia Furtividade).</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

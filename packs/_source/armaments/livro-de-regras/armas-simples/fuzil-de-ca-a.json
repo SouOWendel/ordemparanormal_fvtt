@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/fuzil-de-caca.svg",
   "system": {
-    "description": "<p>Esta arma de fogo é bastante popular entre fazendeiros, caçadores e atiradores esportistas.</p>",
     "weight": 2,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": true
-    }
+    },
+    "description": {
+      "value": "<p>Esta arma de fogo é bastante popular entre fazendeiros, caçadores e atiradores esportistas.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

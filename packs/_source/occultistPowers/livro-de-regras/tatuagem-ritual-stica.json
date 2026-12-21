@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Tatuagem%20Ritual%C3%ADstica.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>S&iacute;mbolos marcados em sua pele reduzem em &ndash;1 PE o custo de rituais de alcance pessoal que t&ecirc;m voc&ecirc; como alvo.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>S&iacute;mbolos marcados em sua pele reduzem em &ndash;1 PE o custo de rituais de alcance pessoal que t&ecirc;m voc&ecirc; como alvo.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/sacrificar-os-joelhos.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Força 2",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 15 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": "",
     "activation": "reaction",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 15 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

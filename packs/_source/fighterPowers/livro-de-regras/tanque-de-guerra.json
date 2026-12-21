@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Tanque%20de%20Guerra.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Proteção Pesada",
-    "description": "<p>Se estiver usando uma proteção pesada, a Defesa e a resistência a dano que ela fornece aumentam em +2.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Se estiver usando uma proteção pesada, a Defesa e a resistência a dano que ela fornece aumentam em +2.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

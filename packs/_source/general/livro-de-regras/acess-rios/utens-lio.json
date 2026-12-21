@@ -3,15 +3,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/accessories/utensilio.svg",
   "system": {
-    "description": "Your text here.",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "Your text here."
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "Ni1u5qDHXarXRlij",

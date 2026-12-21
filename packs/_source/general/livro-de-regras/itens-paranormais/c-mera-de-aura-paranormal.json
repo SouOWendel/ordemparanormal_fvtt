@@ -4,15 +4,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/paranormal/camera-de-aura-paranormal.svg",
   "system": {
-    "description": "A descrição do seu item aqui.",
     "weight": 1,
     "category": "2",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "A descrição do seu item aqui."
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

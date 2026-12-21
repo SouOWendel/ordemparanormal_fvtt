@@ -5,10 +5,11 @@
   "_id": "I2EWNDBiXdeJanpR",
   "img": "systems/ordemparanormal/media/icons/origins/explorador.svg",
   "system": {
-    "id": 0,
     "identifier": "explorador",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 9 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 9 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

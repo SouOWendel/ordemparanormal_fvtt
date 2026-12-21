@@ -3,15 +3,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/arpeu.svg",
   "system": {
-    "description": "<p>Um gancho de a&ccedil;o amarrado na ponta de uma corda para se fixar em muros, janelas, parapeitos de pr&eacute;dios... Prender um arp&eacute;u exige um teste de Pontaria (DT 15). Subir um muro com a ajuda de uma corda fornece +5 no teste de Atletismo.</p>",
     "weight": 1,
     "category": "0",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Um gancho de a&ccedil;o amarrado na ponta de uma corda para se fixar em muros, janelas, parapeitos de pr&eacute;dios... Prender um arp&eacute;u exige um teste de Pontaria (DT 15). Subir um muro com a ajuda de uma corda fornece +5 no teste de Atletismo.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "peeofSVjDPX82dVA",

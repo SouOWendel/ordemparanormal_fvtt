@@ -5,11 +5,12 @@
   "_id": "0SLSIQ14HTyZad6G",
   "img": "systems/ordemparanormal/media/icons/paths/maledictologo.webp",
   "system": {
-    "id": 0,
     "identifier": "maledictologo",
     "classIdentifier": "occultist",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 45 do Arquivos Secretos 1</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 45 do Arquivos Secretos 1</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

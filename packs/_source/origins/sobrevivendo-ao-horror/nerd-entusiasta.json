@@ -5,10 +5,11 @@
   "_id": "6SsF70Yj4ShgRkuR",
   "img": "systems/ordemparanormal/media/icons/origins/nerd-entusiasta.svg",
   "system": {
-    "id": 0,
     "identifier": "nerd-entusiasta",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 13 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 13 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

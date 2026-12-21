@@ -3,16 +3,15 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/bloqueador-de-sinais.svg",
   "system": {
-    "description": "<p>Este dispositivo compacto emite ondas que &ldquo;poluem&rdquo; a frequ&ecirc;ncia de r&aacute;dio usada por celulares, impedindo que qualquer aparelho desse tipo em alcance m&eacute;dio se conecte</p>",
-    "chatDescription": "",
     "weight": 1,
     "category": 1,
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Este dispositivo compacto emite ondas que &ldquo;poluem&rdquo; a frequ&ecirc;ncia de r&aacute;dio usada por celulares, impedindo que qualquer aparelho desse tipo em alcance m&eacute;dio se conecte</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "peeofSVjDPX82dVA",

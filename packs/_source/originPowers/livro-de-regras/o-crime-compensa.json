@@ -4,13 +4,14 @@
   "_id": "t9z6xySQc088OJqi",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/o-crime-compensa.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>No final de uma miss&atilde;o, escolha um item encontrado na miss&atilde;o. Em sua pr&oacute;xima miss&atilde;o, voc&ecirc; pode incluir esse item em seu invent&aacute;rio sem que ele conte em seu limite de itens por patente.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>No final de uma miss&atilde;o, escolha um item encontrado na miss&atilde;o. Em sua pr&oacute;xima miss&atilde;o, voc&ecirc; pode incluir esse item em seu invent&aacute;rio sem que ele conte em seu limite de itens por patente.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

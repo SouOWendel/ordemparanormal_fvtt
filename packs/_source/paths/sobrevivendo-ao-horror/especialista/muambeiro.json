@@ -5,11 +5,12 @@
   "_id": "8uqQc5crdy4kViDA",
   "img": "systems/ordemparanormal/media/icons/paths/muambeiro.svg",
   "system": {
-    "id": 0,
     "identifier": "muambeiro",
     "classIdentifier": "specialist",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 25 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 25 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

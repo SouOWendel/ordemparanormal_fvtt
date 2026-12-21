@@ -4,13 +4,14 @@
   "_id": "NiYXA1QZO5Z0D59k",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/para-bellum.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; recebe +2 em rolagens de dano&nbsp;com armas de fogo.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Voc&ecirc; recebe +2 em rolagens de dano&nbsp;com armas de fogo.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

@@ -337,14 +337,8 @@
       "_id": "wyeMoIAxJcppLKQC",
       "img": "icons/magic/lightning/claws-unarmed-strike-teal.webp",
       "system": {
-        "description": "A descrição do seu item aqui.",
-        "chatDescription": "",
         "weight": 1,
         "category": 0,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "quantity": 1,
         "proficiency": "",
         "types": {
@@ -384,7 +378,12 @@
         },
         "actionType": "standard",
         "numberOfAttacks": 1,
-        "rangeCategory": ""
+        "rangeCategory": "",
+        "description": {
+          "value": "A descrição do seu item aqui.",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "folder": null,
@@ -410,14 +409,15 @@
       "name": "FALSA NOSTALGIA",
       "type": "ability",
       "system": {
-        "id": 0,
         "abilityType": "ability",
         "preRequisite": "",
-        "description": "<p>Ele trás aquele sentimento de nostalgia, aquele gosto amargo na boca, aquela saudade...tempos que não voltam mais, seres que estão em alcance curto perdem 2d6 de SAN e ficam Frustrados e Lentos pela cena, a sua mente é tomada por memórias antigas, algumas talvez sequer existissem, mas são boas memórias, essa nostalgia entrega uma tristeza insuportável. </p><p>Vontade DT 20 anula condição e reduz dano pela metade. Caso falhe na primeira vez, pode tentar fazer outro teste de Vontade toda rodada para tirar as condições.</p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": 0,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Ele trás aquele sentimento de nostalgia, aquele gosto amargo na boca, aquela saudade...tempos que não voltam mais, seres que estão em alcance curto perdem 2d6 de SAN e ficam Frustrados e Lentos pela cena, a sua mente é tomada por memórias antigas, algumas talvez sequer existissem, mas são boas memórias, essa nostalgia entrega uma tristeza insuportável. </p><p>Vontade DT 20 anula condição e reduz dano pela metade. Caso falhe na primeira vez, pode tentar fazer outro teste de Vontade toda rodada para tirar as condições.</p>",
+          "chat": ""
+        }
       },
       "_id": "QiqD5QzXhQxWIEAj",
       "img": "icons/magic/time/clock-spinning-gold-pink.webp",
@@ -445,14 +445,15 @@
       "name": "ABSORVER MEMÓRIAS",
       "type": "ability",
       "system": {
-        "id": 0,
         "abilityType": "",
         "preRequisite": "",
-        "description": "<p>Se um ser tiver sido afetado por Falsa Nostalgia, Ele pode absorver as memórias recuperando uma quantidade de PV igual a metade do dano de SAN causado.</p>",
-        "chatDescription": "",
         "activation": "free",
         "cost": 0,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Se um ser tiver sido afetado por Falsa Nostalgia, Ele pode absorver as memórias recuperando uma quantidade de PV igual a metade do dano de SAN causado.</p>",
+          "chat": ""
+        }
       },
       "_id": "k0SWBkvIueb6XTnX",
       "img": "icons/magic/time/hourglass-yellow-green.webp",
@@ -480,14 +481,15 @@
       "name": "FASCÍNIO PELO LAZER",
       "type": "ability",
       "system": {
-        "id": 0,
         "abilityType": "",
         "preRequisite": "",
-        "description": "<p>Aplica a condição de Fascinado para aqueles afetados por Falsa Nostalgia.</p>",
-        "chatDescription": "",
         "activation": "complete",
         "cost": 0,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Aplica a condição de Fascinado para aqueles afetados por Falsa Nostalgia.</p>",
+          "chat": ""
+        }
       },
       "_id": "INFf3ggPsRb8RHWu",
       "img": "icons/magic/control/debuff-energy-hold-teal-blue.webp",
@@ -515,14 +517,15 @@
       "name": "MAL SINTONIZADO",
       "type": "ability",
       "system": {
-        "id": 0,
         "abilityType": "",
         "preRequisite": "",
-        "description": "<p>Carrega uma grande carga de sons de estática e instrumentos desafinados e dispara em uma linha reta de 9m de distância com 3m de largura. Alvos atingidos ficam Surdos por 1d4 rodadas e recebem 2d8 + 2 dano de Energia. Reflexos DT 18 anula condição e reduz o dano pela metade.</p>",
-        "chatDescription": "",
         "activation": "",
         "cost": 0,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Carrega uma grande carga de sons de estática e instrumentos desafinados e dispara em uma linha reta de 9m de distância com 3m de largura. Alvos atingidos ficam Surdos por 1d4 rodadas e recebem 2d8 + 2 dano de Energia. Reflexos DT 18 anula condição e reduz o dano pela metade.</p>",
+          "chat": ""
+        }
       },
       "_id": "oJZr8JkFrP4a7MCl",
       "img": "icons/magic/sonic/scream-wail-shout-teal.webp",

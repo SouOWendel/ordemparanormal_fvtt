@@ -704,10 +704,7 @@
       "_id": "5V18HNvViVYpSoKG",
       "img": "systems/ordemparanormal/media/icons/classes/especialista.svg",
       "system": {
-        "id": 0,
         "identifier": "specialist",
-        "description": "<p><strong>Um agente que confia mais em esperteza do que em força bruta. Um especialista se vale de conhecimento técnico, raciocínio rápido ou mesmo lábia para resolver mistérios e enfrentar o paranormal.</strong></p><p>Cientistas, inventores, pesquisadores e técnicos de vários tipos são exemplos de especialistas, que são tão variados quanto as áreas do conhecimento e da tecnologia. Alguns ainda preferem estudar en\u0002genharia social e se tornam excelentes espiões infiltrados, ou mesmo estudam técnicas especiais de combate como artes marciais e tiro a distância, aliando conheci\u0002mento técnico e habilidade.</p><p>O que une todos os especialistas é sua incrível capacidade de aprender e improvisar usando seu intelecto e conhecimento avançado, que pode tirar o grupo todo dos mais diversos tipos de enrascadas.</p><p><strong>Especialistas Famosos:</strong> Aaron, Arthur Cervero, Rubens Naluti, Elizabeth Webber, Samuel Norte, Chizue Akechi.</p>",
-        "chatDescription": "",
         "disableCalculations": false,
         "hpInitial": 16,
         "hpPerLevel": 3,
@@ -718,7 +715,11 @@
         "sanInitial": 16,
         "sanPerLevel": 4,
         "skillCount": 0,
-        "isSurvivor": false
+        "isSurvivor": false,
+        "description": {
+          "value": "<p><strong>Um agente que confia mais em esperteza do que em força bruta. Um especialista se vale de conhecimento técnico, raciocínio rápido ou mesmo lábia para resolver mistérios e enfrentar o paranormal.</strong></p><p>Cientistas, inventores, pesquisadores e técnicos de vários tipos são exemplos de especialistas, que são tão variados quanto as áreas do conhecimento e da tecnologia. Alguns ainda preferem estudar en\u0002genharia social e se tornam excelentes espiões infiltrados, ou mesmo estudam técnicas especiais de combate como artes marciais e tiro a distância, aliando conheci\u0002mento técnico e habilidade.</p><p>O que une todos os especialistas é sua incrível capacidade de aprender e improvisar usando seu intelecto e conhecimento avançado, que pode tirar o grupo todo dos mais diversos tipos de enrascadas.</p><p><strong>Especialistas Famosos:</strong> Aaron, Arthur Cervero, Rubens Naluti, Elizabeth Webber, Samuel Norte, Chizue Akechi.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "folder": null,
@@ -749,10 +750,11 @@
       "_id": "qd2OCVUP87LOHtK9",
       "img": "systems/ordemparanormal/media/icons/origins/nerd-entusiasta.svg",
       "system": {
-        "id": 0,
         "identifier": "nerd-entusiasta",
-        "description": "<p>Você pode encontrar esse conteúdo na <strong>página 13 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-        "chatDescription": ""
+        "description": {
+          "value": "<p>Você pode encontrar esse conteúdo na <strong>página 13 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "sort": 0,
@@ -782,12 +784,13 @@
       "_id": "5p6Jtug7wBZQlCRA",
       "img": "systems/ordemparanormal/media/icons/paths/bibliotecario.svg",
       "system": {
-        "id": 0,
         "identifier": "bibliotecario",
         "classIdentifier": "specialist",
         "preRequisite": "",
-        "description": "<p>Você pode encontrar esse conteúdo na <strong>página 23 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-        "chatDescription": ""
+        "description": {
+          "value": "<p>Você pode encontrar esse conteúdo na <strong>página 23 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "sort": 0,
@@ -815,16 +818,15 @@
       "type": "generalEquipment",
       "img": "systems/ordemparanormal/media/icons/equipments/accessories/amuleto-sagrado.svg",
       "system": {
-        "description": "<p>Um utensílio especial (segue todas as regras de utensílios comuns, mas possui efeitos adicionais) na forma de shimenawa, rosário, fio de contas, contas de oração ou qualquer outro objeto que reforce sua fé e ajude a blindá-lo das desgraças do dia a dia. Fornece +2 em Religião e Vontade.</p>",
-        "chatDescription": "",
         "weight": 1,
         "category": 0,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Um utensílio especial (segue todas as regras de utensílios comuns, mas possui efeitos adicionais) na forma de shimenawa, rosário, fio de contas, contas de oração ou qualquer outro objeto que reforce sua fé e ajude a blindá-lo das desgraças do dia a dia. Fornece +2 em Religião e Vontade.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [
         {
@@ -908,16 +910,15 @@
       "_id": "nPiczlGboHbfW4E5",
       "img": "systems/ordemparanormal/media/icons/equipments/operational/mochila-militar.svg",
       "system": {
-        "description": "<p>Uma mochila leve e de alta qualidade. Ela n&atilde;o usa nenhum espa&ccedil;o e aumenta sua capacidade de carga em 2 espa&ccedil;os.</p>",
-        "chatDescription": "",
         "weight": 0,
         "category": 1,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Uma mochila leve e de alta qualidade. Ela n&atilde;o usa nenhum espa&ccedil;o e aumenta sua capacidade de carga em 2 espa&ccedil;os.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [
         {
@@ -1002,16 +1003,15 @@
       "_id": "DFjJLWmRmvqnFSDh",
       "img": "systems/ordemparanormal/media/icons/equipments/accessories/notebook.svg",
       "system": {
-        "description": "<p>Um utens&iacute;lio especial. Como um celu\u0002lar, se tiver acesso a internet fornece +2 em testes de per&iacute;cia que envolvem adquirir informa&ccedil;&otilde;es. Al&eacute;m disso, por sua tela maior, pode ser usado para entre\u0002tenimento de forma mais agrad&aacute;vel; ao relaxar em cenas de interl&uacute;dio, voc&ecirc; recupera 1 ponto adicional de Sanidade. A luz do monitor ilumina em um cone de 4,5m. Tablets est&atilde;o inclusos como uma varia&ccedil;&atilde;o de notebook.</p>",
-        "chatDescription": "",
         "weight": 2,
         "category": 0,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Um utens&iacute;lio especial. Como um celu\u0002lar, se tiver acesso a internet fornece +2 em testes de per&iacute;cia que envolvem adquirir informa&ccedil;&otilde;es. Al&eacute;m disso, por sua tela maior, pode ser usado para entre\u0002tenimento de forma mais agrad&aacute;vel; ao relaxar em cenas de interl&uacute;dio, voc&ecirc; recupera 1 ponto adicional de Sanidade. A luz do monitor ilumina em um cone de 4,5m. Tablets est&atilde;o inclusos como uma varia&ccedil;&atilde;o de notebook.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "folder": null,
@@ -1045,16 +1045,15 @@
       "_id": "DejLdHcMmiEVSe08",
       "img": "systems/ordemparanormal/media/icons/equipments/accessories/chave-de-fenda-universal.svg",
       "system": {
-        "description": "<p>Esta ferramenta pode ser considerada um milagre da engenharia humana. Com ela em m&atilde;os, voc&ecirc; &eacute; capaz de resolver quase qualquer problema. Fornece +2 em testes de per&iacute;cia para criar ou reparar objetos, desde panelas de cozinha at&eacute; motores de avi&atilde;o. Tamb&eacute;m fornece o b&ocirc;nus se usada como item de apoio em situa&ccedil;&otilde;es especiais, como lidar com cabos para hackear um servidor.</p>",
-        "chatDescription": "",
         "weight": 1,
         "category": 0,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Esta ferramenta pode ser considerada um milagre da engenharia humana. Com ela em m&atilde;os, voc&ecirc; &eacute; capaz de resolver quase qualquer problema. Fornece +2 em testes de per&iacute;cia para criar ou reparar objetos, desde panelas de cozinha at&eacute; motores de avi&atilde;o. Tamb&eacute;m fornece o b&ocirc;nus se usada como item de apoio em situa&ccedil;&otilde;es especiais, como lidar com cabos para hackear um servidor.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "folder": null,
@@ -1084,14 +1083,8 @@
       "type": "armament",
       "img": "systems/ordemparanormal/media/icons/armament/revolver-compacto.svg",
       "system": {
-        "description": "<p>Uma arma de baixo calibre, projetada para ser facilmente escondida no corpo. Se for treinado em Crime, você consegue carregar uma dessas armas sem que ela ocupe um espaço.</p>",
-        "chatDescription": "",
         "weight": 0,
         "category": 1,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "quantity": 1,
         "proficiency": "simpleWeapons",
         "types": {
@@ -1131,7 +1124,12 @@
         },
         "actionType": "standard",
         "numberOfAttacks": 1,
-        "rangeCategory": ""
+        "rangeCategory": "",
+        "description": {
+          "value": "<p>Uma arma de baixo calibre, projetada para ser facilmente escondida no corpo. Se for treinado em Crime, você consegue carregar uma dessas armas sem que ela ocupe um espaço.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "flags": {},
@@ -1160,14 +1158,15 @@
       "name": "O Inteligentão",
       "type": "ability",
       "system": {
-        "id": 1,
         "abilityType": "origin",
         "preRequisite": "",
-        "description": "<p>O bônus que você recebe ao utilizar a ação de interlúdio ler aumenta em +1 dado (de +1d6 para +2d6).</p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>O bônus que você recebe ao utilizar a ação de interlúdio ler aumenta em +1 dado (de +1d6 para +2d6).</p>",
+          "chat": ""
+        }
       },
       "_id": "MuOOq1Eg1ZfIEndm",
       "img": "icons/sundries/books/book-stack.webp",
@@ -1197,14 +1196,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Bibliotecario/bibliotecario-10.svg",
       "system": {
-        "id": 0,
         "abilityType": "path",
         "preRequisite": "Trilha: Bibliotecário",
-        "description": "<p>Você pode se lembrar de muitas informações úteis de suas leituras. Quando faz um teste de perícia (exceto Luta e Pontaria), você pode gastar <strong>2 PE</strong> para mudar o atributo-base da perícia para <strong>Intelecto</strong>. Se possuir o poder <strong>Conhecimento Aplicado</strong>, em vez disso seu custo é reduzido em <strong>–1 PE</strong>.</p>",
-        "chatDescription": "",
         "activation": "free",
         "cost": 2,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Você pode se lembrar de muitas informações úteis de suas leituras. Quando faz um teste de perícia (exceto Luta e Pontaria), você pode gastar <strong>2 PE</strong> para mudar o atributo-base da perícia para <strong>Intelecto</strong>. Se possuir o poder <strong>Conhecimento Aplicado</strong>, em vez disso seu custo é reduzido em <strong>–1 PE</strong>.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "folder": "diewwdueVbtezoUg",
@@ -1233,14 +1233,15 @@
       "name": "Tampinha",
       "type": "ability",
       "system": {
-        "id": 4,
         "abilityType": "ability",
         "preRequisite": "",
-        "description": "<p>Voc&ecirc; possui deslocamento 6m e tamanho Pequeno (+5 em testes de Furtividade, -5 em manobras de combate, precisa usar armas leves como armas de uma m&atilde;o e armas de uma m&atilde;o como armas de duas m&atilde;os, e n&atilde;o pode usar armas de duas m&atilde;os).</p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Voc&ecirc; possui deslocamento 6m e tamanho Pequeno (+5 em testes de Furtividade, -5 em manobras de combate, precisa usar armas leves como armas de uma m&atilde;o e armas de uma m&atilde;o como armas de duas m&atilde;os, e n&atilde;o pode usar armas de duas m&atilde;os).</p>",
+          "chat": ""
+        }
       },
       "_id": "ivmBCjpmeet4yRlr",
       "img": "icons/magic/control/silhouette-hold-change-blue.webp",
@@ -1323,14 +1324,15 @@
       "name": "Sorte de Principiante",
       "type": "ability",
       "system": {
-        "id": 4,
         "abilityType": "ability",
         "preRequisite": "",
-        "description": "<p>Você recebe +2 em Defesa e +5 em todos os testes de resistência. Inimigos normalmente ignoram crianças, justamente por elas serem menos perigosas!</p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Você recebe +2 em Defesa e +5 em todos os testes de resistência. Inimigos normalmente ignoram crianças, justamente por elas serem menos perigosas!</p>",
+          "chat": ""
+        }
       },
       "_id": "LejIdMKyWoFbNC3m",
       "img": "icons/commodities/flowers/clover.webp",
@@ -1466,16 +1468,15 @@
       "name": "Cartela de Figurinhas",
       "type": "generalEquipment",
       "system": {
-        "description": "<p>Algumas figurinhas de frutas e tamb&eacute;m de personagens bonitos de anime shoujo.</p>",
-        "chatDescription": "",
         "weight": 0,
         "category": 0,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 2
+        "quantity": 2,
+        "description": {
+          "value": "<p>Algumas figurinhas de frutas e tamb&eacute;m de personagens bonitos de anime shoujo.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "_id": "TBWKfpxqo4cRShFs",
       "img": "icons/sundries/documents/document-letter-blue.webp",
@@ -1505,14 +1506,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Ecl%C3%A9tico.svg",
       "system": {
-        "id": 0,
         "abilityType": "class",
         "preRequisite": "",
-        "description": "<p>Quando faz um teste de uma per&iacute;cia, voc&ecirc; pode gastar 2 PE para receber os benef&iacute;cios de ser treinado nesta per&iacute;cia.</p>",
-        "chatDescription": "",
         "activation": "free",
         "cost": 2,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Quando faz um teste de uma per&iacute;cia, voc&ecirc; pode gastar 2 PE para receber os benef&iacute;cios de ser treinado nesta per&iacute;cia.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "flags": {},
@@ -1542,14 +1544,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Perito.svg",
       "system": {
-        "id": 0,
         "abilityType": "class",
         "preRequisite": "",
-        "description": "<p>Escolha duas perícias nas quais você é treinado (exceto Luta e Pontaria). Quando faz um teste de uma dessas perícias, você pode gastar 2 PE para somar +1d6 no resultado do teste. Conforme avança de NEX, você pode gastar +1 PE para aumentar o dado de bônus (veja a Tabela 1.4). Por exemplo, em NEX 55%, pode gastar 4 PE para receber +1d10 no teste.</p><p><strong>(Perito em Ciências e Intuição)</strong></p>",
-        "chatDescription": "",
         "activation": "reaction",
         "cost": 2,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Escolha duas perícias nas quais você é treinado (exceto Luta e Pontaria). Quando faz um teste de uma dessas perícias, você pode gastar 2 PE para somar +1d6 no resultado do teste. Conforme avança de NEX, você pode gastar +1 PE para aumentar o dado de bônus (veja a Tabela 1.4). Por exemplo, em NEX 55%, pode gastar 4 PE para receber +1d10 no teste.</p><p><strong>(Perito em Ciências e Intuição)</strong></p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "flags": {},
@@ -1579,14 +1582,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/plano-de-fuga.svg",
       "system": {
-        "id": 0,
         "abilityType": "class",
         "preRequisite": "",
-        "description": "<p>A todo momento você está criando cenários imaginários e possibilidades na sua mente, pensando em estratégias que usaria para escapar de perseguidores. Você pode usar Intelecto no lugar de Força para a ação criar obstáculos (p. 90) em uma perseguição. Além disso, uma vez por cena, pode gastar 2 PE para dispensar o teste e ser bem-sucedido nesta ação. </p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": 2,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>A todo momento você está criando cenários imaginários e possibilidades na sua mente, pensando em estratégias que usaria para escapar de perseguidores. Você pode usar Intelecto no lugar de Força para a ação criar obstáculos (p. 90) em uma perseguição. Além disso, uma vez por cena, pode gastar 2 PE para dispensar o teste e ser bem-sucedido nesta ação. </p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "flags": {},

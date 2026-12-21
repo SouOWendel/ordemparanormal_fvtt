@@ -5,10 +5,11 @@
   "_id": "XBv0fs5KnGl6bq7M",
   "img": "systems/ordemparanormal/media/icons/origins/transtornado-arrependido.webp",
   "system": {
-    "id": 0,
     "identifier": "transtornado-arrependido",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 43 do Arquivos Secretos 1</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 43 do Arquivos Secretos 1</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

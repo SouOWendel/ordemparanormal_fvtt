@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/M%C3%A3os%20R%C3%A1pidas.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Agilidade 3 & Crime",
-    "description": "<p>Ao fazer um teste de Crime, voc&ecirc; pode pagar 1 PE para faz&ecirc;-lo como uma a&ccedil;&atilde;o livre.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 1,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Ao fazer um teste de Crime, voc&ecirc; pode pagar 1 PE para faz&ecirc;-lo como uma a&ccedil;&atilde;o livre.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

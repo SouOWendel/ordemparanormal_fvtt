@@ -5,11 +5,12 @@
   "_id": "MDNNf58yN6QBfO8m",
   "img": "systems/ordemparanormal/media/icons/paths/monstruoso-de-conhecimento.webp",
   "system": {
-    "id": 0,
     "identifier": "monstruoso-conhecimento",
     "classIdentifier": "fighter",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 17-21 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 17-21 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 600000,

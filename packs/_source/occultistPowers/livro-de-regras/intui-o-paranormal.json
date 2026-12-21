@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Intui%C3%A7%C3%A3o%20Paranormal.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Sempre que usa a a&ccedil;&atilde;o facilitar investiga&ccedil;&atilde;o, voc&ecirc; soma seu Intelecto ou Presen&ccedil;a no teste (&agrave; sua escolha).</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Sempre que usa a a&ccedil;&atilde;o facilitar investiga&ccedil;&atilde;o, voc&ecirc; soma seu Intelecto ou Presen&ccedil;a no teste (&agrave; sua escolha).</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

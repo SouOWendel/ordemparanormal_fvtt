@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Monstruoso/monstruoso-energia-10.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "Trilha: Monstruoso (Energia)",
-    "description": "<p>Voc&ecirc; se torna treinado em Ocultismo (se j&aacute; for treinado, em vez disso recebe +2 nessa per&iacute;cia). Uma vez por dia, voc&ecirc; precisa executar uma etapa ritual&iacute;stica desse elemento. Se fizer isso, at&eacute; o fim do dia voc&ecirc; recebe os efeitos descritos a seguir, conforme o elemento escolhido. Caso contr&aacute;rio, voc&ecirc; sofre de fome e sede nesse dia.</p><p><strong>Energia:</strong> Sua pele ganha cicatrizes de queimaduras el&eacute;tricas com m&uacute;ltiplas cores. Voc&ecirc; recebe resist&ecirc;ncia a corte, eletricidade, fogo e Energia 5 e soma sua Agilidade na RD recebida por um bloqueio bem-sucedido, mas sofre <strong>@DisplayDice[qtd:1|sign:minus|dc:d20]</strong> em Investiga&ccedil;&atilde;o e Percep&ccedil;&atilde;o.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; se torna treinado em Ocultismo (se j&aacute; for treinado, em vez disso recebe +2 nessa per&iacute;cia). Uma vez por dia, voc&ecirc; precisa executar uma etapa ritual&iacute;stica desse elemento. Se fizer isso, at&eacute; o fim do dia voc&ecirc; recebe os efeitos descritos a seguir, conforme o elemento escolhido. Caso contr&aacute;rio, voc&ecirc; sofre de fome e sede nesse dia.</p><p><strong>Energia:</strong> Sua pele ganha cicatrizes de queimaduras el&eacute;tricas com m&uacute;ltiplas cores. Voc&ecirc; recebe resist&ecirc;ncia a corte, eletricidade, fogo e Energia 5 e soma sua Agilidade na RD recebida por um bloqueio bem-sucedido, mas sofre <strong>@DisplayDice[qtd:1|sign:minus|dc:d20]</strong> em Investiga&ccedil;&atilde;o e Percep&ccedil;&atilde;o.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "dO7VaSBS6asgV6AC",

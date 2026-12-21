@@ -4,10 +4,7 @@
   "_id": "QNnkODg2lZLQSw3T",
   "img": "systems/ordemparanormal/media/icons/classes/combatente.svg",
   "system": {
-    "id": 0,
     "identifier": "fighter",
-    "description": "<p><strong>Treinado para lutar com todo tipo de armas, e com a força e a coragem para encarar os perigos de frente. É o tipo de agente que prefere abordagens mais diretas e costuma atirar primeiro e perguntar depois.</strong></p><p>Do mercenário especialista em armas de fogo até o perito em espadas, combatentes apresentam uma gama enorme de habilidades e técnicas especiais que aprimoram sua eficiência no campo de batalha, tornando-os membros essenciais em qualquer missão de extermínio. Além de treinar seu corpo, o combatente também é perito em liderar seus aliados em batalha e em cuidar de seu equipamento de combate, sempre preparado para assumir a linha de frente quando a coisa fica feia.</p><p><strong>Combatentes Famosos:</strong> Senhor Veríssimo, Joui Jouki, Gal, Antônio “Balu” Pontevedra, Tristan Monteiro e Ryder Staten.</p>",
-    "chatDescription": "",
     "disableCalculations": false,
     "hpInitial": 20,
     "hpPerLevel": 4,
@@ -16,7 +13,11 @@
     "sanInitial": 12,
     "sanPerLevel": 3,
     "pdInitial": 6,
-    "pdPerLevel": 3
+    "pdPerLevel": 3,
+    "description": {
+      "value": "<p><strong>Treinado para lutar com todo tipo de armas, e com a força e a coragem para encarar os perigos de frente. É o tipo de agente que prefere abordagens mais diretas e costuma atirar primeiro e perguntar depois.</strong></p><p>Do mercenário especialista em armas de fogo até o perito em espadas, combatentes apresentam uma gama enorme de habilidades e técnicas especiais que aprimoram sua eficiência no campo de batalha, tornando-os membros essenciais em qualquer missão de extermínio. Além de treinar seu corpo, o combatente também é perito em liderar seus aliados em batalha e em cuidar de seu equipamento de combate, sempre preparado para assumir a linha de frente quando a coisa fica feia.</p><p><strong>Combatentes Famosos:</strong> Senhor Veríssimo, Joui Jouki, Gal, Antônio “Balu” Pontevedra, Tristan Monteiro e Ryder Staten.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": null,

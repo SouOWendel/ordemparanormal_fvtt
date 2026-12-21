@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Na%20Trilha%20Certa.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Sempre que tiver sucesso em um teste para procurar pistas, voc&ecirc; pode gastar 1 PE para receber @DisplayDice[qtd:1|sign:plus|dc:d20] no pr&oacute;ximo teste. Os custos e os b&ocirc;nus s&atilde;o cumulativos (se passar num segundo teste, pode pagar 2 PE para receber um total de @DisplayDice[qtd:2|sign:plus|dc:d20] no pr&oacute;ximo teste, e assim por diante).</p>",
-    "chatDescription": "",
     "activation": "reaction",
     "cost": 1,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Sempre que tiver sucesso em um teste para procurar pistas, voc&ecirc; pode gastar 1 PE para receber @DisplayDice[qtd:1|sign:plus|dc:d20] no pr&oacute;ximo teste. Os custos e os b&ocirc;nus s&atilde;o cumulativos (se passar num segundo teste, pode pagar 2 PE para receber um total de @DisplayDice[qtd:2|sign:plus|dc:d20] no pr&oacute;ximo teste, e assim por diante).</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

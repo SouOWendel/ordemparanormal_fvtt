@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/general/tiro-certeiro.svg",
   "system": {
-    "id": 0,
     "abilityType": "general",
     "preRequisite": "Pontaria",
-    "description": "<p>Se estiver usando uma arma de disparo, voc&ecirc; soma sua Agilidade nas rolagens de dano e ignora a penalidade contra alvos envolvidos em combate corpo a corpo (mesmo se n&atilde;o usar a a&ccedil;&atilde;o mirar).<i>Pré-requisitos: treinado em Pontaria.</i></p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Se estiver usando uma arma de disparo, voc&ecirc; soma sua Agilidade nas rolagens de dano e ignora a penalidade contra alvos envolvidos em combate corpo a corpo (mesmo se n&atilde;o usar a a&ccedil;&atilde;o mirar).<i>Pré-requisitos: treinado em Pontaria.</i></p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

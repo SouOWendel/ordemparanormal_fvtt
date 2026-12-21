@@ -5,10 +5,11 @@
   "_id": "oo4f4m0c8gQvXCoI",
   "img": "systems/ordemparanormal/media/icons/origins/jovem-mistico.svg",
   "system": {
-    "id": 0,
     "identifier": "jovem-mistico",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 11 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 11 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Golpe%20Demolidor.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Força 2 & Luta",
-    "description": "<p>Quando usa a manobra quebrar ou ataca um objeto, você pode gastar 1 PE para causar dois dados de dano extra do mesmo tipo de sua arma.</p>",
-    "chatDescription": "",
     "activation": "reaction",
     "cost": "1",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Quando usa a manobra quebrar ou ataca um objeto, você pode gastar 1 PE para causar dois dados de dano extra do mesmo tipo de sua arma.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

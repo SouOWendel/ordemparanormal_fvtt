@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Incans%C3%A1vel.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Uma vez por cena, você pode gastar 2 PE para fazer uma ação de investigação adicional, mas deve usar Força ou Agilidade como atributo-base do teste</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "2",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Uma vez por cena, você pode gastar 2 PE para fazer uma ação de investigação adicional, mas deve usar Força ou Agilidade como atributo-base do teste</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/paranormal/death/aura-de-pavor.svg",
   "system": {
-    "id": 0,
     "abilityType": "paranormal",
     "preRequisite": "Morte 1",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 46 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": "",
     "activation": "movement",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 46 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

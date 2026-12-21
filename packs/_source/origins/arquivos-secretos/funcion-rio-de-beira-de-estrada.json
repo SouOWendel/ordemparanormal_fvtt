@@ -5,10 +5,11 @@
   "_id": "juKc3d7X6l0RqYy5",
   "img": "systems/ordemparanormal/media/icons/origins/funcionario-de-beira-de-estrada.webp",
   "system": {
-    "id": 0,
     "identifier": "funcionario-de-beira-de-estrada",
-    "description": "Your text here.",
-    "chatDescription": ""
+    "description": {
+      "value": "Your text here.",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

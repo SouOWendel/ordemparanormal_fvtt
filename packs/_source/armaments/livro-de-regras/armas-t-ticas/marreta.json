@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/marreta.svg",
   "system": {
-    "description": "<p>Normalmente usada para demolir paredes, também pode ser usada para demolir pessoas. Use estas estatísticas para outras ferramentas de construção civil, como picaretas.</p>",
     "weight": 2,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Normalmente usada para demolir paredes, também pode ser usada para demolir pessoas. Use estas estatísticas para outras ferramentas de construção civil, como picaretas.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

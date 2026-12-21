@@ -5,11 +5,12 @@
   "_id": "L10BzeeH4aHHfI2u",
   "img": "systems/ordemparanormal/media/icons/paths/bibliotecario.svg",
   "system": {
-    "id": 0,
     "identifier": "bibliotecario",
     "classIdentifier": "specialist",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 23 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 23 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

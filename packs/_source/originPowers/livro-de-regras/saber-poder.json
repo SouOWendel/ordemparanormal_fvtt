@@ -4,13 +4,14 @@
   "_id": "0GFP5aaUALJPmZQd",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/saber-e-poder.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Quando faz um teste usando Intelecto, voc&ecirc; pode gastar 2 PE para receber +5 nesse teste.</p>",
-    "chatDescription": "",
     "activation": "reaction",
-    "cost": 2
+    "cost": 2,
+    "description": {
+      "value": "<p>Quando faz um teste usando Intelecto, voc&ecirc; pode gastar 2 PE para receber +5 nesse teste.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

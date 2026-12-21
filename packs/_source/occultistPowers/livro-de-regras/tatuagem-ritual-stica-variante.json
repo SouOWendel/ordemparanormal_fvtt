@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Tatuagem%20Ritual%C3%ADstica.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Você possui um ritual específico tatuado em sua pele. Seu custo para conjurar esse ritual é reduzido em –1 PE (cumulativo com outras reduções de custo). </p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Você possui um ritual específico tatuado em sua pele. Seu custo para conjurar esse ritual é reduzido em –1 PE (cumulativo com outras reduções de custo). </p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

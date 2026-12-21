@@ -3,16 +3,15 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/pistola-de-dardos.svg",
   "system": {
-    "description": "<p>Esta arma dispara dardos com um poderoso son&iacute;fero. Para disparar em um ser, fa&ccedil;a um ataque &agrave; dist&acirc;ncia contra ele. Se acert&aacute;-lo, ele fica inconsciente at&eacute; o fim da cena (Fortitude DT Agi reduz para desprevenida e lenta por uma rodada). A pistola vem com 2 dardos. Uma caixa adicional com 2 dardos &eacute; um item de categoria 0 que ocupa 1 espa&ccedil;o.</p>",
-    "chatDescription": "",
     "weight": 1,
     "category": 1,
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Esta arma dispara dardos com um poderoso son&iacute;fero. Para disparar em um ser, fa&ccedil;a um ataque &agrave; dist&acirc;ncia contra ele. Se acert&aacute;-lo, ele fica inconsciente at&eacute; o fim da cena (Fortitude DT Agi reduz para desprevenida e lenta por uma rodada). A pistola vem com 2 dardos. Uma caixa adicional com 2 dardos &eacute; um item de categoria 0 que ocupa 1 espa&ccedil;o.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "peeofSVjDPX82dVA",

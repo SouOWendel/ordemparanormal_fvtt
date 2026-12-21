@@ -3,13 +3,14 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Perseverante/perseverante-99.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "Trilha: Perseverante",
-    "description": "<p>Você não chegou até aqui para morrer, e fará qualquer coisa para escapar com vida. <strong>Uma vez por rodada</strong>, quando sofre dano que reduziria seus PV a 0, você pode gastar <strong>5 PE</strong> para, em vez disso, ficar com 1 PV. Esta habilidade não funciona contra dano massivo.</p>",
     "cost": "5",
     "costType": "PE",
-    "activation": ""
+    "activation": "",
+    "description": {
+      "value": "<p>Você não chegou até aqui para morrer, e fará qualquer coisa para escapar com vida. <strong>Uma vez por rodada</strong>, quando sofre dano que reduziria seus PV a 0, você pode gastar <strong>5 PE</strong> para, em vez disso, ficar com 1 PV. Esta habilidade não funciona contra dano massivo.</p>"
+    }
   },
   "effects": [],
   "folder": "AMgdnmCO4bzW70V9",

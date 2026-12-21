@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/fuzil-de-assalto.svg",
   "system": {
-    "description": "<p>A arma de fogo padr&atilde;o da maioria dos ex&eacute;rcitos modernos. &Eacute; uma arma autom&aacute;tica.</p>",
     "weight": 2,
     "category": "2",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": true,
       "adaptableGrip": false,
       "pistolBlow": true
-    }
+    },
+    "description": {
+      "value": "<p>A arma de fogo padr&atilde;o da maioria dos ex&eacute;rcitos modernos. &Eacute; uma arma autom&aacute;tica.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

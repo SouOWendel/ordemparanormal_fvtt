@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Parapsicologo/parapsicologo-99.svg",
   "system": {
-    "id": "eF3gHi4jK6lM8nO0",
     "abilityType": "class",
     "preRequisite": "Trilha: Parapsicólogo",
-    "description": "<p>Graças aos seus estudos, a capacidade de curar a mente humana de (quase) todas as mazelas está ao seu alcance. Você pode gastar <strong>uma ação de movimento</strong> e <strong>5 PE</strong> para remover todas as condições de medo ou mentais de uma pessoa adjacente (incluindo você mesmo).</p>",
-    "chatDescription": "",
     "activation": "movement",
     "cost": 5,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Graças aos seus estudos, a capacidade de curar a mente humana de (quase) todas as mazelas está ao seu alcance. Você pode gastar <strong>uma ação de movimento</strong> e <strong>5 PE</strong> para remover todas as condições de medo ou mentais de uma pessoa adjacente (incluindo você mesmo).</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "bxfo0A2o3rfDDQFG",

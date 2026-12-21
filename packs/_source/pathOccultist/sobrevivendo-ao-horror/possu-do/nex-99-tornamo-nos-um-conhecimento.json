@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Possuido/possuido-99-conhecimento.svg",
   "system": {
-    "id": "vJ7nB3hV9gC1xZ5q",
     "abilityType": "path",
     "preRequisite": "Trilha: Possuído",
-    "description": "<p>Desabrochando em seu interior, o paranormal se manifesta como uma dádiva poderosa. Baseado no elemento com que tem afinidade, você recebe um dos poderes a seguir.</p><p>Uma vez por cena, você pode gastar <strong>6 PE</strong> para reescrever uma fração de seu próprio ser. Você recebe um poder qualquer até o fim da cena. Você deve cumprir os pré-requisitos do poder escolhido, e não pode escolher poderes de trilha de NEX 99%. A cada vez que usa este poder, você deve fazer um <strong>teste de Vontade (DT 15 + 5 para cada vez que usou este poder na mesma missão)</strong>. Se falhar, perde <strong>1d6 pontos de Sanidade</strong> para cada vez que usou esse poder nesta missão.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 6,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Desabrochando em seu interior, o paranormal se manifesta como uma dádiva poderosa. Baseado no elemento com que tem afinidade, você recebe um dos poderes a seguir.</p><p>Uma vez por cena, você pode gastar <strong>6 PE</strong> para reescrever uma fração de seu próprio ser. Você recebe um poder qualquer até o fim da cena. Você deve cumprir os pré-requisitos do poder escolhido, e não pode escolher poderes de trilha de NEX 99%. A cada vez que usa este poder, você deve fazer um <strong>teste de Vontade (DT 15 + 5 para cada vez que usou este poder na mesma missão)</strong>. Se falhar, perde <strong>1d6 pontos de Sanidade</strong> para cada vez que usou esse poder nesta missão.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "uIhZEFesJyaSYIJU",

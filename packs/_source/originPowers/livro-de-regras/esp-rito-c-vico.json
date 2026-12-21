@@ -4,13 +4,14 @@
   "_id": "Kx67NHbBqqQqY2Zr",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/espirito-civico.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Sempre que faz um teste para&nbsp;ajudar, voc&ecirc; pode gastar 1 PE para aumentar o b&ocirc;nus&nbsp;concedido em +2.</p>",
-    "chatDescription": "",
     "activation": "reaction",
-    "cost": 1
+    "cost": 1,
+    "description": {
+      "value": "<p>Sempre que faz um teste para&nbsp;ajudar, voc&ecirc; pode gastar 1 PE para aumentar o b&ocirc;nus&nbsp;concedido em +2.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

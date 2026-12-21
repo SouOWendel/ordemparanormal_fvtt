@@ -3,13 +3,14 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Perseverante/perseverante-65.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "Trilha: Perseverante",
-    "description": "<p>Nos momentos mais sombrios, você consegue encontrar em seu interior a força para perseverar. Uma vez por cena, você pode gastar <strong>5 PE</strong> e uma <strong>ação padrão</strong> para remover uma condição de <strong>medo</strong>, <strong>mental</strong> ou de <strong>paralisia</strong> que esteja lhe afligindo. A critério do mestre, certas condições, como paralisia causada por uma doença, não podem ser removidas por essa habilidade.</p>",
     "cost": "3",
     "costType": "PE",
-    "activation": "default"
+    "activation": "default",
+    "description": {
+      "value": "<p>Nos momentos mais sombrios, você consegue encontrar em seu interior a força para perseverar. Uma vez por cena, você pode gastar <strong>5 PE</strong> e uma <strong>ação padrão</strong> para remover uma condição de <strong>medo</strong>, <strong>mental</strong> ou de <strong>paralisia</strong> que esteja lhe afligindo. A critério do mestre, certas condições, como paralisia causada por uma doença, não podem ser removidas por essa habilidade.</p>"
+    }
   },
   "effects": [],
   "folder": "AMgdnmCO4bzW70V9",

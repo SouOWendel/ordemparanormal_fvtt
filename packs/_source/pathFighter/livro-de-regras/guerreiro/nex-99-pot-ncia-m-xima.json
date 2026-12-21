@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Guerreiro/Pot%C3%AAncia%20M%C3%A1xima.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Quando usa seu Ataque Especial com armas corpo a corpo, todos os b&ocirc;nus num&eacute;ricos s&atilde;o dobrados. Por exemplo, se usar 5 PE para receber +5 no ataque e +15 no dano, voc&ecirc; recebe +10 no ataque e +30 no dano.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Quando usa seu Ataque Especial com armas corpo a corpo, todos os b&ocirc;nus num&eacute;ricos s&atilde;o dobrados. Por exemplo, se usar 5 PE para receber +5 no ataque e +15 no dano, voc&ecirc; recebe +10 no ataque e +30 no dano.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

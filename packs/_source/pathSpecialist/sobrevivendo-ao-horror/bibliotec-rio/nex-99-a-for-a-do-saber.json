@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Bibliotecario/bibliotecario-99.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "Trilha: Bibliotecário",
-    "description": "<p>Tanto tempo passado entre livros e textos fortaleceu sua mente. Seu <strong>Intelecto</strong> aumenta em <strong>+1</strong> e você soma o valor desse atributo em seu total de <strong>PE</strong>. Além disso, escolha uma perícia qualquer. Você troca o atributo-base dessa perícia para Intelecto.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Tanto tempo passado entre livros e textos fortaleceu sua mente. Seu <strong>Intelecto</strong> aumenta em <strong>+1</strong> e você soma o valor desse atributo em seu total de <strong>PE</strong>. Além disso, escolha uma perícia qualquer. Você troca o atributo-base dessa perícia para Intelecto.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "diewwdueVbtezoUg",

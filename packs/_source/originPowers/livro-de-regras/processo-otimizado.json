@@ -4,13 +4,14 @@
   "_id": "WoP8bNqr71i9oAiG",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/processo-otimizado.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Sempre que faz um teste de per&iacute;cia durante um teste estendido, ou uma a&ccedil;&atilde;o para revisar documentos (f&iacute;sicos ou digitais), pode pagar 2 PE para receber +5 nesse teste.</p>",
-    "chatDescription": "",
     "activation": "reaction",
-    "cost": 2
+    "cost": 2,
+    "description": {
+      "value": "<p>Sempre que faz um teste de per&iacute;cia durante um teste estendido, ou uma a&ccedil;&atilde;o para revisar documentos (f&iacute;sicos ou digitais), pode pagar 2 PE para receber +5 nesse teste.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

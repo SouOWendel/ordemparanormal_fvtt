@@ -4,13 +4,14 @@
   "_id": "ZzXaV9IqNXgN0xCY",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/tecnica-medicinal.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Sempre que cura um personagem, voc&ecirc; adiciona seu Intelecto no total de PV curados.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Sempre que cura um personagem, voc&ecirc; adiciona seu Intelecto no total de PV curados.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

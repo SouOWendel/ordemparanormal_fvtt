@@ -4,15 +4,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/explosives/granada-incendiaria.svg",
   "system": {
-    "description": "<p>Para usar uma granada, você precisa empunhá-la e então gastar uma ação padrão para arremessá-la em um ponto à sua escolha em alcance médio. A granada afeta um raio de 6m a partir do ponto de impacto. O efeito que ela causa varia con\u0002forme o tipo de granada.</p><p><strong>Incendiária.</strong> Espalha labaredas incandescentes. Seres na área sofrem 6d6 pontos de dano de fogo e ficam em chamas (Reflexos DT Agi reduz o dano à metade e evita a condição em chamas).</p>",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Para usar uma granada, você precisa empunhá-la e então gastar uma ação padrão para arremessá-la em um ponto à sua escolha em alcance médio. A granada afeta um raio de 6m a partir do ponto de impacto. O efeito que ela causa varia con\u0002forme o tipo de granada.</p><p><strong>Incendiária.</strong> Espalha labaredas incandescentes. Seres na área sofrem 6d6 pontos de dano de fogo e ficam em chamas (Reflexos DT Agi reduz o dano à metade e evita a condição em chamas).</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

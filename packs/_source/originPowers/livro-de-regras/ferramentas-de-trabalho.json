@@ -4,13 +4,14 @@
   "_id": "oYoTpN8Aa1MSwsyw",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/ferramenta-de-trabalho.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Escolha uma arma simples ou t&aacute;tica que, a crit&eacute;rio do mestre, poderia ser usada como ferramenta em sua profiss&atilde;o (como uma marreta para um pedreiro). Voc&ecirc; sabe usar a arma escolhida e recebe +1 em testes de ataque, rolagens de dano e margem de amea&ccedil;a com ela.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Escolha uma arma simples ou t&aacute;tica que, a crit&eacute;rio do mestre, poderia ser usada como ferramenta em sua profiss&atilde;o (como uma marreta para um pedreiro). Voc&ecirc; sabe usar a arma escolhida e recebe +1 em testes de ataque, rolagens de dano e margem de amea&ccedil;a com ela.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

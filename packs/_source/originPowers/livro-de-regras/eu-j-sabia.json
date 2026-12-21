@@ -4,13 +4,14 @@
   "_id": "Drthw4YSxknmzLLG",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/eu-ja-sabia.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; n&atilde;o se abala com entidades ou anomalias. Afinal, sempre soube que isso tudo existia. Voc&ecirc; recebe resist&ecirc;ncia a dano mental igual ao seu Intelecto.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Voc&ecirc; n&atilde;o se abala com entidades ou anomalias. Afinal, sempre soube que isso tudo existia. Voc&ecirc; recebe resist&ecirc;ncia a dano mental igual ao seu Intelecto.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

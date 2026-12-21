@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/cajado.svg",
   "system": {
-    "description": "<p>Um cabo de madeira ou barra de ferro longos. Inclui o <em>bo</em> usado em artes marciais. É uma <em>arma ágil</em>. Além disso, pode ser usado com Combater com Duas Armas (e poderes similares) para fazer ataques adicionais, como se fosse uma arma de uma mão e uma arma leve.</p>",
     "weight": 2,
     "category": "0",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Um cabo de madeira ou barra de ferro longos. Inclui o <em>bo</em> usado em artes marciais. É uma <em>arma ágil</em>. Além disso, pode ser usado com Combater com Duas Armas (e poderes similares) para fazer ataques adicionais, como se fosse uma arma de uma mão e uma arma leve.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

@@ -3,14 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/bastao-policial.svg",
   "system": {
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 37 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": "",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +41,12 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 37 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

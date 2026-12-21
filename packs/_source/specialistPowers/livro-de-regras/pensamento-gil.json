@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Pensamento%20%C3%81gil.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Uma vez por rodada, durante uma cena de investiga&ccedil;&atilde;o, voc&ecirc; pode gastar 2 PE para fazer uma a&ccedil;&atilde;o de procurar pistas adicional.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Uma vez por rodada, durante uma cena de investiga&ccedil;&atilde;o, voc&ecirc; pode gastar 2 PE para fazer uma a&ccedil;&atilde;o de procurar pistas adicional.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

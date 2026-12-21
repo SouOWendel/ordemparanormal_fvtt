@@ -4,13 +4,14 @@
   "_id": "3OOUfgh9i5u67fEC",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/patrocinador-da-ordem.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Seu limite de cr&eacute;dito &eacute; sempre considerado um acima do atual.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Seu limite de cr&eacute;dito &eacute; sempre considerado um acima do atual.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

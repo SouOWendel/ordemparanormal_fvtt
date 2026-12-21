@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/fuzil-de-precisao.svg",
   "system": {
-    "description": "<p>Esta arma de fogo de uso militar é projetada para disparos longos e precisos. Se for veterano em Pontaria e mirar com um fuzil de precisão (veja a página 87), você recebe +5 na margem de ameaça de seu ataque.</p>",
     "weight": 2,
     "category": "3",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": true
-    }
+    },
+    "description": {
+      "value": "<p>Esta arma de fogo de uso militar é projetada para disparos longos e precisos. Se for veterano em Pontaria e mirar com um fuzil de precisão (veja a página 87), você recebe +5 na margem de ameaça de seu ataque.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

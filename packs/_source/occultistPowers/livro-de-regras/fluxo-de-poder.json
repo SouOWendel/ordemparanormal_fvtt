@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Fluxo%20de%20Poder.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "NEX 60%",
-    "description": "<p>Voc&ecirc; pode manter dois efeitos sustentados de rituais ativos simultaneamente com apenas uma a&ccedil;&atilde;o livre, pagando o custo de cada efeito separadamente.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; pode manter dois efeitos sustentados de rituais ativos simultaneamente com apenas uma a&ccedil;&atilde;o livre, pagando o custo de cada efeito separadamente.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

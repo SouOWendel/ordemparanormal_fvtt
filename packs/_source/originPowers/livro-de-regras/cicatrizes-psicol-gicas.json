@@ -4,13 +4,14 @@
   "_id": "AP4oD0E74pr20Aqb",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/cicatrizes-psicologicas.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; recebe +1 de Sanidade para cada 5% de NEX.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Voc&ecirc; recebe +1 de Sanidade para cada 5% de NEX.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

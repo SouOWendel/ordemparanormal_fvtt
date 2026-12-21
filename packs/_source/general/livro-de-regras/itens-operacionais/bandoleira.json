@@ -3,15 +3,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/bandoleira.svg",
   "system": {
-    "description": "<p>Um cinto com bolsos e al&ccedil;as. Uma vez por rodada, voc&ecirc; pode sacar ou guardar um item em seu invent&aacute;rio como uma a&ccedil;&atilde;o livre.</p>",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Um cinto com bolsos e al&ccedil;as. Uma vez por rodada, voc&ecirc; pode sacar ou guardar um item em seu invent&aacute;rio como uma a&ccedil;&atilde;o livre.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "peeofSVjDPX82dVA",

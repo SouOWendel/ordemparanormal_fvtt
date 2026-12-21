@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/nunchaku.svg",
   "system": {
-    "description": "<p>Dois bastões curtos de madeira ligados por uma corrente. É uma <em>arma ágil</em>.</p>",
     "weight": 1,
     "category": "0",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Dois bastões curtos de madeira ligados por uma corrente. É uma <em>arma ágil</em>.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

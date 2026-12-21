@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Envolto%20em%20Mist%C3%A9rio.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Sua apar&ecirc;ncia e postura assombrosas o permitem manipular e assustar pessoas ignorantes ou supersticiosas. O mestre define o que exatamente voc&ecirc; pode fazer e quem se encaixa nessa descri&ccedil;&atilde;o. Como regra geral, voc&ecirc; recebe +5 em Engana&ccedil;&atilde;o e Intimida&ccedil;&atilde;o contra pessoas n&atilde;o treinadas em Ocultismo.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Sua apar&ecirc;ncia e postura assombrosas o permitem manipular e assustar pessoas ignorantes ou supersticiosas. O mestre define o que exatamente voc&ecirc; pode fazer e quem se encaixa nessa descri&ccedil;&atilde;o. Como regra geral, voc&ecirc; recebe +5 em Engana&ccedil;&atilde;o e Intimida&ccedil;&atilde;o contra pessoas n&atilde;o treinadas em Ocultismo.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

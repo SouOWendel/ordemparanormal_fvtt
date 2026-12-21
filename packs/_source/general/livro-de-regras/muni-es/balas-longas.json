@@ -3,15 +3,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/ammunition/balas-longas.svg",
   "system": {
-    "description": "<p>Maior e mais potente, esta munição é usada em fuzis e metralhadoras. Um pacote de balas longas dura uma cena.</p>",
     "weight": 0.05,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 20
+    "quantity": 20,
+    "description": {
+      "value": "<p>Maior e mais potente, esta munição é usada em fuzis e metralhadoras. Um pacote de balas longas dura uma cena.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "M5T2YNH1LYCnBRP7",

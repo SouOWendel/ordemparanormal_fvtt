@@ -3,16 +3,15 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/paranormal/prolongador-morte.svg",
   "system": {
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 44 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": "",
     "weight": 0.5,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 44 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "Ekowsl5TwBoMLun3",

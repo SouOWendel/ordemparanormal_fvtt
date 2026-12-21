@@ -5,11 +5,12 @@
   "_id": "xLM2FoPz7W8bTSnx",
   "img": "systems/ordemparanormal/media/icons/paths/monstruoso-de-morte.webp",
   "system": {
-    "id": 0,
     "identifier": "monstruoso-morte",
     "classIdentifier": "fighter",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 17-21 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 17-21 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 500000,

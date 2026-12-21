@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/metralhadora.svg",
   "system": {
-    "description": "<p>Uma arma de fogo pesada, de uso militar. Para atacar com uma metralhadora, você precisa ter Força 4 ou maior ou gastar uma ação de movimento para apoiá-la em seu tripé ou suporte apropriado; caso contrário, sofre –5 em seus ataques. Uma metralhadora é uma arma <em>automática.</em></p>",
     "weight": 2,
     "category": "2",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "heavyWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": true,
       "adaptableGrip": false,
       "pistolBlow": true
-    }
+    },
+    "description": {
+      "value": "<p>Uma arma de fogo pesada, de uso militar. Para atacar com uma metralhadora, você precisa ter Força 4 ou maior ou gastar uma ação de movimento para apoiá-la em seu tripé ou suporte apropriado; caso contrário, sofre –5 em seus ataques. Uma metralhadora é uma arma <em>automática.</em></p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

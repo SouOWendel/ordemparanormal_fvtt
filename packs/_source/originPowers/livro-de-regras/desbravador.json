@@ -4,13 +4,14 @@
   "_id": "VHqzGr8zyNhew0Do",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/Desbravador.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Quando faz um teste de Adestramento ou Sobrevivência, você pode gastar 2 PE para receber +5 nesse teste. Além disso, você não sofre penalidade em deslocamento por terreno difícil.</p>",
-    "chatDescription": "",
     "activation": "reaction",
-    "cost": 2
+    "cost": 2,
+    "description": {
+      "value": "<p>Quando faz um teste de Adestramento ou Sobrevivência, você pode gastar 2 PE para receber +5 nesse teste. Além disso, você não sofre penalidade em deslocamento por terreno difícil.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Comandante%20de%20Campo/Brecha%20na%20Guarda.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Uma vez por rodada, quando um aliado causar dano em um inimigo que esteja em seu alcance curto, você pode gastar uma reação e 2 PE para que você ou outro aliado em alcance curto faça um ataque adicional contra o mesmo inimigo. Além disso, o alcance de inspirar confiança e estrategista aumenta para médio.</p>",
-    "chatDescription": "",
     "activation": "reaction",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Uma vez por rodada, quando um aliado causar dano em um inimigo que esteja em seu alcance curto, você pode gastar uma reação e 2 PE para que você ou outro aliado em alcance curto faça um ataque adicional contra o mesmo inimigo. Além disso, o alcance de inspirar confiança e estrategista aumenta para médio.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

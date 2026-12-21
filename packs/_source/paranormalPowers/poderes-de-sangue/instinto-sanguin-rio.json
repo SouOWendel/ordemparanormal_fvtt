@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/paranormal/blood/instinto-sanguinario.svg",
   "system": {
-    "id": 0,
     "abilityType": "paranormal",
     "preRequisite": "Sangue 1",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 46 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": null,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 46 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "W6x0WwehDpZV25vB",

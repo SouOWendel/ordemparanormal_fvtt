@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Conhecimento%20Aplicado.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Inteligência 2",
-    "description": "<p>Quando faz um teste de per&iacute;cia (exceto Luta e Pontaria), voc&ecirc; pode gastar 2 PE para mudar o atributo-base da per&iacute;cia para Int.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Quando faz um teste de per&iacute;cia (exceto Luta e Pontaria), voc&ecirc; pode gastar 2 PE para mudar o atributo-base da per&iacute;cia para Int.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Ritual%20Potente.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Inteligência 2",
-    "description": "<p>Voc&ecirc; soma seu Intelecto nas rolagens de dano ou nos efeitos de cura de seus rituais.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; soma seu Intelecto nas rolagens de dano ou nos efeitos de cura de seus rituais.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

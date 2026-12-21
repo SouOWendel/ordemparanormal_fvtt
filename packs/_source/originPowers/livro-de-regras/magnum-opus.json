@@ -4,13 +4,14 @@
   "_id": "egxMo9bni7047euA",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/magnum-opus.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; &eacute; famoso por uma de suas obras. Uma vez por miss&atilde;o, pode determinar que um personagem envolvido em uma cena de intera&ccedil;&atilde;o o reconhe&ccedil;a. Voc&ecirc; recebe +5 em testes de Presen&ccedil;a e de per&iacute;cias baseadas em Presen&ccedil;a contra aquele personagem. A crit&eacute;rio do mestre, pode receber esses b&ocirc;nus em outras situa&ccedil;&otilde;es nas quais seria reconhecido.</p>",
-    "chatDescription": "",
     "activation": "free",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Voc&ecirc; &eacute; famoso por uma de suas obras. Uma vez por miss&atilde;o, pode determinar que um personagem envolvido em uma cena de intera&ccedil;&atilde;o o reconhe&ccedil;a. Voc&ecirc; recebe +5 em testes de Presen&ccedil;a e de per&iacute;cias baseadas em Presen&ccedil;a contra aquele personagem. A crit&eacute;rio do mestre, pode receber esses b&ocirc;nus em outras situa&ccedil;&otilde;es nas quais seria reconhecido.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

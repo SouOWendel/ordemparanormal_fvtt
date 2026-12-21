@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/T%C3%A9cnico/Remend%C3%A3o.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; pode gastar uma a&ccedil;&atilde;o completa e 1 PE para remover a condi&ccedil;&atilde;o quebrado de um equipamento adjacente at&eacute; o final da cena. Al&eacute;m disso, qualquer equipamento geral tem sua categoria reduzida em I para voc&ecirc;.</p>",
-    "chatDescription": "",
     "activation": "complete",
     "cost": 1,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; pode gastar uma a&ccedil;&atilde;o completa e 1 PE para remover a condi&ccedil;&atilde;o quebrado de um equipamento adjacente at&eacute; o final da cena. Al&eacute;m disso, qualquer equipamento geral tem sua categoria reduzida em I para voc&ecirc;.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

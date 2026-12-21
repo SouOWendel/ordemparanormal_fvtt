@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/balestra.svg",
   "system": {
-    "description": "<p>Uma besta pesada, capaz de disparos poderosos. Exige uma a&ccedil;&atilde;o de movimento para ser recarregada a cada disparo.</p>",
     "weight": 2,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Uma besta pesada, capaz de disparos poderosos. Exige uma a&ccedil;&atilde;o de movimento para ser recarregada a cada disparo.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

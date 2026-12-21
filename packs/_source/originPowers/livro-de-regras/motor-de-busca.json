@@ -4,13 +4,14 @@
   "_id": "X2tCtbw2klFS4GHs",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/motor-de-busca.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>A crit&eacute;rio do Mestre, sempre que tiver acesso a internet, voc&ecirc; pode gastar 2 PE para substituir um teste de per&iacute;cia qualquer por um teste de Tecnologia.</p>",
-    "chatDescription": "",
     "activation": "free",
-    "cost": 2
+    "cost": 2,
+    "description": {
+      "value": "<p>A crit&eacute;rio do Mestre, sempre que tiver acesso a internet, voc&ecirc; pode gastar 2 PE para substituir um teste de per&iacute;cia qualquer por um teste de Tecnologia.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

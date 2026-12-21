@@ -5,11 +5,12 @@
   "_id": "lpHsXrbhXi2mXexy",
   "img": "systems/ordemparanormal/media/icons/paths/parapsicologo.webp",
   "system": {
-    "id": 0,
     "identifier": "parapsicologo",
     "classIdentifier": "occultist",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 29 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 29 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

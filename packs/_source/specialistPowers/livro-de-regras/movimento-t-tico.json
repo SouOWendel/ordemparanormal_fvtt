@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Movimento%20T%C3%A1tico.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Atletismo",
-    "description": "<p>Voc&ecirc; pode gastar 1 PE para ignorar a penalidade em deslocamento por terreno dif&iacute;cil e por escalar at&eacute; o final do turno.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 1,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; pode gastar 1 PE para ignorar a penalidade em deslocamento por terreno dif&iacute;cil e por escalar at&eacute; o final do turno.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Possuido/possuido-99-morte.svg",
   "system": {
-    "id": "vJ7nB3hV9gC1xZ5q",
     "abilityType": "path",
     "preRequisite": "Trilha: Possuído",
-    "description": "<p>Desabrochando em seu interior, o paranormal se manifesta como uma dádiva poderosa. Baseado no elemento com que tem afinidade, você recebe um dos poderes a seguir.</p><p>Uma vez por rodada, você pode gastar <strong>6 PE</strong> para receber um turno adicional na última contagem de iniciativa da rodada. Você pode ativar essa habilidade mesmo inconsciente.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 6,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Desabrochando em seu interior, o paranormal se manifesta como uma dádiva poderosa. Baseado no elemento com que tem afinidade, você recebe um dos poderes a seguir.</p><p>Uma vez por rodada, você pode gastar <strong>6 PE</strong> para receber um turno adicional na última contagem de iniciativa da rodada. Você pode ativar essa habilidade mesmo inconsciente.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "uIhZEFesJyaSYIJU",

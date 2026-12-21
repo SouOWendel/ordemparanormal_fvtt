@@ -5,11 +5,12 @@
   "_id": "83i2kSghbMEpzBns",
   "img": "systems/ordemparanormal/media/icons/paths/cacador.svg",
   "system": {
-    "id": 0,
     "identifier": "cacador",
     "classIdentifier": "fighter",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 16 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 16 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 200000,

@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/pistola.svg",
   "system": {
-    "description": "<p>Uma arma de m&atilde;o comum entre policiais e militares por ser facilmente recarreg&aacute;vel.</p>",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": true
-    }
+    },
+    "description": {
+      "value": "<p>Uma arma de m&atilde;o comum entre policiais e militares por ser facilmente recarreg&aacute;vel.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

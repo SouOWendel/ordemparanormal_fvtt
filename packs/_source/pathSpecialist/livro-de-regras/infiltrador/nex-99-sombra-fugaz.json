@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Infiltrador/Sombra%20Fugaz.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Quando faz um teste de Furtividade após atacar ou fazer outra ação chamativa, você pode gastar 3 PE para não sofrer a penalidade de @DisplayDice[qtd:3|sign:minus|dc:d20] no teste.</p>",
-    "chatDescription": "",
     "activation": "",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Quando faz um teste de Furtividade após atacar ou fazer outra ação chamativa, você pode gastar 3 PE para não sofrer a penalidade de @DisplayDice[qtd:3|sign:minus|dc:d20] no teste.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

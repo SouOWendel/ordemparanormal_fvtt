@@ -3,15 +3,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/mascara-de-gas.svg",
   "system": {
-    "description": "<p>Uma m&aacute;scara com filtro que cobre o rosto inteiro. Fornece +10 em testes de For\u0002titude contra efeitos que dependam de respira&ccedil;&atilde;o.</p>",
     "weight": 1,
     "category": "0",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Uma m&aacute;scara com filtro que cobre o rosto inteiro. Fornece +10 em testes de For\u0002titude contra efeitos que dependam de respira&ccedil;&atilde;o.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "peeofSVjDPX82dVA",

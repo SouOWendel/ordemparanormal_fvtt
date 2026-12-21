@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Combate%20Defensivo.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Quando usa a ação agredir, você pode combater defensivamente. Se fizer isso, sofre @DisplayDice[qtd:1|sign:minus|dc:d20] no teste de ataque, mas recebe +5 na Defesa até o início de seu próximo turno.</p>",
-    "chatDescription": "",
     "activation": "reaction",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Quando usa a ação agredir, você pode combater defensivamente. Se fizer isso, sofre @DisplayDice[qtd:1|sign:minus|dc:d20] no teste de ataque, mas recebe +5 na Defesa até o início de seu próximo turno.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

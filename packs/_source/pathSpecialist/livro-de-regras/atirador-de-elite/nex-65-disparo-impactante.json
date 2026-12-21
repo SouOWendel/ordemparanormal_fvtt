@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Atirador%20de%20Elite/Disparo%20Impactante.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Se estiver usando uma arma de fogo com calibre grosso voc&ecirc; pode gastar 2 PE para fazer as manobras derrubar, desarmar, empurrar e quebrar usando um ataque a dist&acirc;ncia.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Se estiver usando uma arma de fogo com calibre grosso voc&ecirc; pode gastar 2 PE para fazer as manobras derrubar, desarmar, empurrar e quebrar usando um ataque a dist&acirc;ncia.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

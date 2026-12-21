@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/M%C3%A9dico%20de%20Campo/Equipe%20de%20Trauma.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; pode usar uma a&ccedil;&atilde;o padr&atilde;o e 2 PE para remover uma condi&ccedil;&atilde;o negativa (exceto morrendo) de um aliado adjacente.</p>",
-    "chatDescription": "",
     "activation": "default",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; pode usar uma a&ccedil;&atilde;o padr&atilde;o e 2 PE para remover uma condi&ccedil;&atilde;o negativa (exceto morrendo) de um aliado adjacente.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

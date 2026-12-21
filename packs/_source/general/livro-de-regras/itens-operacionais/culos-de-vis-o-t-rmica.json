@@ -3,16 +3,15 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/oculos-de-visao-termica.svg",
   "system": {
-    "description": "<p>Estes &oacute;culos eliminam a penalidade em testes por camuflagem.</p>",
-    "chatDescription": "",
     "weight": 1,
     "category": 1,
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Estes &oacute;culos eliminam a penalidade em testes por camuflagem.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "peeofSVjDPX82dVA",

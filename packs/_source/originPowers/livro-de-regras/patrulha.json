@@ -4,13 +4,14 @@
   "_id": "2KhovwgUGGrNZvDo",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/Patrulha.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; recebe +2 em Defesa.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Voc&ecirc; recebe +2 em Defesa.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

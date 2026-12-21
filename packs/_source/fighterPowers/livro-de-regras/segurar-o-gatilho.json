@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Segurar%20o%20Gatilho.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "NEX 60%",
-    "description": "<p>Sempre que acerta um ataque com uma arma de fogo, pode fazer outro ataque com a mesma arma contra o mesmo alvo, pagando 2 PE por cada ataque já realizado no turno. Ou seja, pode fazer o primeiro ataque extra gastando 2 PE e, se acertar, pode fazer um segundo ataque extra gastando mais 4 PE e assim por diante, até errar um ataque ou atingir o limite de seus PE por rodada. <em>Pré-requisito: NEX 60%.</em></p>",
-    "chatDescription": "",
     "activation": "reaction",
     "cost": "2",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Sempre que acerta um ataque com uma arma de fogo, pode fazer outro ataque com a mesma arma contra o mesmo alvo, pagando 2 PE por cada ataque já realizado no turno. Ou seja, pode fazer o primeiro ataque extra gastando 2 PE e, se acertar, pode fazer um segundo ataque extra gastando mais 4 PE e assim por diante, até errar um ataque ou atingir o limite de seus PE por rodada. <em>Pré-requisito: NEX 60%.</em></p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

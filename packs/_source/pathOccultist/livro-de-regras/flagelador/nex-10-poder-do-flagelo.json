@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Flagelador/Poder%20do%20Flagelo.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Ao conjurar um ritual, voc&ecirc; pode gastar seus pr&oacute;prios pontos de vida para pagar o custo em pontos de esfor&ccedil;o, &agrave; taxa de 2 PV por PE pago. Pontos de vida gastos dessa forma s&oacute; podem ser recuperados com descanso.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Ao conjurar um ritual, voc&ecirc; pode gastar seus pr&oacute;prios pontos de vida para pagar o custo em pontos de esfor&ccedil;o, &agrave; taxa de 2 PV por PE pago. Pontos de vida gastos dessa forma s&oacute; podem ser recuperados com descanso.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

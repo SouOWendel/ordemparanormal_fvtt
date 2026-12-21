@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Armamento%20Pesado.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Força 2",
-    "description": "<p>Voc&ecirc; recebe profici&ecirc;ncia com armas pesadas.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; recebe profici&ecirc;ncia com armas pesadas.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

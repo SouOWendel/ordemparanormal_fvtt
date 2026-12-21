@@ -5,10 +5,11 @@
   "_id": "iPCO4VcEVjh40sIy",
   "img": "systems/ordemparanormal/media/icons/origins/influencer-paranormal.webp",
   "system": {
-    "id": 0,
     "identifier": "influencer-paranormal",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 64 do Arquivos Secretos 4</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 64 do Arquivos Secretos 4</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

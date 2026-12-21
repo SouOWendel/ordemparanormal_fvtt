@@ -4,13 +4,14 @@
   "_id": "LHcRgxXMoyfwq9U8",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/posicao-de-combate.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>No primeiro turno de cada cena de a&ccedil;&atilde;o, voc&ecirc; pode gastar 2 PE para receber uma a&ccedil;&atilde;o de movimento adicional.</p>",
-    "chatDescription": "",
     "activation": "reaction",
-    "cost": 2
+    "cost": 2,
+    "description": {
+      "value": "<p>No primeiro turno de cada cena de a&ccedil;&atilde;o, voc&ecirc; pode gastar 2 PE para receber uma a&ccedil;&atilde;o de movimento adicional.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Saque%20R%C3%A1pido.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Iniciativa",
-    "description": "<p>Você pode sacar ou guardar itens como uma ação livre (em vez de ação de movimento). Além disso, caso esteja usando a regra opcional de contagem de munição, uma vez por rodada pode recarregar uma arma de disparo como uma ação livre. <em>Pré-requisitos: treinado em Iniciativa</em></p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Você pode sacar ou guardar itens como uma ação livre (em vez de ação de movimento). Além disso, caso esteja usando a regra opcional de contagem de munição, uma vez por rodada pode recarregar uma arma de disparo como uma ação livre. <em>Pré-requisitos: treinado em Iniciativa</em></p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

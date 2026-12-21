@@ -3,16 +3,15 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/cicatrizante.svg",
   "system": {
-    "description": "<p>Um spray contendo um rem&eacute;dio com potente efeito cicatrizante.</p>\n<p>Voc&ecirc; pode gastar uma a&ccedil;&atilde;o padr&atilde;o e este item para curar 2d8+2 PV em voc&ecirc; ou em um ser adjacente.</p>",
-    "chatDescription": "",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Um spray contendo um rem&eacute;dio com potente efeito cicatrizante.</p>\n<p>Voc&ecirc; pode gastar uma a&ccedil;&atilde;o padr&atilde;o e este item para curar 2d8+2 PV em voc&ecirc; ou em um ser adjacente.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "Zl9MyF7Z6eF4qgsK",

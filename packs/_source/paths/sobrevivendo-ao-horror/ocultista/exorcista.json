@@ -5,11 +5,12 @@
   "_id": "DASTktEkj8Eu7XZ7",
   "img": "systems/ordemparanormal/media/icons/paths/exorcista.svg",
   "system": {
-    "id": 0,
     "identifier": "exorcista",
     "classIdentifier": "occultist",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 27 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 27 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

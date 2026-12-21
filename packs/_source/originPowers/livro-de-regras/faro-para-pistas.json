@@ -4,13 +4,14 @@
   "_id": "E0XpI5jp7VFuJU70",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/faro-para-pistas.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Uma vez por cena, quando fizer um teste para procurar pistas, voc&ecirc; pode gastar 1 PE para receber +5 nesse teste.</p>",
-    "chatDescription": "",
     "activation": "reaction",
-    "cost": 1
+    "cost": 1,
+    "description": {
+      "value": "<p>Uma vez por cena, quando fizer um teste para procurar pistas, voc&ecirc; pode gastar 1 PE para receber +5 nesse teste.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

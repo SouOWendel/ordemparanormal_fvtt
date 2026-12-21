@@ -5,11 +5,12 @@
   "_id": "boKpsB3ZiS0OoYtp",
   "img": "systems/ordemparanormal/media/icons/paths/perseverante.svg",
   "system": {
-    "id": 0,
     "identifier": "perseverante",
     "classIdentifier": "specialist",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 24 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 24 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

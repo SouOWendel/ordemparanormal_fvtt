@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Combater%20com%20Duas%20Armas.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Agilidade 3 & Luta ou Pontaria",
-    "description": "<p>Se estiver usando duas armas (e pelo menos uma for leve) e fizer a a&ccedil;&atilde;o agredir, voc&ecirc; pode fazer dois ataques, um com cada arma. Se fizer isso, sofre @DisplayDice[qtd:1|sign:minus|dc:d20] em todos os testes de ataque at&eacute; o seu pr&oacute;ximo turno.</p>",
-    "chatDescription": "",
     "activation": "reaction",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Se estiver usando duas armas (e pelo menos uma for leve) e fizer a a&ccedil;&atilde;o agredir, voc&ecirc; pode fazer dois ataques, um com cada arma. Se fizer isso, sofre @DisplayDice[qtd:1|sign:minus|dc:d20] em todos os testes de ataque at&eacute; o seu pr&oacute;ximo turno.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

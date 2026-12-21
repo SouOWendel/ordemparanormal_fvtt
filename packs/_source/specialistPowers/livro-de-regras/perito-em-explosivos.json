@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Perito%20em%20Explosivos.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; soma seu Intelecto na DT para resistir aos seus explosivos e pode excluir dos efeitos da explos&atilde;o um n&uacute;mero de alvos igual ao seu valor de Intelecto.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; soma seu Intelecto na DT para resistir aos seus explosivos e pode excluir dos efeitos da explos&atilde;o um n&uacute;mero de alvos igual ao seu valor de Intelecto.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

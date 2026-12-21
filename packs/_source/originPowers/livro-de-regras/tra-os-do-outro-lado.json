@@ -4,13 +4,14 @@
   "_id": "d7B80gTErt4jS4e4",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/tracos-do-outro-lado.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; possui um poder paranormal &agrave; sua escolha. Por&eacute;m, come&ccedil;a o jogo com metade da Sanidade normal para sua classe.</p>",
-    "chatDescription": "",
     "activation": "passive",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Voc&ecirc; possui um poder paranormal &agrave; sua escolha. Por&eacute;m, come&ccedil;a o jogo com metade da Sanidade normal para sua classe.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

@@ -4,13 +4,14 @@
   "_id": "PSkfryfSDDPSHj7f",
   "img": "systems/ordemparanormal/media/icons/abilities/origin/vislumbres-do-passado.svg",
   "system": {
-    "id": 0,
     "abilityType": "origin",
     "preRequisite": "",
-    "description": "<p>Uma vez por sess&atilde;o, voc&ecirc; pode fazer um teste de Intelecto (DT 10) para reconhecer pessoas ou lugares familiares, que tenha encontrado antes de perder a mem&oacute;ria. Se passar, recebe 1d4 PE tempor&aacute;rios e, a crit&eacute;rio do mestre, uma informa&ccedil;&atilde;o &uacute;til.</p>",
-    "chatDescription": "",
     "activation": "free",
-    "cost": null
+    "cost": null,
+    "description": {
+      "value": "<p>Uma vez por sess&atilde;o, voc&ecirc; pode fazer um teste de Intelecto (DT 10) para reconhecer pessoas ou lugares familiares, que tenha encontrado antes de perder a mem&oacute;ria. Se passar, recebe 1d4 PE tempor&aacute;rios e, a crit&eacute;rio do mestre, uma informa&ccedil;&atilde;o &uacute;til.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "MbVRx0qCgZMO02wU",

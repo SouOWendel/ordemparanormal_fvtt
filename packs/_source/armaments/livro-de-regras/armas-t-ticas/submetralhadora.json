@@ -3,14 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/submetralhadora.svg",
   "system": {
-    "description": "<p>Esta arma de fogo autom&aacute;tica pode ser empunhada com apenas uma m&atilde;o.</p>",
-    "chatDescription": "",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -48,7 +42,12 @@
       "automatic": true,
       "adaptableGrip": false,
       "pistolBlow": true
-    }
+    },
+    "description": {
+      "value": "<p>Esta arma de fogo autom&aacute;tica pode ser empunhada com apenas uma m&atilde;o.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

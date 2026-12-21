@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/L%C3%A2mina%20Paranormal/L%C3%A2mina%20Maldita.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; aprende o ritual<em> Amaldi&ccedil;oar Arma</em>. Se j&aacute; o conhece, seu custo &eacute; reduzido em &ndash;1 PE. Al&eacute;m disso, quando conjura esse ritual, voc&ecirc; pode usar Ocultismo, em vez de Luta ou Pontaria, para testes de ataque com a arma amaldi&ccedil;oada.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; aprende o ritual<em> Amaldi&ccedil;oar Arma</em>. Se j&aacute; o conhece, seu custo &eacute; reduzido em &ndash;1 PE. Al&eacute;m disso, quando conjura esse ritual, voc&ecirc; pode usar Ocultismo, em vez de Luta ou Pontaria, para testes de ataque com a arma amaldi&ccedil;oada.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Aniquilador/Maquina_de_Matar.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>A categoria da arma favorita passa a ser reduzida em III, ela recebe +2 na margem de amea&ccedil;a e seu dano aumenta em um dado do mesmo tipo.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>A categoria da arma favorita passa a ser reduzida em III, ela recebe +2 na margem de amea&ccedil;a e seu dano aumenta em um dado do mesmo tipo.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

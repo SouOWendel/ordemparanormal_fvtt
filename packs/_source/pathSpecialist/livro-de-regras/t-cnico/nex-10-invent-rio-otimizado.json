@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/T%C3%A9cnico/Invent%C3%A1rio%20Otimizado.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; soma seu Intelecto &agrave; sua For&ccedil;a para calcular sua capacidade de carga. Por exemplo, se voc&ecirc; tem For&ccedil;a 1 e Intelecto 3, seu invent&aacute;rio tem 20 espa&ccedil;os.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; soma seu Intelecto &agrave; sua For&ccedil;a para calcular sua capacidade de carga. Por exemplo, se voc&ecirc; tem For&ccedil;a 1 e Intelecto 3, seu invent&aacute;rio tem 20 espa&ccedil;os.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

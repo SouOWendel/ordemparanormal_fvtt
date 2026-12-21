@@ -5,10 +5,11 @@
   "_id": "at5MKeqOkp5o5NWr",
   "img": "systems/ordemparanormal/media/icons/origins/chef-do-outro-lado.webp",
   "system": {
-    "id": 0,
     "identifier": "chef-do-outro-lado",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 8 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 8 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

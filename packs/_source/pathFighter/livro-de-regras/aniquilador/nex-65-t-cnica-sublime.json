@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Aniquilador/Tecnica_Sublime.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Voc&ecirc; adiciona os seguintes efeitos &agrave; lista de sua T&eacute;cnica Secreta:</p>\n<ul>\n<li><strong>Letal.</strong> Aumenta a margem de amea&ccedil;a em +2. Voc&ecirc; pode escolher este efeito duas vezes para aumentar a margem de amea&ccedil;a em +5.&nbsp;</li>\n<li><strong>Perfurante. </strong>Ignora at&eacute; 5 pontos de resist&ecirc;ncia a dano de qualquer tipo do alvo.</li>\n</ul>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; adiciona os seguintes efeitos &agrave; lista de sua T&eacute;cnica Secreta:</p>\n<ul>\n<li><strong>Letal.</strong> Aumenta a margem de amea&ccedil;a em +2. Voc&ecirc; pode escolher este efeito duas vezes para aumentar a margem de amea&ccedil;a em +5.&nbsp;</li>\n<li><strong>Perfurante. </strong>Ignora at&eacute; 5 pontos de resist&ecirc;ncia a dano de qualquer tipo do alvo.</li>\n</ul>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

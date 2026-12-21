@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/acha.svg",
   "system": {
-    "description": "<p>Um machado grande e pesado, usado no corte de &aacute;rvores largas.</p>",
     "weight": 2,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Um machado grande e pesado, usado no corte de &aacute;rvores largas.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

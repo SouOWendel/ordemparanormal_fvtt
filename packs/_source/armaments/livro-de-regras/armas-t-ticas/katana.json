@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/katana.svg",
   "system": {
-    "description": "<p>Origin&aacute;ria do Jap&atilde;o, esta espada longa e levemente curvada transcendeu os s&eacute;culos. &Eacute; uma arma &aacute;gil. Se voc&ecirc; for veterano em Luta pode us&aacute;-la como uma arma de uma m&atilde;o.</p>",
     "weight": 2,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Origin&aacute;ria do Jap&atilde;o, esta espada longa e levemente curvada transcendeu os s&eacute;culos. &Eacute; uma arma &aacute;gil. Se voc&ecirc; for veterano em Luta pode us&aacute;-la como uma arma de uma m&atilde;o.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

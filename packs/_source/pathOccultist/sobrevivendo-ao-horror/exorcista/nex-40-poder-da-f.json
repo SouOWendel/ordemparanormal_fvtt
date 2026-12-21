@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Exorcista/exorcista-40.svg",
   "system": {
-    "id": "exo40nexDEF456",
     "abilityType": "class",
     "preRequisite": "Trilha: Exorcista",
-    "description": "<p>Sua fé e o estudo de suas doutrinas religiosas alimentam suas defesas mentais e espirituais. Você se torna veterano em <strong>Religião</strong> ou, se já for veterano, recebe <strong>@DisplayDice[qtd:1|sign:plus|dc:d20]</strong> nessa perícia. Quando falha em um teste de resistência, você pode gastar <strong>2 PE</strong> para repetir o teste usando <strong>Religião</strong>, mas deve aceitar o resultado da segunda rolagem, mesmo que seja menor que a primeira.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Sua fé e o estudo de suas doutrinas religiosas alimentam suas defesas mentais e espirituais. Você se torna veterano em <strong>Religião</strong> ou, se já for veterano, recebe <strong>@DisplayDice[qtd:1|sign:plus|dc:d20]</strong> nessa perícia. Quando falha em um teste de resistência, você pode gastar <strong>2 PE</strong> para repetir o teste usando <strong>Religião</strong>, mas deve aceitar o resultado da segunda rolagem, mesmo que seja menor que a primeira.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "LCEcZuYQb3E8NfWE",

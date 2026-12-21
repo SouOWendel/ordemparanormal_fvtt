@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Ecl%C3%A9tico.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "",
-    "description": "<p>Quando faz um teste de uma per&iacute;cia, voc&ecirc; pode gastar 2 PE para receber os benef&iacute;cios de ser treinado nesta per&iacute;cia.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 2,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Quando faz um teste de uma per&iacute;cia, voc&ecirc; pode gastar 2 PE para receber os benef&iacute;cios de ser treinado nesta per&iacute;cia.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

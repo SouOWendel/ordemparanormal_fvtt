@@ -4,17 +4,16 @@
   "_id": "rKXFgARbu2Z5luyt",
   "img": "systems/ordemparanormal/media/icons/protections/protecao-leve.svg",
   "system": {
-    "description": "<p>Jaqueta de couro pesada ou um colete de kevlar. Essa prote&ccedil;&atilde;o &eacute; tipicamente usada por seguran&ccedil;as e policiais.</p>",
-    "chatDescription": "",
     "weight": 2,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "defense": 5,
     "penalty": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Jaqueta de couro pesada ou um colete de kevlar. Essa prote&ccedil;&atilde;o &eacute; tipicamente usada por seguran&ccedil;as e policiais.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": null,

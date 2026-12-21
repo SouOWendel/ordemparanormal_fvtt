@@ -4,17 +4,16 @@
   "_id": "8Ntoxhrc8rxCuTA5",
   "img": "systems/ordemparanormal/media/icons/protections/protecao-pesada.svg",
   "system": {
-    "description": "<p>Equipamento usado por forças especiais da polícia e pelo exército. Consiste de capa\u0002cete, ombreiras, joelheiras e caneleiras, além de um colete com várias camadas de kevlar. Fornece resistência a balístico, corte, impacto e perfuração 2. No entanto, por ser desconfortável e volumosa, impõe –5 em testes de perícias que sofrem penalidade de carga.</p>",
-    "chatDescription": "",
     "weight": 5,
     "category": "2",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "defense": 10,
     "penalty": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Equipamento usado por forças especiais da polícia e pelo exército. Consiste de capa\u0002cete, ombreiras, joelheiras e caneleiras, além de um colete com várias camadas de kevlar. Fornece resistência a balístico, corte, impacto e perfuração 2. No entanto, por ser desconfortável e volumosa, impõe –5 em testes de perícias que sofrem penalidade de carga.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": null,

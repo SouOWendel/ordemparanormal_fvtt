@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Monstruoso/monstruoso-conhecimento-99.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "Trilha: Monstruoso (Conhecimento)",
-    "description": "<p>Voc&ecirc; foi transformado no habitat perfeito para a entidade que reside no interior de seu corpo e mente. Os efeitos por executar sua etapa ritual&iacute;stica se tornam permanentes (mas voc&ecirc; ainda precisa execut&aacute;-la para evitar sentir fome e sede) e voc&ecirc; passa a ser considerado uma criatura paranormal para efeitos de habilidades e itens. Al&eacute;m disso, a resist&ecirc;ncia a dano que voc&ecirc; recebe por essa trilha aumenta para <strong>20</strong>.</p><p><strong>Conhecimento:</strong> Sua boca desapareceu ap&oacute;s voc&ecirc; costur&aacute;-la com fios dourados, pois ningu&eacute;m &eacute; digno do seu ensinamento. Seus olhos aumentaram e ficaram mais profundos, com escleras negras. A verdade que voc&ecirc; deve esquecer est&aacute; atr&aacute;s de uma porta dourada. Sua For&ccedil;a diminui em &ndash;1 e seu Intelecto aumenta em +1. Al&eacute;m disso, voc&ecirc; recebe Percep&ccedil;&atilde;o &agrave;s Cegas e aprende um ritual de Conhecimento de 4&ordm; c&iacute;rculo a sua escolha. Entretanto, sempre que conjura esse ritual, voc&ecirc; perde a mem&oacute;ria de tudo que vivenciou desde o in&iacute;cio da cena.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; foi transformado no habitat perfeito para a entidade que reside no interior de seu corpo e mente. Os efeitos por executar sua etapa ritual&iacute;stica se tornam permanentes (mas voc&ecirc; ainda precisa execut&aacute;-la para evitar sentir fome e sede) e voc&ecirc; passa a ser considerado uma criatura paranormal para efeitos de habilidades e itens. Al&eacute;m disso, a resist&ecirc;ncia a dano que voc&ecirc; recebe por essa trilha aumenta para <strong>20</strong>.</p><p><strong>Conhecimento:</strong> Sua boca desapareceu ap&oacute;s voc&ecirc; costur&aacute;-la com fios dourados, pois ningu&eacute;m &eacute; digno do seu ensinamento. Seus olhos aumentaram e ficaram mais profundos, com escleras negras. A verdade que voc&ecirc; deve esquecer est&aacute; atr&aacute;s de uma porta dourada. Sua For&ccedil;a diminui em &ndash;1 e seu Intelecto aumenta em +1. Al&eacute;m disso, voc&ecirc; recebe Percep&ccedil;&atilde;o &agrave;s Cegas e aprende um ritual de Conhecimento de 4&ordm; c&iacute;rculo a sua escolha. Entretanto, sempre que conjura esse ritual, voc&ecirc; perde a mem&oacute;ria de tudo que vivenciou desde o in&iacute;cio da cena.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "T7nHXNBc4tUJFZLO",

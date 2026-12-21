@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/maca.svg",
   "system": {
-    "description": "<p>Bast&atilde;o com uma cabe&ccedil;a met&aacute;lica cheia de protuber&acirc;ncias.</p>",
     "weight": 1,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Bast&atilde;o com uma cabe&ccedil;a met&aacute;lica cheia de protuber&acirc;ncias.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

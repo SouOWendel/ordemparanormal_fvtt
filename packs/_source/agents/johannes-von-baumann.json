@@ -704,10 +704,11 @@
       "_id": "w2toh3FoTmIMVTlm",
       "img": "systems/ordemparanormal/media/icons/origins/desgarrado.svg",
       "system": {
-        "id": 0,
         "identifier": "desgarrado",
-        "description": "<p>Você não vivia de acordo com as normas da sociedade. Podia ser um eremita, uma pessoa em situação de rua ou simplesmente alguém que descobriu o paranormal e abandonou sua rotina — sabendo o quão frágil era a existência humana, não conseguia simplesmente continuar indo para o trabalho todo dia. De qualquer forma, a vida sem os confortos modernos o deixou mais forte.</p><p><span style=\"mso-themecolor: accent6; mso-themeshade: 191; mso-style-textfill-fill-color: #548235; mso-style-textfill-fill-themecolor: accent6; mso-style-textfill-fill-alpha: 100.0%; mso-style-textfill-fill-colortransforms: lumm=75000; color: rgb(84, 130, 53)\"><em><strong>Perícias Treinadas.</strong></em></span><strong> </strong>Fortitude e Sobrevivência.</p><p style=\"text-align: justify;\" class=\"MsoNormal\"><span style=\"mso-themecolor: accent6; mso-themeshade: 191; mso-style-textfill-fill-color: #548235; mso-style-textfill-fill-themecolor: accent6; mso-style-textfill-fill-alpha: 100.0%; mso-style-textfill-fill-colortransforms: lumm=75000; color: rgb(84, 130, 53)\"><em><strong>Calejado.</strong></em></span><strong> </strong>Você recebe +1 PV para cada 5% de NEX.</p>",
-        "chatDescription": ""
+        "description": {
+          "value": "<p>Você não vivia de acordo com as normas da sociedade. Podia ser um eremita, uma pessoa em situação de rua ou simplesmente alguém que descobriu o paranormal e abandonou sua rotina — sabendo o quão frágil era a existência humana, não conseguia simplesmente continuar indo para o trabalho todo dia. De qualquer forma, a vida sem os confortos modernos o deixou mais forte.</p><p><span style=\"mso-themecolor: accent6; mso-themeshade: 191; mso-style-textfill-fill-color: #548235; mso-style-textfill-fill-themecolor: accent6; mso-style-textfill-fill-alpha: 100.0%; mso-style-textfill-fill-colortransforms: lumm=75000; color: rgb(84, 130, 53)\"><em><strong>Perícias Treinadas.</strong></em></span><strong> </strong>Fortitude e Sobrevivência.</p><p style=\"text-align: justify;\" class=\"MsoNormal\"><span style=\"mso-themecolor: accent6; mso-themeshade: 191; mso-style-textfill-fill-color: #548235; mso-style-textfill-fill-themecolor: accent6; mso-style-textfill-fill-alpha: 100.0%; mso-style-textfill-fill-colortransforms: lumm=75000; color: rgb(84, 130, 53)\"><em><strong>Calejado.</strong></em></span><strong> </strong>Você recebe +1 PV para cada 5% de NEX.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "folder": "opgOrgfwBqJNU8Jq",
@@ -737,12 +738,13 @@
       "_id": "WFrIA78qXTkFs6GB",
       "img": "systems/ordemparanormal/media/icons/paths/tropa-de-choque.svg",
       "system": {
-        "id": 0,
         "identifier": "tropa-de-choque",
         "classIdentifier": "fighter",
         "preRequisite": "",
-        "description": "<p>Você é duro na queda. Treinou seu corpo para resistir a traumas físicos, tornando-o praticamente inquebrável, e por isso não teme se colocar entre seus aliados e o perigo.</p><p><span style=\"color: #bb282d\"><strong>NEX 10% - Casca Grossa.</strong></span> Você recebe +1 PV para cada 5% de NEX e, quando faz um bloqueio, soma seu Vigor na resistência a dano recebida.</p><p><span style=\"color: #bb282d\"><strong>NEX 40% - Cai Dentro.</strong> </span>Sempre que um oponente em alcance curto ataca um de seus aliados, você pode gastar uma reação e 1 PE para fazer com que esse oponente faça um teste de Vontade (DT Vig). Se falhar, o oponente deve atacar você em vez de seu aliado. Este poder só funciona se você puder ser efetivamente atacado e estiver no alcance do ataque (por exemplo, adjacente a um oponente atacando em corpo a corpo ou dentro do alcance de uma arma de ataque à distância). Um oponente que passe no teste de Vontade não pode ser afetado por seu poder Cai Dentro até o final da cena.</p><p><span style=\"color: #bb282d\"><strong>NEX 65% - Duro de Matar.</strong></span> Ao sofrer dano não paranormal, você pode gastar uma reação e 2 PE para reduzir esse dano à metade. Em NEX 85%, você pode usar esta habilidade para reduzir dano paranormal.</p><p><span style=\"color: #bb282d\"><strong>NEX 99% - Inquebrável.</strong></span> Enquanto estiver machucado, você recebe +5 na Defesa e resistência a dano 5. Enquanto estiver morrendo, em vez do normal, você não fica indefeso e ainda pode realizar ações. Você ainda segue as regras de morte normalmente.</p>",
-        "chatDescription": ""
+        "description": {
+          "value": "<p>Você é duro na queda. Treinou seu corpo para resistir a traumas físicos, tornando-o praticamente inquebrável, e por isso não teme se colocar entre seus aliados e o perigo.</p><p><span style=\"color: #bb282d\"><strong>NEX 10% - Casca Grossa.</strong></span> Você recebe +1 PV para cada 5% de NEX e, quando faz um bloqueio, soma seu Vigor na resistência a dano recebida.</p><p><span style=\"color: #bb282d\"><strong>NEX 40% - Cai Dentro.</strong> </span>Sempre que um oponente em alcance curto ataca um de seus aliados, você pode gastar uma reação e 1 PE para fazer com que esse oponente faça um teste de Vontade (DT Vig). Se falhar, o oponente deve atacar você em vez de seu aliado. Este poder só funciona se você puder ser efetivamente atacado e estiver no alcance do ataque (por exemplo, adjacente a um oponente atacando em corpo a corpo ou dentro do alcance de uma arma de ataque à distância). Um oponente que passe no teste de Vontade não pode ser afetado por seu poder Cai Dentro até o final da cena.</p><p><span style=\"color: #bb282d\"><strong>NEX 65% - Duro de Matar.</strong></span> Ao sofrer dano não paranormal, você pode gastar uma reação e 2 PE para reduzir esse dano à metade. Em NEX 85%, você pode usar esta habilidade para reduzir dano paranormal.</p><p><span style=\"color: #bb282d\"><strong>NEX 99% - Inquebrável.</strong></span> Enquanto estiver machucado, você recebe +5 na Defesa e resistência a dano 5. Enquanto estiver morrendo, em vez do normal, você não fica indefeso e ainda pode realizar ações. Você ainda segue as regras de morte normalmente.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "folder": "BiKMQJL01qBLkxi9",
@@ -772,10 +774,7 @@
       "_id": "3fdcEzVnRD7abEov",
       "img": "systems/ordemparanormal/media/icons/classes/combatente.svg",
       "system": {
-        "id": 0,
         "identifier": "fighter",
-        "description": "<p><strong>Treinado para lutar com todo tipo de armas, e com a força e a coragem para encarar os perigos de frente. É o tipo de agente que prefere abordagens mais diretas e costuma atirar primeiro e perguntar depois.</strong></p><p>Do mercenário especialista em armas de fogo até o perito em espadas, combatentes apresentam uma gama enorme de habilidades e técnicas especiais que aprimoram sua eficiência no campo de batalha, tornando-os membros essenciais em qualquer missão de extermínio. Além de treinar seu corpo, o combatente também é perito em liderar seus aliados em batalha e em cuidar de seu equipamento de combate, sempre preparado para assumir a linha de frente quando a coisa fica feia.</p><p><strong>Combatentes Famosos:</strong> Senhor Veríssimo, Joui Jouki, Gal, Antônio “Balu” Pontevedra, Tristan Monteiro e Ryder Staten.</p>",
-        "chatDescription": "",
         "disableCalculations": false,
         "hpInitial": 20,
         "hpPerLevel": 4,
@@ -786,7 +785,11 @@
         "sanInitial": 12,
         "sanPerLevel": 3,
         "skillCount": 0,
-        "isSurvivor": false
+        "isSurvivor": false,
+        "description": {
+          "value": "<p><strong>Treinado para lutar com todo tipo de armas, e com a força e a coragem para encarar os perigos de frente. É o tipo de agente que prefere abordagens mais diretas e costuma atirar primeiro e perguntar depois.</strong></p><p>Do mercenário especialista em armas de fogo até o perito em espadas, combatentes apresentam uma gama enorme de habilidades e técnicas especiais que aprimoram sua eficiência no campo de batalha, tornando-os membros essenciais em qualquer missão de extermínio. Além de treinar seu corpo, o combatente também é perito em liderar seus aliados em batalha e em cuidar de seu equipamento de combate, sempre preparado para assumir a linha de frente quando a coisa fica feia.</p><p><strong>Combatentes Famosos:</strong> Senhor Veríssimo, Joui Jouki, Gal, Antônio “Balu” Pontevedra, Tristan Monteiro e Ryder Staten.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "folder": null,
@@ -816,17 +819,16 @@
       "_id": "xYU04JCQFOz0lpic",
       "img": "systems/ordemparanormal/media/icons/protections/protecao-pesada.svg",
       "system": {
-        "description": "<p>Equipamento usado por for&ccedil;as especiais da pol&iacute;cia e pelo ex&eacute;rcito. Consiste de capa\u0002cete, ombreiras, joelheiras e caneleiras, al&eacute;m de um colete com v&aacute;rias camadas de kevlar. Fornece resis\u0002t&ecirc;ncia a bal&iacute;stico, corte, impacto e perfura&ccedil;&atilde;o 2. No entanto, por ser desconfort&aacute;vel e volumosa, imp&otilde;e &ndash;5 em testes de per&iacute;cias que sofrem penalidade de carga.</p>",
-        "chatDescription": "",
         "weight": 5,
         "category": 2,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "defense": 10,
         "penalty": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Equipamento usado por for&ccedil;as especiais da pol&iacute;cia e pelo ex&eacute;rcito. Consiste de capa\u0002cete, ombreiras, joelheiras e caneleiras, al&eacute;m de um colete com v&aacute;rias camadas de kevlar. Fornece resis\u0002t&ecirc;ncia a bal&iacute;stico, corte, impacto e perfura&ccedil;&atilde;o 2. No entanto, por ser desconfort&aacute;vel e volumosa, imp&otilde;e &ndash;5 em testes de per&iacute;cias que sofrem penalidade de carga.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "folder": null,
@@ -855,14 +857,8 @@
       "type": "armament",
       "img": "systems/ordemparanormal/media/icons/armament/faca-tatica.svg",
       "system": {
-        "description": "<p>Uma faca balanceada para contra-ataques rápidos e bloqueios. Se usada na ação especial contra-ataque, fornece +2 no teste de ataque para contra-atacar. Se usada na ação especial bloqueio, você pode gastar 2 PE e sacrificar a faca tática para aumentar a RD do bloqueio em +20. A faca tática é uma <em>arma ágil</em> e pode ser arremessada.</p>",
-        "chatDescription": "",
         "weight": 1,
         "category": 1,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "quantity": 1,
         "proficiency": "tacticalWeapons",
         "types": {
@@ -902,7 +898,12 @@
         },
         "actionType": "standard",
         "numberOfAttacks": 1,
-        "rangeCategory": ""
+        "rangeCategory": "",
+        "description": {
+          "value": "<p>Uma faca balanceada para contra-ataques rápidos e bloqueios. Se usada na ação especial contra-ataque, fornece +2 no teste de ataque para contra-atacar. Se usada na ação especial bloqueio, você pode gastar 2 PE e sacrificar a faca tática para aumentar a RD do bloqueio em +20. A faca tática é uma <em>arma ágil</em> e pode ser arremessada.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "flags": {},
@@ -932,16 +933,15 @@
       "type": "generalEquipment",
       "img": "systems/ordemparanormal/media/icons/equipments/accessories/vestimenta.svg",
       "system": {
-        "description": "<p>Uma pe&ccedil;a de vestu&aacute;rio que fornece +2 em uma per&iacute;cia (exceto Luta ou Pontaria). Por exemplo, um par de botas militares pode fornecer +2 em Atletismo, um terno ou vestido elegante pode for\u0002necer +2 em Diplomacia e um manto com glifos pode fornecer +2 em Ocultismo. Assim como utens&iacute;lios, o benef&iacute;cio de cada vestimenta deve ser aprovado pelo mestre. Voc&ecirc; pode receber os b&ocirc;nus de no m&aacute;ximo duas vestimentas ao mesmo tempo. Vestir ou despir uma vestimenta &eacute; uma a&ccedil;&atilde;o completa</p>",
-        "chatDescription": "",
         "weight": 1,
         "category": 1,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Uma pe&ccedil;a de vestu&aacute;rio que fornece +2 em uma per&iacute;cia (exceto Luta ou Pontaria). Por exemplo, um par de botas militares pode fornecer +2 em Atletismo, um terno ou vestido elegante pode for\u0002necer +2 em Diplomacia e um manto com glifos pode fornecer +2 em Ocultismo. Assim como utens&iacute;lios, o benef&iacute;cio de cada vestimenta deve ser aprovado pelo mestre. Voc&ecirc; pode receber os b&ocirc;nus de no m&aacute;ximo duas vestimentas ao mesmo tempo. Vestir ou despir uma vestimenta &eacute; uma a&ccedil;&atilde;o completa</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [
         {
@@ -1018,16 +1018,15 @@
       "type": "generalEquipment",
       "img": "systems/ordemparanormal/media/icons/equipments/accessories/amuleto-sagrado.svg",
       "system": {
-        "description": "<p>Um utensílio especial (segue todas as regras de utensílios comuns, mas possui efeitos adicionais) na forma de shimenawa, rosário, fio de contas, contas de oração ou qualquer outro objeto que reforce sua fé e ajude a blindá-lo das desgraças do dia a dia. Fornece +2 em Religião e Vontade.</p>",
-        "chatDescription": "",
         "weight": 1,
         "category": 0,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Um utensílio especial (segue todas as regras de utensílios comuns, mas possui efeitos adicionais) na forma de shimenawa, rosário, fio de contas, contas de oração ou qualquer outro objeto que reforce sua fé e ajude a blindá-lo das desgraças do dia a dia. Fornece +2 em Religião e Vontade.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "folder": "Ni1u5qDHXarXRlij",
@@ -1057,16 +1056,15 @@
       "type": "generalEquipment",
       "img": "systems/ordemparanormal/media/icons/equipments/operational/mochila-militar.svg",
       "system": {
-        "description": "<p>Uma mochila leve e de alta qualidade. Ela n&atilde;o usa nenhum espa&ccedil;o e aumenta sua capacidade de carga em 2 espa&ccedil;os.</p>",
-        "chatDescription": "",
         "weight": 0,
         "category": 1,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Uma mochila leve e de alta qualidade. Ela n&atilde;o usa nenhum espa&ccedil;o e aumenta sua capacidade de carga em 2 espa&ccedil;os.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [
         {
@@ -1143,16 +1141,15 @@
       "type": "generalEquipment",
       "img": "systems/ordemparanormal/media/icons/equipments/operational/bracadeira-reforcada.svg",
       "system": {
-        "description": "<p>Semelhante às proteções usadas em artes marciais e outros esportes de contato, estas braçadeiras ajudam a absorver o impacto ao bloquear golpes com o braço. Elas aumentam em +2 a RD que você recebe por usar um bloqueio.</p>",
-        "chatDescription": "",
         "weight": 1,
         "category": 1,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Semelhante às proteções usadas em artes marciais e outros esportes de contato, estas braçadeiras ajudam a absorver o impacto ao bloquear golpes com o braço. Elas aumentam em +2 a RD que você recebe por usar um bloqueio.</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "folder": "peeofSVjDPX82dVA",
@@ -1182,16 +1179,15 @@
       "type": "generalEquipment",
       "img": "systems/ordemparanormal/media/icons/equipments/operational/algemas.svg",
       "system": {
-        "description": "<p>Um par de algemas de a&ccedil;o. Para prender uma pessoa que n&atilde;o esteja indefesa voc&ecirc; precisa em\u0002punhar a algema, agarrar a pessoa (veja &ldquo;Manobras de Combate&rdquo;, no Cap&iacute;tulo 4) e ent&atilde;o vencer um novo teste de agarrar contra ela. Voc&ecirc; pode prender os dois pulsos da pessoa (&ndash;5 em testes que exijam o uso das m&atilde;os, impede conjura&ccedil;&atilde;o) ou um dos pulsos dela em um objeto im&oacute;vel adjacente, caso haja, para impedir que ela se mova. Escapar das algemas exige um teste de Acrobacia contra DT 30 (ou ter as chaves...).</p>",
-        "chatDescription": "",
         "weight": 1,
         "category": 0,
-        "using": {
-          "state": true,
-          "class": "fas"
-        },
         "type": "",
-        "quantity": 1
+        "quantity": 1,
+        "description": {
+          "value": "<p>Um par de algemas de a&ccedil;o. Para prender uma pessoa que n&atilde;o esteja indefesa voc&ecirc; precisa em\u0002punhar a algema, agarrar a pessoa (veja &ldquo;Manobras de Combate&rdquo;, no Cap&iacute;tulo 4) e ent&atilde;o vencer um novo teste de agarrar contra ela. Voc&ecirc; pode prender os dois pulsos da pessoa (&ndash;5 em testes que exijam o uso das m&atilde;os, impede conjura&ccedil;&atilde;o) ou um dos pulsos dela em um objeto im&oacute;vel adjacente, caso haja, para impedir que ela se mova. Escapar das algemas exige um teste de Acrobacia contra DT 30 (ou ter as chaves...).</p>",
+          "chat": ""
+        },
+        "equipped": true
       },
       "effects": [],
       "folder": "peeofSVjDPX82dVA",
@@ -1221,14 +1217,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Ataque%20Especial.svg",
       "system": {
-        "id": 0,
         "abilityType": "class",
         "preRequisite": "",
-        "description": "<p>Quando faz um ataque, você pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano. Conforme avança de NEX, você pode gastar +1 PE para receber mais bônus de +5 (veja a Tabela 1.3). Você pode aplicar cada bônus de +5 em ataque ou dano. Por exemplo, em NEX 55%, você pode gastar 4 PE para receber +5 no teste de ataque e +10 na rolagem de dano.</p>",
-        "chatDescription": "",
         "activation": "reaction",
         "cost": 2,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Quando faz um ataque, você pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano. Conforme avança de NEX, você pode gastar +1 PE para receber mais bônus de +5 (veja a Tabela 1.3). Você pode aplicar cada bônus de +5 em ataque ou dano. Por exemplo, em NEX 55%, você pode gastar 4 PE para receber +5 no teste de ataque e +10 na rolagem de dano.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "flags": {},
@@ -1259,14 +1256,15 @@
       "_id": "knTSjSSImEHRGyuG",
       "img": "systems/ordemparanormal/media/icons/abilities/origin/Calejado.svg",
       "system": {
-        "id": 0,
         "abilityType": "origin",
         "preRequisite": "",
-        "description": "<p>Voc&ecirc; recebe +1 PV para cada 5% de NEX.</p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Voc&ecirc; recebe +1 PV para cada 5% de NEX.</p>",
+          "chat": ""
+        }
       },
       "effects": [
         {
@@ -1343,14 +1341,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Tropa%20de%20Choque/Cai%20Dentro.svg",
       "system": {
-        "id": 0,
         "abilityType": "path",
         "preRequisite": "",
-        "description": "<p>Sempre que um oponente em alcance curto ataca um de seus aliados, você pode gastar uma reação e 1 PE para fazer com que esse oponente faça um teste de Vontade (DT Vig). Se falhar, o oponente deve atacar você em vez de seu aliado. Este poder só funciona se você puder ser efetivamente atacado e estiver no alcance do ataque (por exemplo, adjacente a um oponente atacando em corpo a corpo ou dentro do alcance de uma arma de ataque à distância). Um oponente que passe no teste de Vontade não pode ser afetado por seu poder Cai Dentro até o final da cena.</p>",
-        "chatDescription": "",
         "activation": "reaction",
         "cost": 1,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Sempre que um oponente em alcance curto ataca um de seus aliados, você pode gastar uma reação e 1 PE para fazer com que esse oponente faça um teste de Vontade (DT Vig). Se falhar, o oponente deve atacar você em vez de seu aliado. Este poder só funciona se você puder ser efetivamente atacado e estiver no alcance do ataque (por exemplo, adjacente a um oponente atacando em corpo a corpo ou dentro do alcance de uma arma de ataque à distância). Um oponente que passe no teste de Vontade não pode ser afetado por seu poder Cai Dentro até o final da cena.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "flags": {},
@@ -1380,14 +1379,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Tropa%20de%20Choque/Casca%20Grossa.svg",
       "system": {
-        "id": 0,
         "abilityType": "path",
         "preRequisite": "",
-        "description": "<p>Voc&ecirc; recebe +1 PV para cada 5% de NEX e, quando faz um bloqueio, soma seu Vigor na resist&ecirc;ncia a dano recebida.</p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Voc&ecirc; recebe +1 PV para cada 5% de NEX e, quando faz um bloqueio, soma seu Vigor na resist&ecirc;ncia a dano recebida.</p>",
+          "chat": ""
+        }
       },
       "effects": [
         {
@@ -1463,14 +1463,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Prote%C3%A7%C3%A3o%20Pesada.svg",
       "system": {
-        "id": 0,
         "abilityType": "class",
         "preRequisite": "NEX 30%",
-        "description": "<p>Voc&ecirc; recebe profici&ecirc;ncia com Prote&ccedil;&otilde;es Pesadas.</p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Voc&ecirc; recebe profici&ecirc;ncia com Prote&ccedil;&otilde;es Pesadas.</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "flags": {},
@@ -1500,14 +1501,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/general/Estigmado.svg",
       "system": {
-        "id": 0,
         "abilityType": "general",
         "preRequisite": "",
-        "description": "<p>A adrenalina causada pela dor faz você se manter focado no que está acontecendo. Sempre que sofre dano mental de efeitos de medo, você pode converter esse dano em perda de pontos de vida (se sofre 5 pontos de dano mental de medo você pode, em vez disso, perder 5 pontos de vida).</p>",
-        "chatDescription": "",
         "activation": "reaction",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>A adrenalina causada pela dor faz você se manter focado no que está acontecendo. Sempre que sofre dano mental de efeitos de medo, você pode converter esse dano em perda de pontos de vida (se sofre 5 pontos de dano mental de medo você pode, em vez disso, perder 5 pontos de vida).</p>",
+          "chat": ""
+        }
       },
       "effects": [],
       "flags": {},
@@ -1537,14 +1539,15 @@
       "type": "ability",
       "img": "systems/ordemparanormal/media/icons/abilities/general/vitalidade-reforcada.svg",
       "system": {
-        "id": 0,
         "abilityType": "general",
         "preRequisite": "Vigor 2",
-        "description": "<p>Você possui uma capacidade superior de suportar ferimentos. Você recebe +1 PV para cada 5% de NEX (ou para cada nível, se estiver usando a regra de nível de experiência) e +2 em Fortitude. <i>Pré-requisito: Vig 2.</i></p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Você possui uma capacidade superior de suportar ferimentos. Você recebe +1 PV para cada 5% de NEX (ou para cada nível, se estiver usando a regra de nível de experiência) e +2 em Fortitude. <i>Pré-requisito: Vig 2.</i></p>",
+          "chat": ""
+        }
       },
       "effects": [
         {
@@ -1620,14 +1623,15 @@
       "name": "Treinamento em Perícia",
       "type": "ability",
       "system": {
-        "id": 0,
         "abilityType": "class",
         "preRequisite": "",
-        "description": "<p>Escolha duas perícias. Você se torna treinado nessas perícias. A partir de NEX 35%, você pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes.</p><p><strong>(Treinamento em Vontade e Intimidação)</strong></p>",
-        "chatDescription": "",
         "activation": "passive",
         "cost": null,
-        "costType": "PE"
+        "costType": "PE",
+        "description": {
+          "value": "<p>Escolha duas perícias. Você se torna treinado nessas perícias. A partir de NEX 35%, você pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes.</p><p><strong>(Treinamento em Vontade e Intimidação)</strong></p>",
+          "chat": ""
+        }
       },
       "_id": "5GV9jeQS5AnszMBm",
       "img": "icons/svg/item-bag.svg",

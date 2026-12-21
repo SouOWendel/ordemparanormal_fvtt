@@ -3,15 +3,14 @@
   "type": "generalEquipment",
   "img": "systems/ordemparanormal/media/icons/equipments/operational/binoculos.svg",
   "system": {
-    "description": "<p>Estes bin&oacute;culos militares fornecem +5 em testes de Percep&ccedil;&atilde;o para observar coisas distantes.</p>",
     "weight": 1,
     "category": "0",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "type": "",
-    "quantity": 1
+    "quantity": 1,
+    "description": {
+      "value": "<p>Estes bin&oacute;culos militares fornecem +5 em testes de Percep&ccedil;&atilde;o para observar coisas distantes.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "folder": "peeofSVjDPX82dVA",

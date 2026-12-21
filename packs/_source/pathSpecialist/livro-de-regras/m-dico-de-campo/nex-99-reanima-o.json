@@ -4,14 +4,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/M%C3%A9dico%20de%20Campo/Reanima%C3%A7%C3%A3o.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "",
-    "description": "<p>Uma vez por cena, voc&ecirc; pode gastar uma a&ccedil;&atilde;o completa e 10 PE para trazer de volta a vida um personagem que tenha morrido na mesma cena (exceto morte por dano massivo).</p>",
-    "chatDescription": "",
     "activation": "complete",
     "cost": 10,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Uma vez por cena, voc&ecirc; pode gastar uma a&ccedil;&atilde;o completa e 10 PE para trazer de volta a vida um personagem que tenha morrido na mesma cena (exceto morte por dano massivo).</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

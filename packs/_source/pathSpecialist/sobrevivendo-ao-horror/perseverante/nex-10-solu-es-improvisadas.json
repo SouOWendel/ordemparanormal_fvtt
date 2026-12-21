@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/specialist/Perseverante/perseverante-10.svg",
   "system": {
-    "id": 0,
     "abilityType": "path",
     "preRequisite": "Trilha: Perseverante",
-    "description": "<p>Você não é um sobrevivente à toa. Quando as coisas dão errado, você consegue pensar em alguma solução inusitada. Você pode gastar <strong>2 PE</strong> para rolar novamente 1 dos dados de um teste recém-realizado (apenas uma vez por teste) e ficar com o melhor resultado entre as duas rolagens.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": "2",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Você não é um sobrevivente à toa. Quando as coisas dão errado, você consegue pensar em alguma solução inusitada. Você pode gastar <strong>2 PE</strong> para rolar novamente 1 dos dados de um teste recém-realizado (apenas uma vez por teste) e ficar com o melhor resultado entre as duas rolagens.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "AMgdnmCO4bzW70V9",

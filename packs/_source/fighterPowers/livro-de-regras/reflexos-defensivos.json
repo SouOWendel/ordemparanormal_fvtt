@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/fighter/Reflexos%20Defensivos.svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Agilidade 2",
-    "description": "<p>Voc&ecirc; recebe +2 em Defesa e em testes de resist&ecirc;ncia.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Voc&ecirc; recebe +2 em Defesa e em testes de resist&ecirc;ncia.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

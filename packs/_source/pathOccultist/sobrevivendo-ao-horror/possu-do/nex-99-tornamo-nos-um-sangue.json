@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Possuido/possuido-99-sangue.svg",
   "system": {
-    "id": "vJ7nB3hV9gC1xZ5q",
     "abilityType": "path",
     "preRequisite": "Trilha: Possuído",
-    "description": "<p>Desabrochando em seu interior, o paranormal se manifesta como uma dádiva poderosa. Baseado no elemento com que tem afinidade, você recebe um dos poderes a seguir.</p><p>Uma vez por rodada, você pode gastar <strong>6 PE</strong> para recuperar <strong>50 PV</strong>. Quando faz isso, até o início do seu próximo turno, os bônus por treinamento em suas perícias baseadas em <strong>Força</strong> e <strong>Vigor</strong>, e em <strong>Intimidação</strong>, mudam para +35. As demais perícias baseadas em <strong>Presença</strong> mudam para –10. Você pode ativar esse poder mesmo inconsciente.</p>",
-    "chatDescription": "",
     "activation": "free",
     "cost": 6,
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Desabrochando em seu interior, o paranormal se manifesta como uma dádiva poderosa. Baseado no elemento com que tem afinidade, você recebe um dos poderes a seguir.</p><p>Uma vez por rodada, você pode gastar <strong>6 PE</strong> para recuperar <strong>50 PV</strong>. Quando faz isso, até o início do seu próximo turno, os bônus por treinamento em suas perícias baseadas em <strong>Força</strong> e <strong>Vigor</strong>, e em <strong>Intimidação</strong>, mudam para +35. As demais perícias baseadas em <strong>Presença</strong> mudam para –10. Você pode ativar esse poder mesmo inconsciente.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "folder": "uIhZEFesJyaSYIJU",

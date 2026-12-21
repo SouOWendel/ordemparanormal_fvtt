@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/arco.svg",
   "system": {
-    "description": "<p>Um arco e flecha comum, pr&oacute;prio para tiro ao alvo.</p>",
     "weight": 2,
     "category": "0",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Um arco e flecha comum, pr&oacute;prio para tiro ao alvo.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

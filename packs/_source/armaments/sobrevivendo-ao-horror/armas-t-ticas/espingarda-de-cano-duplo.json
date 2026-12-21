@@ -3,14 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/espingarda-de-cano-duplo.svg",
   "system": {
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 37 do suplemento Sobrevivendo ao Horror</strong>.</p>",
-    "chatDescription": "",
     "weight": 2,
     "category": "2",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -48,7 +42,12 @@
       "adaptableGrip": false,
       "pistolBlow": true,
       "twoHanded": true
-    }
+    },
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 37 do suplemento Sobrevivendo ao Horror</strong>.</p>",
+      "chat": ""
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

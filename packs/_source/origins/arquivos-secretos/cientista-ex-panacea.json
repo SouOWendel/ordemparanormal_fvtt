@@ -5,10 +5,11 @@
   "_id": "sLcxyxW9zznwP1hu",
   "img": "systems/ordemparanormal/media/icons/origins/cientista-ex-panacea.svg",
   "system": {
-    "id": 0,
     "identifier": "cientista-ex-panacea",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 66 do Arquivos Secretos 6</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 66 do Arquivos Secretos 6</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

@@ -3,13 +3,8 @@
   "type": "armament",
   "img": "systems/ordemparanormal/media/icons/armament/arco-composto.svg",
   "system": {
-    "description": "<p>Este arco moderno usa materiais de alta tens&atilde;o e um sistema de roldanas para gerar mais press&atilde;o. Ao contr&aacute;rio de outras armas de disparo, permite que voc&ecirc; aplique seu valor de For&ccedil;a &agrave;s rolagens de dano.</p>",
     "weight": 2,
     "category": "1",
-    "using": {
-      "state": true,
-      "class": "fas"
-    },
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -47,7 +42,11 @@
       "automatic": false,
       "adaptableGrip": false,
       "pistolBlow": false
-    }
+    },
+    "description": {
+      "value": "<p>Este arco moderno usa materiais de alta tens&atilde;o e um sistema de roldanas para gerar mais press&atilde;o. Ao contr&aacute;rio de outras armas de disparo, permite que voc&ecirc; aplique seu valor de For&ccedil;a &agrave;s rolagens de dano.</p>"
+    },
+    "equipped": true
   },
   "effects": [],
   "flags": {},

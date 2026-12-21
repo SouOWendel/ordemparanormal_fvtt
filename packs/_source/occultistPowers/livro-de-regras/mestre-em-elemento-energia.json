@@ -3,14 +3,15 @@
   "type": "ability",
   "img": "systems/ordemparanormal/media/icons/abilities/class/occultist/Mestre%20em%20Elemento(ENERGIA).svg",
   "system": {
-    "id": 0,
     "abilityType": "class",
     "preRequisite": "Especialista em <Elemento> & NEX 45%",
-    "description": "<p>Escolha um elemento. O custo para lançar rituais desse elemento diminui em –1 PE.</p>",
-    "chatDescription": "",
     "activation": "passive",
     "cost": "",
-    "costType": "PE"
+    "costType": "PE",
+    "description": {
+      "value": "<p>Escolha um elemento. O custo para lançar rituais desse elemento diminui em –1 PE.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "flags": {},

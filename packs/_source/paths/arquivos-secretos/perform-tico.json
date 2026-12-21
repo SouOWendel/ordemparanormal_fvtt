@@ -5,11 +5,12 @@
   "_id": "Vivb9PyCjR1DcjW5",
   "img": "systems/ordemparanormal/media/icons/paths/perfomatico.webp",
   "system": {
-    "id": 0,
     "identifier": "performatico",
     "classIdentifier": "",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 119 do Arquivos Secretos 3</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 119 do Arquivos Secretos 3</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,

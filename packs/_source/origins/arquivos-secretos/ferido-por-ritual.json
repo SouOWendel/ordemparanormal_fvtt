@@ -5,10 +5,11 @@
   "_id": "XMbot5CnbWy4z5on",
   "img": "systems/ordemparanormal/media/icons/origins/ferido-por-ritual.webp",
   "system": {
-    "id": 0,
     "identifier": "ferido-por-ritual",
-    "description": "<p>Você pode encontrar esse conteúdo na <strong>página 43 do Arquivos Secretos 1</strong>.</p>",
-    "chatDescription": ""
+    "description": {
+      "value": "<p>Você pode encontrar esse conteúdo na <strong>página 43 do Arquivos Secretos 1</strong>.</p>",
+      "chat": ""
+    }
   },
   "effects": [],
   "sort": 0,
