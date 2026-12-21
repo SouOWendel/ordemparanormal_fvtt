@@ -705,6 +705,7 @@
       "img": "systems/ordemparanormal/media/icons/classes/especialista.svg",
       "system": {
         "id": 0,
+        "identifier": "specialist",
         "description": "<p><strong>Um agente que confia mais em esperteza do que em força bruta. Um especialista se vale de conhecimento técnico, raciocínio rápido ou mesmo lábia para resolver mistérios e enfrentar o paranormal.</strong></p><p>Cientistas, inventores, pesquisadores e técnicos de vários tipos são exemplos de especialistas, que são tão variados quanto as áreas do conhecimento e da tecnologia. Alguns ainda preferem estudar en\u0002genharia social e se tornam excelentes espiões infiltrados, ou mesmo estudam técnicas especiais de combate como artes marciais e tiro a distância, aliando conheci\u0002mento técnico e habilidade.</p><p>O que une todos os especialistas é sua incrível capacidade de aprender e improvisar usando seu intelecto e conhecimento avançado, que pode tirar o grupo todo dos mais diversos tipos de enrascadas.</p><p><strong>Especialistas Famosos:</strong> Aaron, Arthur Cervero, Rubens Naluti, Elizabeth Webber, Samuel Norte, Chizue Akechi.</p>",
         "chatDescription": "",
         "disableCalculations": false,
@@ -749,6 +750,7 @@
       "img": "systems/ordemparanormal/media/icons/origins/nerd-entusiasta.svg",
       "system": {
         "id": 0,
+        "identifier": "nerd-entusiasta",
         "description": "<p>Você pode encontrar esse conteúdo na <strong>página 13 do suplemento Sobrevivendo ao Horror</strong>.</p>",
         "chatDescription": ""
       },
@@ -781,6 +783,8 @@
       "img": "systems/ordemparanormal/media/icons/paths/bibliotecario.svg",
       "system": {
         "id": 0,
+        "identifier": "bibliotecario",
+        "classIdentifier": "specialist",
         "preRequisite": "",
         "description": "<p>Você pode encontrar esse conteúdo na <strong>página 23 do suplemento Sobrevivendo ao Horror</strong>.</p>",
         "chatDescription": ""

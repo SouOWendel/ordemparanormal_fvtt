@@ -6,6 +6,8 @@
   "img": "systems/ordemparanormal/media/icons/paths/monstruoso-de-energia.webp",
   "system": {
     "id": 0,
+    "identifier": "monstruoso-energia",
+    "classIdentifier": "fighter",
     "description": "<p>Você pode encontrar esse conteúdo na <strong>página 17-21 do suplemento Sobrevivendo ao Horror</strong>.</p>",
     "chatDescription": ""
   },

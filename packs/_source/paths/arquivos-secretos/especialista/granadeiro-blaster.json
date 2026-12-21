@@ -6,6 +6,8 @@
   "img": "systems/ordemparanormal/media/icons/paths/granadeiro-blaster.svg",
   "system": {
     "id": 0,
+    "identifier": "granadeiro-blaster",
+    "classIdentifier": "specialist",
     "description": "<p>Você pode encontrar esse conteúdo na <strong>página 69 do Arquivos Secretos 4</strong>.</p>",
     "chatDescription": ""
   },

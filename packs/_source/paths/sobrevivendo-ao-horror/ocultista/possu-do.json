@@ -6,6 +6,8 @@
   "img": "systems/ordemparanormal/media/icons/paths/possuido.webp",
   "system": {
     "id": 0,
+    "identifier": "possuido",
+    "classIdentifier": "occultist",
     "description": "<p>Você pode encontrar esse conteúdo na <strong>página 28 do suplemento Sobrevivendo ao Horror</strong>.</p>",
     "chatDescription": ""
   },

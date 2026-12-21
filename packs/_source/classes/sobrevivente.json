@@ -5,6 +5,7 @@
   "img": "systems/ordemparanormal/media/icons/classes/sobrevivente.svg",
   "system": {
     "id": 0,
+    "identifier": "survivor",
     "description": "<p><em>Consulte a página 30 do suplemento de <strong>Sobrevivendo ao Horror</strong> de Ordem Paranormal.</em></p>",
     "chatDescription": "",
     "disableCalculations": false,

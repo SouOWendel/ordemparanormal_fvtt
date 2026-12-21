@@ -6,6 +6,7 @@
   "img": "systems/ordemparanormal/media/icons/origins/legista-do-turno-da-noite.svg",
   "system": {
     "id": 0,
+    "identifier": "legista-do-turno-da-noite",
     "description": "<p>Você pode encontrar esse conteúdo na <strong>página 11 do suplemento Sobrevivendo ao Horror</strong>.</p>",
     "chatDescription": ""
   },

@@ -6,6 +6,7 @@
   "img": "systems/ordemparanormal/media/icons/origins/cobaia-sobrevivente.svg",
   "system": {
     "id": 0,
+    "identifier": "cobaia-sobrevivente",
     "description": "<p>Você pode encontrar esse conteúdo na <strong>página 66 do Arquivos Secretos 6</strong>.</p>",
     "chatDescription": ""
   },
