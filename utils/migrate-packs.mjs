@@ -9,6 +9,7 @@
  */
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { normalizeItemValues } from "../module/migration/item-values.mjs";
 import { fileURLToPath } from "node:url";
 import {
 	migrateEffectChanges,
@@ -55,6 +56,7 @@ export function migratePackDocument(doc) {
 
 function _migrateItem(item) {
 	let changed = migrateSourcePaths(item.system, renamesFor("Item", item.type));
+	changed = normalizeItemValues(item.type, item.system).length > 0 || changed;
 	// Efeitos de itens agem no ator que os carrega, cujo tipo não se sabe aqui.
 	for (const effect of item.effects ?? []) changed = _migrateEffect(effect, renamesFor("Actor", null)) || changed;
 	return changed;

@@ -33,11 +33,34 @@
 			<div class="armament-grid-2">
 				<div class="armament-field">
 					<label>{{localize "op.range"}}</label>
-					<input type="text" name="system.range" value="{{system.range}}" data-dtype="String" />
+					<select name="system.range">{{selectOptions optionRange selected=system.range localize=true blank="—"}}</select>
 				</div>
 				<div class="armament-field">
 					<label>{{localize "op.critical"}}</label>
-					<input type="text" name="system.critical" value="{{system.critical}}" data-dtype="String" />
+					<div class="flex-row gap-1 align-items-center">
+						<input
+							type="number"
+							name="system.critical.threshold"
+							value="{{system.critical.threshold}}"
+							min="1"
+							max="20"
+							step="1"
+							data-dtype="Number"
+							aria-label="{{localize 'op.criticalThreshold'}}"
+							data-tooltip="{{localize 'op.criticalThreshold'}}"
+						/>
+						<span>/ x</span>
+						<input
+							type="number"
+							name="system.critical.multiplier"
+							value="{{system.critical.multiplier}}"
+							min="1"
+							step="1"
+							data-dtype="Number"
+							aria-label="{{localize 'op.criticalMultiplier'}}"
+							data-tooltip="{{localize 'op.criticalMultiplier'}}"
+						/>
+					</div>
 				</div>
 			</div>
 		</fieldset>

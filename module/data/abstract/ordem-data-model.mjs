@@ -1,10 +1,12 @@
 import { applyPathShims, migrateSourcePaths, renamesFor } from "../../migration/path-renames.mjs";
+import { normalizeItemValues } from "../../migration/item-values.mjs";
 
 /**
  * Base dos DataModels do sistema. Liga cada tipo à tabela de caminhos renomeados
  * (`module/migration/path-renames.mjs`):
  *
- * - `migrateData` move os caminhos antigos para os novos sempre que um documento é carregado;
+ * - `migrateData` move os caminhos antigos para os novos sempre que um documento é carregado
+ *   (e, nos itens, normaliza os valores antigos: ver `module/migration/item-values.mjs`);
  * - `prepareBaseData` cria os shims, para que leituras e escritas nos caminhos antigos continuem
  *   funcionando (com aviso) durante o prazo de compatibilidade.
  *
@@ -22,6 +24,7 @@ export class OrdemDataModel extends foundry.abstract.TypeDataModel {
 	static migrateData(source) {
 		const target = this.migrationTarget;
 		if (target) migrateSourcePaths(source, renamesFor(target.documentName, target.type));
+		if (target?.documentName === "Item") normalizeItemValues(target.type, source);
 		return super.migrateData(source);
 	}
 

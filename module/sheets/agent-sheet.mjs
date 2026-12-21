@@ -682,8 +682,8 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			const damageType = CONFIG.op.dropdownDamageType[system.formulas.damage.type];
 			const ammunition = CONFIG.op.dropdownWeaponAmmunition[system.types.ammunitionType];
 			add("op.damage", system.formulas.damage.formula);
-			add("op.critical", system.critical);
-			add("op.range", system.range);
+			add("op.critical", system.criticalLabel);
+			add("op.range", system.rangeLabel);
 			add("op.damageType", damageType && game.i18n.localize(damageType));
 			add("op.space", system.weight);
 			add("op.ammunitionType", ammunition && game.i18n.localize(ammunition));

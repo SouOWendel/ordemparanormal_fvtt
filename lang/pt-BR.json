@@ -396,6 +396,8 @@
 	"op.damageType": "Tipo de Dano",
 	"op.weaponType": "Tipo de Arma",
 	"op.critical": "Crítico",
+	"op.criticalThreshold": "Margem de ameaça (d20)",
+	"op.criticalMultiplier": "Multiplicador de dano do crítico",
 	"op.proficiency": "Proficiência",
 	"op.ammunitionType": "Tipo de Munição",
 	"op.gripType": "Empunhadura",

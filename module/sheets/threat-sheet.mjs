@@ -2,6 +2,7 @@
 import { prepareActiveEffectCategories } from "../helpers/effects.mjs";
 import { ResistanceConfig } from "../applications/resistance-config.mjs";
 import { TraitsConfig } from "../applications/traits-config.mjs";
+import { formatCritical, parseCritical } from "../helpers/critical.mjs";
 
 const { api, sheets } = foundry.applications;
 
@@ -698,7 +699,7 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 			existing?.formulas?.damage?.type ?? "impactDamage"
 		)}</select></label>
   <label>${game.i18n.localize("op.critical")}<input name="critical" type="text" value="${
-			existing?.critical ?? "20"
+			existing?.critical ? formatCritical(existing.critical) : "x2"
 		}" style="width:100%;margin-top:2px;" /></label>
 </div>`;
 	}
@@ -755,10 +756,10 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 			system: {
 				formulas: {
 					attack: { attr: data.attr, skill: data.skill, bonus: Number(data.atkBonus) || 0 },
-					damage: { formula: data.dmgFormula || "1d6", attr: "", type: data.dmgType, bonus: 0, parts: [] },
+					damage: { formula: data.dmgFormula || "1d6", attr: "", type: data.dmgType, parts: [] },
 					extraFormula: "",
 				},
-				critical: data.critical || "20",
+				critical: parseCritical(data.critical),
 				proficiency: "simpleWeapons",
 				types: { rangeType: { name: data.rangeType === "ranged" ? "ranged" : "melee" } },
 				actionType: data.actionType ?? "standard",

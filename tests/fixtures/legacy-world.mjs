@@ -39,7 +39,13 @@ export const LEGACY_ACTORS = [
 				name: "Faca",
 				type: "armament",
 				img: "systems/ordemparanormal/media/icons/armaments/Faca Tática.png",
-				system: { description: "<p>Faca</p>" },
+				system: {
+					description: "<p>Faca</p>",
+					critical: "19/x3",
+					range: "Curto",
+					category: "1",
+					formulas: { attack: { formula: "1d4", skill: "fighting" }, damage: { formula: "1d4", bonus: "" } },
+				},
 				effects: [],
 			},
 			{
@@ -149,7 +155,7 @@ export const LEGACY_ITEMS = [
 		name: "Golpe",
 		type: "ability",
 		_stats: { systemVersion: "8.0.4" },
-		system: { id: 3, description: "<p>Um golpe.</p>", abilityType: "class" },
+		system: { id: 3, description: "<p>Um golpe.</p>", abilityType: "class", cost: "2" },
 		effects: [],
 	},
 ];

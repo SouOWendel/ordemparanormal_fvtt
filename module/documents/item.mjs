@@ -7,6 +7,7 @@
 
 import { getReactionEligibility } from "../helpers/reaction-helpers.mjs";
 import { damageRecipients } from "../helpers/visibility.mjs";
+import { formatCritical, parseCritical, rangeLabel } from "../helpers/critical.mjs";
 
 /**
  * Wrapper sobre `damageRecipients` que injeta `game.users` atual. O helper puro
@@ -250,6 +251,8 @@ export class OrdemItem extends Item {
 				...htmlOptions,
 			});
 		data.description = { value: await enrich(data.description?.value), chat: await enrich(data.description?.chat) };
+		if (this.type === "armament") data.criticalLabel = formatCritical(data.critical);
+		if ("range" in data) data.rangeLabel = rangeLabel(data.range);
 
 		return data;
 	}
@@ -577,28 +580,20 @@ export class OrdemItem extends Item {
 	 * @param {string} formula
 	 * @returns {number}
 	 */
-	static _parseCriticalMultiplier(formula) {
-		const f = (formula ?? "").trim();
-		if (!f) return 2;
-		const xPart = f.includes("/") ? f.split("/").find((p) => p.includes("x")) : f.includes("x") ? f : null;
-		if (!xPart) return 2;
-		return Number(xPart.replaceAll("x", "")) || 2;
+	static _parseCriticalMultiplier(critical) {
+		return parseCritical(critical).multiplier;
 	}
 
+	/**
+	 * Confere se a rolagem de ataque é crítica.
+	 * @param {object} critical
+	 * @param {object|string} critical.crtalFormula  O crítico da arma (`{threshold, multiplier}` ou o texto antigo).
+	 * @param {Roll} critical.roll
+	 */
 	isCritical(critical = { isCritical: false }, options = {}) {
-		const formulaCritical = (critical.crtalFormula ?? "").trim();
-
-		// Separa os valores no formato 19/x3 pela barra e atribui
-		// a variaveis com as respectivas conversões em qualquer ordem.
-		if (formulaCritical && formulaCritical.includes("/")) {
-			for (const crtalFor of formulaCritical.split("/")) {
-				if (crtalFor.includes("x")) critical.multiplier = Number(crtalFor.replaceAll("x", ""));
-				else critical.margin = Number(crtalFor);
-			}
-		} else {
-			critical.multiplier = (formulaCritical.includes("x") && Number(formulaCritical.replaceAll("x", ""))) || 2;
-			critical.margin = (!formulaCritical.includes("x") && Number(formulaCritical)) || 20;
-		}
+		const { threshold, multiplier } = parseCritical(critical.crtalFormula);
+		critical.multiplier = multiplier;
+		critical.margin = threshold;
 		critical.isCritical = (Number(critical.roll.result.split("+")[0]) || critical.roll.result) >= critical.margin && true;
 		return critical;
 	}
@@ -798,7 +793,7 @@ export class OrdemItem extends Item {
 		if (item.type == "armament") {
 			if (this.system?.proficiency)
 				templateData.info.push(game.i18n.localize("op.proficiencyChoices." + this.system.proficiency));
-			if (this.system?.critical) templateData.info.push(this.system.critical);
+			if (this.system?.critical) templateData.info.push(formatCritical(this.system.critical));
 			if (this.system.types?.gripType)
 				templateData.info.push(game.i18n.localize("op.weaponGripTypeChoices." + this.system.types.gripType));
 			if (this.system.types?.rangeType?.name)

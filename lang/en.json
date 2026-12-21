@@ -394,6 +394,8 @@
 	"op.damageType": "Damage Type",
 	"op.weaponType": "Weapon Type",
 	"op.critical": "Critical",
+	"op.criticalThreshold": "Critical threshold (d20)",
+	"op.criticalMultiplier": "Critical damage multiplier",
 	"op.proficiency": "Proficiency",
 	"op.ammunitionType": "Ammunition Type",
 	"op.gripType": "Grip",

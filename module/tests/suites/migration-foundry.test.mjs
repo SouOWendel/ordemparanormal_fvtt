@@ -136,6 +136,23 @@ Hooks.once("quenchReady", (quench) => {
 					});
 				});
 
+				it("uma arma com o crítico e o alcance em texto fica com os valores normalizados", async () => {
+					const items = [
+						{
+							name: "[Quench] Arma antiga",
+							type: "armament",
+							system: { critical: "19/x3", range: "Médio", category: "2" },
+						},
+					];
+					await withActor({ name: "[Quench] Arma 8.x", type: "agent", items }, async (actor) => {
+						const [item] = actor.items;
+						assert.deepEqual(item.system.critical, { threshold: 19, multiplier: 3 });
+						assert.equal(item.system.criticalLabel, "19/x3");
+						assert.equal(item.system.range, "medium");
+						assert.strictEqual(item.system.category, 2);
+					});
+				});
+
 				it("details.class traz o identifier do item de classe", async () => {
 					const items = [{ name: "Combatente", type: "class" }];
 					await withActor({ name: "[Quench] Identificador", type: "agent", items }, async (actor) => {

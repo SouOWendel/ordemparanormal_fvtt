@@ -11,10 +11,12 @@ import {
 	isNewerVersion,
 	migrateEffectChanges,
 	migrateMacroCommand,
+	migrateSourcePaths,
 	migrateTokenAttributes,
 	renamesFor,
 } from "./migration/path-renames.mjs";
 import { LEGACY_CLASS_NAMES, LEGACY_IDENTITY_NAMES } from "./migration/legacy-values.mjs";
+import { normalizeItemValues } from "./migration/item-values.mjs";
 import { toIdentifier } from "./helpers/identifier.mjs";
 
 export { LEGACY_CLASS_NAMES };
@@ -277,6 +279,11 @@ export async function migrateItemData(itemData, flags = {}, { raw, migrated, mig
 	const version = itemData?._stats?.systemVersion;
 	const renames = _pendingRenames("Item", itemData?.type, raw, version, flags);
 	Object.assign(updateData, buildRenameUpdate(raw?.system ?? null, migrated?.system ?? itemData?.system, renames));
+
+	// Valores em formato antigo (crítico em texto, alcance com rótulo, categoria e custo em texto).
+	const staged = structuredClone(raw?.system ?? itemData?.system ?? {});
+	migrateSourcePaths(staged, renamesFor("Item", itemData?.type));
+	for (const key of normalizeItemValues(itemData?.type, staged)) updateData[`system.${key}`] = staged[key];
 
 	// Efeitos do item agem no ator que o carrega, cujo tipo não se sabe aqui.
 	const effectUpdates = [];

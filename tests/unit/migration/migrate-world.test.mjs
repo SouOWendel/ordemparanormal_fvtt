@@ -331,6 +331,7 @@ describe("migrateWorld — phase 3 item paths", () => {
 		expect(fake.items.get("itemhabilidade00").raw.system).toEqual({
 			description: { value: "<p>Um golpe.</p>" },
 			abilityType: "class",
+			cost: 2,
 		});
 	});
 
@@ -338,7 +339,13 @@ describe("migrateWorld — phase 3 item paths", () => {
 		const { game: fake } = install();
 		await migrateWorld();
 		const [faca] = fake.actors.get("agent710000000000").raw.items;
-		expect(faca.system.description).toEqual({ value: "<p>Faca</p>" });
+		expect(faca.system).toEqual({
+			description: { value: "<p>Faca</p>" },
+			critical: { threshold: 19, multiplier: 3 },
+			range: "short",
+			category: 1,
+			formulas: { attack: { skill: "fighting" }, damage: { formula: "1d4" } },
+		});
 	});
 });
 

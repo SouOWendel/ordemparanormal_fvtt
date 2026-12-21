@@ -24,9 +24,9 @@
 					{{#> "systems/ordemparanormal/templates/actor/agent-v2/parts/item-row.hbs" row=this list=../list}}
 						{{#if (eq list.type "armament")}}
 							<span class="op-item__value op-item__value--critical">
-								<span class="op-item__value-icon" aria-hidden="true"></span>{{ternary row.item.system.critical row.item.system.critical "—"}}
+								<span class="op-item__value-icon" aria-hidden="true"></span>{{ternary row.item.system.criticalLabel row.item.system.criticalLabel "—"}}
 							</span>
-							<span class="op-item__value">{{ternary row.item.system.range row.item.system.range "—"}}</span>
+							<span class="op-item__value">{{ternary row.item.system.rangeLabel row.item.system.rangeLabel "—"}}</span>
 						{{else}}
 							<span class="op-item__notes">
 								{{#if row.notes}}

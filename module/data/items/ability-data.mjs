@@ -9,7 +9,7 @@ export class AbilityData extends OrdemDataModel {
 		return {
 			description: descriptionField(),
 			abilityType: new fields.StringField({ initial: "" }),
-			cost: new fields.NumberField({ integer: true, initial: 0 }),
+			cost: new fields.NumberField({ integer: true, nullable: true, initial: 0 }),
 			preRequisite: new fields.StringField({ initial: "" }),
 			activation: new fields.StringField({ initial: "" }),
 			costType: new fields.StringField({ initial: "PE" }),

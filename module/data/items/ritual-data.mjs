@@ -1,5 +1,6 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
 import { descriptionField } from "../fields/item-description.mjs";
+import { rangeLabel } from "../../helpers/critical.mjs";
 
 export class RitualData extends OrdemDataModel {
 	static migrationTarget = { documentName: "Item", type: "ritual" };
@@ -25,6 +26,11 @@ export class RitualData extends OrdemDataModel {
 			studentForm: new fields.BooleanField({ initial: false }),
 			trueForm: new fields.BooleanField({ initial: false }),
 		};
+	}
+
+	/** O alcance traduzido ("Curto"), para exibir. */
+	get rangeLabel() {
+		return rangeLabel(this.range);
 	}
 
 	static migrateData(data) {

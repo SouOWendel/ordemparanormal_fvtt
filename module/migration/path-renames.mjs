@@ -152,6 +152,9 @@ export const PATH_RENAMES = [
 	itemRename(PHYSICAL_ITEM_TYPES, "using", null),
 	// Número sem uso; classe, origem e trilha têm `identifier`.
 	itemRename(["ability", "class", "origin", "path"], "id", null),
+	// Fórmulas sem uso: o ataque é sempre 1d20, e o bônus de dano fica nas partes da fórmula.
+	itemRename(["armament"], "formulas.attack.formula", null),
+	itemRename(["armament"], "formulas.damage.bonus", null),
 ];
 
 /**

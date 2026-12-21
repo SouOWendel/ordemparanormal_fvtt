@@ -1,5 +1,6 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
 import { descriptionField } from "../fields/item-description.mjs";
+import { formatCritical, rangeLabel } from "../../helpers/critical.mjs";
 
 export class ArmamentData extends OrdemDataModel {
 	static migrationTarget = { documentName: "Item", type: "armament" };
@@ -21,11 +22,14 @@ export class ArmamentData extends OrdemDataModel {
 				ammunitionType: new fields.StringField({ initial: "" }),
 				gripType: new fields.StringField({ initial: "" }),
 			}),
-			critical: new fields.StringField({ initial: "" }),
+			// Margem de ameaça no d20 e multiplicador dos dados de dano (antes, o texto "19/x3").
+			critical: new fields.SchemaField({
+				threshold: new fields.NumberField({ integer: true, min: 1, max: 20, initial: 20 }),
+				multiplier: new fields.NumberField({ integer: true, min: 1, initial: 2 }),
+			}),
 			range: new fields.StringField({ initial: "" }),
 			formulas: new fields.SchemaField({
 				attack: new fields.SchemaField({
-					formula: new fields.StringField({ initial: "1d4" }),
 					attr: new fields.StringField({ initial: "" }),
 					skill: new fields.StringField({ initial: "" }),
 					bonus: new fields.StringField({ initial: "" }),
@@ -33,7 +37,6 @@ export class ArmamentData extends OrdemDataModel {
 				damage: new fields.SchemaField({
 					formula: new fields.StringField({ initial: "1d4" }),
 					attr: new fields.StringField({ initial: "" }),
-					bonus: new fields.StringField({ initial: "" }),
 					type: new fields.StringField({ initial: "" }),
 					parts: new fields.ArrayField(new fields.ArrayField(new fields.StringField())),
 				}),
@@ -52,6 +55,16 @@ export class ArmamentData extends OrdemDataModel {
 				pistolBlow: new fields.BooleanField({ initial: false }),
 			}),
 		};
+	}
+
+	/** O crítico como os livros escrevem ("x3", "19/x2"), para exibir. */
+	get criticalLabel() {
+		return formatCritical(this.critical);
+	}
+
+	/** O alcance traduzido ("Curto"), para exibir. */
+	get rangeLabel() {
+		return rangeLabel(this.range);
 	}
 
 	static migrateData(data) {
