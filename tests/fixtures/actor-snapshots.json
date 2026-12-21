@@ -1,0 +1,505 @@
+{
+	"_comment": "Gerado com o código do fim da Fase 0 (commit ce47557), antes da mudança de caminhos. Ver tests/unit/migration/actor-snapshot.test.mjs.",
+	"actors": {
+		"legacy-world/agent600000000000": {
+			"name": "Agente da 6.0",
+			"hp": {
+				"value": 20,
+				"max": 20
+			},
+			"ac": {
+				"value": 11,
+				"dodge": 11
+			},
+			"movement": 9,
+			"abilities": {
+				"dex": 1,
+				"int": 1,
+				"pre": 1,
+				"str": 1,
+				"vit": 1
+			},
+			"skills": {
+				"fighting": 5,
+				"aim": 10,
+				"investigation": 0,
+				"acrobatics": 0,
+				"animal": 0,
+				"arts": 0,
+				"athleticism": 0,
+				"relevance": 0,
+				"sciences": 0,
+				"crime": 0,
+				"diplomacy": 0,
+				"deception": 0,
+				"resilience": 0,
+				"stealth": 0,
+				"initiative": 0,
+				"intimidation": 0,
+				"intuition": 0,
+				"medicine": 0,
+				"occultism": 0,
+				"perception": 0,
+				"driving": 0,
+				"reflexes": 0,
+				"religion": 0,
+				"survival": 0,
+				"tactics": 0,
+				"technology": 0,
+				"will": 0,
+				"freeSkill": 0
+			},
+			"pe": {
+				"value": 5,
+				"max": 5
+			},
+			"san": {
+				"value": 5,
+				"max": 5
+			},
+			"pd": {
+				"value": 5,
+				"max": 5
+			},
+			"perRound": {
+				"pe": 3,
+				"pd": 1
+			},
+			"spaces": {
+				"value": 0,
+				"max": 5
+			},
+			"ritualDC": 14,
+			"nex": 15,
+			"weapons": []
+		},
+		"legacy-world/agent710000000000": {
+			"name": "Agente da 7.1",
+			"hp": {
+				"value": 30,
+				"max": 8
+			},
+			"ac": {
+				"value": 16,
+				"dodge": 16
+			},
+			"movement": 9,
+			"abilities": {
+				"dex": 1,
+				"int": 1,
+				"pre": 1,
+				"str": 1,
+				"vit": 1
+			},
+			"skills": {
+				"acrobatics": 0,
+				"animal": 0,
+				"arts": 0,
+				"athleticism": 0,
+				"relevance": 0,
+				"sciences": 0,
+				"crime": 0,
+				"diplomacy": 0,
+				"deception": 0,
+				"resilience": 0,
+				"stealth": 0,
+				"initiative": 0,
+				"intimidation": 0,
+				"intuition": 0,
+				"investigation": 0,
+				"fighting": 0,
+				"medicine": 0,
+				"occultism": 0,
+				"perception": 0,
+				"driving": 0,
+				"aim": 0,
+				"reflexes": 0,
+				"religion": 0,
+				"survival": 0,
+				"tactics": 0,
+				"technology": 0,
+				"will": 0,
+				"freeSkill": 0
+			},
+			"pe": {
+				"value": 5,
+				"max": 8
+			},
+			"san": {
+				"value": 5,
+				"max": 0
+			},
+			"pd": {
+				"value": 5,
+				"max": 0
+			},
+			"perRound": {
+				"pe": 8,
+				"pd": 1
+			},
+			"spaces": {
+				"value": 2,
+				"max": 5
+			},
+			"ritualDC": 19,
+			"nex": 40,
+			"weapons": [
+				{
+					"name": "Faca",
+					"equipped": true,
+					"attack": {
+						"ability": "",
+						"skill": "fighting",
+						"bonus": ""
+					},
+					"damage": {
+						"formula": "1d4",
+						"ability": "",
+						"type": ""
+					},
+					"critical": {
+						"threshold": 19,
+						"multiplier": 3
+					}
+				}
+			]
+		},
+		"legacy-world/agent804000000000": {
+			"name": "Agente da 8.0.4",
+			"hp": {
+				"value": 12,
+				"max": 12
+			},
+			"ac": {
+				"value": 13,
+				"dodge": 13
+			},
+			"movement": 9,
+			"abilities": {
+				"dex": 2,
+				"int": 3,
+				"pre": 1,
+				"str": 1,
+				"vit": 1
+			},
+			"skills": {
+				"investigation": 6,
+				"stealth": 0,
+				"will": 0,
+				"acrobatics": 0,
+				"animal": 0,
+				"arts": 0,
+				"athleticism": 0,
+				"relevance": 0,
+				"sciences": 0,
+				"crime": 0,
+				"diplomacy": 0,
+				"deception": 0,
+				"resilience": 0,
+				"initiative": 0,
+				"intimidation": 0,
+				"intuition": 0,
+				"fighting": 0,
+				"medicine": 0,
+				"occultism": 0,
+				"perception": 0,
+				"driving": 0,
+				"aim": 0,
+				"reflexes": 0,
+				"religion": 0,
+				"survival": 0,
+				"tactics": 0,
+				"technology": 0,
+				"freeSkill": 0
+			},
+			"pe": {
+				"value": 3,
+				"max": 4
+			},
+			"san": {
+				"value": 8,
+				"max": 10
+			},
+			"pd": {
+				"value": 5,
+				"max": 5
+			},
+			"perRound": {
+				"pe": 1,
+				"pd": 1
+			},
+			"spaces": {
+				"value": 0,
+				"max": 7
+			},
+			"ritualDC": 12,
+			"nex": 5,
+			"weapons": []
+		},
+		"legacy-world/threat8040000000": {
+			"name": "Ameaça da 8.0.4",
+			"hp": {
+				"value": 40,
+				"max": 40
+			},
+			"ac": {
+				"value": 18,
+				"dodge": null
+			},
+			"movement": 12,
+			"abilities": {
+				"dex": 1,
+				"int": 1,
+				"pre": 1,
+				"str": 4,
+				"vit": 1
+			},
+			"skills": {
+				"fighting": 0,
+				"aim": 0,
+				"resilience": 0,
+				"reflexes": 0,
+				"will": 0,
+				"initiative": 0,
+				"perception": 0,
+				"freeSkill": 0
+			},
+			"vd": 80,
+			"dt": 20,
+			"weapons": []
+		},
+		"packs/agents/IwJae37HUCjpYDkC": {
+			"name": "Elouise Elahi Anaki",
+			"hp": {
+				"value": 28,
+				"max": 28
+			},
+			"ac": {
+				"value": 7,
+				"dodge": 12
+			},
+			"movement": 6,
+			"abilities": {
+				"dex": 2,
+				"int": 3,
+				"pre": 2,
+				"str": 0,
+				"vit": 0
+			},
+			"skills": {
+				"acrobatics": 0,
+				"animal": 0,
+				"arts": 0,
+				"athleticism": 0,
+				"relevance": 0,
+				"sciences": 5,
+				"crime": 0,
+				"diplomacy": 0,
+				"deception": 0,
+				"resilience": 0,
+				"stealth": 5,
+				"initiative": 0,
+				"intimidation": 0,
+				"intuition": 5,
+				"investigation": 5,
+				"fighting": 0,
+				"medicine": 5,
+				"occultism": 0,
+				"perception": 5,
+				"driving": 0,
+				"aim": 5,
+				"reflexes": 5,
+				"religion": 0,
+				"survival": 0,
+				"tactics": 0,
+				"technology": 5,
+				"will": 5,
+				"freeSkill": 0
+			},
+			"pe": {
+				"value": 25,
+				"max": 25
+			},
+			"san": {
+				"value": 32,
+				"max": 32
+			},
+			"pd": {
+				"value": 5,
+				"max": 0
+			},
+			"perRound": {
+				"pe": 5,
+				"pd": 1
+			},
+			"spaces": {
+				"value": 4,
+				"max": 2
+			},
+			"ritualDC": 17,
+			"nex": 25,
+			"weapons": [
+				{
+					"name": "Revólver Compacto",
+					"equipped": true,
+					"attack": {
+						"ability": "dex",
+						"skill": "aim",
+						"bonus": ""
+					},
+					"damage": {
+						"formula": "2d4",
+						"ability": "",
+						"type": "ballisticDamage"
+					},
+					"critical": {
+						"threshold": 19,
+						"multiplier": 3
+					}
+				}
+			]
+		},
+		"packs/agents/HgvLWE3AY7EHaQ6p": {
+			"name": "Johannes Von Baumann",
+			"hp": {
+				"value": 126,
+				"max": 96
+			},
+			"ac": {
+				"value": 20,
+				"dodge": 30
+			},
+			"movement": 9,
+			"abilities": {
+				"dex": 0,
+				"int": 2,
+				"pre": 2,
+				"str": 3,
+				"vit": 4
+			},
+			"skills": {
+				"acrobatics": 0,
+				"animal": 0,
+				"arts": 0,
+				"athleticism": 5,
+				"relevance": 0,
+				"sciences": 0,
+				"crime": 0,
+				"diplomacy": 0,
+				"deception": 0,
+				"resilience": 12,
+				"stealth": 0,
+				"initiative": 0,
+				"intimidation": 5,
+				"intuition": 0,
+				"investigation": 0,
+				"fighting": 10,
+				"medicine": 0,
+				"occultism": 0,
+				"perception": 5,
+				"driving": 0,
+				"aim": 0,
+				"reflexes": 10,
+				"religion": 0,
+				"survival": 5,
+				"tactics": 5,
+				"technology": 0,
+				"will": 10,
+				"freeSkill": 0
+			},
+			"pe": {
+				"value": 40,
+				"max": 40
+			},
+			"san": {
+				"value": 39,
+				"max": 39
+			},
+			"pd": {
+				"value": 5,
+				"max": 0
+			},
+			"perRound": {
+				"pe": 10,
+				"pd": 1
+			},
+			"spaces": {
+				"value": 10,
+				"max": 15
+			},
+			"ritualDC": 22,
+			"nex": 50,
+			"weapons": [
+				{
+					"name": "Faca Tática",
+					"equipped": true,
+					"attack": {
+						"ability": "str",
+						"skill": "fighting",
+						"bonus": ""
+					},
+					"damage": {
+						"formula": "1d6",
+						"ability": "str",
+						"type": "cuttingDamage"
+					},
+					"critical": {
+						"threshold": 19,
+						"multiplier": 2
+					}
+				}
+			]
+		},
+		"packs/threats/xX0LaDGP78N2bqAi": {
+			"name": "Desalento",
+			"hp": {
+				"value": 70,
+				"max": 70
+			},
+			"ac": {
+				"value": 19,
+				"dodge": null
+			},
+			"movement": 8,
+			"abilities": {
+				"dex": 3,
+				"int": 4,
+				"pre": 2,
+				"str": 0,
+				"vit": 1
+			},
+			"skills": {
+				"fighting": 0,
+				"aim": 0,
+				"resilience": 0,
+				"reflexes": 0,
+				"will": 0,
+				"initiative": 0,
+				"perception": 0,
+				"freeSkill": 0
+			},
+			"vd": 0,
+			"dt": 22,
+			"weapons": [
+				{
+					"name": "OBSERVADOR DE MEMÓRIA",
+					"equipped": true,
+					"attack": {
+						"ability": "dex",
+						"skill": "fighting",
+						"bonus": ""
+					},
+					"damage": {
+						"formula": "2d12",
+						"ability": "",
+						"type": ""
+					},
+					"critical": {
+						"threshold": 20,
+						"multiplier": 2
+					}
+				}
+			]
+		}
+	}
+}
