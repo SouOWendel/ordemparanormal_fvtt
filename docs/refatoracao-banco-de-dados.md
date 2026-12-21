@@ -301,6 +301,24 @@ Uma busca pelos caminhos que mudam (opção A completa) encontra cerca de 190 re
 
 As fases 1 a 3 ficam numa branch de refatoração, com versões beta para quem quiser testar (pelo link do manifesto), e saem juntas na 9.0.0. Assim usuários e autores de módulos migram uma vez só.
 
+### 6.1 Estado da Fase 0
+
+Feito nesta branch:
+
+- `migrateWorld` grava as migrações de ator (classe e grau antigos, imagens dos itens dentro do ator), percorre atores, itens, macros, cenas (barras e tokens não vinculados) e compêndios do mundo, conta os erros e só grava a versão quando não há erro.
+- `module/migration/path-renames.mjs`: a tabela `PATH_RENAMES`, vazia por enquanto. **Toda mudança de caminho entra nela**, e as camadas passam a valer sozinhas: `migrateData` (via `OrdemDataModel`), _shims_ com aviso, `migrateWorld` (dados, chaves de efeitos, barras de token e Bar Brawl, macros) e compêndios do mundo. Exemplo de entrada:
+
+  ```js
+  { version: "9.0.0", documentName: "Actor", types: ["agent"], from: "PV", to: "attributes.hp" }
+  ```
+
+  O `version` também tem de subir o `needsMigrationVersion`/versão do sistema, para o `migrateWorld` rodar.
+- `module/helpers/skill-definitions.mjs` e `CONFIG.op.skillDefinitions`: atributo, carga e treino de cada perícia num só lugar; agente e ameaça leem dali, as marcas `+` e `*` voltam nas fichas novas e `system.skills.*.total` fica disponível.
+- `OrdemActor#isSurvivor` lê o item de classe; a trava de classe, origem e trilha únicas está em `OrdemDataModel#_preCreate`.
+- Mundo simulado do #91: `tests/fixtures/legacy-world.mjs` e `tests/unit/migration/migrate-world.test.mjs` (Vitest), mais a bateria Quench `ordemparanormal.migration-foundry`, que responde à pergunta da 5.4 sobre escrita em caminho antigo.
+
+Falta: rodar a bateria Quench num Foundry v13 e v14, e testar a remoção do `template.json` (não dá para testar fora do Foundry).
+
 ## 7. Decisões em aberto
 
 1. **`attributes.ac` ou `attributes.defense`?** Para `hp` há evidência forte (Health Estimate, Monk's TokenBar); para `ac` não há, e o ganho é só a familiaridade para quem conhece o DND5e. Sugestão: `ac`, pela consistência que a issue pede.
