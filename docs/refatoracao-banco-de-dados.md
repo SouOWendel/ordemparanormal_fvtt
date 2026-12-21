@@ -387,6 +387,24 @@ Diferenças em relação à seção 4.4:
 
 Risco conhecido: uma atualização que escreve só num campo antigo juntado (ex.: `system.senses`) por macro de terceiros reescreve `details.notes` com aquele texto. Nenhum código do sistema faz isso.
 
+### 6.4 Estado da Fase 3
+
+Dividida em 3a (mudanças com ganho direto), 3b (normalização de valores) e 3c (renomes opcionais, que dependem da decisão 7).
+
+**Parte 3a — feita nesta branch.**
+
+| Antes | Depois | Tipos |
+|---|---|---|
+| `description` (texto) | `description.value` | Todos |
+| `chatDescription` | `description.chat` | Todos |
+| `using.state` | `equipped` | Armamento, equipamento geral, proteção (e munição) |
+| `using.class` | Removido; o ícone (`fas`/`far`) sai de `equipped` | Os mesmos |
+| `id` (numérico) | Removido | Habilidade, classe, origem, trilha |
+
+O `getChatData` do item devolve `description: { value, chat }`, já enriquecidos.
+
+A tabela de caminhos agora aceita um campo movido para dentro dele mesmo (`description` → `description.value`): o valor antigo é apagado antes de o novo ser gravado, a atualização grava o objeto novo inteiro em `system.description`, e a entrada não conta como renome simples, para que efeitos e macros com o caminho novo não virem `description.value.value`. Por isso, **não há _shim_ para `system.description`**: o caminho continua existindo, agora como objeto. Módulos e macros que leem a descrição como texto precisam passar a ler `description.value`; o guia da Fase 4 deve destacar isso.
+
 ## 7. Decisões em aberto
 
 1. **`attributes.ac` ou `attributes.defense`?** Para `hp` há evidência forte (Health Estimate, Monk's TokenBar); para `ac` não há, e o ganho é só a familiaridade para quem conhece o DND5e. Sugestão: `ac`, pela consistência que a issue pede.
