@@ -34,10 +34,13 @@ export class OrdemActor extends Actor {
 	}
 
 	/**
-	 *
+	 * Se o agente usa as regras de Sobrevivente. Vem do item de classe, a mesma fonte que
+	 * `AgentData` usa nos cálculos.
+	 * @type {boolean}
 	 */
 	get isSurvivor() {
-		return this.system.class === "survivor";
+		if (this.type !== "agent") return false;
+		return this.itemTypes?.class?.[0]?.system?.isSurvivor ?? false;
 	}
 
 	/** @override */

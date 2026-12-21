@@ -79,6 +79,16 @@ Hooks.once("quenchReady", (quench) => {
 						assert.isUndefined(actor.getFlag("ordemparanormal", "quenchTemp"));
 					});
 				});
+
+				it("o ator não recebe uma segunda classe, mas pode ser duplicado com a dele", async () => {
+					const classData = { name: "[Quench] Classe", type: "class" };
+					await withActor({ name: "[Quench] Item único", type: "agent", items: [classData] }, async (actor) => {
+						assert.lengthOf(actor.itemTypes.class, 1, "a classe criada junto com o ator foi bloqueada");
+						const created = await actor.createEmbeddedDocuments("Item", [classData]);
+						assert.lengthOf(created, 0);
+						assert.lengthOf(actor.itemTypes.class, 1);
+					});
+				});
 			});
 		},
 		{ displayName: "OP | Migrations: Foundry behavior the path table relies on" }

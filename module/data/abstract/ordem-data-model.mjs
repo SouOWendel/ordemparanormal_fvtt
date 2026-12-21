@@ -31,4 +31,25 @@ export class OrdemDataModel extends foundry.abstract.TypeDataModel {
 		const target = this.constructor.migrationTarget;
 		if (target) applyPathShims(this, renamesFor(target.documentName, target.type));
 	}
+
+	/**
+	 * Impede que um ator receba um segundo item de um tipo marcado como `metadata.singleton`
+	 * (classe, origem, trilha). Itens criados junto com o próprio ator (duplicação, importação)
+	 * já estão na coleção dele e não são bloqueados aqui.
+	 * @override
+	 */
+	async _preCreate(data, options, user) {
+		const allowed = await super._preCreate?.(data, options, user);
+		if (allowed === false) return false;
+		if (!this.constructor.metadata?.singleton) return;
+
+		const item = this.parent;
+		const actor = item?.parent;
+		if (!actor?.itemTypes || actor.items?.has?.(item.id)) return;
+		if (!(actor.itemTypes[item.type]?.length > 0)) return;
+
+		const type = game.i18n.localize(`TYPES.Item.${item.type}`);
+		ui.notifications.error(game.i18n.format("WARN.singletonItemExists", { type }));
+		return false;
+	}
 }
