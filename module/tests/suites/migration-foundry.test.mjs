@@ -8,6 +8,7 @@
  */
 import { installBatchGuards, withActor } from "../helpers/fixtures.mjs";
 import { PATH_RENAMES, deletionEntry } from "../../migration/path-renames.mjs";
+import { findCompendiumItem } from "../../migrations.mjs";
 
 const TEST_RENAME = Object.freeze({
 	version: "99.0.0",
@@ -115,6 +116,24 @@ Hooks.once("quenchReady", (quench) => {
 						assert.lengthOf(created, 0);
 						assert.lengthOf(actor.itemTypes.class, 1);
 					});
+				});
+
+				it("details.class traz o identifier do item de classe", async () => {
+					const items = [{ name: "Combatente", type: "class" }];
+					await withActor({ name: "[Quench] Identificador", type: "agent", items }, async (actor) => {
+						assert.equal(actor.system.details.class, "fighter");
+						assert.equal(actor.system.details.path, "");
+					});
+				});
+
+				it("os textos antigos de classe, origem e trilha acham o item nos compêndios do sistema", async () => {
+					const fighter = await findCompendiumItem("class", "fighter", "ordemparanormal.classes");
+					const path = await findCompendiumItem("path", "comanDeCamp", "ordemparanormal.paths");
+					const origin = await findCompendiumItem("origin", "agenteDeSaude", "ordemparanormal.origins");
+					assert.equal(fighter?.name, "Combatente");
+					assert.equal(path?.name, "Comandante de Campo");
+					assert.equal(origin?.name, "Agente de Saúde");
+					assert.isNull(await findCompendiumItem("origin", "blaster", "ordemparanormal.origins"));
 				});
 			});
 		},

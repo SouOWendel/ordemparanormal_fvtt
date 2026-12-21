@@ -508,3 +508,20 @@ describe("AgentData._prepareBaseSkills()", () => {
 		expect(agent.skills.fighting.label).toBeTruthy();
 	});
 });
+
+describe("AgentData.prepareDerivedData() — class, origin and path", () => {
+	it("exposes the identifier of each item in details", () => {
+		const agent = new AgentData(makeAgent());
+		agent.parent = {
+			itemTypes: {
+				class: [{ name: "Combatente", system: { identifier: "fighter" } }],
+				origin: [{ name: "Agente de Saúde", system: { identifier: "" } }],
+				path: [],
+			},
+		};
+		agent.prepareDerivedData();
+		expect(agent.details.class).toBe("fighter");
+		expect(agent.details.origin).toBe("agente-de-saude");
+		expect(agent.details.path).toBe("");
+	});
+});

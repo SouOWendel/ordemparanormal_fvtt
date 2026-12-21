@@ -7,7 +7,44 @@
  * - `update()` aplica a atualização aos dados crus, como o banco faria, e registra a chamada.
  */
 import { vi } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import * as dataModels from "../../module/data/_module.mjs";
+
+const PACK_SOURCE = new URL("../../packs/_source/", import.meta.url).pathname;
+
+/** Documentos de um compêndio do sistema, lidos de `packs/_source/<name>` (sem as pastas). */
+export function loadSystemPack(name) {
+	const docs = [];
+	const walk = (dir) => {
+		for (const entry of readdirSync(dir, { withFileTypes: true })) {
+			const path = join(dir, entry.name);
+			if (entry.isDirectory()) walk(path);
+			else if (entry.name.endsWith(".json") && entry.name !== "_folder.json") {
+				docs.push(JSON.parse(readFileSync(path, "utf8")));
+			}
+		}
+	};
+	walk(join(PACK_SOURCE, name));
+	return docs;
+}
+
+/** Compêndio do sistema só para leitura, como o `migrateWorld` o usa. */
+function fakeSystemPack(name) {
+	const docs = loadSystemPack(name);
+	const collection = `ordemparanormal.${name}`;
+	return {
+		id: collection,
+		collection,
+		documentName: "Item",
+		metadata: { packageType: "system", label: name },
+		getIndex: vi.fn(async () => docs.map(({ _id, name: docName, type }) => ({ _id, name: docName, type }))),
+		getDocument: vi.fn(async (id) => {
+			const doc = docs.find((d) => d._id === id);
+			return doc && { ...fakeDocument(structuredClone(doc), "Item"), uuid: `Compendium.${collection}.Item.${id}` };
+		}),
+	};
+}
 
 const MODELS = {
 	Actor: { agent: dataModels.AgentData, threat: dataModels.ThreatData },
@@ -101,6 +138,14 @@ function fakeDocument(raw, documentName, { failUpdate = false } = {}) {
 			}));
 			return copy;
 		},
+		createEmbeddedDocuments: vi.fn(async (name, list) => {
+			if (failUpdate) throw new Error(`Falha simulada em ${raw.name}`);
+			const key = name === "Item" ? "items" : "effects";
+			raw[key] ??= [];
+			for (const data of list)
+				raw[key].push({ ...structuredClone(data), _id: `criado${raw[key].length}`.padEnd(16, "0") });
+			return list;
+		}),
 		update: vi.fn(async (update) => {
 			if (failUpdate) throw new Error(`Falha simulada em ${raw.name}`);
 			doc.updates.push(update);
@@ -124,6 +169,12 @@ export function buildFakeWorld(fixtures, { failActors = [], packActors = [] } = 
 		fakeDocument(a, "Actor", { failUpdate: failActors.includes(a._id) })
 	);
 	const items = FakeCollection.from(raw.items ?? [], (i) => fakeDocument(i, "Item"));
+	// Como `WorldCollection#fromCompendium`: sem `_id` e com a origem anotada.
+	items.fromCompendium = (doc) => {
+		const data = doc.toObject();
+		delete data._id;
+		return { ...data, _stats: { ...data._stats, compendiumSource: doc.uuid } };
+	};
 	const macros = FakeCollection.from(raw.macros ?? [], (m) =>
 		Object.defineProperty(fakeDocument(m, "Macro"), "command", { get: () => m.command })
 	);
@@ -171,6 +222,7 @@ export function buildFakeWorld(fixtures, { failActors = [], packActors = [] } = 
 
 	const packDocs = FakeCollection.from(structuredClone(packActors), (a) => fakeDocument(a, "Actor"));
 	const pack = {
+		id: "world.agentes",
 		collection: "world.agentes",
 		documentName: "Actor",
 		locked: true,
@@ -187,7 +239,10 @@ export function buildFakeWorld(fixtures, { failActors = [], packActors = [] } = 
 		items,
 		macros,
 		scenes,
-		packs: packActors.length ? [pack] : [],
+		packs: FakeCollection.from([
+			...(packActors.length ? [pack] : []),
+			...["classes", "origins", "paths"].map(fakeSystemPack),
+		]),
 	};
 	return { game, raw, pack, packDocs };
 }

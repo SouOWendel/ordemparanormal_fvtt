@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { migrateWorld, migrateActorData } from "../../../module/migrations.mjs";
+import { findCompendiumItem, migrateWorld, migrateActorData } from "../../../module/migrations.mjs";
 import {
 	CURRENT_ACTORS,
 	LEGACY_ACTORS,
@@ -46,12 +46,15 @@ afterEach(() => {
 });
 
 describe("migrateWorld — value migrations", () => {
-	it("persists the Portuguese class name, read from the raw data", async () => {
+	it("replaces the old class text (even in Portuguese) with the compendium item", async () => {
 		const { game: fake } = install();
 		const report = await migrateWorld();
 		const actor = fake.actors.get("agent600000000000");
 		expect(actor.update).toHaveBeenCalledTimes(1);
-		expect(actor.raw.system.class).toBe("fighter");
+		expect(actor.raw.system.class).toBe("");
+		const [classItem] = actor.raw.items;
+		expect(classItem).toMatchObject({ name: "Combatente", type: "class" });
+		expect(classItem._stats.compendiumSource).toMatch(/^Compendium\.ordemparanormal\.classes\.Item\./);
 		expect(report.errors).toEqual([]);
 	});
 
@@ -267,8 +270,66 @@ describe("migrateWorld — phase 1 paths reach every layer", () => {
 
 describe("migrateActorData — compatibility with the old call", () => {
 	it("still accepts flags as the fourth argument", async () => {
-		const actor = { items: [], system: { class: "Combatente" }, _stats: { systemVersion: "7.3.3" } };
-		const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
-		expect(update["system.class"]).toBe("fighter");
+		const system = { skills: { aim: { degree: "trained" } } };
+		const actor = { items: [], system, _stats: { systemVersion: "7.3.3" } };
+		const update = await migrateActorData(actor, { system, _stats: actor._stats }, {}, {});
+		expect(update["system.skills.aim.degree"]).toEqual({ label: "trained", value: 0 });
+	});
+});
+
+describe("migrateWorld — class, origin and path become items", () => {
+	it("adds the matching compendium items and empties the old texts", async () => {
+		const { game: fake } = install();
+		const report = await migrateWorld();
+		const actor = fake.actors.get("agent804000000000");
+		expect(actor.raw.system).toMatchObject({ class: "", origin: "", trilha: "" });
+		expect(actor.raw.items.map((item) => [item.type, item.name])).toEqual([
+			["class", "Combatente"],
+			["path", "Comandante de Campo"],
+		]);
+		// "Blaster" não existe no compêndio de origens: o campo só fica vazio.
+		expect(report.identity).toContainEqual({
+			actor: "Agente da 8.0.4",
+			added: ["Combatente", "Comandante de Campo"],
+			missing: ['origin "blaster"'],
+		});
+	});
+
+	it("does not add a second item when the agent already has one of that type", async () => {
+		const { game: fake } = install();
+		await migrateWorld();
+		const actor = fake.actors.get("agent710000000000");
+		expect(actor.createEmbeddedDocuments).not.toHaveBeenCalled();
+		expect(actor.raw.system.class).toBe("");
+		expect(actor.raw.items.filter((item) => item.type === "class")).toHaveLength(1);
+	});
+
+	it("keeps the old text when creating the item fails", async () => {
+		const { game: fake } = install({ failActors: ["agent804000000000"] });
+		const report = await migrateWorld();
+		expect(report.errors.map((e) => e.label)).toContain("Ator Agente da 8.0.4");
+		expect(fake.actors.get("agent804000000000").raw.system.class).toBe("fighter");
+	});
+
+	it("also migrates agents in world compendiums", async () => {
+		const packActor = { ...structuredClone(LEGACY_ACTORS[2]), _id: "packagent0000000" };
+		const { packDocs } = install({ packActors: [packActor] });
+		await migrateWorld();
+		expect(packDocs[0].raw.system.class).toBe("");
+		expect(packDocs[0].raw.items.map((item) => item.name)).toEqual(["Combatente", "Comandante de Campo"]);
+	});
+});
+
+describe("findCompendiumItem", () => {
+	it("matches legacy keys, Portuguese names and names without accents", async () => {
+		install();
+		const name = async (type, value, pack) => (await findCompendiumItem(type, value, pack))?.name ?? null;
+		expect(await name("class", "survivor", "ordemparanormal.classes")).toBe("Sobrevivente");
+		expect(await name("class", "Especialista", "ordemparanormal.classes")).toBe("Especialista");
+		expect(await name("path", "maledictologo", "ordemparanormal.paths")).toBe("Maledictólogo");
+		expect(await name("path", "medico de campo", "ordemparanormal.paths")).toBe("Médico de Campo");
+		expect(await name("origin", "TI.", "ordemparanormal.origins")).toBe("T.I.");
+		expect(await name("origin", "nada disso", "ordemparanormal.origins")).toBeNull();
+		expect(await name("class", "fighter", "ordemparanormal.naoexiste")).toBeNull();
 	});
 });

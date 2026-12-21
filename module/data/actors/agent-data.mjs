@@ -1,5 +1,5 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
-import { LEGACY_CLASS_NAMES } from "../../migration/legacy-values.mjs";
+import { toIdentifier } from "../../helpers/identifier.mjs";
 import {
 	calculateSkillProficiency,
 	calculateProgress,
@@ -59,6 +59,8 @@ export class AgentData extends OrdemDataModel {
 		const fields = foundry.data.fields;
 		return {
 			disableCalculations: new fields.BooleanField({ initial: false }),
+			// Textos antigos, sem uso desde a 9.0: a migração troca cada um pelo item do compêndio
+			// (ou deixa vazio). Saem do schema na 10.0. Classe, origem e trilha vêm dos itens.
 			class: new fields.StringField({ initial: "" }),
 			origin: new fields.StringField({ initial: "" }),
 			trilha: new fields.StringField({ initial: "" }),
@@ -217,6 +219,16 @@ export class AgentData extends OrdemDataModel {
 	}
 
 	prepareDerivedData() {
+		// Classe, origem e trilha: o `identifier` de cada item, para leitura rápida (ex.: "fighter").
+		for (const [key, type] of [
+			["class", "class"],
+			["origin", "origin"],
+			["path", "path"],
+		]) {
+			const item = this.parent?.itemTypes?.[type]?.[0];
+			this.details[key] = item ? item.system?.identifier || toIdentifier(item.name) : "";
+		}
+
 		// Skills
 		this._prepareBaseSkills();
 
@@ -261,9 +273,6 @@ export class AgentData extends OrdemDataModel {
 	}
 
 	static migrateData(data) {
-		// Nome de classe gravado em português antes da 6.3.1.
-		if (typeof data?.class === "string" && LEGACY_CLASS_NAMES[data.class]) data.class = LEGACY_CLASS_NAMES[data.class];
-
 		// Grau de perícia gravado como texto antes da 6.9.2.
 		if (data?.skills && typeof data.skills === "object") {
 			for (const skill of Object.values(data.skills)) {

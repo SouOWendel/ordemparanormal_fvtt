@@ -56,6 +56,13 @@ export const LEGACY_ACTORS = [
 					},
 				],
 			},
+			{
+				_id: "classeocult00000",
+				name: "Ocultista",
+				type: "class",
+				system: { isSurvivor: false },
+				effects: [],
+			},
 		],
 		effects: [{ _id: "efeitoator000000", name: "Bônus", changes: [{ key: "system.PV.bonus", mode: 2, value: "2" }] }],
 	},
@@ -66,6 +73,8 @@ export const LEGACY_ACTORS = [
 		_stats: { systemVersion: "8.0.4" },
 		system: {
 			class: "fighter",
+			origin: "blaster",
+			trilha: "comanDeCamp",
 			NEX: { value: 5 },
 			nivel: { value: 2 },
 			stage: { value: 1 },
@@ -180,7 +189,6 @@ export const CURRENT_ACTORS = [
 		type: "agent",
 		_stats: { systemVersion: "9.0.0" },
 		system: {
-			class: "fighter",
 			attributes: { hp: { value: 12, max: 12 }, ac: { value: 10 }, movement: { walk: 9 } },
 			skills: {},
 		},

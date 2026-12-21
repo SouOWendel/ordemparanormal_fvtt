@@ -14,15 +14,25 @@ import {
 	migrateTokenAttributes,
 	renamesFor,
 } from "./migration/path-renames.mjs";
-import { LEGACY_CLASS_NAMES } from "./migration/legacy-values.mjs";
+import { LEGACY_CLASS_NAMES, LEGACY_IDENTITY_NAMES } from "./migration/legacy-values.mjs";
+import { toIdentifier } from "./helpers/identifier.mjs";
 
 export { LEGACY_CLASS_NAMES };
+
+/** Textos antigos do agente e onde procurar o item que os substitui. */
+const IDENTITY_FIELDS = Object.freeze([
+	{ field: "class", type: "class", pack: "ordemparanormal.classes" },
+	{ field: "origin", type: "origin", pack: "ordemparanormal.origins" },
+	{ field: "trilha", type: "path", pack: "ordemparanormal.paths" },
+]);
 
 /**
  * @typedef {object} MigrationReport
  * @property {number} updated                          Documentos atualizados.
  * @property {{label: string, error: Error}[]} errors  Falhas, uma por documento.
  * @property {string[]} macros                         Macros cujo código foi alterado.
+ * @property {{actor: string, added: string[], missing: string[]}[]} identity
+ *   Agentes cujos textos antigos de classe, origem ou trilha foram trocados por itens.
  */
 
 /**
@@ -36,7 +46,8 @@ export async function migrateWorld({ bypassVersionCheck = false } = {}) {
 	const gameVersion = game.system.version;
 	const flags = { bypassVersionCheck };
 	/** @type {MigrationReport} */
-	const report = { updated: 0, errors: [], macros: [] };
+	const report = { updated: 0, errors: [], macros: [], identity: [] };
+	_compendiumIndexes.clear();
 
 	const actors = _withInvalid(game.actors);
 	const items = _withInvalid(game.items);
@@ -56,9 +67,8 @@ export async function migrateWorld({ bypassVersionCheck = false } = {}) {
 			const raw = _rawSource("actors", actor.id);
 			const migrated = valid ? actor.toObject() : raw;
 			const updateData = await migrateActorData(actor, raw ?? migrated, {}, flags, { raw, migrated });
-			if (foundry.utils.isEmpty(updateData)) return false;
-			await actor.update(updateData, { enforceTypes: false, diff: valid, render: false });
-			return true;
+			const identity = valid ? await migrateLegacyIdentity(raw ?? migrated, actor) : null;
+			return _updateActor(actor, updateData, identity, report, { enforceTypes: false, diff: valid, render: false });
 		});
 		progress.advance();
 	}
@@ -101,6 +111,16 @@ export async function migrateWorld({ bypassVersionCheck = false } = {}) {
 	if (report.macros.length) {
 		console.log("Ordem Paranormal | Macros com caminhos antigos atualizados:", report.macros);
 	}
+	if (report.identity.length) {
+		console.log("Ordem Paranormal | Classe, origem e trilha antigas trocadas por itens:", report.identity);
+		const missing = report.identity.filter((entry) => entry.missing.length);
+		if (missing.length) {
+			console.warn(
+				"Ordem Paranormal | Sem item correspondente no compêndio (o campo ficou vazio):",
+				missing.map(({ actor, missing }) => `${actor}: ${missing.join(", ")}`)
+			);
+		}
+	}
 
 	if (report.errors.length) {
 		for (const { label, error } of report.errors) console.error(`Ordem Paranormal | Falha na migração: ${label}`, error);
@@ -139,10 +159,6 @@ export async function migrateActorData(actor, actorData, migrationData = {}, fla
 	const version = actorData?._stats?.systemVersion;
 	const needs = (target) => flags.bypassVersionCheck || isNewerVersion(target, version);
 
-	// Nomes de classe em português (< 6.3.1). Sem portão de versão: a checagem do valor basta.
-	const className = LEGACY_CLASS_NAMES[system.class];
-	if (className) updateData["system.class"] = className;
-
 	// Grau de perícia como texto (< 6.9.2).
 	for (const [key, skill] of Object.entries(system.skills ?? {})) {
 		// O objeto inteiro: gravar só `degree.label` sobre um texto não funciona.
@@ -180,6 +196,68 @@ export async function migrateActorData(actor, actorData, migrationData = {}, fla
 	if (effectUpdates.length) updateData.effects = effectUpdates;
 
 	return updateData;
+}
+
+/**
+ * Troca os textos antigos de classe, origem e trilha do agente (`system.class`, `system.origin`,
+ * `system.trilha`) pelo item do compêndio do sistema com o mesmo nome. Sem item correspondente, ou
+ * se o agente já tem um item daquele tipo, o campo só fica vazio. Sem portão de versão: um campo
+ * vazio não tem o que migrar, então rodar de novo não muda nada.
+ * @param {object} actorData               Dados de origem do ator.
+ * @param {Actor} [actor]                  O documento (para os itens, quando faltam nos dados).
+ * @param {object} [options]
+ * @param {Function} [options.lookup]      `(type, value, packId) => Promise<object|null>`; por padrão,
+ *                                         procura nos compêndios do sistema.
+ * @returns {Promise<{update: object, create: object[], added: string[], missing: string[]}>}
+ */
+export async function migrateLegacyIdentity(actorData, actor, { lookup = findCompendiumItem } = {}) {
+	const result = { update: {}, create: [], added: [], missing: [] };
+	if ((actorData?.type ?? actor?.type) !== "agent") return result;
+	const system = actorData?.system ?? {};
+	const items = _embedded(actorData?.items, actor?.items);
+	for (const { field, type, pack } of IDENTITY_FIELDS) {
+		const value = system[field];
+		if (typeof value !== "string" || !value.trim()) continue;
+		result.update[`system.${field}`] = "";
+		if (items.some((item) => item?.type === type)) continue;
+		const itemData = await lookup(type, value, pack);
+		if (itemData) {
+			result.create.push(itemData);
+			result.added.push(itemData.name);
+		} else {
+			result.missing.push(`${field} "${value}"`);
+		}
+	}
+	return result;
+}
+
+/** Índices dos compêndios já lidos nesta migração. */
+const _compendiumIndexes = new Map();
+
+/**
+ * Procura num compêndio do sistema o item de um tipo pelo nome, aceitando a chave antiga das
+ * listas de escolha (ex.: "comanDeCamp" → "Comandante de Campo") ou o próprio nome.
+ * @param {string} type    "class", "origin" ou "path".
+ * @param {string} value   Texto antigo gravado no ator.
+ * @param {string} packId  Ex.: "ordemparanormal.classes".
+ * @returns {Promise<object|null>}  Dados para criar o item no ator.
+ */
+export async function findCompendiumItem(type, value, packId) {
+	const pack = game.packs?.get?.(packId);
+	if (!pack) return null;
+	if (!_compendiumIndexes.has(packId)) _compendiumIndexes.set(packId, await pack.getIndex({ fields: ["type"] }));
+	const index = _compendiumIndexes.get(packId);
+	const wanted = new Set(
+		[LEGACY_IDENTITY_NAMES[type]?.[value], value].filter(Boolean).map((name) => toIdentifier(name))
+	);
+	const entry = Array.from(index ?? []).find((e) => (!e.type || e.type === type) && wanted.has(toIdentifier(e.name)));
+	if (!entry) return null;
+	const doc = await pack.getDocument(entry._id);
+	if (!doc) return null;
+	if (game.items?.fromCompendium) return game.items.fromCompendium(doc);
+	const data = doc.toObject();
+	delete data._id;
+	return data;
 }
 
 /**
@@ -297,12 +375,15 @@ async function _migrateCompendium(pack, flags, report) {
 			for (const doc of documents) {
 				await _attempt(report, `${doc.name} (${pack.collection})`, async () => {
 					const source = doc.toObject();
-					const updateData =
-						pack.documentName === "Actor"
-							? await migrateActorData(doc, source, {}, flags, { migrated: source })
-							: await migrateItemData(source, flags, { migrated: source, migrateImage: true });
+					const options = { enforceTypes: false, diff: true, render: false };
+					if (pack.documentName === "Actor") {
+						const updateData = await migrateActorData(doc, source, {}, flags, { migrated: source });
+						const identity = await migrateLegacyIdentity(source, doc);
+						return _updateActor(doc, updateData, identity, report, options);
+					}
+					const updateData = await migrateItemData(source, flags, { migrated: source, migrateImage: true });
 					if (foundry.utils.isEmpty(updateData)) return false;
-					await doc.update(updateData, { enforceTypes: false, diff: true, render: false });
+					await doc.update(updateData, options);
 					return true;
 				});
 			}
@@ -316,6 +397,25 @@ async function _migrateCompendium(pack, flags, report) {
 /* -------------------------------------------- */
 /*  Utilitários                                 */
 /* -------------------------------------------- */
+
+/**
+ * Grava a migração de um ator. Os itens de classe, origem e trilha são criados antes de limpar o
+ * texto antigo, para que uma falha na criação não apague o valor.
+ */
+async function _updateActor(actor, updateData, identity, report, options) {
+	let changed = false;
+	if (identity?.create.length) {
+		await actor.createEmbeddedDocuments("Item", identity.create, { render: false });
+		changed = true;
+	}
+	if (identity && !foundry.utils.isEmpty(identity.update)) {
+		Object.assign(updateData, identity.update);
+		report.identity.push({ actor: actor.name, added: identity.added, missing: identity.missing });
+	}
+	if (foundry.utils.isEmpty(updateData)) return changed;
+	await actor.update(updateData, options);
+	return true;
+}
 
 /**
  * Renomes que ainda podem faltar num documento. Com os dados crus, a presença do caminho antigo
