@@ -168,7 +168,9 @@ export default class D20Roll extends BasicRoll {
 	 * @type {integer}
 	 */
 	get attribute() {
-		return !foundry.utils.isEmpty(this.data) ? this.data?.attributes[this.data?.attributeId] : { value: 1 };
+		if (foundry.utils.isEmpty(this.data)) return { value: 1 };
+		const id = this.data?.attributeId;
+		return this.data?.abilities?.[id] ?? this.data?.attributes?.[id];
 	}
 
 	/* -------------------------------------------- */

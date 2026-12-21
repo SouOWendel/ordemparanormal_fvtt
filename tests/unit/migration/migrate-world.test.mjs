@@ -153,9 +153,53 @@ describe("migrateWorld — phase 1 paths reach every layer", () => {
 			size: "large",
 			resistances: { fireDamage: { value: 5, vulnerable: false, immune: false } },
 		});
-		// O resto de `defense` (textos antigos) fica para a Fase 2.
-		expect(system.defense).toEqual({ skillResistances: [], damageResistances: "" });
 		for (const old of ["size", "disturbingPresence", "resistances"]) expect(system).not.toHaveProperty(old);
+	});
+
+	it("moves the agent abilities, progress, patent, biography and skill attributes", async () => {
+		const { game: fake } = install();
+		await migrateWorld();
+		const system = fake.actors.get("agent804000000000").raw.system;
+		expect(system.abilities).toEqual({ dex: { value: 2, bonus: 1 }, int: { value: 3 } });
+		expect(system.details).toEqual({
+			nex: { value: 5 },
+			level: { value: 2 },
+			stage: { value: 1 },
+			patent: { name: "Recruta", creditLimit: "Baixo", itemLimit1: 2 },
+			prestige: 25,
+			biography: { value: "<p>Ex-policial.</p>" },
+			goals: "<p>Descobrir a verdade.</p>",
+			appearance: "Alto",
+		});
+		// `["dex"]` era o valor inicial do schema antigo: vira o atributo certo da perícia.
+		expect(system.skills.investigation).toEqual({ value: 1, ability: "int", degree: { label: "trained", value: 5 } });
+		expect(system.skills.stealth.ability).toBe("dex");
+		// Escolha explícita do jogador é mantida.
+		expect(system.skills.will.ability).toBe("int");
+		for (const old of ["NEX", "nivel", "stage", "patent", "biography", "goals", "appearance"]) {
+			expect(system).not.toHaveProperty(old);
+		}
+		for (const key of ["dex", "int"]) expect(system.attributes).not.toHaveProperty(key);
+	});
+
+	it("moves the threat abilities and details, and merges the unused text fields into the notes", async () => {
+		const { game: fake } = install();
+		await migrateWorld();
+		const system = fake.actors.get("threat8040000000").raw.system;
+		expect(system.abilities).toEqual({ str: { value: 4 } });
+		expect(system.details).toEqual({
+			biography: { value: "<p>Uma criatura.</p>" },
+			creatureType: "creature",
+			vd: { value: 80 },
+			elements: { main: "blood", others: "" },
+			notes:
+				"<p>Garras afiadas.</p>" +
+				"<p><strong>Sentidos</strong></p><p>Faro</p>" +
+				"<p><strong>Resistências</strong></p><p>Fogo 5</p>",
+		});
+		expect(system.skills.fighting.ability).toBe("str");
+		for (const old of ["defense", "senses", "temporary", "elements"]) expect(system).not.toHaveProperty(old);
+		for (const key of ["str", "vd"]) expect(system.attributes).not.toHaveProperty(key);
 	});
 
 	it("migrates the delta of unlinked tokens", async () => {
@@ -163,7 +207,9 @@ describe("migrateWorld — phase 1 paths reach every layer", () => {
 		await migrateWorld();
 		const [unlinked] = world.raw.scenes[0].tokens.filter((token) => !token.actorLink);
 		expect(unlinked.delta.system.attributes.ac.value).toBe(22);
-		expect(unlinked.delta.system.defense).not.toHaveProperty("value");
+		expect(unlinked.delta.system.abilities.str.value).toBe(6);
+		expect(unlinked.delta.system.attributes).not.toHaveProperty("str");
+		expect(unlinked.delta.system).not.toHaveProperty("defense");
 	});
 
 	it("renames active effect keys on actors and on their items", async () => {

@@ -63,15 +63,15 @@ describe("skillTotal", () => {
 
 describe("prepared skills", () => {
 	function agentWithSkills(skills) {
-		return new AgentData({ attributes: { dex: { value: 1 }, pre: { value: 1 }, int: { value: 1 } }, skills });
+		return new AgentData({ abilities: { dex: { value: 1 }, pre: { value: 1 }, int: { value: 1 } }, skills });
 	}
 
 	it("a new agent (all conditions false) still gets + and *", () => {
 		const off = { load: false, trained: false };
 		const agent = agentWithSkills({
-			acrobatics: { attr: ["dex"], degree: { label: "untrained" }, conditions: off },
-			animal: { attr: ["pre"], degree: { label: "untrained" }, conditions: off },
-			arts: { attr: ["pre"], degree: { label: "untrained" }, conditions: off },
+			acrobatics: { ability: "dex", degree: { label: "untrained" }, conditions: off },
+			animal: { ability: "pre", degree: { label: "untrained" }, conditions: off },
+			arts: { ability: "pre", degree: { label: "untrained" }, conditions: off },
 		});
 		agent._prepareBaseSkills();
 		expect(agent.skills.acrobatics.label).toMatch(/\+$/);
@@ -81,13 +81,13 @@ describe("prepared skills", () => {
 	});
 
 	it("agents and threats expose skill.total", () => {
-		const agent = agentWithSkills({ fighting: { attr: ["str"], degree: { label: "veteran" }, value: 2, mod: 1 } });
+		const agent = agentWithSkills({ fighting: { ability: "str", degree: { label: "veteran" }, value: 2, mod: 1 } });
 		agent._prepareBaseSkills();
 		expect(agent.skills.fighting.total).toBe(13);
 
 		const threat = new ThreatData({
-			attributes: { str: { value: 2 } },
-			skills: { fighting: { attr: ["str"], degree: { label: "trained", override: null }, value: 3 } },
+			abilities: { str: { value: 2 } },
+			skills: { fighting: { ability: "str", degree: { label: "trained", override: null }, value: 3 } },
 		});
 		threat._prepareBaseSkills();
 		expect(threat.skills.fighting.total).toBe(8);

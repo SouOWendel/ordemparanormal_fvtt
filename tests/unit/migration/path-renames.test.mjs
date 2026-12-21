@@ -7,6 +7,7 @@ import {
 	deletionEntry,
 	getPath,
 	isNewerVersion,
+	isSimpleRename,
 	migrateEffectChanges,
 	migrateMacroCommand,
 	migrateSourcePaths,
@@ -15,6 +16,8 @@ import {
 	renamePath,
 	renamesFor,
 	setPath,
+	skillAbilityFromAttr,
+	toNoteText,
 } from "../../../module/migration/path-renames.mjs";
 
 const RENAMES = [
@@ -26,8 +29,12 @@ const RENAMES = [
 const AGENT = RENAMES.filter((r) => r.documentName === "Actor");
 
 describe("PATH_RENAMES", () => {
-	it("registers the phase 1 moves for agents and threats", () => {
-		const paths = (type) => renamesFor("Actor", type).map((r) => `${r.from} → ${r.to}`);
+	it("registers the phase 1 and 2 moves for agents and threats", () => {
+		const paths = (type) =>
+			renamesFor("Actor", type)
+				.filter((r) => !r.from.startsWith("skills."))
+				.map((r) => `${r.from} → ${r.to}`);
+		const abilities = ["dex", "str", "int", "pre", "vit"].map((a) => `attributes.${a} → abilities.${a}`);
 		expect(paths("agent")).toEqual([
 			"PV → attributes.hp",
 			"PE → attributes.pe",
@@ -39,6 +46,16 @@ describe("PATH_RENAMES", () => {
 			"spaces → attributes.encumbrance",
 			"ritual → attributes.ritual",
 			"attributes.ritual.DT → attributes.ritual.dc",
+			...abilities,
+			"NEX → details.nex",
+			"nivel → details.level",
+			"stage → details.stage",
+			"patent → details.patent",
+			"details.patent.prestigePoints → details.prestige",
+			"biography → details.biography.value",
+			"appearance → details.appearance",
+			"personality → details.personality",
+			"goals → details.goals",
 		]);
 		expect(paths("threat")).toEqual([
 			"defense.value → attributes.ac.value",
@@ -46,7 +63,31 @@ describe("PATH_RENAMES", () => {
 			"disturbingPresence → attributes.disturbingPresence",
 			"resistances → traits.resistances",
 			"size → traits.size",
+			"abilities → details.notes",
+			...abilities,
+			"attributes.vd → details.vd",
+			"elements → details.elements",
+			"details.description → details.biography.value",
+			"temporary.abilities → details.notes",
+			"temporary.characteristics → details.notes",
+			"temporary.senses → details.notes",
+			"senses → details.notes",
+			"temporary.vulnerabilities → details.notes",
+			"vulnerabilities → details.notes",
+			"temporary.defense → details.notes",
+			"defense → details.notes",
+			"temporary.actions → details.notes",
+			"actions → details.notes",
+			"attacks → details.notes",
+			"temporary → null",
 		]);
+	});
+
+	it("registers attr → ability for every skill of each actor type", () => {
+		const skills = (type) => renamesFor("Actor", type).filter((r) => r.from.startsWith("skills."));
+		expect(skills("agent").length).toBe(28);
+		expect(skills("threat").length).toBe(8);
+		for (const r of skills("agent")) expect(r.to).toBe(r.from.replace(/\.attr$/, ".ability"));
 	});
 
 	it("chains renames on load: desloc.value ends up in attributes.movement.walk", () => {
@@ -74,6 +115,9 @@ describe("PATH_RENAMES", () => {
 		expect(renameEffectKey("system.resistances.fireDamage.value", renames)).toBe(
 			"system.traits.resistances.fireDamage.value"
 		);
+		expect(renameEffectKey("system.attributes.dex.value", renames)).toBe("system.abilities.dex.value");
+		expect(renameEffectKey("system.NEX.value", renames)).toBe("system.details.nex.value");
+		expect(renameEffectKey("system.patent.prestigePoints", renames)).toBe("system.details.prestige");
 	});
 
 	it("every entry is well formed", () => {
@@ -83,7 +127,8 @@ describe("PATH_RENAMES", () => {
 			expect(["Actor", "Item"]).toContain(r.documentName);
 			expect(r.from).not.toBe(r.to);
 			expect(r.from.startsWith("system.")).toBe(false);
-			expect(r.to.startsWith("system.")).toBe(false);
+			if (r.to !== null) expect(r.to.startsWith("system.")).toBe(false);
+			if (r.merge) expect(r.transform).toBeUndefined();
 		}
 	});
 });
@@ -287,5 +332,133 @@ describe("applyPathShims", () => {
 		applyPathShims(data, AGENT, { warn: () => {} });
 		applyPathShims(data, AGENT, { warn: () => {} });
 		expect(data.PV.value).toBe(1);
+	});
+});
+
+describe("phase 2 rename features", () => {
+	const notes = (from, label) => ({ from, to: "details.notes", merge: true, label });
+
+	it("merge appends labelled, escaped text to the target and drops the old path", () => {
+		const source = {
+			senses: ["Faro", "Visão no escuro"],
+			actions: "Ataque <forte>",
+			details: { notes: "<p>Já havia.</p>" },
+		};
+		migrateSourcePaths(source, [notes("senses", "Sentidos"), notes("actions", "Ações")]);
+		expect(source).toEqual({
+			details: {
+				notes:
+					"<p>Já havia.</p>" +
+					"<p><strong>Sentidos</strong></p><p>Faro, Visão no escuro</p>" +
+					"<p><strong>Ações</strong></p><p>Ataque &lt;forte&gt;</p>",
+			},
+		});
+	});
+
+	it("merge keeps HTML as is and ignores empty values", () => {
+		const source = { temporary: { abilities: "<p>Garras.</p>", senses: "  " } };
+		migrateSourcePaths(source, [notes("temporary.abilities"), notes("temporary.senses", "Sentidos")]);
+		expect(source.details.notes).toBe("<p>Garras.</p>");
+		expect(source.temporary).toEqual({});
+	});
+
+	it("toNoteText flattens arrays and objects", () => {
+		expect(toNoteText([{ name: "Mordida", damage: "1d8" }, "", 3])).toBe("Mordida — 1d8, 3");
+		expect(toNoteText(null)).toBe("");
+	});
+
+	it("when skips a value of the wrong shape", () => {
+		const rename = { ...notes("abilities", "Habilidades"), when: Array.isArray };
+		const current = { abilities: { dex: { value: 2 } } };
+		migrateSourcePaths(current, [rename]);
+		expect(current).toEqual({ abilities: { dex: { value: 2 } } });
+		expect(buildRenameUpdate(current, current, [rename])).toEqual({});
+
+		const legacy = { abilities: ["Voo"] };
+		migrateSourcePaths(legacy, [rename]);
+		expect(legacy).toEqual({ details: { notes: "<p><strong>Habilidades</strong></p><p>Voo</p>" } });
+	});
+
+	it("a rename to null drops the path", () => {
+		const source = { temporary: { x: 1 }, keep: 2 };
+		migrateSourcePaths(source, [{ from: "temporary", to: null }]);
+		expect(source).toEqual({ keep: 2 });
+		expect(buildRenameUpdate({ temporary: {} }, {}, [{ from: "temporary", to: null }])).toEqual({
+			"system.-=temporary": null,
+		});
+	});
+
+	it("only plain renames count as simple (effects, macros and token bars)", () => {
+		expect(isSimpleRename({ from: "a", to: "b" })).toBe(true);
+		expect(isSimpleRename({ from: "a", to: null })).toBe(false);
+		expect(isSimpleRename(notes("a"))).toBe(false);
+		expect(isSimpleRename({ from: "a", to: "b", transform: (v) => v })).toBe(false);
+		const renames = renamesFor("Actor", "threat");
+		expect(renameEffectKey("system.senses", renames)).toBe("system.senses");
+		expect(renameEffectKey("system.skills.fighting.attr", renames)).toBe("system.skills.fighting.attr");
+	});
+
+	it("skillAbilityFromAttr heals the old ['dex'] default and keeps real choices", () => {
+		expect(skillAbilityFromAttr("investigation", ["dex"])).toBe("int");
+		expect(skillAbilityFromAttr("stealth", ["dex"])).toBe("dex");
+		expect(skillAbilityFromAttr("investigation", ["pre"])).toBe("pre");
+		expect(skillAbilityFromAttr("investigation", ["dex", "int"])).toBe("dex");
+		expect(skillAbilityFromAttr("investigation", [])).toBe("int");
+		expect(skillAbilityFromAttr("investigation", "vit")).toBe("vit");
+	});
+
+	it("the shim of a transformed path converts in both directions", () => {
+		const data = { skills: { investigation: { ability: "int" } } };
+		applyPathShims(data, renamesFor("Actor", "agent"), { warn: () => {} });
+		expect(data.skills.investigation.attr).toEqual(["int"]);
+		data.skills.investigation.attr = ["pre"];
+		expect(data.skills.investigation.ability).toBe("pre");
+		expect(Object.keys(data.skills.investigation)).toEqual(["ability"]);
+	});
+
+	it("merge entries get no shim", () => {
+		const data = { details: { notes: "<p>x</p>" } };
+		applyPathShims(data, renamesFor("Actor", "threat"), { warn: () => {} });
+		expect(data.senses).toBeUndefined();
+		expect(data.temporary).toBeUndefined();
+	});
+
+	it("persists a chain where a later entry moves a key out of an earlier target", () => {
+		const raw = { patent: { name: "Recruta", prestigePoints: 25 } };
+		const migrated = structuredClone(raw);
+		migrateSourcePaths(migrated, renamesFor("Actor", "agent"));
+		expect(migrated).toEqual({ details: { patent: { name: "Recruta" }, prestige: 25 } });
+		expect(buildRenameUpdate(raw, migrated, renamesFor("Actor", "agent"))).toEqual({
+			"system.-=patent": null,
+			"system.details.patent": { name: "Recruta" },
+			"system.details.prestige": 25,
+		});
+	});
+
+	it("deleting a path drops earlier keys written inside it", () => {
+		const renames = [
+			{ from: "a", to: "temporary.a" },
+			{ from: "temporary", to: null },
+		];
+		expect(buildRenameUpdate({ a: 1, temporary: {} }, {}, renames)).toEqual({
+			"system.-=a": null,
+			"system.-=temporary": null,
+		});
+	});
+
+	it("persists merged notes with every old text field", () => {
+		const raw = { senses: "Faro", temporary: { abilities: "<p>Garras.</p>" }, defense: { damageResistances: "Fogo 5" } };
+		const migrated = structuredClone(raw);
+		migrateSourcePaths(migrated, renamesFor("Actor", "threat"));
+		const update = buildRenameUpdate(raw, migrated, renamesFor("Actor", "threat"));
+		expect(update).toEqual({
+			"system.details.notes": migrated.details.notes,
+			"system.-=senses": null,
+			"system.-=temporary": null,
+			"system.-=defense": null,
+		});
+		expect(migrated.details.notes).toBe(
+			"<p>Garras.</p><p><strong>Sentidos</strong></p><p>Faro</p><p><strong>Resistências</strong></p><p>Fogo 5</p>"
+		);
 	});
 });

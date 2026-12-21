@@ -14,7 +14,7 @@ const TEST_RENAME = Object.freeze({
 	documentName: "Actor",
 	types: ["agent"],
 	from: "quenchLegacyGoals",
-	to: "goals",
+	to: "details.goals",
 });
 
 /** Registra o renome de teste só durante `fn`. */
@@ -41,7 +41,7 @@ Hooks.once("quenchReady", (quench) => {
 						withActor(
 							{ name: "[Quench] Migração criar", type: "agent", system: { quenchLegacyGoals: "<p>antigo</p>" } },
 							async (actor) => {
-								assert.equal(actor.system.goals, "<p>antigo</p>");
+								assert.equal(actor.system.details.goals, "<p>antigo</p>");
 								assert.notProperty(actor._source.system, "quenchLegacyGoals");
 							}
 						)
@@ -53,7 +53,7 @@ Hooks.once("quenchReady", (quench) => {
 						withActor({ name: "[Quench] Migração atualizar", type: "agent" }, async (actor) => {
 							await actor.update({ "system.quenchLegacyGoals": "<p>novo</p>" });
 							assert.equal(
-								actor.system.goals,
+								actor.system.details.goals,
 								"<p>novo</p>",
 								"O Foundry não aplicou migrateData à atualização: traduzir as chaves em _preUpdate."
 							);
@@ -63,11 +63,14 @@ Hooks.once("quenchReady", (quench) => {
 
 				it("o shim responde no caminho antigo", async () => {
 					await withTestRename(() =>
-						withActor({ name: "[Quench] Migração shim", type: "agent", system: { goals: "<p>x</p>" } }, async (actor) => {
-							actor.reset();
-							assert.equal(actor.system.quenchLegacyGoals, "<p>x</p>");
-							assert.notInclude(Object.keys(actor.system), "quenchLegacyGoals");
-						})
+						withActor(
+							{ name: "[Quench] Migração shim", type: "agent", system: { details: { goals: "<p>x</p>" } } },
+							async (actor) => {
+								actor.reset();
+								assert.equal(actor.system.quenchLegacyGoals, "<p>x</p>");
+								assert.notInclude(Object.keys(actor.system), "quenchLegacyGoals");
+							}
+						)
 					);
 				});
 

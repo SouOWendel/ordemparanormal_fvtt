@@ -73,7 +73,7 @@ export class OrdemActor extends Actor {
 			const ac = sys.attributes.ac;
 			const result = calculateDefense(
 				ac.value + (Number(ac.bonus) || 0),
-				sys.attributes.dex.value,
+				sys.abilities.dex.value,
 				sys.skills.reflexes.degree.value,
 				sys.skills.reflexes.mod || 0
 			);
@@ -90,8 +90,8 @@ export class OrdemActor extends Actor {
 	 */
 	_calculateMaxHP() {
 		// Puxa os dados básicos
-		const vig = this.system.attributes.vit.value || 0;
-		const pre = this.system.attributes.pre.value || 0;
+		const vig = this.system.abilities.vit.value || 0;
+		const pre = this.system.abilities.pre.value || 0;
 		const progress = this.system._progress;
 		const withoutSanity = this.usingWithoutSanityRule || false;
 
@@ -123,7 +123,7 @@ export class OrdemActor extends Actor {
 	_prepareActorSpaces(ActorData) {
 		const system = ActorData.system;
 		const spaces = (system.attributes.encumbrance ??= {});
-		const FOR = system.attributes.str.value || 0;
+		const FOR = system.abilities.str.value || 0;
 
 		const physicalItems = ["armament", "generalEquipment", "protection"];
 		const weight = ActorData.items.reduce((w, i) => {
@@ -219,7 +219,7 @@ export class OrdemActor extends Actor {
 		const system = super.getRollData();
 
 		// Cálculo da Formula de Iniciativa (@rollInitiative)
-		const agi = system.attributes?.dex?.value || 0;
+		const agi = system.abilities?.dex?.value || 0;
 		const diceFormula = agi > 0 ? `${agi}d20kh` : "2d20kl";
 
 		let bonus = 0;
@@ -235,17 +235,19 @@ export class OrdemActor extends Actor {
 
 		// Atalhos de fórmula: @NEX.value, @PV.value, @defense.value etc. continuam valendo para sempre,
 		// apontando para os caminhos novos (fórmulas escritas por jogadores não têm como ser migradas).
+		// `@attributes.dex.value` também continua valendo: os atributos ficam visíveis em `attributes`.
 		const attrs = system.attributes ?? {};
+		const details = system.details ?? {};
 		return {
 			...system,
-			NEX: system.NEX,
+			NEX: details.nex,
 			PV: attrs.hp,
 			PE: attrs.pe,
 			PD: attrs.pd,
 			SAN: attrs.san,
 			defense: attrs.ac,
 			desloc: attrs.movement && { value: attrs.movement.walk, bonus: attrs.movement.bonus ?? 0 },
-			attributes: system.attributes,
+			attributes: { ...system.abilities, ...system.attributes },
 			skills: system.skills,
 		};
 	}
@@ -472,7 +474,7 @@ export class OrdemActor extends Actor {
 	 */
 	async rollSkill(config = {}, dialog = {}, message = {}) {
 		const skillLabel = game.i18n.localize(CONFIG.op.skills[config.skill] ?? "");
-		const ability = this.system.skills[config.skill]?.attr[0] ?? "";
+		const ability = this.system.skills[config.skill]?.ability ?? "";
 		const abilityLabel = game.i18n.localize(CONFIG.op.attributes[ability] ?? "");
 		const dialogConfig = foundry.utils.mergeObject(
 			{
@@ -513,7 +515,7 @@ export class OrdemActor extends Actor {
 
 		const rollConfig = foundry.utils.mergeObject(
 			{
-				attributeId: relevant?.attr[0] ?? skillConfig.ability,
+				attributeId: relevant?.ability ?? skillConfig.ability,
 				advantage: false /* relevant?.roll.mode === CONFIG.Dice.D20Roll.ADV_MODE.ADVANTAGE, */,
 				disadvantage: false /* relevant?.roll.mode === CONFIG.Dice.D20Roll.ADV_MODE.DISADVANTAGE, */,
 				// halflingLucky: this.getFlag('ordemparanormal', 'halflingLucky'),
@@ -546,7 +548,7 @@ export class OrdemActor extends Actor {
 			dialog
 		);
 
-		const abilityLabel = game.i18n.localize(CONFIG.op.attributes[relevant?.attr[0] ?? ""]);
+		const abilityLabel = game.i18n.localize(CONFIG.op.attributes[relevant?.ability ?? ""]);
 		const messageConfig = foundry.utils.mergeObject(
 			{
 				create: true,
@@ -587,7 +589,7 @@ export class OrdemActor extends Actor {
 		const skill = this.system.skills?.[process.skill];
 		const rollData = this.getRollData();
 		const attributeId = formData?.get("attribute") ?? process.attributeId;
-		const attribute = this.system.attributes?.[attributeId];
+		const attribute = this.system.abilities?.[attributeId];
 		const prof = skill.degree.value; // this.system.calculateAbilityCheckProficiency(relevant?.effectValue ?? 0, attributeId);
 		const hasProficiency = skill.degree.value > 0;
 
@@ -613,7 +615,7 @@ export class OrdemActor extends Actor {
 	_buildAttributesConfig(type, process, config, formData, index) {
 		const rollData = this.getRollData();
 		const attributeId = formData?.get("attribute") ?? process.attributeId;
-		const attribute = this.system.attributes?.[attributeId];
+		const attribute = this.system.abilities?.[attributeId];
 
 		// TODO: Local para adicionar possíveis partes adicionais de bônus. É preciso aprofundamento no método de constructParts;
 		const { parts, data } = CONFIG.Dice.BasicRoll.constructParts(

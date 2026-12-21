@@ -60,7 +60,7 @@ export default class SkillToolRollConfigurationDialog extends D20RollConfigurati
 		}
 		if (this.config.skill && event.target?.name === "attribute") {
 			const skillLabel = game.i18n.localize(CONFIG.op.skills[this.config.skill] ?? "");
-			const ability = event.target.value ?? this.config.subject.skills[this.config.skill]?.attr[0] ?? "";
+			const ability = event.target.value ?? this.config.subject.skills[this.config.skill]?.ability ?? "";
 			const abilityLabel = game.i18n.localize(CONFIG.op.attributes[ability] ?? "");
 			const flavor = game.i18n.format("op.SkillPromptTitle", { skill: skillLabel, ability: abilityLabel });
 			foundry.utils.setProperty(this.message, "data.flavor", flavor);

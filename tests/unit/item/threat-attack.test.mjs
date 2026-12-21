@@ -36,7 +36,7 @@ function makeArmamentItem({ numberOfAttacks = 1, actionType = "standard" } = {})
 	};
 	item.parent = {
 		system: {
-			attributes: { str: { value: 3 }, dex: { value: 2 }, int: { value: 1 }, pre: { value: 1 }, vit: { value: 2 } },
+			abilities: { str: { value: 3 }, dex: { value: 2 }, int: { value: 1 }, pre: { value: 1 }, vit: { value: 2 } },
 			skills: { fighting: { degree: { label: "trained", value: 5 }, value: 0, mod: 0 } },
 		},
 		getRollData: () => ({}),

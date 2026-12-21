@@ -45,7 +45,7 @@ Hooks.once("quenchReady", (quench) => {
 			// New actors get the canonical attribute per skill
 			// ----------------------------------------------------------------
 			describe("new agent — every skill defaults to its canonical attribute", () => {
-				it("creates an agent and inspects every skill.attr[0]", async () => {
+				it("creates an agent and inspects every skill.ability", async () => {
 					await withActor(
 						{
 							name: "[skill-defaults] Fresh Agent",
@@ -67,9 +67,9 @@ Hooks.once("quenchReady", (quench) => {
 								const skill = actor.system.skills[key];
 								assert.isDefined(skill, `skill '${key}' missing from system.skills`);
 								assert.equal(
-									skill.attr?.[0],
+									skill.ability,
 									expected,
-									`skill '${key}' default attr: expected '${expected}', got '${skill.attr?.[0]}'`
+									`skill '${key}' default attr: expected '${expected}', got '${skill.ability}'`
 								);
 							}
 						}
@@ -92,11 +92,11 @@ Hooks.once("quenchReady", (quench) => {
 						},
 					};
 					AgentData.migrateData(data);
-					assert.deepEqual(data.skills.investigation.attr, ["int"]);
-					assert.deepEqual(data.skills.medicine.attr, ["int"]);
-					assert.deepEqual(data.skills.religion.attr, ["pre"]);
-					assert.deepEqual(data.skills.fighting.attr, ["str"]);
-					assert.deepEqual(data.skills.perception.attr, ["pre"]);
+					assert.equal(data.skills.investigation.ability, "int");
+					assert.equal(data.skills.medicine.ability, "int");
+					assert.equal(data.skills.religion.ability, "pre");
+					assert.equal(data.skills.fighting.ability, "str");
+					assert.equal(data.skills.perception.ability, "pre");
 				});
 
 				it("keeps ['dex'] for skills whose canonical attr is dex", () => {
@@ -113,7 +113,7 @@ Hooks.once("quenchReady", (quench) => {
 					};
 					AgentData.migrateData(data);
 					for (const key of Object.keys(data.skills)) {
-						assert.deepEqual(data.skills[key].attr, ["dex"], `${key} should stay dex`);
+						assert.equal(data.skills[key].ability, "dex", `${key} should stay dex`);
 					}
 				});
 
@@ -125,8 +125,8 @@ Hooks.once("quenchReady", (quench) => {
 						},
 					};
 					AgentData.migrateData(data);
-					assert.deepEqual(data.skills.investigation.attr, ["pre"]);
-					assert.deepEqual(data.skills.religion.attr, ["int"]);
+					assert.equal(data.skills.investigation.ability, "pre");
+					assert.equal(data.skills.religion.ability, "int");
 				});
 			});
 
@@ -159,10 +159,10 @@ Hooks.once("quenchReady", (quench) => {
 							},
 						},
 						async (actor) => {
-							assert.equal(actor.system.skills.investigation.attr[0], "int", "investigation should heal to int");
-							assert.equal(actor.system.skills.religion.attr[0], "pre", "religion should heal to pre");
-							assert.equal(actor.system.skills.fighting.attr[0], "str", "fighting should heal to str");
-							assert.equal(actor.system.skills.acrobatics.attr[0], "dex", "acrobatics canonical is dex");
+							assert.equal(actor.system.skills.investigation.ability, "int", "investigation should heal to int");
+							assert.equal(actor.system.skills.religion.ability, "pre", "religion should heal to pre");
+							assert.equal(actor.system.skills.fighting.ability, "str", "fighting should heal to str");
+							assert.equal(actor.system.skills.acrobatics.ability, "dex", "acrobatics canonical is dex");
 						}
 					);
 				});

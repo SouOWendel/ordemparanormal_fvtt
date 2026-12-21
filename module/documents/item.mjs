@@ -347,7 +347,7 @@ export class OrdemItem extends Item {
 
 		const attack = this.system.formulas.attack;
 		const skill = this.parent.system.skills[attack.skill];
-		let attribute = this.parent.system.attributes[attack.attr];
+		let attribute = this.parent.system.abilities[attack.attr];
 		let rollMode = "kh";
 
 		if (attribute.value < 1) {
@@ -641,7 +641,7 @@ export class OrdemItem extends Item {
 		}
 
 		// Verify the attributes
-		for (const [name, attrObject] of Object.entries(this.parent.system.attributes)) {
+		for (const [name, attrObject] of Object.entries(this.parent.system.abilities)) {
 			if (name == damage.attr) prepareFormula.push(attrObject.value);
 		}
 

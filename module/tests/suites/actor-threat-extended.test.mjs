@@ -98,25 +98,25 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("fighting sem attr recebe attr=['str'] do defaultAttrs", () => {
-					assert.include(threat.system.skills.fighting.attr, "str");
+					assert.equal(threat.system.skills.fighting.ability, "str");
 				});
 				it("aim sem attr recebe attr=['dex'] do defaultAttrs", () => {
-					assert.include(threat.system.skills.aim.attr, "dex");
+					assert.equal(threat.system.skills.aim.ability, "dex");
 				});
 				it("resilience sem attr recebe attr=['vit'] do defaultAttrs", () => {
-					assert.include(threat.system.skills.resilience.attr, "vit");
+					assert.equal(threat.system.skills.resilience.ability, "vit");
 				});
 				it("reflexes sem attr recebe attr=['dex'] do defaultAttrs", () => {
-					assert.include(threat.system.skills.reflexes.attr, "dex");
+					assert.equal(threat.system.skills.reflexes.ability, "dex");
 				});
 				it("will sem attr recebe attr=['pre'] do defaultAttrs", () => {
-					assert.include(threat.system.skills.will.attr, "pre");
+					assert.equal(threat.system.skills.will.ability, "pre");
 				});
 				it("initiative sem attr recebe attr=['dex'] do defaultAttrs", () => {
-					assert.include(threat.system.skills.initiative.attr, "dex");
+					assert.equal(threat.system.skills.initiative.ability, "dex");
 				});
 				it("perception sem attr recebe attr=['pre'] do defaultAttrs", () => {
-					assert.include(threat.system.skills.perception.attr, "pre");
+					assert.equal(threat.system.skills.perception.ability, "pre");
 				});
 			});
 
@@ -150,15 +150,15 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("elements.main persiste como 'blood'", () => {
-					assert.equal(threat.system.elements.main, "blood");
+					assert.equal(threat.system.details.elements.main, "blood");
 				});
 				it("elements.others persiste como string vazia por padrão", () => {
-					assert.equal(threat.system.elements.others, "");
+					assert.equal(threat.system.details.elements.others, "");
 				});
 
 				it("elements.main pode ser atualizado via update()", async () => {
-					await threat.update({ "system.elements.main": "death" });
-					assert.equal(threat.system.elements.main, "death");
+					await threat.update({ "system.details.elements.main": "death" });
+					assert.equal(threat.system.details.elements.main, "death");
 				});
 			});
 
@@ -249,14 +249,14 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("uses the canonical attribute for every built-in skill", () => {
-					assert.equal(threat.system.skills.fighting.attr[0], "str");
-					assert.equal(threat.system.skills.aim.attr[0], "dex");
-					assert.equal(threat.system.skills.resilience.attr[0], "vit");
-					assert.equal(threat.system.skills.reflexes.attr[0], "dex");
-					assert.equal(threat.system.skills.will.attr[0], "pre");
-					assert.equal(threat.system.skills.initiative.attr[0], "dex");
-					assert.equal(threat.system.skills.perception.attr[0], "pre");
-					assert.equal(threat.system.skills.freeSkill.attr[0], "int");
+					assert.equal(threat.system.skills.fighting.ability, "str");
+					assert.equal(threat.system.skills.aim.ability, "dex");
+					assert.equal(threat.system.skills.resilience.ability, "vit");
+					assert.equal(threat.system.skills.reflexes.ability, "dex");
+					assert.equal(threat.system.skills.will.ability, "pre");
+					assert.equal(threat.system.skills.initiative.ability, "dex");
+					assert.equal(threat.system.skills.perception.ability, "pre");
+					assert.equal(threat.system.skills.freeSkill.ability, "int");
 				});
 			});
 		},

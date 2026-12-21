@@ -39,7 +39,7 @@ function agentSkillField(defaultAttr = "dex") {
 	const fields = foundry.data.fields;
 	return new fields.SchemaField({
 		value: new fields.NumberField({ required: true, integer: true, initial: 0 }),
-		attr: new fields.ArrayField(new fields.StringField(), { initial: [defaultAttr] }),
+		ability: new fields.StringField({ initial: defaultAttr }),
 		degree: new fields.SchemaField({
 			label: new fields.StringField({ initial: "untrained" }),
 			value: new fields.NumberField({ required: true, integer: true, initial: 0 }),
@@ -59,33 +59,45 @@ export class AgentData extends OrdemDataModel {
 		const fields = foundry.data.fields;
 		return {
 			disableCalculations: new fields.BooleanField({ initial: false }),
-			NEX: new fields.SchemaField({
-				value: new fields.NumberField({ integer: true, min: 0, max: 99, initial: 1 }),
-			}),
-			stage: new fields.SchemaField({
-				value: new fields.NumberField({ integer: true, min: 1, initial: 1 }),
-			}),
-			nivel: new fields.SchemaField({
-				value: new fields.NumberField({ integer: true, min: 1, initial: 1 }),
-			}),
 			class: new fields.StringField({ initial: "" }),
 			origin: new fields.StringField({ initial: "" }),
 			trilha: new fields.StringField({ initial: "" }),
-			patent: new fields.SchemaField({
-				name: new fields.StringField({ initial: "" }),
-				prestigePoints: new fields.NumberField({ integer: true, min: -999, initial: 0 }),
-				creditLimit: new fields.StringField({ initial: "" }),
-				itemLimit1: new fields.NumberField({ nullable: true, initial: null }),
-				itemLimit2: new fields.NumberField({ nullable: true, initial: null }),
-				itemLimit3: new fields.NumberField({ nullable: true, initial: null }),
-				itemLimit4: new fields.NumberField({ nullable: true, initial: null }),
+			details: new fields.SchemaField({
+				nex: new fields.SchemaField({
+					value: new fields.NumberField({ integer: true, min: 0, max: 99, initial: 1 }),
+				}),
+				level: new fields.SchemaField({
+					value: new fields.NumberField({ integer: true, min: 1, initial: 1 }),
+				}),
+				stage: new fields.SchemaField({
+					value: new fields.NumberField({ integer: true, min: 1, initial: 1 }),
+				}),
+				prestige: new fields.NumberField({ integer: true, min: -999, initial: 0 }),
+				// Calculada a partir de `prestige` no preparo.
+				patent: new fields.SchemaField({
+					name: new fields.StringField({ initial: "" }),
+					creditLimit: new fields.StringField({ initial: "" }),
+					itemLimit1: new fields.NumberField({ nullable: true, initial: null }),
+					itemLimit2: new fields.NumberField({ nullable: true, initial: null }),
+					itemLimit3: new fields.NumberField({ nullable: true, initial: null }),
+					itemLimit4: new fields.NumberField({ nullable: true, initial: null }),
+				}),
+				// Biografia do Agente: aparência e personalidade; `biography` é o histórico.
+				biography: new fields.SchemaField({
+					value: new fields.HTMLField({ initial: game.i18n.localize("op.biographyPlaceholder") }),
+				}),
+				appearance: new fields.HTMLField({ initial: "" }),
+				personality: new fields.HTMLField({ initial: "" }),
+				goals: new fields.HTMLField({ initial: game.i18n.localize("op.goalsPlaceholder") }),
 			}),
-			attributes: new fields.SchemaField({
+			abilities: new fields.SchemaField({
 				dex: attrField(),
 				int: attrField(),
 				vit: attrField(),
 				pre: attrField(),
 				str: attrField(),
+			}),
+			attributes: new fields.SchemaField({
 				hp: resourceField(5, 10, {
 					temp: new fields.NumberField({ integer: true, initial: 0 }),
 					tempmax: new fields.NumberField({ integer: true, initial: 0 }),
@@ -148,7 +160,7 @@ export class AgentData extends OrdemDataModel {
 				will: agentSkillField(defaultAttrs.will),
 				freeSkill: new fields.SchemaField({
 					value: new fields.NumberField({ required: true, integer: true, initial: 0 }),
-					attr: new fields.ArrayField(new fields.StringField(), { initial: ["int"] }),
+					ability: new fields.StringField({ initial: "int" }),
 					degree: new fields.SchemaField({
 						label: new fields.StringField({ initial: "untrained" }),
 						value: new fields.NumberField({ required: true, integer: true, initial: 0 }),
@@ -179,11 +191,6 @@ export class AgentData extends OrdemDataModel {
 					label: new fields.StringField({ initial: "" }),
 				}),
 			}),
-			// Biografia do Agente: aparência e personalidade; `biography` é o histórico.
-			appearance: new fields.HTMLField({ initial: "" }),
-			personality: new fields.HTMLField({ initial: "" }),
-			biography: new fields.HTMLField({ initial: game.i18n.localize("op.biographyPlaceholder") }),
-			goals: new fields.HTMLField({ initial: game.i18n.localize("op.goalsPlaceholder") }),
 		};
 	}
 
@@ -193,7 +200,8 @@ export class AgentData extends OrdemDataModel {
 		const isSurvivor = this.parent.itemTypes.class[0]?.system?.isSurvivor ?? false;
 		const withoutSanity = game.settings.get("ordemparanormal", "globalPlayingWithoutSanity");
 
-		const progress = calculateProgress(isSurvivor, rule, this.NEX.value, this.nivel.value, this.stage.value);
+		const { nex, level, stage } = this.details;
+		const progress = calculateProgress(isSurvivor, rule, nex.value, level.value, stage.value);
 		this._progress = progress;
 		this._isSurvivor = isSurvivor;
 		this._withoutSanity = withoutSanity;
@@ -204,7 +212,7 @@ export class AgentData extends OrdemDataModel {
 		if (perRound.PE_perRound !== undefined) this.attributes.pe.perRound = perRound.PE_perRound;
 
 		// Ritual DT
-		const PRE = this.attributes.pre.value;
+		const PRE = this.abilities.pre.value;
 		this.attributes.ritual.dc = calculateRitualDT(isSurvivor, progress, PRE);
 	}
 
@@ -213,25 +221,22 @@ export class AgentData extends OrdemDataModel {
 		this._prepareBaseSkills();
 
 		// Patent
-		Object.assign(this.patent, calculatePatent(this.patent.prestigePoints));
+		Object.assign(this.details.patent, calculatePatent(this.details.prestige));
 		// Defense is calculated in OrdemActor.prepareDerivedData() after item/space
 		// mutations so that armor bonuses are included in the dodge value.
 	}
 
 	_prepareBaseSkills() {
-		const attributes = this.attributes;
+		const abilities = this.abilities;
 		const skills = this.skills;
 
 		for (const [keySkill, skill] of Object.entries(skills)) {
-			if (!skill.attr || skill.attr.length === 0) {
-				const def = defaultAttrs[keySkill];
-				if (def) skill.attr = [def];
-			}
-			if (skill && Array.isArray(skill.attr) && skill.attr.length > 0) {
-				const requiredAttrKey = skill.attr[0];
-				if (!Object.prototype.hasOwnProperty.call(attributes, requiredAttrKey)) {
+			if (!skill) continue;
+			if (!skill.ability) skill.ability = defaultAttrs[keySkill] ?? "";
+			if (skill.ability) {
+				if (!Object.prototype.hasOwnProperty.call(abilities, skill.ability)) {
 					console.warn(
-						`Atributo '${requiredAttrKey}' necessário para a perícia '${keySkill}' não foi encontrado em system.attributes.`
+						`Atributo '${skill.ability}' necessário para a perícia '${keySkill}' não foi encontrado em system.abilities.`
 					);
 				}
 
@@ -266,21 +271,6 @@ export class AgentData extends OrdemDataModel {
 			}
 		}
 
-		// Heal actors created before the per-skill default attribute was wired
-		// up. Old schema initialized every skill with attr: ["dex"], so skills
-		// like Investigação, Medicina, Religião all showed up as Destreza.
-		// Rewrite only when the stored value is exactly the legacy default and
-		// the canonical attribute differs. Skills whose canonical attribute is
-		// already dex (acrobatics, aim, crime, etc.) stay untouched.
-		if (data?.skills && typeof data.skills === "object") {
-			for (const [key, skill] of Object.entries(data.skills)) {
-				const canonical = defaultAttrs[key];
-				if (!canonical || canonical === "dex") continue;
-				if (Array.isArray(skill?.attr) && skill.attr.length === 1 && skill.attr[0] === "dex") {
-					skill.attr = [canonical];
-				}
-			}
-		}
 		return super.migrateData(data);
 	}
 }

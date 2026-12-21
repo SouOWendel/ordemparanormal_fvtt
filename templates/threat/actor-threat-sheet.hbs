@@ -22,8 +22,8 @@
 					<label title="{{localize 'op.VD'}}">VD</label>
 					<input
 						type="number"
-						name="system.attributes.vd.value"
-						value="{{system.attributes.vd.value}}"
+						name="system.details.vd.value"
+						value="{{system.details.vd.value}}"
 						data-dtype="Number"
 					/>
 				</div>
@@ -38,8 +38,8 @@
 				</div>
 				<div class="class-box">
 					<label>{{localize "op.element"}}</label>
-					<select name="system.elements.main">
-						{{selectOptions elements selected=system.elements.main localize=true}}
+					<select name="system.details.elements.main">
+						{{selectOptions elements selected=system.details.elements.main localize=true}}
 					</select>
 				</div>
 				<div class="class-box">
@@ -130,8 +130,8 @@
 						>AGI</label>
 						<div class="resource-content"><input
 								type="text"
-								name="system.attributes.dex.value"
-								value="{{system.attributes.dex.value}}"
+								name="system.abilities.dex.value"
+								value="{{system.abilities.dex.value}}"
 								data-dtype="Number"
 							/></div>
 					</div>
@@ -145,8 +145,8 @@
 						>FOR</label>
 						<div class="resource-content"><input
 								type="text"
-								name="system.attributes.str.value"
-								value="{{system.attributes.str.value}}"
+								name="system.abilities.str.value"
+								value="{{system.abilities.str.value}}"
 								data-dtype="Number"
 							/></div>
 					</div>
@@ -160,8 +160,8 @@
 						>INT</label>
 						<div class="resource-content"><input
 								type="text"
-								name="system.attributes.int.value"
-								value="{{system.attributes.int.value}}"
+								name="system.abilities.int.value"
+								value="{{system.abilities.int.value}}"
 								data-dtype="Number"
 							/></div>
 					</div>
@@ -175,8 +175,8 @@
 						>PRE</label>
 						<div class="resource-content"><input
 								type="text"
-								name="system.attributes.pre.value"
-								value="{{system.attributes.pre.value}}"
+								name="system.abilities.pre.value"
+								value="{{system.abilities.pre.value}}"
 								data-dtype="Number"
 							/></div>
 					</div>
@@ -190,8 +190,8 @@
 						>VIG</label>
 						<div class="resource-content"><input
 								type="text"
-								name="system.attributes.vit.value"
-								value="{{system.attributes.vit.value}}"
+								name="system.abilities.vit.value"
+								value="{{system.abilities.vit.value}}"
 								data-dtype="Number"
 							/></div>
 					</div>
@@ -229,7 +229,7 @@
 									data-rollType="skill"
 								>
 									{{skill.label}}
-									<span>({{lookup skill.attr 0}})</span>
+									<span>({{skill.ability}})</span>
 								</label>
 							{{/if}}
 							<div class="item-space flexrow">

@@ -159,7 +159,7 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 			case "biography":
 				context.tab = context.tabs[partId];
 				context.enrichedBiography = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-					this.actor.system.biography,
+					this.actor.system.details.biography.value,
 					{
 						// Whether to show secret blocks in the finished html
 						secrets: this.document.isOwner,
@@ -172,7 +172,7 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 				// Enrich biography info for display
 				// Enrichment turns text like `[[/r 1d20]]` into buttons
 				context.enrichedGoals = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-					this.actor.system.goals,
+					this.actor.system.details.goals,
 					{
 						// Whether to show secret blocks in the finished html
 						secrets: this.document.isOwner,

@@ -19,31 +19,31 @@
 				<div class="progress-group flexrow">
 					{{#if isSurvivor}}
 						<div class="resource flex-group-center progress">
-							<label for="system.stage.value" class="resource-label"> {{localize "op.stage"}} </label>
+							<label for="system.details.stage.value" class="resource-label"> {{localize "op.stage"}} </label>
 							<div class="resource-content">
-								{{numberInputFVTT system.stage.value name="system.stage.value" step=1 min=0 max=5}}
+								{{numberInputFVTT system.details.stage.value name="system.details.stage.value" step=1 min=0 max=5}}
 							</div>
 						</div>
 					{{else}}
 						{{#if progressRuleIsNEX}}
 							<div class="resource flex-group-center progress">
-								<label for="system.NEX.value" class="resource-label"> {{localize "op.NEX"}} </label>
+								<label for="system.details.nex.value" class="resource-label"> {{localize "op.NEX"}} </label>
 								<div class="resource-content">
-									{{numberInputFVTT system.NEX.value name="system.NEX.value" step=1 min=0 max=99}}
+									{{numberInputFVTT system.details.nex.value name="system.details.nex.value" step=1 min=0 max=99}}
 								</div>
 							</div>
 						{{/if}}
 						{{#if progressRuleIsNivel}}
 							<div class="resource flex-group-center progress">
-								<label for="system.nivel.value" class="resource-label"> {{localize "op.nivel"}} </label>
+								<label for="system.details.level.value" class="resource-label"> {{localize "op.nivel"}} </label>
 								<div class="resource-content">
-									{{numberInputFVTT system.nivel.value name="system.nivel.value" step=1 min=0 max=20}}
+									{{numberInputFVTT system.details.level.value name="system.details.level.value" step=1 min=0 max=20}}
 								</div>
 							</div>
 							<div class="resource flex-group-center progress">
-								<label for="system.NEX.value" class="resource-label"> {{localize "op.NEX"}} </label>
+								<label for="system.details.nex.value" class="resource-label"> {{localize "op.NEX"}} </label>
 								<div class="resource-content">
-									{{numberInputFVTT system.NEX.value name="system.NEX.value" step=1 min=0 max=99}}
+									{{numberInputFVTT system.details.nex.value name="system.details.nex.value" step=1 min=0 max=99}}
 								</div>
 							</div>
 						{{/if}}
@@ -231,7 +231,7 @@
 		<div class="resources flexrow">
 			<div class="resource flex-group-center">
 				<label
-					for="system.attributes.dex.value"
+					for="system.abilities.dex.value"
 					class="resource-label rollable"
 					data-action="onRollAttributeTest"
 					data-rollType="attribute"
@@ -241,15 +241,15 @@
 				<div class="resource-content flexrow flex-center flex-between">
 					<input
 						type="text"
-						name="system.attributes.dex.value"
-						value="{{system.attributes.dex.value}}"
+						name="system.abilities.dex.value"
+						value="{{system.abilities.dex.value}}"
 						data-dtype="Number"
 					/>
 				</div>
 			</div>
 			<div class="resource flex-group-center">
 				<label
-					for="system.attributes.str.value"
+					for="system.abilities.str.value"
 					class="resource-label rollable"
 					data-action="onRollAttributeTest"
 					data-rollType="attribute"
@@ -259,15 +259,15 @@
 				<div class="resource-content flexrow flex-center flex-between">
 					<input
 						type="text"
-						name="system.attributes.str.value"
-						value="{{system.attributes.str.value}}"
+						name="system.abilities.str.value"
+						value="{{system.abilities.str.value}}"
 						data-dtype="Number"
 					/>
 				</div>
 			</div>
 			<div class="resource flex-group-center">
 				<label
-					for="system.attributes.int.value"
+					for="system.abilities.int.value"
 					class="resource-label rollable"
 					data-action="onRollAttributeTest"
 					data-rollType="attribute"
@@ -277,15 +277,15 @@
 				<div class="resource-content flexrow flex-center flex-between">
 					<input
 						type="text"
-						name="system.attributes.int.value"
-						value="{{system.attributes.int.value}}"
+						name="system.abilities.int.value"
+						value="{{system.abilities.int.value}}"
 						data-dtype="Number"
 					/>
 				</div>
 			</div>
 			<div class="resource flex-group-center">
 				<label
-					for="system.attributes.pre.value"
+					for="system.abilities.pre.value"
 					class="resource-label rollable"
 					data-action="onRollAttributeTest"
 					data-rollType="attribute"
@@ -295,15 +295,15 @@
 				<div class="resource-content flexrow flex-center flex-between">
 					<input
 						type="text"
-						name="system.attributes.pre.value"
-						value="{{system.attributes.pre.value}}"
+						name="system.abilities.pre.value"
+						value="{{system.abilities.pre.value}}"
 						data-dtype="Number"
 					/>
 				</div>
 			</div>
 			<div class="resource flex-group-center">
 				<label
-					for="system.attributes.vit.value"
+					for="system.abilities.vit.value"
 					class="resource-label rollable"
 					data-action="onRollAttributeTest"
 					data-rollType="attribute"
@@ -313,8 +313,8 @@
 				<div class="resource-content flexrow flex-center flex-between">
 					<input
 						type="text"
-						name="system.attributes.vit.value"
-						value="{{system.attributes.vit.value}}"
+						name="system.abilities.vit.value"
+						value="{{system.abilities.vit.value}}"
 						data-dtype="Number"
 					/>
 				</div>

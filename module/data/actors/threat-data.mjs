@@ -10,7 +10,7 @@ function skillField(defaultAttr = "dex") {
 	const fields = foundry.data.fields;
 	return new fields.SchemaField({
 		value: new fields.NumberField({ required: true, integer: true, initial: 0 }),
-		attr: new fields.ArrayField(new fields.StringField(), { initial: [defaultAttr] }),
+		ability: new fields.StringField({ initial: defaultAttr }),
 		degree: new fields.SchemaField({
 			label: new fields.StringField({ initial: "untrained" }),
 			// `value` is *derived* from `label` by default (calculateSkillProficiency),
@@ -34,7 +34,7 @@ function freeSkillField() {
 	return new fields.SchemaField({
 		value: new fields.NumberField({ required: true, integer: true, initial: 0 }),
 		name: new fields.StringField({ initial: "" }),
-		attr: new fields.ArrayField(new fields.StringField(), { initial: ["int"] }),
+		ability: new fields.StringField({ initial: "int" }),
 		degree: new fields.SchemaField({
 			label: new fields.StringField({ initial: "untrained" }),
 			value: new fields.NumberField({ required: true, integer: true, initial: 0 }),
@@ -45,6 +45,14 @@ function freeSkillField() {
 				initial: null,
 			}),
 		}),
+	});
+}
+
+function abilityField() {
+	const fields = foundry.data.fields;
+	return new fields.SchemaField({
+		value: new fields.NumberField({ integer: true, initial: 1 }),
+		bonus: new fields.NumberField({ integer: true, initial: 0 }),
 	});
 }
 
@@ -59,11 +67,6 @@ export class ThreatData extends OrdemDataModel {
 					value: new fields.NumberField({ required: true, integer: true, initial: 10 }),
 					max: new fields.NumberField({ required: true, integer: true, initial: 10 }),
 				}),
-				dex: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
-				int: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
-				pre: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
-				str: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
-				vit: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
 				ac: new fields.SchemaField({
 					value: new fields.NumberField({ integer: true, initial: 0 }),
 				}),
@@ -77,11 +80,14 @@ export class ThreatData extends OrdemDataModel {
 					mentalDamage: new fields.StringField({ initial: "" }),
 					immuneNex: new fields.NumberField({ integer: true, initial: 0 }),
 				}),
-				vd: new fields.SchemaField({
-					value: new fields.NumberField({ integer: true, initial: 0 }),
-				}),
 			}),
-			attacks: new fields.ObjectField({ initial: {} }),
+			abilities: new fields.SchemaField({
+				dex: abilityField(),
+				int: abilityField(),
+				pre: abilityField(),
+				str: abilityField(),
+				vit: abilityField(),
+			}),
 			skills: new fields.SchemaField({
 				fighting: skillField(defaultAttrs.fighting),
 				aim: skillField(defaultAttrs.aim),
@@ -92,33 +98,19 @@ export class ThreatData extends OrdemDataModel {
 				perception: skillField(defaultAttrs.perception),
 				freeSkill: freeSkillField(),
 			}),
-			elements: new fields.SchemaField({
-				main: new fields.StringField({ initial: "" }),
-				others: new fields.StringField({ initial: "" }),
-			}),
-			abilities: new fields.ArrayField(new fields.ObjectField()),
-			senses: new fields.ArrayField(new fields.StringField()),
-			defense: new fields.SchemaField({
-				skillResistances: new fields.ArrayField(new fields.StringField()),
-				damageResistances: new fields.StringField({ initial: "" }),
-			}),
-			vulnerabilities: new fields.StringField({ initial: "" }),
-			actions: new fields.ArrayField(new fields.ObjectField()),
 			details: new fields.SchemaField({
-				description: new fields.HTMLField({ initial: "" }),
+				biography: new fields.SchemaField({ value: new fields.HTMLField({ initial: "" }) }),
 				fearRiddle: new fields.HTMLField({ initial: "" }),
 				creatureType: new fields.StringField({ initial: "" }),
-			}),
-			temporary: new fields.SchemaField({
-				abilities: new fields.StringField({ initial: "" }),
-				senses: new fields.StringField({ initial: "" }),
-				defense: new fields.SchemaField({
-					skillResistances: new fields.StringField({ initial: "" }),
-					damageResistances: new fields.StringField({ initial: "" }),
+				vd: new fields.SchemaField({
+					value: new fields.NumberField({ integer: true, initial: 0 }),
 				}),
-				vulnerabilities: new fields.StringField({ initial: "" }),
-				actions: new fields.StringField({ initial: "" }),
-				characteristics: new fields.StringField({ initial: "" }),
+				elements: new fields.SchemaField({
+					main: new fields.StringField({ initial: "" }),
+					others: new fields.StringField({ initial: "" }),
+				}),
+				// Habilidades e anotações em texto livre; recebe o conteúdo dos campos antigos sem uso.
+				notes: new fields.HTMLField({ initial: "" }),
 			}),
 			traits: new fields.SchemaField({
 				size: new fields.StringField({ initial: "" }),
@@ -138,19 +130,16 @@ export class ThreatData extends OrdemDataModel {
 	}
 
 	_prepareBaseSkills() {
-		const attributes = this.attributes;
+		const abilities = this.abilities;
 		const skills = this.skills;
 
 		for (const [keySkill, skill] of Object.entries(skills)) {
-			if (!skill.attr || skill.attr.length === 0) {
-				const def = defaultAttrs[keySkill];
-				if (def) skill.attr = [def];
-			}
-			if (skill && Array.isArray(skill.attr) && skill.attr.length > 0) {
-				const requiredAttrKey = skill.attr[0];
-				if (!Object.prototype.hasOwnProperty.call(attributes, requiredAttrKey)) {
+			if (!skill) continue;
+			if (!skill.ability) skill.ability = defaultAttrs[keySkill] ?? "";
+			if (skill.ability) {
+				if (!Object.prototype.hasOwnProperty.call(abilities, skill.ability)) {
 					console.warn(
-						`Atributo '${requiredAttrKey}' necessário para a perícia '${keySkill}' não foi encontrado em system.attributes.`
+						`Atributo '${skill.ability}' necessário para a perícia '${keySkill}' não foi encontrado em system.abilities.`
 					);
 				}
 
@@ -179,19 +168,6 @@ export class ThreatData extends OrdemDataModel {
 	}
 
 	static migrateData(data) {
-		if (data?.skills && typeof data.skills === "object") {
-			for (const [key, skill] of Object.entries(data.skills)) {
-				if (key === "freeSkill") continue;
-
-				const canonical = defaultAttrs[key];
-				if (!canonical || canonical === "dex") continue;
-
-				if (Array.isArray(skill?.attr) && skill.attr.length === 1 && skill.attr[0] === "dex") {
-					skill.attr = [canonical];
-				}
-			}
-		}
-
 		// Ameaças antigas gravavam o tamanho em system.details.size, fora do schema. O valor sobe
 		// para `size`, e o PATH_RENAMES (no super) o leva para `traits.size`.
 		if (data?.details?.size && !data.size && !data.traits?.size) {

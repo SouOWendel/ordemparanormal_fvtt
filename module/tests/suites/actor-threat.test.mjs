@@ -42,7 +42,7 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("fighting attr[0] is 'str'", () => {
-					assert.equal(actor.system.skills.fighting.attr[0], "str");
+					assert.equal(actor.system.skills.fighting.ability, "str");
 				});
 
 				it("freeSkill.name used as label", () => {

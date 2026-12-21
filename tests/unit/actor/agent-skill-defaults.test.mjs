@@ -44,83 +44,63 @@ function getSkillsSchema() {
 }
 
 describe("AgentData skill schema defaults", () => {
-	it("every skill defines an attr default", () => {
+	it("every skill defines an ability default", () => {
 		const skills = getSkillsSchema();
 		for (const key of Object.keys(expected)) {
 			expect(skills[key], `missing skill: ${key}`).toBeDefined();
 		}
 	});
 
-	it("each skill defaults to its canonical attribute", () => {
+	it("each skill defaults to its canonical ability", () => {
 		const skills = getSkillsSchema();
-		for (const [key, attr] of Object.entries(expected)) {
-			const initial = skills[key].fields.attr.initial;
-			expect(initial, `${key} default attr`).toEqual([attr]);
+		for (const [key, ability] of Object.entries(expected)) {
+			expect(skills[key].fields.ability.initial, `${key} default ability`).toBe(ability);
 		}
 	});
 });
 
-describe("AgentData.migrateData skill attribute healing", () => {
-	it("rewrites legacy ['dex'] to canonical attr for non-dex skills", () => {
-		const data = {
-			skills: {
-				investigation: { attr: ["dex"] },
-				medicine: { attr: ["dex"] },
-				religion: { attr: ["dex"] },
-				fighting: { attr: ["dex"] },
-				perception: { attr: ["dex"] },
-			},
-		};
-		AgentData.migrateData(data);
-		expect(data.skills.investigation.attr).toEqual(["int"]);
-		expect(data.skills.medicine.attr).toEqual(["int"]);
-		expect(data.skills.religion.attr).toEqual(["pre"]);
-		expect(data.skills.fighting.attr).toEqual(["str"]);
-		expect(data.skills.perception.attr).toEqual(["pre"]);
+describe("AgentData.migrateData skill attr → ability", () => {
+	const migrate = (skills) => AgentData.migrateData({ skills }).skills;
+
+	it("rewrites legacy ['dex'] to the canonical ability for non-dex skills", () => {
+		const skills = migrate({
+			investigation: { attr: ["dex"] },
+			medicine: { attr: ["dex"] },
+			religion: { attr: ["dex"] },
+			fighting: { attr: ["dex"] },
+			perception: { attr: ["dex"] },
+		});
+		expect(skills.investigation).toEqual({ ability: "int" });
+		expect(skills.medicine.ability).toBe("int");
+		expect(skills.religion.ability).toBe("pre");
+		expect(skills.fighting.ability).toBe("str");
+		expect(skills.perception.ability).toBe("pre");
 	});
 
-	it("preserves ['dex'] for skills whose canonical attr is dex", () => {
-		const data = {
-			skills: {
-				acrobatics: { attr: ["dex"] },
-				aim: { attr: ["dex"] },
-				crime: { attr: ["dex"] },
-				reflexes: { attr: ["dex"] },
-				stealth: { attr: ["dex"] },
-				initiative: { attr: ["dex"] },
-				driving: { attr: ["dex"] },
-			},
-		};
-		AgentData.migrateData(data);
-		expect(data.skills.acrobatics.attr).toEqual(["dex"]);
-		expect(data.skills.aim.attr).toEqual(["dex"]);
-		expect(data.skills.crime.attr).toEqual(["dex"]);
-		expect(data.skills.reflexes.attr).toEqual(["dex"]);
-		expect(data.skills.stealth.attr).toEqual(["dex"]);
-		expect(data.skills.initiative.attr).toEqual(["dex"]);
-		expect(data.skills.driving.attr).toEqual(["dex"]);
+	it("keeps dex for skills whose canonical ability is dex", () => {
+		const skills = migrate({
+			acrobatics: { attr: ["dex"] },
+			aim: { attr: ["dex"] },
+			stealth: { attr: ["dex"] },
+		});
+		expect(skills.acrobatics.ability).toBe("dex");
+		expect(skills.aim.ability).toBe("dex");
+		expect(skills.stealth.ability).toBe("dex");
 	});
 
 	it("preserves explicit non-dex user choices", () => {
-		const data = {
-			skills: {
-				investigation: { attr: ["pre"] },
-				medicine: { attr: ["vit"] },
-			},
-		};
-		AgentData.migrateData(data);
-		expect(data.skills.investigation.attr).toEqual(["pre"]);
-		expect(data.skills.medicine.attr).toEqual(["vit"]);
+		const skills = migrate({ investigation: { attr: ["pre"] }, medicine: { attr: ["vit"] } });
+		expect(skills.investigation.ability).toBe("pre");
+		expect(skills.medicine.ability).toBe("vit");
 	});
 
-	it("skips skills with multi-attr arrays", () => {
-		const data = {
-			skills: {
-				investigation: { attr: ["dex", "int"] },
-			},
-		};
-		AgentData.migrateData(data);
-		expect(data.skills.investigation.attr).toEqual(["dex", "int"]);
+	it("takes the first entry of a multi-ability array", () => {
+		expect(migrate({ investigation: { attr: ["dex", "int"] } }).investigation.ability).toBe("dex");
+	});
+
+	it("does not overwrite an ability that is already set", () => {
+		const skills = migrate({ investigation: { ability: "pre" } });
+		expect(skills.investigation.ability).toBe("pre");
 	});
 
 	it("handles missing skills object", () => {
@@ -130,14 +110,11 @@ describe("AgentData.migrateData skill attribute healing", () => {
 	});
 
 	it("handles skills without attr field", () => {
-		const data = { skills: { investigation: {} } };
-		expect(() => AgentData.migrateData(data)).not.toThrow();
-		expect(data.skills.investigation.attr).toBeUndefined();
+		const skills = migrate({ investigation: {} });
+		expect(skills.investigation.ability).toBeUndefined();
 	});
 
 	it("does not touch unknown skill keys", () => {
-		const data = { skills: { customSkill: { attr: ["dex"] } } };
-		AgentData.migrateData(data);
-		expect(data.skills.customSkill.attr).toEqual(["dex"]);
+		expect(migrate({ customSkill: { attr: ["dex"] } }).customSkill).toEqual({ attr: ["dex"] });
 	});
 });

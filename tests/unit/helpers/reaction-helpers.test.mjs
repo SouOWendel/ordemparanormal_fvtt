@@ -15,7 +15,7 @@ function makeAgent({ skills = {}, attributes = {}, type = "agent" } = {}) {
 	return {
 		type,
 		system: {
-			attributes: {
+			abilities: {
 				dex: { value: attributes.dex ?? 0 },
 				str: { value: attributes.str ?? 0 },
 				vit: { value: attributes.vit ?? 0 },

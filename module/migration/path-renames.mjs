@@ -11,6 +11,12 @@
  *
  * Este arquivo não depende do Foundry, para poder ser usado nos testes e em scripts Node.
  */
+import { SKILL_DEFINITIONS } from "../helpers/skill-definitions.mjs";
+
+// Perícias que existem na ficha de ameaça (as demais são só do agente).
+const THREAT_SKILLS = ["fighting", "aim", "resilience", "reflexes", "will", "initiative", "perception", "freeSkill"];
+
+const ABILITY_KEYS = ["dex", "str", "int", "pre", "vit"];
 
 /**
  * @typedef {object} PathRename
@@ -18,7 +24,15 @@
  * @property {"Actor"|"Item"} documentName Tipo de documento afetado.
  * @property {string[]} [types]            Subtipos afetados (ex.: ["agent"]). Ausente = todos.
  * @property {string} from                 Caminho antigo, relativo a `system`.
- * @property {string} to                   Caminho novo, relativo a `system`.
+ * @property {string|null} to              Caminho novo, relativo a `system`; `null` apaga o antigo.
+ * @property {(value: *) => *} [transform] Converte o valor antigo para o formato novo.
+ * @property {(value: *) => *} [inverse]   Converte de volta, para o shim do caminho antigo.
+ * @property {boolean} [merge]             Junta o conteúdo (como texto) ao que já houver em `to`.
+ * @property {string} [label]              Rótulo do conteúdo juntado com `merge`.
+ * @property {(value: *) => boolean} [when] Só aplica se o valor antigo passar neste teste.
+ *
+ * Só as entradas simples (sem `transform`, `merge` nem `to: null`) valem para chaves de efeitos,
+ * barras de token e macros: as outras mudam o formato do valor, não só o caminho.
  */
 
 /**
@@ -55,7 +69,84 @@ export const PATH_RENAMES = [
 		["resistances", "traits.resistances"],
 		["size", "traits.size"],
 	].map(([from, to]) => ({ version: "9.0.0", documentName: "Actor", types: ["threat"], from, to })),
+
+	// Fase 2 — a lista antiga `abilities` da ameaça (sem uso) sai antes de os atributos ocuparem a chave.
+	{
+		version: "9.0.0",
+		documentName: "Actor",
+		types: ["threat"],
+		from: "abilities",
+		to: "details.notes",
+		merge: true,
+		label: "Habilidades (lista antiga)",
+		when: Array.isArray,
+	},
+
+	// Fase 2 — atributos, detalhes e perícias do agente e da ameaça.
+	...ABILITY_KEYS.map((key) => actorRename(["agent", "threat"], `attributes.${key}`, `abilities.${key}`)),
+	...[
+		["NEX", "details.nex"],
+		["nivel", "details.level"],
+		["stage", "details.stage"],
+		["patent", "details.patent"],
+		["details.patent.prestigePoints", "details.prestige"],
+		["biography", "details.biography.value"],
+		["appearance", "details.appearance"],
+		["personality", "details.personality"],
+		["goals", "details.goals"],
+	].map(([from, to]) => actorRename(["agent"], from, to)),
+	...[
+		["attributes.vd", "details.vd"],
+		["elements", "details.elements"],
+		["details.description", "details.biography.value"],
+	].map(([from, to]) => actorRename(["threat"], from, to)),
+
+	// Fase 2 — campos sem uso da ameaça: o texto vai para `details.notes` e o contêiner é apagado.
+	...[
+		["temporary.abilities", null],
+		["temporary.characteristics", "Características"],
+		["temporary.senses", "Sentidos"],
+		["senses", "Sentidos"],
+		["temporary.vulnerabilities", "Vulnerabilidades"],
+		["vulnerabilities", "Vulnerabilidades"],
+		["temporary.defense", "Resistências"],
+		["defense", "Resistências"],
+		["temporary.actions", "Ações"],
+		["actions", "Ações"],
+		["attacks", "Ataques"],
+	].map(([from, label]) => ({ ...actorRename(["threat"], from, "details.notes"), merge: true, label })),
+	actorRename(["threat"], "temporary", null),
+
+	// Fase 2 — `attr: ["dex"]` vira `ability: "dex"`. O schema antigo criava toda perícia com
+	// `["dex"]`; nas perícias de outro atributo, esse valor vira o atributo certo.
+	...Object.keys(SKILL_DEFINITIONS).map((key) => ({
+		...actorRename(
+			THREAT_SKILLS.includes(key) ? ["agent", "threat"] : ["agent"],
+			`skills.${key}.attr`,
+			`skills.${key}.ability`
+		),
+		transform: (value) => skillAbilityFromAttr(key, value),
+		inverse: (value) => (value ? [value] : []),
+	})),
 ];
+
+/**
+ * `ability` de uma perícia a partir do `attr` antigo.
+ * @param {string} key   Chave da perícia.
+ * @param {*} value      `attr` gravado (ex.: `["dex"]`).
+ * @returns {string}
+ */
+export function skillAbilityFromAttr(key, value) {
+	const ability = Array.isArray(value) ? value[0] : value;
+	const canonical = SKILL_DEFINITIONS[key]?.ability;
+	const legacyDefault = Array.isArray(value) && value.length === 1 && ability === "dex";
+	if (legacyDefault && canonical && canonical !== "dex") return canonical;
+	return typeof ability === "string" ? ability : canonical ?? "";
+}
+
+function actorRename(types, from, to) {
+	return { version: "9.0.0", documentName: "Actor", types, from, to };
+}
 
 /* -------------------------------------------- */
 /*  Utilitários de caminho                      */
@@ -144,6 +235,15 @@ export function isNewerVersion(target, current) {
  * @param {PathRename[]} [options.renames]
  * @returns {PathRename[]}
  */
+/**
+ * Se a entrada só troca o caminho, sem mudar o valor.
+ * @param {PathRename} rename
+ * @returns {boolean}
+ */
+export function isSimpleRename(rename) {
+	return Boolean(rename.to) && !rename.transform && !rename.merge;
+}
+
 export function renamesFor(documentName, type = null, { sinceVersion, renames = PATH_RENAMES } = {}) {
 	return renames.filter((r) => {
 		if (r.documentName !== documentName) return false;
@@ -167,16 +267,49 @@ export function renamesFor(documentName, type = null, { sinceVersion, renames = 
 export function migrateSourcePaths(source, renames) {
 	if (!source || typeof source !== "object") return false;
 	let changed = false;
-	for (const { from, to } of renames) {
+	for (const rename of renames) {
+		const { from, to } = rename;
 		const value = getPath(source, from);
 		if (value === undefined) continue;
-		const current = getPath(source, to);
-		if (current === undefined) setPath(source, to, value);
-		else if (_isPlainObject(current) && _isPlainObject(value)) _fillMissing(current, value);
+		if (rename.when && !rename.when(value)) continue;
+		if (to && rename.merge) _mergeText(source, to, value, rename.label);
+		else if (to) {
+			const next = rename.transform ? rename.transform(value) : value;
+			const current = getPath(source, to);
+			if (current === undefined) setPath(source, to, next);
+			else if (_isPlainObject(current) && _isPlainObject(next)) _fillMissing(current, next);
+		}
 		deletePath(source, from);
 		changed = true;
 	}
 	return changed;
+}
+
+/**
+ * Texto de um valor antigo, para juntar a um campo de anotações.
+ * Textos ficam como estão, listas viram itens separados por vírgula e objetos usam seus textos.
+ * @param {*} value
+ * @returns {string}
+ */
+export function toNoteText(value) {
+	if (typeof value === "string") return value.trim();
+	if (typeof value === "number") return String(value);
+	if (Array.isArray(value)) return value.map(toNoteText).filter(Boolean).join(", ");
+	if (_isPlainObject(value)) return Object.values(value).map(toNoteText).filter(Boolean).join(" — ");
+	return "";
+}
+
+function _escapeHTML(text) {
+	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function _mergeText(source, to, value, label) {
+	const text = toNoteText(value);
+	if (!text) return;
+	const html = text.startsWith("<") ? text : `<p>${_escapeHTML(text)}</p>`;
+	const block = label ? `<p><strong>${label}</strong></p>${html}` : html;
+	const current = getPath(source, to);
+	setPath(source, to, typeof current === "string" && current.trim() ? `${current}${block}` : block);
 }
 
 function _isPlainObject(value) {
@@ -217,15 +350,40 @@ export function deletionEntry(path) {
  */
 export function buildRenameUpdate(rawSystem, migratedSystem, renames) {
 	const update = {};
-	for (const { from, to } of renames) {
-		const raw = rawSystem ? getPath(rawSystem, from) : undefined;
-		if (rawSystem && raw === undefined) continue;
-		const value = getPath(migratedSystem ?? {}, to) ?? raw;
+	// Os renomes se encadeiam (um move um objeto, o seguinte uma chave dentro dele), então cada
+	// entrada é conferida nos dados crus já com as entradas anteriores aplicadas.
+	const staged = rawSystem ? structuredClone(rawSystem) : null;
+	for (const rename of renames) {
+		const { from, to } = rename;
+		let inDatabase = true;
+		let stagedValue;
+		if (staged) {
+			const present = getPath(staged, from);
+			if (present === undefined || (rename.when && !rename.when(present))) continue;
+			inDatabase = getPath(rawSystem, from) !== undefined;
+			migrateSourcePaths(staged, [rename]);
+			stagedValue = to ? getPath(staged, to) : undefined;
+		}
+		// Sem os dados crus, a versão do documento já garantiu que ele tem o formato antigo.
+		if (inDatabase) _deleteInUpdate(update, `system.${from}`);
+		if (!to) continue;
+		const value = getPath(migratedSystem ?? {}, to) ?? stagedValue;
 		if (value !== undefined) update[`system.${to}`] = value;
-		const [key, del] = deletionEntry(`system.${from}`);
-		update[key] = del;
 	}
 	return update;
+}
+
+/**
+ * Apaga `path` na atualização, descartando o que já havia sido posto dentro dele.
+ * O que vier depois dentro do mesmo caminho é gravado de novo, na ordem.
+ */
+function _deleteInUpdate(update, path) {
+	for (const key of Object.keys(update)) {
+		const plain = key.replace(/(^|\.)-=/, "$1");
+		if (plain.startsWith(`${path}.`)) delete update[key];
+	}
+	const [key, del] = deletionEntry(path);
+	update[key] = del;
 }
 
 /**
@@ -236,7 +394,7 @@ export function buildRenameUpdate(rawSystem, migratedSystem, renames) {
  */
 export function renamePath(path, renames) {
 	let result = path;
-	for (const { from, to } of renames) {
+	for (const { from, to } of renames.filter(isSimpleRename)) {
 		if (result === from) result = to;
 		else if (result.startsWith(`${from}.`)) result = `${to}${result.slice(from.length)}`;
 	}
@@ -308,7 +466,7 @@ export function migrateTokenAttributes(tokenData, renames) {
 export function migrateMacroCommand(command, renames) {
 	if (typeof command !== "string" || !renames.length) return null;
 	let result = command;
-	for (const { from, to } of renames) {
+	for (const { from, to } of renames.filter(isSimpleRename)) {
 		const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 		result = result.replace(new RegExp(`(\\bsystem\\.)${escaped}(?![\\w$])`, "g"), `$1${to}`);
 	}
@@ -350,7 +508,9 @@ function _hasOwnPath(obj, path) {
 export function applyPathShims(data, renames, { warn } = {}) {
 	if (!data || typeof data !== "object") return;
 	const log = warn ?? globalThis.foundry?.utils?.logCompatibilityWarning ?? (() => {});
-	for (const { from, to, version } of renames) {
+	for (const rename of renames) {
+		const { from, to, version } = rename;
+		if (!to || rename.merge) continue;
 		if (getPath(data, to) === undefined || _hasOwnPath(data, from)) continue;
 		const parts = from.split(".");
 		const leaf = parts.pop();
@@ -373,11 +533,12 @@ export function applyPathShims(data, renames, { warn } = {}) {
 		Object.defineProperty(parent, leaf, {
 			get() {
 				log(message, options);
-				return getPath(data, to);
+				const value = getPath(data, to);
+				return rename.inverse ? rename.inverse(value) : value;
 			},
 			set(value) {
 				log(message, options);
-				setPath(data, to, value);
+				setPath(data, to, rename.transform ? rename.transform(value) : value);
 			},
 			configurable: true,
 			enumerable: false,

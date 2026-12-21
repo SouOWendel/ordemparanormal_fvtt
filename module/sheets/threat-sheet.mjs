@@ -235,7 +235,7 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 				if (i.system.formulas?.attack?.attr) attrKey = i.system.formulas.attack.attr;
 				if (i.system.formulas?.attack?.skill) skillKey = i.system.formulas.attack.skill;
 
-				const attrValue = this.actor.system.attributes[attrKey]?.value || 0;
+				const attrValue = this.actor.system.abilities[attrKey]?.value || 0;
 				const diceString = attrValue > 0 ? `${attrValue}d20` : "2d20kl1";
 				const skillLabel = game.i18n.localize(`op.skill.${skillKey}`) || skillKey;
 
@@ -309,7 +309,7 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 			case "abilities":
 				context.tab = context.tabs[partId];
 				context.enrichedAbilities = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-					this.actor.system.temporary.abilities,
+					this.actor.system.details.notes,
 					{
 						secrets: this.document.isOwner,
 						rollData: this.actor.getRollData(),
@@ -458,7 +458,7 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 		// `degree.override` (the input). Read it as the single source of truth
 		// so homebrew threats with off-grid values roll with the correct bonus.
 		const skillValue = skillData.degree?.value ?? 0;
-		const attrValue = this.document.system.attributes[attrKey]?.value || 0;
+		const attrValue = this.document.system.abilities[attrKey]?.value || 0;
 
 		// 0 Atributo rola 2d20kl1, senão rola Xd20kh1
 		const diceFormula = attrValue > 0 ? `${attrValue}d20kh` : "2d20kl";

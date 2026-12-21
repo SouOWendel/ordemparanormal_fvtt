@@ -42,7 +42,7 @@ Hooks.once("quenchReady", (quench) => {
 							type: "agent",
 							system: { patent: { prestigePoints: pp } },
 						});
-						assert.equal(actor.system.patent.creditLimit, creditLimit);
+						assert.equal(actor.system.details.patent.creditLimit, creditLimit);
 						await actor.delete();
 					});
 				}

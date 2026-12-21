@@ -5,37 +5,21 @@ describe("ThreatData.defineSchema()", () => {
 	it("returns all top-level keys", () => {
 		const schema = ThreatData.defineSchema();
 		const keys = Object.keys(schema);
-		expect(keys).toContain("attributes");
-		expect(keys).toContain("attacks");
-		expect(keys).toContain("skills");
-		expect(keys).toContain("elements");
-		expect(keys).toContain("abilities");
-		expect(keys).toContain("senses");
-		expect(keys).toContain("defense");
-		expect(keys).toContain("vulnerabilities");
-		expect(keys).toContain("actions");
-		expect(keys).toContain("details");
-		expect(keys).toContain("temporary");
-		expect(keys).toContain("traits");
+		expect(keys).toEqual(expect.arrayContaining(["attributes", "abilities", "skills", "details", "traits"]));
 		// Fase 1: caminhos movidos para attributes.* e traits.*.
 		for (const moved of ["size", "disturbingPresence", "resistances"]) expect(keys).not.toContain(moved);
+		// Fase 2: campos sem uso foram fundidos em details.notes ou movidos para details.*.
+		for (const gone of ["attacks", "elements", "senses", "defense", "vulnerabilities", "actions", "temporary"]) {
+			expect(keys).not.toContain(gone);
+		}
 	});
 
-	it("attributes schema has hp, dex, int, pre, str, vit, movement, vd", () => {
+	it("attributes schema has hp, ac, movement and disturbingPresence; abilities holds the 5 attributes", () => {
 		const schema = ThreatData.defineSchema();
-		const attrKeys = Object.keys(schema.attributes.fields);
-		expect(attrKeys).toContain("hp");
-		expect(attrKeys).toContain("dex");
-		expect(attrKeys).toContain("int");
-		expect(attrKeys).toContain("pre");
-		expect(attrKeys).toContain("str");
-		expect(attrKeys).toContain("vit");
-		expect(attrKeys).toContain("movement");
-		expect(attrKeys).toContain("vd");
-		expect(attrKeys).toContain("ac");
-		expect(attrKeys).toContain("disturbingPresence");
+		expect(Object.keys(schema.attributes.fields)).toEqual(["hp", "ac", "movement", "disturbingPresence"]);
+		expect(Object.keys(schema.abilities.fields)).toEqual(["dex", "int", "pre", "str", "vit"]);
+		expect(Object.keys(schema.abilities.fields.dex.fields)).toEqual(["value", "bonus"]);
 		expect(Object.keys(schema.attributes.fields.movement.fields)).toContain("units");
-		expect(Object.keys(schema.defense.fields)).not.toContain("value");
 	});
 
 	it("skills schema has all 8 threat skills", () => {
@@ -86,12 +70,16 @@ describe("ThreatData.defineSchema()", () => {
 		expect(freeSkillKeys).toContain("name");
 	});
 
-	it("details schema exposes description, fearRiddle, and creatureType", () => {
+	it("details schema exposes biography, fearRiddle, creatureType, vd, elements and notes", () => {
 		const schema = ThreatData.defineSchema();
-		const detailsKeys = Object.keys(schema.details.fields);
-		expect(detailsKeys).toContain("description");
-		expect(detailsKeys).toContain("fearRiddle");
-		expect(detailsKeys).toContain("creatureType");
+		expect(Object.keys(schema.details.fields)).toEqual([
+			"biography",
+			"fearRiddle",
+			"creatureType",
+			"vd",
+			"elements",
+			"notes",
+		]);
 	});
 
 	it("size is declared in traits and NOT inside details (ghost-field regression)", () => {
@@ -102,16 +90,19 @@ describe("ThreatData.defineSchema()", () => {
 
 	it("uses the canonical default attribute for each threat skill", () => {
 		const schema = ThreatData.defineSchema();
-		const skills = schema.skills.fields;
-
-		expect(skills.fighting.fields.attr.initial).toEqual(["str"]);
-		expect(skills.aim.fields.attr.initial).toEqual(["dex"]);
-		expect(skills.resilience.fields.attr.initial).toEqual(["vit"]);
-		expect(skills.reflexes.fields.attr.initial).toEqual(["dex"]);
-		expect(skills.will.fields.attr.initial).toEqual(["pre"]);
-		expect(skills.initiative.fields.attr.initial).toEqual(["dex"]);
-		expect(skills.perception.fields.attr.initial).toEqual(["pre"]);
-		expect(skills.freeSkill.fields.attr.initial).toEqual(["int"]);
+		const initial = Object.fromEntries(
+			Object.entries(schema.skills.fields).map(([key, field]) => [key, field.fields.ability.initial])
+		);
+		expect(initial).toEqual({
+			fighting: "str",
+			aim: "dex",
+			resilience: "vit",
+			reflexes: "dex",
+			will: "pre",
+			initiative: "dex",
+			perception: "pre",
+			freeSkill: "int",
+		});
 	});
 });
 
@@ -151,11 +142,11 @@ describe("ThreatData.migrateData()", () => {
 		expect(once.details).toEqual(snapshot.details);
 	});
 
-	it("leaves data untouched when details.size is absent", () => {
+	it("moves details.description to details.biography.value when details.size is absent", () => {
 		const data = { size: "medium", details: { description: "x" } };
 		const out = ThreatData.migrateData(data);
 		expect(out.traits.size).toBe("medium");
-		expect(out.details).toEqual({ description: "x" });
+		expect(out.details).toEqual({ biography: { value: "x" } });
 	});
 
 	it("handles missing details object without throwing", () => {
@@ -163,7 +154,7 @@ describe("ThreatData.migrateData()", () => {
 		expect(() => ThreatData.migrateData(data)).not.toThrow();
 	});
 
-	it("heals legacy threat skills initialized with dex", () => {
+	it("moves skill attr to ability and heals legacy threat skills initialized with dex", () => {
 		const data = {
 			skills: {
 				fighting: { attr: ["dex"] },
@@ -178,13 +169,13 @@ describe("ThreatData.migrateData()", () => {
 
 		ThreatData.migrateData(data);
 
-		expect(data.skills.fighting.attr).toEqual(["str"]);
-		expect(data.skills.aim.attr).toEqual(["dex"]);
-		expect(data.skills.resilience.attr).toEqual(["vit"]);
-		expect(data.skills.reflexes.attr).toEqual(["dex"]);
-		expect(data.skills.will.attr).toEqual(["pre"]);
-		expect(data.skills.initiative.attr).toEqual(["dex"]);
-		expect(data.skills.perception.attr).toEqual(["pre"]);
+		expect(data.skills.fighting).toEqual({ ability: "str" });
+		expect(data.skills.aim).toEqual({ ability: "dex" });
+		expect(data.skills.resilience).toEqual({ ability: "vit" });
+		expect(data.skills.reflexes).toEqual({ ability: "dex" });
+		expect(data.skills.will).toEqual({ ability: "pre" });
+		expect(data.skills.initiative).toEqual({ ability: "dex" });
+		expect(data.skills.perception).toEqual({ ability: "pre" });
 	});
 
 	it("preserves non-legacy custom attributes", () => {
@@ -197,8 +188,8 @@ describe("ThreatData.migrateData()", () => {
 
 		ThreatData.migrateData(data);
 
-		expect(data.skills.fighting.attr).toEqual(["pre"]);
-		expect(data.skills.resilience.attr).toEqual(["str"]);
+		expect(data.skills.fighting).toEqual({ ability: "pre" });
+		expect(data.skills.resilience).toEqual({ ability: "str" });
 	});
 });
 
@@ -206,7 +197,7 @@ describe("ThreatData._prepareBaseSkills()", () => {
 	function makeThreat(overrides = {}) {
 		return Object.assign(
 			{
-				attributes: {
+				abilities: {
 					dex: { value: 2 },
 					str: { value: 3 },
 					vit: { value: 2 },
@@ -214,26 +205,26 @@ describe("ThreatData._prepareBaseSkills()", () => {
 					int: { value: 1 },
 				},
 				skills: {
-					fighting: { value: 0, attr: ["str", 1], degree: { label: "trained", value: 0 } },
-					aim: { value: 0, attr: ["dex", 1], degree: { label: "untrained", value: 0 } },
-					resilience: { value: 0, attr: ["vit", 1], degree: { label: "untrained", value: 0 } },
-					reflexes: { value: 0, attr: ["dex", 1], degree: { label: "untrained", value: 0 } },
-					will: { value: 0, attr: ["pre", 1], degree: { label: "untrained", value: 0 } },
-					initiative: { value: 0, attr: ["dex", 1], degree: { label: "untrained", value: 0 } },
-					perception: { value: 0, attr: ["pre", 1], degree: { label: "untrained", value: 0 } },
-					freeSkill: { value: 0, name: "Instinto", attr: ["int", 1], degree: { label: "veteran", value: 0 } },
+					fighting: { value: 0, ability: "str", degree: { label: "trained", value: 0 } },
+					aim: { value: 0, ability: "dex", degree: { label: "untrained", value: 0 } },
+					resilience: { value: 0, ability: "vit", degree: { label: "untrained", value: 0 } },
+					reflexes: { value: 0, ability: "dex", degree: { label: "untrained", value: 0 } },
+					will: { value: 0, ability: "pre", degree: { label: "untrained", value: 0 } },
+					initiative: { value: 0, ability: "dex", degree: { label: "untrained", value: 0 } },
+					perception: { value: 0, ability: "pre", degree: { label: "untrained", value: 0 } },
+					freeSkill: { value: 0, name: "Instinto", ability: "int", degree: { label: "veteran", value: 0 } },
 				},
 			},
 			overrides
 		);
 	}
 
-	it("keeps skill.attr[0] as the attribute key", () => {
+	it("keeps skill.ability as the attribute key", () => {
 		const threat = makeThreat();
 		const td = new ThreatData(threat);
 		td._prepareBaseSkills();
-		expect(td.skills.fighting.attr[0]).toBe("str");
-		expect(td.skills.aim.attr[0]).toBe("dex");
+		expect(td.skills.fighting.ability).toBe("str");
+		expect(td.skills.aim.ability).toBe("dex");
 	});
 
 	it("calculates skill.degree.value from degree.label", () => {
@@ -248,14 +239,14 @@ describe("ThreatData._prepareBaseSkills()", () => {
 	it("derives threat-exclusive degree labels (master/alfa/gama/delta)", () => {
 		const threat = makeThreat({
 			skills: {
-				fighting: { value: 0, attr: ["str"], degree: { label: "master", value: 0 } },
-				aim: { value: 0, attr: ["dex"], degree: { label: "alfa", value: 0 } },
-				resilience: { value: 0, attr: ["vit"], degree: { label: "gama", value: 0 } },
-				reflexes: { value: 0, attr: ["dex"], degree: { label: "delta", value: 0 } },
-				will: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0 } },
-				initiative: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0 } },
-				perception: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0 } },
-				freeSkill: { value: 0, name: "X", attr: ["int"], degree: { label: "untrained", value: 0 } },
+				fighting: { value: 0, ability: "str", degree: { label: "master", value: 0 } },
+				aim: { value: 0, ability: "dex", degree: { label: "alfa", value: 0 } },
+				resilience: { value: 0, ability: "vit", degree: { label: "gama", value: 0 } },
+				reflexes: { value: 0, ability: "dex", degree: { label: "delta", value: 0 } },
+				will: { value: 0, ability: "pre", degree: { label: "untrained", value: 0 } },
+				initiative: { value: 0, ability: "dex", degree: { label: "untrained", value: 0 } },
+				perception: { value: 0, ability: "pre", degree: { label: "untrained", value: 0 } },
+				freeSkill: { value: 0, name: "X", ability: "int", degree: { label: "untrained", value: 0 } },
 			},
 		});
 		const td = new ThreatData(threat);
@@ -282,29 +273,29 @@ describe("ThreatData._prepareBaseSkills()", () => {
 		expect(td.skills.fighting.label.length).toBeGreaterThan(0);
 	});
 
-	it("fills in missing attr from defaultAttrs map", () => {
+	it("fills in a missing ability from the defaults map", () => {
 		const threat = makeThreat();
-		threat.skills.fighting.attr = [];
+		threat.skills.fighting.ability = "";
 		const td = new ThreatData(threat);
 		td._prepareBaseSkills();
-		expect(td.skills.fighting.attr[0]).toBe("str");
+		expect(td.skills.fighting.ability).toBe("str");
 	});
 
 	// Review round 2 — degree.override (homebrew / non-standard stat blocks)
 	it("degree.override (positive int) wins over label-derived value", () => {
 		const threat = makeThreat({
 			skills: {
-				fighting: { value: 0, attr: ["str"], degree: { label: "trained", value: 0, override: 17 } },
-				aim: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				resilience: { value: 0, attr: ["vit"], degree: { label: "untrained", value: 0, override: null } },
-				reflexes: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				will: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0, override: null } },
-				initiative: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				perception: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0, override: null } },
+				fighting: { value: 0, ability: "str", degree: { label: "trained", value: 0, override: 17 } },
+				aim: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				resilience: { value: 0, ability: "vit", degree: { label: "untrained", value: 0, override: null } },
+				reflexes: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				will: { value: 0, ability: "pre", degree: { label: "untrained", value: 0, override: null } },
+				initiative: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				perception: { value: 0, ability: "pre", degree: { label: "untrained", value: 0, override: null } },
 				freeSkill: {
 					value: 0,
 					name: "X",
-					attr: ["int"],
+					ability: "int",
 					degree: { label: "untrained", value: 0, override: null },
 				},
 			},
@@ -318,17 +309,17 @@ describe("ThreatData._prepareBaseSkills()", () => {
 	it("degree.override = 0 (explicit) wins over a 'trained' label that would derive 5", () => {
 		const threat = makeThreat({
 			skills: {
-				fighting: { value: 0, attr: ["str"], degree: { label: "trained", value: 0, override: 0 } },
-				aim: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				resilience: { value: 0, attr: ["vit"], degree: { label: "untrained", value: 0, override: null } },
-				reflexes: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				will: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0, override: null } },
-				initiative: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				perception: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0, override: null } },
+				fighting: { value: 0, ability: "str", degree: { label: "trained", value: 0, override: 0 } },
+				aim: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				resilience: { value: 0, ability: "vit", degree: { label: "untrained", value: 0, override: null } },
+				reflexes: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				will: { value: 0, ability: "pre", degree: { label: "untrained", value: 0, override: null } },
+				initiative: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				perception: { value: 0, ability: "pre", degree: { label: "untrained", value: 0, override: null } },
 				freeSkill: {
 					value: 0,
 					name: "X",
-					attr: ["int"],
+					ability: "int",
 					degree: { label: "untrained", value: 0, override: null },
 				},
 			},
@@ -341,17 +332,17 @@ describe("ThreatData._prepareBaseSkills()", () => {
 	it("degree.override = NaN falls back to label-derived (defensive)", () => {
 		const threat = makeThreat({
 			skills: {
-				fighting: { value: 0, attr: ["str"], degree: { label: "veteran", value: 0, override: Number.NaN } },
-				aim: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				resilience: { value: 0, attr: ["vit"], degree: { label: "untrained", value: 0, override: null } },
-				reflexes: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				will: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0, override: null } },
-				initiative: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0, override: null } },
-				perception: { value: 0, attr: ["pre"], degree: { label: "untrained", value: 0, override: null } },
+				fighting: { value: 0, ability: "str", degree: { label: "veteran", value: 0, override: Number.NaN } },
+				aim: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				resilience: { value: 0, ability: "vit", degree: { label: "untrained", value: 0, override: null } },
+				reflexes: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				will: { value: 0, ability: "pre", degree: { label: "untrained", value: 0, override: null } },
+				initiative: { value: 0, ability: "dex", degree: { label: "untrained", value: 0, override: null } },
+				perception: { value: 0, ability: "pre", degree: { label: "untrained", value: 0, override: null } },
 				freeSkill: {
 					value: 0,
 					name: "X",
-					attr: ["int"],
+					ability: "int",
 					degree: { label: "untrained", value: 0, override: null },
 				},
 			},

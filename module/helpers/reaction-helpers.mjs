@@ -51,7 +51,7 @@ export function getSkillBonus(actor, skillKey) {
 	const skill = actor?.system?.skills?.[skillKey];
 	if (!skill) return 0;
 	const attrKey = SKILL_TO_ATTRIBUTE[skillKey];
-	const attrValue = attrKey ? actor?.system?.attributes?.[attrKey]?.value ?? 0 : 0;
+	const attrValue = attrKey ? actor?.system?.abilities?.[attrKey]?.value ?? 0 : 0;
 	const degree = skill.degree?.value ?? 0;
 	const mod = skill.mod ?? 0;
 	const value = skill.value ?? 0;

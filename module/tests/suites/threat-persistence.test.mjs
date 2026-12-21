@@ -170,7 +170,7 @@ Hooks.once("quenchReady", (quench) => {
 					const out = ThreatDataClass.migrateData(data);
 					assert.equal(out.size, "large");
 					assert.isUndefined(out.details.size);
-					assert.equal(out.details.description, "x");
+					assert.equal(out.details.biography.value, "x");
 				});
 
 				it("migrateData does not overwrite an already populated top-level size", () => {

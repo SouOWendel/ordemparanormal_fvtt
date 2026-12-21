@@ -11,9 +11,9 @@ describe("AgentData.defineSchema()", () => {
 		expect(Object.keys(schema.attributes.fields.hp.fields)).toEqual(
 			expect.arrayContaining(["value", "max", "bonus", "temp", "tempmax", "nonLethal"])
 		);
-		expect(Object.keys(schema)).toContain("NEX");
-		expect(Object.keys(schema)).toContain("stage");
-		expect(Object.keys(schema)).toContain("nivel");
+		const details = Object.keys(schema.details.fields);
+		for (const key of ["nex", "level", "stage", "prestige", "patent"]) expect(details).toContain(key);
+		for (const key of ["NEX", "stage", "nivel", "patent"]) expect(Object.keys(schema)).not.toContain(key);
 	});
 
 	it("returns ac, movement and encumbrance under attributes, and RD under traits", () => {
@@ -31,17 +31,16 @@ describe("AgentData.defineSchema()", () => {
 		expect(Object.keys(schema)).toContain("class");
 		expect(Object.keys(schema)).toContain("origin");
 		expect(Object.keys(schema)).toContain("trilha");
-		expect(Object.keys(schema)).toContain("patent");
+		expect(Object.keys(schema.details.fields.patent.fields)).toEqual(
+			expect.arrayContaining(["name", "creditLimit", "itemLimit1", "itemLimit4"])
+		);
 	});
 
-	it("attributes schema has all 5 attributes", () => {
+	it("abilities schema has all 5 attributes, and attributes no longer holds them", () => {
 		const schema = AgentData.defineSchema();
-		const attrKeys = Object.keys(schema.attributes.fields);
-		expect(attrKeys).toContain("dex");
-		expect(attrKeys).toContain("int");
-		expect(attrKeys).toContain("vit");
-		expect(attrKeys).toContain("pre");
-		expect(attrKeys).toContain("str");
+		expect(Object.keys(schema.abilities.fields)).toEqual(expect.arrayContaining(["dex", "int", "vit", "pre", "str"]));
+		for (const key of ["dex", "int", "vit", "pre", "str"])
+			expect(Object.keys(schema.attributes.fields)).not.toContain(key);
 	});
 
 	it("skills schema has all 28 agent skills", () => {
@@ -101,8 +100,10 @@ describe("AgentData.defineSchema()", () => {
 
 	it("returns biography and goals HTML fields", () => {
 		const schema = AgentData.defineSchema();
-		expect(Object.keys(schema)).toContain("biography");
-		expect(Object.keys(schema)).toContain("goals");
+		const details = schema.details.fields;
+		expect(Object.keys(details.biography.fields)).toEqual(["value"]);
+		for (const key of ["appearance", "personality", "goals"]) expect(Object.keys(details)).toContain(key);
+		for (const key of ["biography", "goals", "appearance", "personality"]) expect(Object.keys(schema)).not.toContain(key);
 	});
 
 	it("returns ritual field", () => {
@@ -123,24 +124,26 @@ function makeAgent(overrides = {}) {
 		class: "fighter",
 		origin: "",
 		trilha: "",
-		NEX: { value: 5 },
-		nivel: { value: 1 },
-		stage: { value: 1 },
-		patent: {
-			name: "",
-			prestigePoints: 30,
-			creditLimit: "",
-			itemLimit1: null,
-			itemLimit2: null,
-			itemLimit3: null,
-			itemLimit4: null,
+		details: {
+			nex: { value: 5 },
+			level: { value: 1 },
+			stage: { value: 1 },
+			prestige: 30,
+			patent: { name: "", creditLimit: "", itemLimit1: null, itemLimit2: null, itemLimit3: null, itemLimit4: null },
+			biography: { value: "" },
+			appearance: "",
+			personality: "",
+			goals: "",
+			...overrides.details,
 		},
-		attributes: {
+		abilities: {
 			dex: { value: 2, bonus: 0 },
 			int: { value: 1, bonus: 0 },
 			vit: { value: 3, bonus: 0 },
 			pre: { value: 2, bonus: 0 },
 			str: { value: 2, bonus: 0 },
+		},
+		attributes: {
 			hp: { value: 5, max: 0, bonus: 0, nonLethal: 0 },
 			pe: { value: 5, max: 0, bonus: 0, perRound: 1 },
 			pd: { value: 5, max: 0, bonus: 0, perRound: 1 },
@@ -154,171 +157,171 @@ function makeAgent(overrides = {}) {
 		skills: {
 			acrobatics: {
 				value: 0,
-				attr: ["dex", 1],
+				ability: "dex",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			animal: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			arts: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			athleticism: {
 				value: 0,
-				attr: ["str", 1],
+				ability: "str",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			relevance: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			sciences: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			crime: {
 				value: 0,
-				attr: ["dex", 1],
+				ability: "dex",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: true, trained: true },
 			},
 			diplomacy: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			deception: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			resilience: {
 				value: 0,
-				attr: ["vit", 1],
+				ability: "vit",
 				degree: { label: "trained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			stealth: {
 				value: 0,
-				attr: ["dex", 1],
+				ability: "dex",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: true, trained: false },
 			},
 			initiative: {
 				value: 0,
-				attr: ["dex", 1],
+				ability: "dex",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			intimidation: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			intuition: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			investigation: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			fighting: {
 				value: 0,
-				attr: ["str", 1],
+				ability: "str",
 				degree: { label: "veteran", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			medicine: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			occultism: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: true },
 			},
 			perception: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			driving: {
 				value: 0,
-				attr: ["dex", 1],
+				ability: "dex",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: true },
 			},
 			aim: {
 				value: 0,
-				attr: ["dex", 1],
+				ability: "dex",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			reflexes: {
 				value: 0,
-				attr: ["dex", 1],
+				ability: "dex",
 				degree: { label: "untrained", value: 0 },
 				mod: 0,
 				conditions: { load: false, trained: false },
 			},
 			religion: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: true },
 			},
 			survival: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			tactics: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: true },
 			},
 			technology: {
 				value: 0,
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: true },
 			},
 			will: {
 				value: 0,
-				attr: ["pre", 1],
+				ability: "pre",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false },
 			},
 			freeSkill: {
 				value: 0,
 				name: "",
-				attr: ["int", 1],
+				ability: "int",
 				degree: { label: "untrained", value: 0 },
 				conditions: { load: false, trained: false, open: true },
 			},
@@ -328,10 +331,8 @@ function makeAgent(overrides = {}) {
 			res2: { value: 0, max: 0, label: "" },
 			res3: { value: 0, max: 0, label: "" },
 		},
-		biography: "",
-		goals: "",
 	};
-	return Object.assign({}, base, overrides, { attributes: base.attributes });
+	return Object.assign({}, base, overrides, { attributes: base.attributes, details: base.details });
 }
 
 function attachClassItemParent(agent, classSystemOverrides = {}) {
@@ -355,7 +356,7 @@ describe("AgentData.prepareBaseData() — progress and resources", () => {
 		const agent = attachClassItemParent(
 			new AgentData(
 				makeAgent({
-					NEX: { value: 15 },
+					details: { nex: { value: 15 } },
 				})
 			)
 		);
@@ -379,8 +380,7 @@ describe("AgentData.prepareBaseData() — progress and resources", () => {
 			const agent = attachClassItemParent(
 				new AgentData(
 					makeAgent({
-						NEX: { value: 5 },
-						nivel: { value: 7 },
+						details: { nex: { value: 5 }, level: { value: 7 } },
 					})
 				)
 			);
@@ -399,7 +399,7 @@ describe("AgentData.prepareBaseData() — progress and resources", () => {
 		const agent = attachClassItemParent(
 			new AgentData(
 				makeAgent({
-					stage: { value: 4 },
+					details: { stage: { value: 4 } },
 				})
 			),
 			{ isSurvivor: true }
@@ -437,7 +437,7 @@ describe("AgentData.prepareBaseData() — progress and resources", () => {
 
 describe("AgentData.prepareBaseData() — ritual DT", () => {
 	it("writes DT to this.attributes.ritual.dc", () => {
-		const agent = attachClassItemParent(new AgentData(makeAgent({ NEX: { value: 10 } })));
+		const agent = attachClassItemParent(new AgentData(makeAgent({ details: { nex: { value: 10 } } })));
 		agent.prepareBaseData();
 		// not survivor, NEX=10 → calcNEX=2, PRE=2 → DT = 10 + 2 + 2 = 14
 		expect(agent.attributes.ritual.dc).toBe(14);
@@ -445,22 +445,10 @@ describe("AgentData.prepareBaseData() — ritual DT", () => {
 });
 
 describe("AgentData.prepareDerivedData() — patent", () => {
-	it("assigns patent name based on prestigePoints", () => {
-		const agent = new AgentData(
-			makeAgent({
-				patent: {
-					name: "",
-					prestigePoints: 30,
-					creditLimit: "",
-					itemLimit1: null,
-					itemLimit2: null,
-					itemLimit3: null,
-					itemLimit4: null,
-				},
-			})
-		);
+	it("assigns patent name based on details.prestige", () => {
+		const agent = new AgentData(makeAgent({ details: { prestige: 30 } }));
 		agent.prepareDerivedData();
-		expect(agent.patent.name).toBe("Operador");
+		expect(agent.details.patent.name).toBe("Operador");
 	});
 });
 
@@ -477,11 +465,11 @@ describe("AgentData.prepareDerivedData() — defense", () => {
 });
 
 describe("AgentData._prepareBaseSkills()", () => {
-	it("keeps skill.attr[0] as the attribute key", () => {
+	it("keeps skill.ability as the attribute key", () => {
 		const agent = new AgentData(makeAgent());
 		agent._prepareBaseSkills();
-		expect(agent.skills.fighting.attr[0]).toBe("str");
-		expect(agent.skills.resilience.attr[0]).toBe("vit");
+		expect(agent.skills.fighting.ability).toBe("str");
+		expect(agent.skills.resilience.ability).toBe("vit");
 	});
 
 	it("calculates skill.degree.value from degree.label", () => {

@@ -396,11 +396,11 @@ Hooks.once("quenchReady", (quench) => {
 							type: "agent",
 							system: { patent: { prestigePoints: pp } },
 						});
-						assert.equal(actor.system.patent.name, name);
-						if (limit1 !== undefined) assert.equal(actor.system.patent.itemLimit1, limit1);
-						if (limit2 !== undefined) assert.equal(actor.system.patent.itemLimit2, limit2);
-						if (limit3 !== undefined) assert.equal(actor.system.patent.itemLimit3, limit3);
-						if (limit4 !== undefined) assert.equal(actor.system.patent.itemLimit4, limit4);
+						assert.equal(actor.system.details.patent.name, name);
+						if (limit1 !== undefined) assert.equal(actor.system.details.patent.itemLimit1, limit1);
+						if (limit2 !== undefined) assert.equal(actor.system.details.patent.itemLimit2, limit2);
+						if (limit3 !== undefined) assert.equal(actor.system.details.patent.itemLimit3, limit3);
+						if (limit4 !== undefined) assert.equal(actor.system.details.patent.itemLimit4, limit4);
 						await actor.delete();
 					});
 				}

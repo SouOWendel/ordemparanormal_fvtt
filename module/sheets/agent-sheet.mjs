@@ -190,13 +190,13 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 
 	/**
 	 * Bloco de patente do Inventário. Nome, limites e crédito já vêm
-	 * calculados em `system.patent`; aqui só se acha a próxima patente para a barra.
+	 * calculados em `system.details.patent`; aqui só se acha a próxima patente para a barra.
 	 * @returns {object}
 	 * @protected
 	 */
 	_preparePatent() {
-		const { patent } = this.document.system;
-		const points = Number(patent.prestigePoints) || 0;
+		const { patent } = this.document.system.details;
+		const points = Number(this.document.system.details.prestige) || 0;
 		const next = OrdemAgentSheet.PATENT_THRESHOLDS.find((threshold) => threshold > points);
 		const pct = next ? Math.clamp((points / next) * 100, 0, 100) : 100;
 		const nextName = next ? calculatePatent(next).name : null;
@@ -229,7 +229,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			["vit", "op.vitAbv", "op.attVit"],
 		];
 		return order.map(([key, abbr, label]) => {
-			const value = this.document.system.attributes[key]?.value ?? 0;
+			const value = this.document.system.abilities[key]?.value ?? 0;
 			return {
 				key,
 				value,
@@ -290,7 +290,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 			.filter(([key, skill]) => key !== "freeSkill" || skill.name)
 			.map(([key, skill]) => {
 				const degree = skill.degree?.label in degrees ? skill.degree.label : "untrained";
-				const attribute = skill.attr?.[0] ?? "dex";
+				const attribute = skill.ability || "dex";
 				const total = totals[key] ?? 0;
 				return {
 					key,
@@ -756,24 +756,27 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 				rollData: this.actor.getRollData(),
 				relativeTo: this.actor,
 			});
-		const section = async (key, label, enriched) => ({
-			key,
-			field: `system.${key}`,
-			label: label && game.i18n.localize(label),
-			value: system[key],
-			enriched: enriched ?? (await enrich(system[key])),
-		});
+		const section = async (key, label, enriched) => {
+			const value = foundry.utils.getProperty(system, key);
+			return {
+				key,
+				field: `system.${key}`,
+				label: label && game.i18n.localize(label),
+				value,
+				enriched: enriched ?? (await enrich(value)),
+			};
+		};
 		const cards = [
 			{
 				key: "biography",
 				title: "op.agentBiography",
 				sections: [
-					await section("appearance", "op.sheetV2.appearance"),
-					await section("personality", "op.sheetV2.personality"),
-					await section("biography", "op.sheetV2.history", context.enrichedBiography),
+					await section("details.appearance", "op.sheetV2.appearance"),
+					await section("details.personality", "op.sheetV2.personality"),
+					await section("details.biography.value", "op.sheetV2.history", context.enrichedBiography),
 				],
 			},
-			{ key: "goals", title: "op.missionGoals", sections: [await section("goals", null, context.enrichedGoals)] },
+			{ key: "goals", title: "op.missionGoals", sections: [await section("details.goals", null, context.enrichedGoals)] },
 		];
 		return cards.map((card) => ({
 			...card,
@@ -968,18 +971,20 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	_prepareProgressDial() {
 		const system = this.document.system;
 		if (this.isSurvivor) {
-			return { label: game.i18n.localize("op.stage"), name: "system.stage.value", value: system.stage.value, max: 5 };
+			const { stage } = system.details;
+			return { label: game.i18n.localize("op.stage"), name: "system.details.stage.value", value: stage.value, max: 5 };
 		}
 		const nex = {
 			label: game.i18n.format("op.sheetV2.nexPercent", { nex: game.i18n.localize("op.NEX") }),
-			name: "system.NEX.value",
-			value: system.NEX.value,
+			name: "system.details.nex.value",
+			value: system.details.nex.value,
 			max: 99,
 		};
 		if (this.progressRuleIsNivel) {
 			const label = game.i18n.localize("op.nivel");
 			const cssClass = "op-progress-dial--nivel";
-			return { label, name: "system.nivel.value", value: system.nivel.value, max: 20, nex, cssClass };
+			const { level } = system.details;
+			return { label, name: "system.details.level.value", value: level.value, max: 20, nex, cssClass };
 		}
 		return nex;
 	}
