@@ -346,10 +346,38 @@ Diferenças em relação à seção 4.2:
 
 Antes de publicar: subir a versão do `system.json` para 9.0.0 (ou um beta). Enquanto ela for 8.0.4, o `migrateWorld` roda a cada carregamento, sem efeito depois da primeira vez.
 
+### 6.3 Estado da Fase 2
+
+Partes 2a (atributos e perícias) e 2b (detalhes e limpeza da ameaça) feitas nesta branch, com a decisão 2 na opção A. A parte 2c (classe, origem e trilha) depende da decisão 5.
+
+| Antes | Depois |
+|---|---|
+| agente e ameaça `attributes.<atr>` | `abilities.<atr>` (`dex`, `str`, `int`, `pre`, `vit`) |
+| `skills.<k>.attr` (lista, ex.: `["dex"]`) | `skills.<k>.ability` (texto, ex.: `"int"`) |
+| agente `NEX`, `nivel`, `stage` | `details.nex`, `details.level`, `details.stage` (cada um com `value`) |
+| agente `patent.prestigePoints` | `details.prestige` |
+| agente `patent.*` (nome, limites) | `details.patent.*` (calculados a partir de `details.prestige`) |
+| agente `biography` | `details.biography.value` |
+| agente `appearance`, `personality`, `goals` | `details.appearance`, `details.personality`, `details.goals` |
+| ameaça `attributes.vd`, `elements`, `details.description` | `details.vd`, `details.elements`, `details.biography.value` |
+| ameaça `abilities` (lista antiga), `senses`, `vulnerabilities`, `defense.*` (textos), `actions`, `attacks`, `temporary.*` | juntados, com um título por campo, no novo `details.notes` (HTML); depois apagados |
+
+A tabela de caminhos ganhou quatro tipos de entrada: `merge` (junta o texto no destino em vez de mover), `when` (só se aplica quando o valor tem o formato antigo, como a lista `abilities` da ameaça, que hoje é o nome dos atributos), `transform`/`inverse` (converte o valor ao mover, e de volta no _shim_) e `to: null` (só apaga). Entradas `merge`, `transform` e `to: null` não reescrevem efeitos, macros nem barras de token, e só as entradas simples e as com `transform` têm _shim_. O valor inicial antigo `["dex"]` das perícias vira o atributo certo da perícia na própria conversão `attr` → `ability`; o laço de correção que existia nos modelos foi removido.
+
+`@attributes.dex.value` e `@NEX` continuam funcionando nas fórmulas: o `getRollData` junta `abilities` em `attributes` e expõe `details.nex` como `NEX`.
+
+Diferenças em relação à seção 4.2:
+
+- **`details.nex`, `details.level`, `details.stage` e `details.vd` mantêm o `{ value }`**, em vez de virar número: assim a renomeação é um simples prefixo, e `system.NEX.value` continua respondendo pelo _shim_.
+- **`details.patent` mantém os campos calculados no schema** (nome, limite de crédito e de itens), como o `perRound` e o `dodge` da Fase 1.
+- **Os textos antigos da ameaça não foram descartados**: vão para `details.notes`, que a ficha mostra no lugar do antigo `temporary.abilities`.
+
+Risco conhecido: uma atualização que escreve só num campo antigo juntado (ex.: `system.senses`) por macro de terceiros reescreve `details.notes` com aquele texto. Nenhum código do sistema faz isso.
+
 ## 7. Decisões em aberto
 
 1. **`attributes.ac` ou `attributes.defense`?** Para `hp` há evidência forte (Health Estimate, Monk's TokenBar); para `ac` não há, e o ganho é só a familiaridade para quem conhece o DND5e. Sugestão: `ac`, pela consistência que a issue pede.
-2. **Opção A ou B para os atributos?** A: `abilities.<atr>` separado, igual ao DND5e. B: manter os atributos em `attributes` e só juntar `hp`, `pe` etc. ali, como a ameaça já faz; migra menos, mas `attributes` continua misturado. Sugestão: A.
+2. **(Decidida: opção A, na Fase 2.) Opção A ou B para os atributos?** A: `abilities.<atr>` separado, igual ao DND5e. B: manter os atributos em `attributes` e só juntar `hp`, `pe` etc. ali, como a ameaça já faz; migra menos, mas `attributes` continua misturado. Sugestão: A.
 3. **Versão mínima do Foundry:** manter o v13 ou exigir o v14 (o DND5e 6.x exige o 14.367). Isso afeta o `persisted: false`, o lugar das mudanças dos efeitos e o custo de testar nas duas versões.
 4. **Perícias da ameaça:** as mesmas 28 do agente ou um subconjunto (hoje são 8).
 5. **Textos antigos de classe, origem e trilha:** criar o item do compêndio quando o texto corresponder a um item conhecido, ou só avisar o mestre.
