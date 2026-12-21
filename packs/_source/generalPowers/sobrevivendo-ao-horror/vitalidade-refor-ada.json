@@ -22,7 +22,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.PV.bonus",
+            "key": "system.attributes.hp.bonus",
             "type": "add",
             "value": "@NEX.value / 5",
             "phase": "initial",

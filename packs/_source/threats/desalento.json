@@ -26,11 +26,19 @@
       },
       "movement": {
         "walk": 8,
-        "unit": "m",
-        "squares": 0
+        "squares": 0,
+        "units": "m"
       },
       "vd": {
         "value": 0
+      },
+      "ac": {
+        "value": 19
+      },
+      "disturbingPresence": {
+        "dt": 22,
+        "mentalDamage": "2d8",
+        "immuneNex": 0
       }
     },
     "attacks": {},
@@ -130,15 +138,8 @@
       "others": ""
     },
     "abilities": [],
-    "size": "medium",
-    "disturbingPresence": {
-      "dt": 22,
-      "mentalDamage": "2d8",
-      "immuneNex": 0
-    },
     "senses": [],
     "defense": {
-      "value": 19,
       "skillResistances": [],
       "damageResistances": ""
     },
@@ -160,80 +161,81 @@
       "actions": "",
       "characteristics": ""
     },
-    "resistances": {
-      "cuttingDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "impactDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "piercingDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "ballisticDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "fireDamage": {
-        "value": 0,
-        "vulnerable": true,
-        "immune": false
-      },
-      "eletricDamage": {
-        "value": 0,
-        "vulnerable": true,
-        "immune": true
-      },
-      "coldDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "chemicalDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "mentalDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "bloodDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "deathDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": false
-      },
-      "knowledgeDamage": {
-        "value": 0,
-        "vulnerable": false,
-        "immune": true
-      },
-      "energyDamage": {
-        "value": 0,
-        "vulnerable": true,
-        "immune": false
-      }
-    },
     "traits": {
       "smell": false,
       "acceleratedHealing": false,
       "incorporeal": true,
       "blindsight": false,
       "lowLightVision": false,
-      "darkvision": true
+      "darkvision": true,
+      "resistances": {
+        "cuttingDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "impactDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "piercingDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "ballisticDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "fireDamage": {
+          "value": 0,
+          "vulnerable": true,
+          "immune": false
+        },
+        "eletricDamage": {
+          "value": 0,
+          "vulnerable": true,
+          "immune": true
+        },
+        "coldDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "chemicalDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "mentalDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "bloodDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "deathDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": false
+        },
+        "knowledgeDamage": {
+          "value": 0,
+          "vulnerable": false,
+          "immune": true
+        },
+        "energyDamage": {
+          "value": 0,
+          "vulnerable": true,
+          "immune": false
+        }
+      },
+      "size": "medium"
     }
   },
   "prototypeToken": {

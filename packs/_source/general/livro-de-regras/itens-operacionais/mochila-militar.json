@@ -47,7 +47,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.spaces.bonus.max",
+            "key": "system.attributes.encumbrance.bonus.max",
             "value": 2,
             "priority": null,
             "type": "add"

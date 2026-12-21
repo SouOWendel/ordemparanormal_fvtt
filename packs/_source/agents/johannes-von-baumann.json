@@ -4,27 +4,6 @@
   "_id": "HgvLWE3AY7EHaQ6p",
   "img": "systems/ordemparanormal/media/assets/sheets/token-johannes-von-baumann.webp",
   "system": {
-    "PV": {
-      "value": 126,
-      "max": 10,
-      "perRound": 1,
-      "nonLethal": 0
-    },
-    "SAN": {
-      "value": 39,
-      "max": 5,
-      "perRound": 1
-    },
-    "PE": {
-      "value": 40,
-      "max": 5,
-      "perRound": 1
-    },
-    "PD": {
-      "value": 5,
-      "max": 5,
-      "perRound": 1
-    },
     "NEX": {
       "value": 50
     },
@@ -34,27 +13,9 @@
     "nivel": {
       "value": 1
     },
-    "defense": {
-      "value": 10,
-      "bonus": 0,
-      "dodge": 0
-    },
-    "desloc": {
-      "value": 9,
-      "bonus": 0
-    },
-    "spaces": {
-      "bonus": {
-        "value": 0,
-        "max": 0
-      }
-    },
     "biography": "<p><em>Personagem criado por @souowendel (discord).</em></p><p><span style=\"font-style:italic\" data-token-index=\"0\" class=\"notion-enable-hover\"><em>Johannes von Baumann</em></span>, um nórdico de 32 anos, ex-militar do exército alemão, nascido na Noruega, de estatura grande e forte, com boas habilidades de sobrevivência e luta, desajeitado e com baixa destreza, no entanto, ainda com uma boa capacidade de análise e um corpo treinado.</p><p>Dessa forma, para apoiar a família financeiramente, abandonou a faculdade de história na Universidade de Heidelberg da Alemanha, para seguir o caminho militar. O que eventualmente o fez bater de frente com o paranormal, um evento que fez seus amigos desaparecerem. Buscando pistas sobre o acontecimento, veio ao Brasil, onde encontrou a base da Ordo Realitas.</p><p>Passados 2 anos combatendo o paranormal junto a equipe Corvo, possuí vasta experiência como Agente Especial da Ordem, e também, as cicatrizes e os traumas de um agente linha de frente.</p><p>Sua personalidade costuma ser descontraída, com piadas de tiozão, e, ao mesmo tempo altruísta, se esforçando ao máximo para fazer um trabalho bem feito, pode esquecer de si mesmo para salvar alguém de perigo.</p>",
     "goals": "<ul><li><p>Encontrar seus amigos desaparecidos.</p></li><li><p>Cuidar de sua família, que mesmo longe, é o que há de mais importante em sua vida.</p></li></ul>",
     "class": "",
-    "ritual": {
-      "DT": 0
-    },
     "origin": "",
     "trilha": "",
     "patent": {
@@ -510,6 +471,45 @@
       "str": {
         "value": 3,
         "bonus": 0
+      },
+      "hp": {
+        "value": 126,
+        "max": 10,
+        "perRound": 1,
+        "nonLethal": 0
+      },
+      "pe": {
+        "value": 40,
+        "max": 5,
+        "perRound": 1
+      },
+      "san": {
+        "value": 39,
+        "max": 5,
+        "perRound": 1
+      },
+      "pd": {
+        "value": 5,
+        "max": 5,
+        "perRound": 1
+      },
+      "ac": {
+        "value": 10,
+        "bonus": 0,
+        "dodge": 0
+      },
+      "movement": {
+        "bonus": 0,
+        "walk": 9
+      },
+      "encumbrance": {
+        "bonus": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "ritual": {
+        "dc": 0
       }
     },
     "resources": {
@@ -658,7 +658,7 @@
             "mincolor": "#ff1a1a",
             "maxcolor": "#80ff00",
             "position": "bottom-outer",
-            "attribute": "PV",
+            "attribute": "attributes.hp",
             "label": "PV",
             "style": "fraction",
             "ownerVisibility": 30,
@@ -687,7 +687,7 @@
             "mincolor": "#242899",
             "maxcolor": "#66a8ff",
             "position": "bottom-outer",
-            "attribute": "PE",
+            "attribute": "attributes.pe",
             "label": "PE",
             "style": "fraction",
             "ownerVisibility": 30,
@@ -716,7 +716,7 @@
             "mincolor": "#000000",
             "maxcolor": "#000000",
             "position": "bottom-outer",
-            "attribute": "SAN",
+            "attribute": "attributes.san",
             "label": "SAN",
             "style": "fraction",
             "ownerVisibility": 30,
@@ -1147,7 +1147,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.spaces.bonus.max",
+                "key": "system.attributes.encumbrance.bonus.max",
                 "value": 2,
                 "priority": null,
                 "type": "add",
@@ -1324,7 +1324,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.PV.bonus",
+                "key": "system.attributes.hp.bonus",
                 "type": "add",
                 "value": "@NEX.value / 5",
                 "phase": "initial",
@@ -1445,7 +1445,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.PV.bonus",
+                "key": "system.attributes.hp.bonus",
                 "type": "add",
                 "value": "@NEX.value / 5",
                 "phase": "initial",
@@ -1602,7 +1602,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.PV.bonus",
+                "key": "system.attributes.hp.bonus",
                 "type": "add",
                 "value": "@NEX.value / 5",
                 "phase": "initial",

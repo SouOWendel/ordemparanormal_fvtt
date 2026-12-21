@@ -4,27 +4,6 @@
   "_id": "IwJae37HUCjpYDkC",
   "img": "systems/ordemparanormal/media/assets/sheets/token-elouise-elahi-anaki.webp",
   "system": {
-    "PV": {
-      "value": 28,
-      "max": 10,
-      "perRound": 1,
-      "nonLethal": 0
-    },
-    "SAN": {
-      "value": 32,
-      "max": 5,
-      "perRound": 1
-    },
-    "PE": {
-      "value": 25,
-      "max": 5,
-      "perRound": 0
-    },
-    "PD": {
-      "value": 5,
-      "max": 5,
-      "perRound": 1
-    },
     "NEX": {
       "value": 25
     },
@@ -34,27 +13,9 @@
     "nivel": {
       "value": 1
     },
-    "defense": {
-      "value": 10,
-      "bonus": 0,
-      "dodge": 0
-    },
-    "desloc": {
-      "value": 9,
-      "bonus": 0
-    },
-    "spaces": {
-      "bonus": {
-        "value": 0,
-        "max": 0
-      }
-    },
     "biography": "<p><em>Personagem criado por @souowendel (discord).</em></p><p>Com apenas 10 anos de idade, Elouise Elahi Anaki é uma garotinha quieta e bastante pensativa que vive em Campos do Jorjão, no interior de São Paulo. Filha de pai paquistanês e mãe indiana, ela cresce em uma casa cheia de misturas culturais, mas não costuma ter muitos amigos por perto para brincar. Por ser mais reservada, Elouise acaba passando bastante tempo em seu quarto verde-pastel, tendo como seu grande companheiro diário o cãozinho da família, o Borzoi Bestto Frendo.</p><p>Com a falta de amizades, a pequena nerd mergulha de cabeça nos estudos, motivada também pela mãe exigente. Apaixonada por entender como as coisas funcionam, ela adora pesquisar curiosidades sobre física, química e fenômenos da natureza. É nessa busca por respostas simples — como entender a composição de uma melancia, sua fruta favorita — que Elouise encontra sua forma preferida de se conectar com o mundo e se divertir.</p><p>Elouise é medrosa, mas isso a obriga a ser esperta, procura saber qual a melhor opção para sobreviver. Também timida, não se dá muito bem com interações sociais, quase sempre retraída, se encolhe no canto e fala baixo até juntar coragem para compartilhar suas ideias.</p>",
     "goals": "<ul><li><p>Ajudar o grupo com tudo que puder.</p></li><li><p>Fazer amigos.</p></li></ul>",
     "class": "",
-    "ritual": {
-      "DT": 0
-    },
     "origin": "",
     "trilha": "",
     "patent": {
@@ -510,6 +471,45 @@
       "str": {
         "value": 0,
         "bonus": 0
+      },
+      "hp": {
+        "value": 28,
+        "max": 10,
+        "perRound": 1,
+        "nonLethal": 0
+      },
+      "pe": {
+        "value": 25,
+        "max": 5,
+        "perRound": 0
+      },
+      "san": {
+        "value": 32,
+        "max": 5,
+        "perRound": 1
+      },
+      "pd": {
+        "value": 5,
+        "max": 5,
+        "perRound": 1
+      },
+      "ac": {
+        "value": 10,
+        "bonus": 0,
+        "dodge": 0
+      },
+      "movement": {
+        "bonus": 0,
+        "walk": 9
+      },
+      "encumbrance": {
+        "bonus": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "ritual": {
+        "dc": 0
       }
     },
     "resources": {
@@ -658,7 +658,7 @@
             "mincolor": "#ff1a1a",
             "maxcolor": "#80ff00",
             "position": "bottom-outer",
-            "attribute": "PV",
+            "attribute": "attributes.hp",
             "label": "PV",
             "style": "fraction",
             "ownerVisibility": 30,
@@ -687,7 +687,7 @@
             "mincolor": "#242899",
             "maxcolor": "#66a8ff",
             "position": "bottom-outer",
-            "attribute": "PE",
+            "attribute": "attributes.pe",
             "label": "PE",
             "style": "fraction",
             "ownerVisibility": 30,
@@ -716,7 +716,7 @@
             "mincolor": "#000000",
             "maxcolor": "#000000",
             "position": "bottom-outer",
-            "attribute": "SAN",
+            "attribute": "attributes.san",
             "label": "SAN",
             "style": "fraction",
             "ownerVisibility": 30,
@@ -998,7 +998,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.spaces.bonus.max",
+                "key": "system.attributes.encumbrance.bonus.max",
                 "value": 2,
                 "priority": null,
                 "type": "add",
@@ -1323,7 +1323,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.desloc.value",
+                "key": "system.attributes.movement.walk",
                 "value": -3,
                 "priority": null,
                 "type": "add",
@@ -1413,7 +1413,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.defense.value",
+                "key": "system.attributes.ac.value",
                 "value": 2,
                 "priority": null,
                 "type": "add",
