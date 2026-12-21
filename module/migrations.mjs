@@ -22,7 +22,7 @@ export async function migrateWorld({ bypassVersionCheck = false } = {}) {
 			const flags = { bypassVersionCheck, persistSourceMigration: false };
 			const source = valid ? actor.toObject() : game.data.actors.find((a) => a._id === actor.id);
 			const version = actor._stats.systemVersion; // Version in which the sheet is created.
-			const updateData = migrateActorData(actor, source, flags, { actorUuid: actor.uuid });
+			const updateData = await migrateActorData(actor, source, {}, flags, { actorUuid: actor.uuid });
 			if (!foundry.utils.isEmpty(updateData)) {
 				console.log(`Migrando os seus dados para a versão ${gameVersion}.`);
 				ui.notifications.info(`Migrando documento de Ator ${actor.name} (${version})`);
@@ -56,7 +56,7 @@ export async function migrateWorld({ bypassVersionCheck = false } = {}) {
 			try {
 				const source = tokenActor.toObject();
 				const flags = { bypassVersionCheck: false, persistSourceMigration: false };
-				const updateData = migrateActorData(tokenActor, source, flags, { actorUuid: tokenActor.uuid });
+				const updateData = await migrateActorData(tokenActor, source, {}, flags, { actorUuid: tokenActor.uuid });
 				if (!foundry.utils.isEmpty(updateData)) {
 					console.log(`Migrando token ${token.name} na cena ${scene.name}.`);
 					await tokenActor.update(updateData, { enforceTypes: false, diff: true, render: false });
@@ -69,7 +69,7 @@ export async function migrateWorld({ bypassVersionCheck = false } = {}) {
 	}
 
 	// Set the migration as complete
-	game.settings.set("ordemparanormal", "systemMigrationVersion", game.system.version);
+	await game.settings.set("ordemparanormal", "systemMigrationVersion", game.system.version);
 	ui.notifications.info(`Migração da versão ${gameVersion} está completa!`, { permanent: true });
 }
 

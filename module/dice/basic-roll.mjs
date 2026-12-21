@@ -123,7 +123,7 @@ export default class BasicRoll extends Roll {
 			rolls = await DialogClass.configure(config, dialog, message);
 		}
 		// Store the roll type in roll.options so it can be accessed from only the roll
-		const rollType = foundry.utils.getProperty(message, "data.flags.op.roll.type");
+		const rollType = foundry.utils.getProperty(message, "data.flags.ordemparanormal.roll.type");
 		if (rollType) rolls.forEach((roll) => (roll.options.rollType ??= rollType));
 		/**
 		 * A hook event that fires after roll configuration is complete, but before the roll is evaluated.
@@ -173,7 +173,7 @@ export default class BasicRoll extends Roll {
 	static async buildPost(rolls, config, message) {
 		message.data = foundry.utils.expandObject(message.data ?? {});
 		const messageId = config.event?.target.closest("[data-message-id]")?.dataset.messageId;
-		if (messageId) foundry.utils.setProperty(message.data, "flags.op.originatingMessage", messageId);
+		if (messageId) foundry.utils.setProperty(message.data, "flags.ordemparanormal.originatingMessage", messageId);
 
 		if (rolls?.length && config.evaluate !== false && message.create !== false) {
 			message.document = await this.toMessage(rolls, message.data, { rollMode: message.rollMode });

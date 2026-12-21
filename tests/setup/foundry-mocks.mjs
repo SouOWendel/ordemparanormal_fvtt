@@ -135,6 +135,7 @@ globalThis.foundry = {
 			}
 			prepareBaseData() {}
 			prepareDerivedData() {}
+			async _preCreate() {}
 			static defineSchema() {
 				return {};
 			}

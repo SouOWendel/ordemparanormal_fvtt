@@ -174,6 +174,11 @@ export class OrdemActor extends Actor {
 		// (Isso inclui efeitos do próprio ator e efeitos transferidos de itens)
 		const effects = this.allApplicableEffects();
 
+		// O valor calculado é escrito na própria mudança só durante a aplicação e
+		// restaurado no final: sem isso a fórmula se perderia e o efeito ficaria
+		// congelado no primeiro valor calculado (por exemplo, ao subir o NEX).
+		const resolved = [];
+
 		for (const effect of effects) {
 			if (effect.disabled) continue;
 
@@ -191,6 +196,7 @@ export class OrdemActor extends Actor {
 						const result = Roll.safeEval(formula);
 
 						// Atualiza o valor na memória para ser aplicado corretamente pelo Foundry
+						resolved.push([change, change.value]);
 						change.value = result;
 					} catch (e) {
 						console.error(`Ordem Paranormal | Erro ao calcular fórmula no efeito "${effect.name}":`, e);
@@ -206,7 +212,11 @@ export class OrdemActor extends Actor {
 		}
 
 		// 4. Chama o método original para aplicar os valores já calculados
-		return super.applyActiveEffects(phase);
+		try {
+			return super.applyActiveEffects(phase);
+		} finally {
+			for (const [change, formula] of resolved) change.value = formula;
+		}
 	}
 
 	/**

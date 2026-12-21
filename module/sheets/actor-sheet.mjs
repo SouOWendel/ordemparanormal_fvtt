@@ -313,7 +313,7 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 		};
 
 		// Pega o rótulo global (PE ou PD) que já foi definido no _prepareContext com base na configuração
-		const labelCusto = context.custoLabel || "PE";
+		const labelCusto = context.costLabel || "PE";
 
 		this.expanded ??= new Set();
 

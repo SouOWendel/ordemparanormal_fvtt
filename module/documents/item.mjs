@@ -840,17 +840,11 @@ export class OrdemItem extends Item {
 
 		const chatMessageData = {
 			speaker: speaker,
-			rollMode: rollMode,
 			content: html,
 		};
 
-		// Whisper to GM if roll mode is set to GM rolls
-		if (rollMode == "blindroll") chatMessageData.whisper = ChatMessage.getWhisperRecipients("GM");
-		if (rollMode == "selfroll") chatMessageData.whisper = [game.user.id];
-		if (rollMode == "gmroll") {
-			const gmUsers = game.users.filter((u) => u.isGM).map((u) => u.id);
-			chatMessageData.whisper = [...new Set([...gmUsers, game.user.id])].flat();
-		}
+		// Define whisper e blind conforme o modo de rolagem (blindroll esconde o card de quem rolou).
+		ChatMessage.applyRollMode(chatMessageData, rollMode);
 		const message = await ChatMessage.create(chatMessageData);
 
 		Hooks.callAll("ordemparanormal.itemUsed", {
