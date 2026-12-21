@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; recebe uma a&ccedil;&atilde;o padr&atilde;o adicional no in&iacute;cio de cada cena de combate.</p>",

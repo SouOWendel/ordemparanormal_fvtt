@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/fuzil-de-precisao.svg",
   "system": {
     "weight": 2,
-    "category": "3",
+    "category": 3,
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "19/x3",
-    "range": "Longo",
+    "critical": {
+      "threshold": 19,
+      "multiplier": 3
+    },
+    "range": "long",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "dex",
         "skill": "aim",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "2d10",
         "attr": "",
-        "bonus": "",
         "type": "ballisticDamage",
         "parts": []
       },

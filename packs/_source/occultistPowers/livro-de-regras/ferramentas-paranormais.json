@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Você reduz a categoria de um item paranormal em I e pode ativar itens paranormais sem pagar seu custo em PE.</p>",

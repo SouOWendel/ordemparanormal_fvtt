@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/equipments/operational/pa.svg",
   "system": {
     "weight": 2,
-    "category": "0",
+    "category": 0,
     "type": "",
     "quantity": 1,
     "description": {

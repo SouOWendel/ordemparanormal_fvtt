@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/equipments/accessories/chave-de-fenda-universal.svg",
   "system": {
     "weight": 1,
-    "category": "0",
+    "category": 0,
     "type": "",
     "quantity": 1,
     "description": {

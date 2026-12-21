@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc;&nbsp;aprende o ritual <em>Conhecendo o Medo</em>.</p>",

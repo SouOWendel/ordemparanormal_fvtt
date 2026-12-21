@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Sua resiliência mental faz com que você possa extrair mais do Outro Lado. Você adiciona sua Presença ao seu limite de PE por turno, mas apenas para conjurar rituais (não para DT).</p>",

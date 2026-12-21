@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Sua apar&ecirc;ncia e postura assombrosas o permitem manipular e assustar pessoas ignorantes ou supersticiosas. O mestre define o que exatamente voc&ecirc; pode fazer e quem se encaixa nessa descri&ccedil;&atilde;o. Como regra geral, voc&ecirc; recebe +5 em Engana&ccedil;&atilde;o e Intimida&ccedil;&atilde;o contra pessoas n&atilde;o treinadas em Ocultismo.</p>",

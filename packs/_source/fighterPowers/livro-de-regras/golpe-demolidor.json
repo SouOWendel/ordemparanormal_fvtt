@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Força 2 & Luta",
     "activation": "reaction",
-    "cost": "1",
+    "cost": 1,
     "costType": "PE",
     "description": {
       "value": "<p>Quando usa a manobra quebrar ou ataca um objeto, você pode gastar 1 PE para causar dois dados de dano extra do mesmo tipo de sua arma.</p>",

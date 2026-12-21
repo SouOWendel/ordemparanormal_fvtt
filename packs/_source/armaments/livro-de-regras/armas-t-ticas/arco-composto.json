@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/arco-composto.svg",
   "system": {
     "weight": 2,
-    "category": "1",
+    "category": 1,
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "x3",
-    "range": "Médio",
+    "critical": {
+      "threshold": 20,
+      "multiplier": 3
+    },
+    "range": "medium",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "dex",
         "skill": "aim",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "1d10",
         "attr": "str",
-        "bonus": "",
         "type": "piercingDamage",
         "parts": []
       },

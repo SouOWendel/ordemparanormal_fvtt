@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>A DT para resistir a todos os seus rituais aumenta em +5.</p>",

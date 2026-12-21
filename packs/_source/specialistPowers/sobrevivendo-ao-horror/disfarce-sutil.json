@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "complete",
-    "cost": "1",
+    "cost": 1,
     "costType": "PE",
     "description": {
       "value": "<p>Você pode encontrar esse conteúdo na <strong>página 22 do suplemento Sobrevivendo ao Horror</strong>.</p>",

@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/espingarda-de-cano-duplo.svg",
   "system": {
     "weight": 2,
-    "category": "2",
+    "category": 2,
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -15,11 +15,13 @@
       "ammunitionType": "cartridge",
       "gripType": "twoHands"
     },
-    "critical": "x3",
-    "range": "Curto",
+    "critical": {
+      "threshold": 20,
+      "multiplier": 3
+    },
+    "range": "short",
     "formulas": {
       "attack": {
-        "formula": "1d20",
         "attr": "dex",
         "skill": "aim",
         "bonus": ""
@@ -27,7 +29,6 @@
       "damage": {
         "formula": "4d6",
         "attr": "",
-        "bonus": 0,
         "type": "ballisticDamage",
         "parts": []
       },

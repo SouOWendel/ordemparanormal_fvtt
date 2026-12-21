@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; soma seu Intelecto na DT para resistir aos seus explosivos e pode excluir dos efeitos da explos&atilde;o um n&uacute;mero de alvos igual ao seu valor de Intelecto.</p>",

@@ -6,7 +6,7 @@
     "abilityType": "general",
     "preRequisite": "Pontaria",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Se estiver usando uma arma de disparo, voc&ecirc; soma sua Agilidade nas rolagens de dano e ignora a penalidade contra alvos envolvidos em combate corpo a corpo (mesmo se n&atilde;o usar a a&ccedil;&atilde;o mirar).<i>Pré-requisitos: treinado em Pontaria.</i></p>",

@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "",
-    "cost": "1",
+    "cost": 1,
     "costType": "PE",
     "description": {
       "value": "<p>Sempre que um ser sair voluntariamente de um espa&ccedil;o adjacente ao seu, voc&ecirc; pode gastar uma rea&ccedil;&atilde;o e 1 PE para fazer um ataque corpo a corpo contra ele.</p>",

@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Iniciativa",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Você pode sacar ou guardar itens como uma ação livre (em vez de ação de movimento). Além disso, caso esteja usando a regra opcional de contagem de munição, uma vez por rodada pode recarregar uma arma de disparo como uma ação livre. <em>Pré-requisitos: treinado em Iniciativa</em></p>",

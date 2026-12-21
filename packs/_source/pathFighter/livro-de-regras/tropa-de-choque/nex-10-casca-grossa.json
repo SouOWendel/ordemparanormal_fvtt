@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; recebe +1 PV para cada 5% de NEX e, quando faz um bloqueio, soma seu Vigor na resist&ecirc;ncia a dano recebida.</p>",

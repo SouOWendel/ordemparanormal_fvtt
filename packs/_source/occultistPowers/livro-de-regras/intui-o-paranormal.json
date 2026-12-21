@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Sempre que usa a a&ccedil;&atilde;o facilitar investiga&ccedil;&atilde;o, voc&ecirc; soma seu Intelecto ou Presen&ccedil;a no teste (&agrave; sua escolha).</p>",

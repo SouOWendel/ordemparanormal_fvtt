@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Tecnologia",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Você recebe +5 em testes de Tecnologia para invadir sistemas e diminui o tempo necessário para hackear qualquer sistema para uma ação completa</p>",

@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/arco.svg",
   "system": {
     "weight": 2,
-    "category": "0",
+    "category": 0,
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "x3",
-    "range": "Médio",
+    "critical": {
+      "threshold": 20,
+      "multiplier": 3
+    },
+    "range": "medium",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "dex",
         "skill": "aim",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "1d6",
         "attr": "",
-        "bonus": "",
         "type": "piercingDamage",
         "parts": []
       },

@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Proteção Pesada",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Se estiver usando uma proteção pesada, a Defesa e a resistência a dano que ela fornece aumentam em +2.</p>",

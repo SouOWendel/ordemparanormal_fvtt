@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "NEX 30%",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; recebe profici&ecirc;ncia com Prote&ccedil;&otilde;es Pesadas.</p>",

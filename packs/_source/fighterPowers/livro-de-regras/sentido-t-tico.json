@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Inteligência 2 & Percepção e Tática",
     "activation": "movement",
-    "cost": "2",
+    "cost": 2,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; pode gastar uma a&ccedil;&atilde;o de movimento e 2 PE para analisar o ambiente. Se fizer isso, recebe um b&ocirc;nus em Defesa e em testes de resist&ecirc;ncia igual ao seu Intelecto at&eacute; o final da cena.</p>",

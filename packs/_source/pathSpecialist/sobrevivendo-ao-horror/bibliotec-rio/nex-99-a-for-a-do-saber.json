@@ -6,7 +6,7 @@
     "abilityType": "path",
     "preRequisite": "Trilha: Bibliotecário",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Tanto tempo passado entre livros e textos fortaleceu sua mente. Seu <strong>Intelecto</strong> aumenta em <strong>+1</strong> e você soma o valor desse atributo em seu total de <strong>PE</strong>. Além disso, escolha uma perícia qualquer. Você troca o atributo-base dessa perícia para Intelecto.</p>",

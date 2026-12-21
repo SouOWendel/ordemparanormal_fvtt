@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/equipments/operational/traje-espacial.svg",
   "system": {
     "weight": 5,
-    "category": "2",
+    "category": 2,
     "type": "",
     "quantity": 1,
     "description": {

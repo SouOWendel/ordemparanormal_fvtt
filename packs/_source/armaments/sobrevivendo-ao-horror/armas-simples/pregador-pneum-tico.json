@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/pregador-pneumatico.svg",
   "system": {
     "weight": 1,
-    "category": "0",
+    "category": 0,
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -15,11 +15,13 @@
       "ammunitionType": "",
       "gripType": "oneHand"
     },
-    "critical": "x4",
-    "range": "Curto",
+    "critical": {
+      "threshold": 20,
+      "multiplier": 4
+    },
+    "range": "short",
     "formulas": {
       "attack": {
-        "formula": "1d20",
         "attr": "dex",
         "skill": "aim",
         "bonus": "0"
@@ -27,7 +29,6 @@
       "damage": {
         "formula": "1d4",
         "attr": "",
-        "bonus": 0,
         "type": "piercingDamage",
         "parts": []
       },

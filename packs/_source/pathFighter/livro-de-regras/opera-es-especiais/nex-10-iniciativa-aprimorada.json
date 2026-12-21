@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; recebe +5 em Iniciativa e uma a&ccedil;&atilde;o de movimento adicional na primeira rodada.</p>",

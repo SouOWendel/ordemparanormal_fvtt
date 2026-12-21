@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Escolha um elemento. A DT para resistir aos seus rituais desse elemento aumenta em +2.</p>",

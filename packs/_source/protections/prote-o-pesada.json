@@ -5,7 +5,7 @@
   "img": "systems/ordemparanormal/media/icons/protections/protecao-pesada.svg",
   "system": {
     "weight": 5,
-    "category": "2",
+    "category": 2,
     "defense": 10,
     "penalty": "",
     "quantity": 1,

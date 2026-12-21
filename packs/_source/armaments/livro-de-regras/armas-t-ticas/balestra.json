@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/balestra.svg",
   "system": {
     "weight": 2,
-    "category": "1",
+    "category": 1,
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "19",
-    "range": "Médio",
+    "critical": {
+      "threshold": 19,
+      "multiplier": 2
+    },
+    "range": "medium",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "dex",
         "skill": "aim",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "1d12",
         "attr": "",
-        "bonus": "",
         "type": "piercingDamage",
         "parts": []
       },

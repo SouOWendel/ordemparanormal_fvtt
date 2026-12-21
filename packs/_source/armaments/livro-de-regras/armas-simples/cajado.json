@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/cajado.svg",
   "system": {
     "weight": 2,
-    "category": "0",
+    "category": 0,
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "x2",
+    "critical": {
+      "threshold": 20,
+      "multiplier": 2
+    },
     "range": "",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "str",
         "skill": "fighting",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "1d6",
         "attr": "str",
-        "bonus": "",
         "type": "impactDamage",
         "parts": []
       },

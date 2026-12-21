@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Trilha: Exorcista",
     "activation": "reaction",
-    "cost": "10",
+    "cost": 10,
     "costType": "PE",
     "description": {
       "value": "<p>Por meio de sua fé, sua mente consegue extrair forças de seu corpo para suportar qualquer agressão. Quando sua <strong>Sanidade</strong> é reduzida a <strong>0</strong>, você pode gastar <strong>10 PV</strong> para, em vez disso, ficar com <strong>SAN 1</strong>.</p>",

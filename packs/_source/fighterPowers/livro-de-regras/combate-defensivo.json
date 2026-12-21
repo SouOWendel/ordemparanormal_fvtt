@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "reaction",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Quando usa a ação agredir, você pode combater defensivamente. Se fizer isso, sofre @DisplayDice[qtd:1|sign:minus|dc:d20] no teste de ataque, mas recebe +5 na Defesa até o início de seu próximo turno.</p>",

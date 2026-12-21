@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Especialista em <Elemento> & NEX 45%",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Escolha um elemento. O custo para lançar rituais desse elemento diminui em –1 PE.</p>",

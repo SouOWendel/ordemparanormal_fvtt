@@ -6,7 +6,7 @@
     "abilityType": "general",
     "preRequisite": "Intelecto 2",
     "activation": "",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Você pode encontrar esse conteúdo na <strong>página 34 do suplemento Sobrevivendo ao Horror</strong>.</p>",

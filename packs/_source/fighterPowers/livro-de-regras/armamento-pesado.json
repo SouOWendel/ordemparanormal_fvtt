@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Força 2",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; recebe profici&ecirc;ncia com armas pesadas.</p>",

@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>O dano de suas armas corpo a corpo aumenta em mais um dado do mesmo tipo.</p>",

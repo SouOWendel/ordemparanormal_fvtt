@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>S&iacute;mbolos marcados em sua pele reduzem em &ndash;1 PE o custo de rituais de alcance pessoal que t&ecirc;m voc&ecirc; como alvo.</p>",

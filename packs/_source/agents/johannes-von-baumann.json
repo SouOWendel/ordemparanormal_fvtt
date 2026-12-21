@@ -869,11 +869,13 @@
           "ammunitionType": "",
           "gripType": "oneHand"
         },
-        "critical": "19",
-        "range": "Curto",
+        "critical": {
+          "threshold": 19,
+          "multiplier": 2
+        },
+        "range": "short",
         "formulas": {
           "attack": {
-            "formula": "1d20",
             "attr": "str",
             "skill": "fighting",
             "bonus": ""
@@ -881,7 +883,6 @@
           "damage": {
             "formula": "1d6",
             "attr": "str",
-            "bonus": "0",
             "type": "cuttingDamage",
             "parts": []
           },

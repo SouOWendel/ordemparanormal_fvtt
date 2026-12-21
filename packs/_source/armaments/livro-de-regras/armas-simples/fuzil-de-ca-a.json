@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/fuzil-de-caca.svg",
   "system": {
     "weight": 2,
-    "category": "1",
+    "category": 1,
     "quantity": 1,
     "proficiency": "simpleWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "19/x3",
-    "range": "Médio",
+    "critical": {
+      "threshold": 19,
+      "multiplier": 3
+    },
+    "range": "medium",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "dex",
         "skill": "aim",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "2d8",
         "attr": "",
-        "bonus": "",
         "type": "ballisticDamage",
         "parts": []
       },

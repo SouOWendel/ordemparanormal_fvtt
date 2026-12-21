@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Quando faz um acerto cr&iacute;tico com uma arma de fogo, voc&ecirc; causa dano m&aacute;ximo, sem precisar rolar dados.</p>",

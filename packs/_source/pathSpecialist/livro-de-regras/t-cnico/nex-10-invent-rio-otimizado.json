@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; soma seu Intelecto &agrave; sua For&ccedil;a para calcular sua capacidade de carga. Por exemplo, se voc&ecirc; tem For&ccedil;a 1 e Intelecto 3, seu invent&aacute;rio tem 20 espa&ccedil;os.</p>",

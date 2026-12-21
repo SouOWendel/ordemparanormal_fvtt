@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "NEX 60%",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; pode manter dois efeitos sustentados de rituais ativos simultaneamente com apenas uma a&ccedil;&atilde;o livre, pagando o custo de cada efeito separadamente.</p>",

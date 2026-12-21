@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "free",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Você pode preparar rituais (veja a seguir) com tempo de conjuração de uma ação padrão ou menor, e armazená-los em suas armas (uma mesma arma pode armazenar um único ritual). Uma vez por rodada, quando faz um ataque corpo a corpo com a arma, você pode gastar o ritual armazenado nela para conjurá-lo como uma ação livre.</p>",

@@ -6,7 +6,7 @@
     "abilityType": "path",
     "preRequisite": "Trilha: Monstruoso (Morte)",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Como um parasita, voc&ecirc; sente a Entidade andar por todo o seu corpo, fazendo de voc&ecirc; uma morada. A resist&ecirc;ncia a dano que voc&ecirc; recebe por executar a etapa ritual&iacute;stica de seu elemento aumenta para <strong>15</strong>, mas sua Presen&ccedil;a &eacute; reduzida permanentemente em 1.</p><p><strong>Morte:</strong> O Lodo preto da Morte faz parte do seu consumo di&aacute;rio, ele se espalha pelo seu organismo apodrecendo seu sistema, mantendo-o vivo atrav&eacute;s da morte. No in&iacute;cio de cada turno em que estiver morrendo, voc&ecirc; pode fazer um teste de Vigor (DT 15). Se passar, encerra a condi&ccedil;&atilde;o morrendo e acorda com 1 PV. Al&eacute;m disso, sempre que faz um acerto cr&iacute;tico em combate ou reduz um inimigo a 0 PV, voc&ecirc; recupera 2 PE.</p>",

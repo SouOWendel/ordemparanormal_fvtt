@@ -5,7 +5,7 @@
   "system": {
     "abilityType": "path",
     "preRequisite": "Trilha: Perseverante",
-    "cost": "5",
+    "cost": 5,
     "costType": "PE",
     "activation": "",
     "description": {

@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/equipments/ammunition/balas-longas.svg",
   "system": {
     "weight": 0.05,
-    "category": "1",
+    "category": 1,
     "type": "",
     "quantity": 20,
     "description": {

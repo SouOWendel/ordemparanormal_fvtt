@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; aprende um ritual de 1&ordm; c&iacute;rculo. Toda vez que ganha acesso a um novo c&iacute;rculo, aprende um ritual adicional daquele c&iacute;rculo. Esses rituais n&atilde;o contam no seu limite de rituais.</p>",

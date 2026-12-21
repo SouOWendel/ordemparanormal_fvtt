@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Você possui um ritual específico tatuado em sua pele. Seu custo para conjurar esse ritual é reduzido em –1 PE (cumulativo com outras reduções de custo). </p>",

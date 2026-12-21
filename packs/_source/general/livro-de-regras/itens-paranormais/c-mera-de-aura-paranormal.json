@@ -5,7 +5,7 @@
   "img": "systems/ordemparanormal/media/icons/equipments/paranormal/camera-de-aura-paranormal.svg",
   "system": {
     "weight": 1,
-    "category": "2",
+    "category": 2,
     "type": "",
     "quantity": 1,
     "description": {

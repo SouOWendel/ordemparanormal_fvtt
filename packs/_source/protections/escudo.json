@@ -5,7 +5,7 @@
   "img": "systems/ordemparanormal/media/icons/protections/escudo.svg",
   "system": {
     "weight": 1,
-    "category": "1",
+    "category": 1,
     "defense": 2,
     "penalty": "",
     "quantity": 1,

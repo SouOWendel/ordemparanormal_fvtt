@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/lanca-chamas.svg",
   "system": {
     "weight": 2,
-    "category": "3",
+    "category": 3,
     "quantity": 1,
     "proficiency": "heavyWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "x2",
-    "range": "Curto",
+    "critical": {
+      "threshold": 20,
+      "multiplier": 2
+    },
+    "range": "short",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "dex",
         "skill": "aim",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "6d6",
         "attr": "",
-        "bonus": "",
         "type": "",
         "parts": []
       },

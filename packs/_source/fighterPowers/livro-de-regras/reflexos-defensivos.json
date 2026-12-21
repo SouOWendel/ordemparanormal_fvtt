@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Agilidade 2",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; recebe +2 em Defesa e em testes de resist&ecirc;ncia.</p>",

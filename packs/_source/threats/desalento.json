@@ -349,11 +349,13 @@
           "ammunitionType": "",
           "gripType": ""
         },
-        "critical": "20",
-        "range": "Corpo a Corpo",
+        "critical": {
+          "threshold": 20,
+          "multiplier": 2
+        },
+        "range": "",
         "formulas": {
           "attack": {
-            "formula": "1d4",
             "attr": "dex",
             "skill": "fighting",
             "bonus": ""
@@ -361,7 +363,6 @@
           "damage": {
             "formula": "2d12",
             "attr": "",
-            "bonus": "",
             "type": "",
             "parts": []
           },

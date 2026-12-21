@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/equipments/paranormal/potencializador-sangue.svg",
   "system": {
     "weight": 0.5,
-    "category": "1",
+    "category": 1,
     "type": "",
     "quantity": 1,
     "description": {

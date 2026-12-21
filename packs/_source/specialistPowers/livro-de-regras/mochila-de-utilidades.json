@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Um item a sua escolha (exceto armas) conta como uma categoria abaixo e ocupa 1 espa&ccedil;o a menos.</p>",

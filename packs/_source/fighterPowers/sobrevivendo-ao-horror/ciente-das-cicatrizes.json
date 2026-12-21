@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Vigor 3",
     "activation": "reaction",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Você pode encontrar esse conteúdo na <strong>página 14 do suplemento Sobrevivendo ao Horror</strong>.</p>",

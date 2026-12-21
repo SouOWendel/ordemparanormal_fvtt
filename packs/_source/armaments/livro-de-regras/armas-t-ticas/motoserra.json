@@ -4,7 +4,7 @@
   "img": "systems/ordemparanormal/media/icons/armament/motoserra.svg",
   "system": {
     "weight": 2,
-    "category": "1",
+    "category": 1,
     "quantity": 1,
     "proficiency": "tacticalWeapons",
     "types": {
@@ -16,11 +16,13 @@
       "gripType": "twoHands",
       "damageType": ""
     },
-    "critical": "x2",
+    "critical": {
+      "threshold": 20,
+      "multiplier": 2
+    },
     "range": "",
     "formulas": {
       "attack": {
-        "formula": "1d4",
         "attr": "str",
         "skill": "fighting",
         "bonus": ""
@@ -28,7 +30,6 @@
       "damage": {
         "formula": "3d6",
         "attr": "str",
-        "bonus": "",
         "type": "cuttingDamage",
         "parts": []
       },

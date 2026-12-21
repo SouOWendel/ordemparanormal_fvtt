@@ -7,7 +7,7 @@
     "abilityType": "path",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Substituir - Anular Ritual, Você aprende a combinar outros elementos em seus rituais. Se adicionar um elemento ao seu ritual na 1ª etapa de conjuração, você pode incluir o efeito de um segundo elemento. </p>",

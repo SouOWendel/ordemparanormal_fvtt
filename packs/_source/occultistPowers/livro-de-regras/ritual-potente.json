@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "Inteligência 2",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; soma seu Intelecto nas rolagens de dano ou nos efeitos de cura de seus rituais.</p>",

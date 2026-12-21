@@ -6,7 +6,7 @@
     "abilityType": "class",
     "preRequisite": "",
     "activation": "passive",
-    "cost": "",
+    "cost": null,
     "costType": "PE",
     "description": {
       "value": "<p>Voc&ecirc; sabe fabricar selos paranormais de rituais que conhe&ccedil;a (veja a p&aacute;gina 151). Fabricar um selo gasta uma a&ccedil;&atilde;o de interl&uacute;dio e um n&uacute;mero de PE iguais ao custo de conjurar o ritual. Voc&ecirc; pode ter um n&uacute;mero m&aacute;ximo de selos criados a qualquer momento igual &agrave; sua Presen&ccedil;a.</p>",
