@@ -1,4 +1,8 @@
-export class GeneralEquipmentData extends foundry.abstract.TypeDataModel {
+import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+
+export class GeneralEquipmentData extends OrdemDataModel {
+	static migrationTarget = { documentName: "Item", type: "generalEquipment" };
+
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {

@@ -1,4 +1,8 @@
-export class PathData extends foundry.abstract.TypeDataModel {
+import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+
+export class PathData extends OrdemDataModel {
+	static migrationTarget = { documentName: "Item", type: "path" };
+
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {

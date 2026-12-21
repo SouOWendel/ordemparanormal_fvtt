@@ -1,4 +1,8 @@
-export class ProtectionData extends foundry.abstract.TypeDataModel {
+import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+
+export class ProtectionData extends OrdemDataModel {
+	static migrationTarget = { documentName: "Item", type: "protection" };
+
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {

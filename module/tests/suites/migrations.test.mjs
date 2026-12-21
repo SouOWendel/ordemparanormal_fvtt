@@ -62,13 +62,13 @@ Hooks.once("quenchReady", (quench) => {
 				it("degree as plain string → degree.label", async () => {
 					const actor = fakeActor({ skills: { fighting: { degree: "trained" } } }, "6.5.0");
 					const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
-					assert.equal(update["system.skills.fighting.degree.label"], "trained");
+					assert.equal(update["system.skills.fighting.degree"]?.label, "trained");
 				});
 
 				it("degree already an object at 6.9.2 — no update", async () => {
 					const actor = fakeActor({ skills: { fighting: { degree: { label: "trained", value: 5 } } } }, "6.9.2");
 					const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
-					assert.notProperty(update, "system.skills.fighting.degree.label");
+					assert.notProperty(update, "system.skills.fighting.degree");
 				});
 
 				it("multiple skills all get their degree migrated", async () => {
@@ -82,8 +82,8 @@ Hooks.once("quenchReady", (quench) => {
 						"6.0.0"
 					);
 					const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
-					assert.equal(update["system.skills.fighting.degree.label"], "trained");
-					assert.equal(update["system.skills.aim.degree.label"], "veteran");
+					assert.equal(update["system.skills.fighting.degree"]?.label, "trained");
+					assert.equal(update["system.skills.aim.degree"]?.label, "veteran");
 				});
 			});
 
@@ -102,8 +102,8 @@ Hooks.once("quenchReady", (quench) => {
 						},
 					};
 					const actor = fakeActor({}, "7.0.0", [fakeItem]);
-					await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
-					assert.notInclude(fakeItem.img ?? "", "%20", "URL encoding should be removed");
+					const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
+					assert.notInclude(update.items?.[0]?.img ?? "", "%20", "URL encoding should be removed");
 				});
 
 				it("protection item in 'general%20equipments' → moved to 'protections' path", async () => {
@@ -117,8 +117,8 @@ Hooks.once("quenchReady", (quench) => {
 						},
 					};
 					const actor = fakeActor({}, "7.0.0", [fakeItem]);
-					await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
-					assert.include(fakeItem.img ?? "", "protections", "protection item should move to protections folder");
+					const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
+					assert.include(update.items?.[0]?.img ?? "", "protections", "protection item should move to protections folder");
 				});
 
 				it("accent in filename is removed and lowercased", async () => {
@@ -132,8 +132,9 @@ Hooks.once("quenchReady", (quench) => {
 						},
 					};
 					const actor = fakeActor({}, "7.0.0", [fakeItem]);
-					await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
-					const img = fakeItem.img ?? "";
+					const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
+					const img = (update.items?.[0]?.img ?? "").split("/").pop();
+					assert.isNotEmpty(img, "the image should be migrated");
 					assert.notMatch(img, /[A-Z]/, "filename should be lowercased");
 					assert.notMatch(img, /[À-ÿ]/, "accented characters should be removed");
 				});
@@ -150,7 +151,8 @@ Hooks.once("quenchReady", (quench) => {
 						},
 					};
 					const actor = fakeActor({}, "7.3.0", [fakeItem]);
-					await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
+					const update = await migrateActorData(actor, { system: actor.system, _stats: actor._stats }, {}, {});
+					assert.notProperty(update, "items");
 				});
 			});
 

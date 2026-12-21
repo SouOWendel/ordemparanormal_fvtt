@@ -1,3 +1,5 @@
+import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+import { LEGACY_CLASS_NAMES } from "../../migration/legacy-values.mjs";
 import {
 	calculateSkillProficiency,
 	calculateProgress,
@@ -72,7 +74,9 @@ function agentSkillField(defaultAttr = "dex") {
 	});
 }
 
-export class AgentData extends foundry.abstract.TypeDataModel {
+export class AgentData extends OrdemDataModel {
+	static migrationTarget = { documentName: "Actor", type: "agent" };
+
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {
@@ -197,6 +201,7 @@ export class AgentData extends foundry.abstract.TypeDataModel {
 	}
 
 	prepareBaseData() {
+		super.prepareBaseData();
 		const rule = game.settings.get("ordemparanormal", "globalProgressRules");
 		const isSurvivor = this.parent.itemTypes.class[0]?.system?.isSurvivor ?? false;
 		const withoutSanity = game.settings.get("ordemparanormal", "globalPlayingWithoutSanity");
@@ -261,6 +266,16 @@ export class AgentData extends foundry.abstract.TypeDataModel {
 	}
 
 	static migrateData(data) {
+		// Nome de classe gravado em português antes da 6.3.1.
+		if (typeof data?.class === "string" && LEGACY_CLASS_NAMES[data.class]) data.class = LEGACY_CLASS_NAMES[data.class];
+
+		// Grau de perícia gravado como texto antes da 6.9.2.
+		if (data?.skills && typeof data.skills === "object") {
+			for (const skill of Object.values(data.skills)) {
+				if (typeof skill?.degree === "string") skill.degree = { label: skill.degree };
+			}
+		}
+
 		// Heal actors created before the per-skill default attribute was wired
 		// up. Old schema initialized every skill with attr: ["dex"], so skills
 		// like Investigação, Medicina, Religião all showed up as Destreza.

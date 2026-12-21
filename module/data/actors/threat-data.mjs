@@ -1,3 +1,4 @@
+import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
 import { calculateSkillProficiency } from "../../helpers/actor-calculations.mjs";
 
 const defaultAttrs = {
@@ -62,7 +63,9 @@ function resistanceField() {
 	});
 }
 
-export class ThreatData extends foundry.abstract.TypeDataModel {
+export class ThreatData extends OrdemDataModel {
+	static migrationTarget = { documentName: "Actor", type: "threat" };
+
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {

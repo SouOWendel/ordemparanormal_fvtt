@@ -1,4 +1,8 @@
-export class ClassData extends foundry.abstract.TypeDataModel {
+import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+
+export class ClassData extends OrdemDataModel {
+	static migrationTarget = { documentName: "Item", type: "class" };
+
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {

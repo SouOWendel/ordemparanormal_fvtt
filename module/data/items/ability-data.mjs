@@ -1,4 +1,8 @@
-export class AbilityData extends foundry.abstract.TypeDataModel {
+import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
+
+export class AbilityData extends OrdemDataModel {
+	static migrationTarget = { documentName: "Item", type: "ability" };
+
 	static defineSchema() {
 		const fields = foundry.data.fields;
 		return {

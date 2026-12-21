@@ -1,0 +1,129 @@
+/**
+ * Mundo simulado para testar a migração (issue #91).
+ *
+ * Cada entrada é o dado **cru**, como o servidor entrega em `game.data` — ou seja, como ficou
+ * gravado na versão indicada em `_stats.systemVersion`, antes de qualquer `migrateData`.
+ * Novos formatos antigos entram aqui sempre que um caminho ou valor mudar.
+ */
+
+export const LEGACY_ACTORS = [
+	{
+		_id: "agent600000000000",
+		name: "Agente da 6.0",
+		type: "agent",
+		_stats: { systemVersion: "6.0.0" },
+		system: {
+			class: "Combatente",
+			NEX: { value: 15 },
+			PV: { value: 20, max: 20 },
+			skills: {
+				fighting: { value: 0, attr: ["str"], degree: "trained", mod: 0 },
+				aim: { value: 0, attr: ["dex"], degree: "veteran", mod: 0 },
+				investigation: { value: 0, attr: ["dex"], degree: { label: "untrained", value: 0 }, mod: 0 },
+			},
+		},
+		prototypeToken: { bar1: { attribute: "PV" }, bar2: { attribute: "SAN" } },
+		items: [],
+		effects: [],
+	},
+	{
+		_id: "agent710000000000",
+		name: "Agente da 7.1",
+		type: "agent",
+		_stats: { systemVersion: "7.1.0" },
+		system: { class: "occultist", NEX: { value: 40 }, PV: { value: 30, max: 30 }, skills: {} },
+		prototypeToken: { bar1: { attribute: "PV" } },
+		items: [
+			{
+				_id: "faca000000000000",
+				name: "Faca",
+				type: "armament",
+				img: "systems/ordemparanormal/media/icons/armaments/Faca Tática.png",
+				system: { description: "<p>Faca</p>" },
+				effects: [],
+			},
+			{
+				_id: "colete0000000000",
+				name: "Colete",
+				type: "protection",
+				img: "systems/ordemparanormal/media/icons/general%20equipments/colete.png",
+				system: { defense: 5 },
+				effects: [
+					{
+						_id: "efcolete00000000",
+						name: "Colete",
+						changes: [{ key: "system.PV.bonus", mode: 2, value: "5" }],
+					},
+				],
+			},
+		],
+		effects: [{ _id: "efeitoator000000", name: "Bônus", changes: [{ key: "system.PV.bonus", mode: 2, value: "2" }] }],
+	},
+	{
+		_id: "agent804000000000",
+		name: "Agente da 8.0.4",
+		type: "agent",
+		_stats: { systemVersion: "8.0.4" },
+		system: { class: "fighter", NEX: { value: 5 }, PV: { value: 12, max: 12 }, skills: {} },
+		prototypeToken: { bar1: { attribute: "PV" } },
+		items: [],
+		effects: [],
+	},
+	{
+		_id: "threat8040000000",
+		name: "Ameaça da 8.0.4",
+		type: "threat",
+		_stats: { systemVersion: "8.0.4" },
+		system: { attributes: { hp: { value: 40, max: 40 } }, skills: {} },
+		prototypeToken: { bar1: { attribute: "attributes.hp" } },
+		items: [],
+		effects: [],
+	},
+];
+
+export const LEGACY_ITEMS = [
+	{
+		_id: "itemmundo0000000",
+		name: "Lanterna",
+		type: "generalEquipment",
+		_stats: { systemVersion: "7.0.0" },
+		img: "systems/ordemparanormal/media/icons/general%20equipments/Lanterna.png",
+		system: { description: "" },
+		effects: [],
+	},
+];
+
+export const LEGACY_MACROS = [
+	{
+		_id: "macroscript00000",
+		name: "Cura rápida",
+		type: "script",
+		command: 'const pv = actor.system.PV.value;\nawait actor.update({ "system.PV.value": pv + 5 });',
+	},
+	{ _id: "macrochat0000000", name: "Saudação", type: "chat", command: "/ooc system.PV" },
+];
+
+export const LEGACY_SCENES = [
+	{
+		_id: "cena000000000000",
+		name: "Cena",
+		tokens: [
+			{
+				_id: "tokenlinked00000",
+				name: "Agente vinculado",
+				actorId: "agent804000000000",
+				actorLink: true,
+				bar1: { attribute: "PV" },
+				flags: { barbrawl: { resourceBars: { bar1: { attribute: "PV" } } } },
+			},
+			{
+				_id: "tokenunlinked000",
+				name: "Ameaça solta",
+				actorId: "threat8040000000",
+				actorLink: false,
+				bar1: { attribute: "attributes.hp" },
+				delta: { system: { attributes: { hp: { value: 10 } } } },
+			},
+		],
+	},
+];
