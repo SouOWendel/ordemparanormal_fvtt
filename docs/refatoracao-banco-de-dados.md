@@ -405,6 +405,18 @@ O `getChatData` do item devolve `description: { value, chat }`, já enriquecidos
 
 A tabela de caminhos agora aceita um campo movido para dentro dele mesmo (`description` → `description.value`): o valor antigo é apagado antes de o novo ser gravado, a atualização grava o objeto novo inteiro em `system.description`, e a entrada não conta como renome simples, para que efeitos e macros com o caminho novo não virem `description.value.value`. Por isso, **não há _shim_ para `system.description`**: o caminho continua existindo, agora como objeto. Módulos e macros que leem a descrição como texto precisam passar a ler `description.value`; o guia da Fase 4 deve destacar isso.
 
+**Parte 3b — feita nesta branch.**
+
+| Campo | Antes | Depois |
+|---|---|---|
+| `critical` (armamento) | Texto: `"19/x3"`, `"x4"`, `"19"` | `critical.{threshold, multiplier}`; a ficha tem dois campos numéricos e `system.criticalLabel` dá o texto ("19/x3") para exibir |
+| `range` (armamento e ritual) | Rótulo nos compêndios ("Curto") | Chave de `CONFIG.op.dropdownRange` (`short`); a ficha da arma passa a usar a mesma lista do ritual, e `system.rangeLabel` dá o nome traduzido |
+| `category` | Número ou texto | Número |
+| `cost` (habilidade) | `""`, `null`, número ou texto | Número ou `null` |
+| `formulas.attack.formula`, `formulas.damage.bonus` | Sem uso | Removidos |
+
+Como esses valores mudam de formato sem mudar de caminho, não entram na tabela de caminhos: ficam em `module/migration/item-values.mjs`, usado pelo `migrateData` dos itens, pelo `migrateWorld` e pelo `utils/migrate-packs.mjs`. "Corpo a Corpo" no alcance vira vazio (o tipo da arma já diz que é corpo a corpo); um texto livre que não corresponde a nenhuma chave fica como está e aparece como texto.
+
 ## 7. Decisões em aberto
 
 1. **`attributes.ac` ou `attributes.defense`?** Para `hp` há evidência forte (Health Estimate, Monk's TokenBar); para `ac` não há, e o ganho é só a familiaridade para quem conhece o DND5e. Sugestão: `ac`, pela consistência que a issue pede.
