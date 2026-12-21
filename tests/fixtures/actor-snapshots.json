@@ -1,5 +1,5 @@
 {
-	"_comment": "Gerado com o código do fim da Fase 0 (commit ce47557), antes da mudança de caminhos. Ver tests/unit/migration/actor-snapshot.test.mjs.",
+	"_comment": "Gerado com o código do fim da Fase 0 (commit ce47557), antes da mudança de caminhos, com efeitos ativos. Ver tests/unit/migration/actor-snapshot.test.mjs.",
 	"actors": {
 		"legacy-world/agent600000000000": {
 			"name": "Agente da 6.0",
@@ -77,7 +77,7 @@
 			"name": "Agente da 7.1",
 			"hp": {
 				"value": 30,
-				"max": 8
+				"max": 15
 			},
 			"ac": {
 				"value": 16,
@@ -275,8 +275,8 @@
 				"max": 28
 			},
 			"ac": {
-				"value": 7,
-				"dodge": 12
+				"value": 14,
+				"dodge": 19
 			},
 			"movement": 6,
 			"abilities": {
@@ -296,8 +296,8 @@
 				"crime": 0,
 				"diplomacy": 0,
 				"deception": 0,
-				"resilience": 0,
-				"stealth": 5,
+				"resilience": 5,
+				"stealth": 7,
 				"initiative": 0,
 				"intimidation": 0,
 				"intuition": 5,
@@ -308,12 +308,12 @@
 				"perception": 5,
 				"driving": 0,
 				"aim": 5,
-				"reflexes": 5,
+				"reflexes": 10,
 				"religion": 0,
 				"survival": 0,
 				"tactics": 0,
 				"technology": 5,
-				"will": 5,
+				"will": 10,
 				"freeSkill": 0
 			},
 			"pe": {
@@ -334,7 +334,7 @@
 			},
 			"spaces": {
 				"value": 4,
-				"max": 2
+				"max": 4
 			},
 			"ritualDC": 17,
 			"nex": 25,
@@ -363,7 +363,7 @@
 			"name": "Johannes Von Baumann",
 			"hp": {
 				"value": 126,
-				"max": 96
+				"max": 126
 			},
 			"ac": {
 				"value": 20,
@@ -387,7 +387,7 @@
 				"crime": 0,
 				"diplomacy": 0,
 				"deception": 0,
-				"resilience": 12,
+				"resilience": 17,
 				"stealth": 0,
 				"initiative": 0,
 				"intimidation": 5,
@@ -425,7 +425,7 @@
 			},
 			"spaces": {
 				"value": 10,
-				"max": 15
+				"max": 17
 			},
 			"ritualDC": 22,
 			"nex": 50,

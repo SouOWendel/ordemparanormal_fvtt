@@ -4,7 +4,11 @@
  * `prepareDerivedData` do documento. Os mocks de `tests/setup/foundry-mocks.mjs` não aplicam os
  * valores iniciais do schema, então este helper os preenche antes de montar os DataModels.
  *
- * Efeitos ativos não são aplicados: o instantâneo compara só o que vem dos dados e dos itens.
+ * Efeitos ativos do ator e os transferidos pelos itens são aplicados entre a preparação dos itens e o
+ * `system.prepareDerivedData`, como no `Actor#prepareEmbeddedDocuments`. As fórmulas com `@` são
+ * resolvidas com o `getRollData` do próprio ator, como faz o `OrdemActor#applyActiveEffects`, e as
+ * mudanças seguem as regras do Foundry (somar, multiplicar, substituir, maior ou menor valor).
+ * Aceita o formato do v13 (`changes` com `mode`) e o do v14 (`system.changes` com `type`).
  *
  * Este arquivo não depende dos caminhos do `system` e também roda no código antigo, para gerar
  * `tests/fixtures/actor-snapshots.json` (ver `tests/unit/migration/actor-snapshot.test.mjs`).
@@ -48,6 +52,65 @@ function buildSystem(model, system, parent) {
 	return new model(fillDefaults(model.defineSchema(), source), { parent });
 }
 
+const MODES = { custom: 0, multiply: 1, add: 2, downgrade: 3, upgrade: 4, override: 5 };
+
+/** Conta simples, como o `Roll.safeEval` do Foundry (o mock devolve só números). */
+function evaluate(expression) {
+	const text = String(expression).trim();
+	if (!/^[\d+\-*/().\s]+$/.test(text)) return text;
+	return Function(`"use strict"; return (${text});`)();
+}
+
+function castDelta(value, current) {
+	if (typeof current === "number") return Number(value);
+	if (typeof current === "string") return String(value);
+	if (typeof value !== "string") return value;
+	const number = Number(value);
+	return value.trim() !== "" && Number.isFinite(number) ? number : value;
+}
+
+function applyChange(actor, { key, mode, value }) {
+	if (!key || mode === MODES.custom) return;
+	const current = foundry.utils.getProperty(actor, key);
+	const delta = castDelta(value, current);
+	let update;
+	if (current === undefined || current === null) update = delta;
+	else if (mode === MODES.add) update = Array.isArray(current) ? [...current, delta] : current + delta;
+	else if (mode === MODES.multiply) update = current * delta;
+	else if (mode === MODES.override) update = delta;
+	else if (mode === MODES.upgrade) update = Math.max(current, delta);
+	else if (mode === MODES.downgrade) update = Math.min(current, delta);
+	else return;
+	foundry.utils.setProperty(actor, key, update);
+}
+
+/** Efeitos que valem para o ator: os dele e os dos itens com `transfer`, sem os desativados. */
+export function applicableEffects(actorData) {
+	const own = actorData.effects ?? [];
+	const fromItems = (actorData.items ?? []).flatMap((i) => (i.effects ?? []).filter((e) => e.transfer !== false));
+	return [...own, ...fromItems]
+		.filter((e) => !e.disabled)
+		.map((e) => ({
+			name: e.name,
+			changes: (e.changes?.length ? e.changes : e.system?.changes ?? []).map((c) => {
+				const mode = c.mode ?? MODES[c.type] ?? MODES.add;
+				return { key: c.key, mode, value: c.value, priority: c.priority ?? mode * 10 };
+			}),
+		}));
+}
+
+function applyEffects(actor, effects) {
+	const rollData = actor.getRollData();
+	const changes = effects.flatMap((e) => e.changes).sort((a, b) => a.priority - b.priority);
+	for (const change of changes) {
+		if (typeof change.value === "string" && change.value.includes("@")) {
+			change.value = evaluate(Roll.replaceFormulaData(change.value, rollData));
+		}
+	}
+	actor.system.prepareEmbeddedData?.();
+	for (const change of changes) applyChange(actor, change);
+}
+
 /**
  * @param {object} actorData  Dados crus do ator (`{name, type, system, items}`).
  * @returns {OrdemActor}      O ator preparado.
@@ -72,6 +135,7 @@ export function prepareActor(actorData) {
 		item.system.prepareBaseData?.();
 		item.system.prepareDerivedData?.();
 	}
+	applyEffects(actor, applicableEffects(actorData));
 	actor.system.prepareDerivedData?.();
 	actor.prepareDerivedData();
 	return actor;
