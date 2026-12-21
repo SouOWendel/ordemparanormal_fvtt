@@ -348,7 +348,7 @@ Antes de publicar: subir a versão do `system.json` para 9.0.0 (ou um beta). Enq
 
 ### 6.3 Estado da Fase 2
 
-Partes 2a (atributos e perícias) e 2b (detalhes e limpeza da ameaça) feitas nesta branch, com a decisão 2 na opção A. A parte 2c (classe, origem e trilha) depende da decisão 5.
+Feita nesta branch em três partes: 2a (atributos e perícias), 2b (detalhes e limpeza da ameaça), ambas com a decisão 2 na opção A, e 2c (classe, origem e trilha), com a decisão 5 resolvida como "procurar o item no compêndio e usá-lo, ou deixar vazio".
 
 | Antes | Depois |
 |---|---|
@@ -372,6 +372,19 @@ Diferenças em relação à seção 4.2:
 - **`details.patent` mantém os campos calculados no schema** (nome, limite de crédito e de itens), como o `perRound` e o `dodge` da Fase 1.
 - **Os textos antigos da ameaça não foram descartados**: vão para `details.notes`, que a ficha mostra no lugar do antigo `temporary.abilities`.
 
+**Parte 2c — classe, origem e trilha.**
+
+- Os itens `class`, `origin` e `path` ganham `identifier` (ex.: `"fighter"`, `"comandante-de-campo"`) e a trilha ganha `classIdentifier`. Vazio, o `identifier` é gerado a partir do nome (nas quatro classes do livro, a chave em inglês). Os compêndios do sistema já trazem os valores.
+- O agente expõe `details.class`, `details.origin` e `details.path` com o `identifier` de cada item (calculados, não gravados).
+- O `migrateWorld` lê `system.class`, `system.origin` e `system.trilha`, procura o item com aquele nome nos compêndios `classes`, `origins` e `paths` do sistema (aceitando a chave antiga das listas de escolha, como `comanDeCamp`, ou o nome com ou sem acento) e o adiciona ao agente. Sem item correspondente (hoje: 4 trilhas e 11 origens das listas antigas), ou se o agente já tem um item daquele tipo, o campo só fica vazio. O item é criado antes de o texto ser apagado; o console lista o que foi trocado e o que ficou sem item. Vale para atores do mundo e de compêndios do mundo.
+
+Diferenças em relação à seção 4.4:
+
+- **`class`, `origin` e `trilha` continuam no schema, vazios, até a 10.0.** Sem eles, os compêndios do mundo chegariam à migração já sem o texto, porque o Foundry descarta campos fora do schema ao carregar.
+- **`isSurvivor` continua vindo do item de classe** (o campo `isSurvivor` dele), que é mais preciso que comparar o `identifier`.
+- **Tokens não vinculados não são tratados:** o delta herda os itens do ator base, que já foi migrado.
+- **Performático** (Arquivos Secretos) não está numa pasta de classe no compêndio, então ficou sem `classIdentifier`.
+
 Risco conhecido: uma atualização que escreve só num campo antigo juntado (ex.: `system.senses`) por macro de terceiros reescreve `details.notes` com aquele texto. Nenhum código do sistema faz isso.
 
 ## 7. Decisões em aberto
@@ -380,7 +393,7 @@ Risco conhecido: uma atualização que escreve só num campo antigo juntado (ex.
 2. **(Decidida: opção A, na Fase 2.) Opção A ou B para os atributos?** A: `abilities.<atr>` separado, igual ao DND5e. B: manter os atributos em `attributes` e só juntar `hp`, `pe` etc. ali, como a ameaça já faz; migra menos, mas `attributes` continua misturado. Sugestão: A.
 3. **Versão mínima do Foundry:** manter o v13 ou exigir o v14 (o DND5e 6.x exige o 14.367). Isso afeta o `persisted: false`, o lugar das mudanças dos efeitos e o custo de testar nas duas versões.
 4. **Perícias da ameaça:** as mesmas 28 do agente ou um subconjunto (hoje são 8).
-5. **Textos antigos de classe, origem e trilha:** criar o item do compêndio quando o texto corresponder a um item conhecido, ou só avisar o mestre.
+5. **(Decidida: procurar o item no compêndio e usá-lo, ou deixar vazio, na Fase 2.) Textos antigos de classe, origem e trilha:** criar o item do compêndio quando o texto corresponder a um item conhecido, ou só avisar o mestre.
 6. **Prazo dos _shims_:** até a 10.0 (sugestão) ou por um tempo fixo.
 7. **Itens no formato DND5e completo** (os renomes opcionais da seção 4.5), ou só as mudanças com ganho direto e a normalização.
 8. **Integrações:** o sistema registra integrações onde há API (Item Piles) e abre PRs nos módulos, ou isso fica para a comunidade.
