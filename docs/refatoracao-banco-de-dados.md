@@ -319,6 +319,33 @@ Feito nesta branch:
 
 Falta: rodar a bateria Quench num Foundry v13 e v14, e testar a remoção do `template.json` (não dá para testar fora do Foundry).
 
+### 6.2 Estado da Fase 1
+
+Feito nesta branch, com as sugestões das decisões 1 (`attributes.ac`), 3 (continua no v13) e 6 (_shims_ até a 10.0):
+
+| Antes | Depois |
+|---|---|
+| agente `PV`, `PE`, `SAN`, `PD` | `attributes.hp`, `attributes.pe`, `attributes.san`, `attributes.pd` (com `bonus`; `hp` também com `temp` e `tempmax`) |
+| agente `defense.{value,bonus,dodge}` | `attributes.ac.{value,bonus,dodge}` (`bonus` agora é somado) |
+| agente `desloc.{value,bonus}` | `attributes.movement.{walk,bonus,units}` (`bonus` agora é somado) |
+| agente `spaces.*` | `attributes.encumbrance.*` |
+| agente `ritual.DT` | `attributes.ritual.dc` |
+| ameaça `defense.value` | `attributes.ac.value` |
+| ameaça `attributes.movement.unit` | `attributes.movement.units` |
+| ameaça `disturbingPresence` | `attributes.disturbingPresence` |
+| ameaça `resistances`, `size` | `traits.resistances`, `traits.size` |
+| — | agente ganha `traits.resistances` (RD), usada pelo `applyDamage` |
+
+Também: `primaryTokenAttribute`/`secondaryTokenAttribute` e `CONFIG.Actor.trackableAttributes`, barras do Bar Brawl criadas com os caminhos novos, `@PV`, `@PE`, `@SAN`, `@PD`, `@defense` e `@desloc` como atalhos no `getRollData`, `needsMigrationVersion: "9.0.0"`, e `utils/migrate-packs.mjs` (já rodado em `packs/_source`; um teste garante que os compêndios não têm caminhos pendentes).
+
+Diferenças em relação à seção 4.2:
+
+- **`attributes.ac.value` continua sendo a base gravada**, substituída pelo total no preparo, como o `defense.value` fazia. Com um `ac.base` separado, quem lê `system.defense.value` pelo _shim_ receberia a base e não o total.
+- **`max` gravado continua sendo sobrescrito** quando há classe; o "`null` = calcular" fica para depois.
+- **A RD do agente existe nos dados**, mas a ficha do agente ainda não tem onde editá-la.
+
+Antes de publicar: subir a versão do `system.json` para 9.0.0 (ou um beta). Enquanto ela for 8.0.4, o `migrateWorld` roda a cada carregamento, sem efeito depois da primeira vez.
+
 ## 7. Decisões em aberto
 
 1. **`attributes.ac` ou `attributes.defense`?** Para `hp` há evidência forte (Health Estimate, Monk's TokenBar); para `ac` não há, e o ganho é só a familiaridade para quem conhece o DND5e. Sugestão: `ac`, pela consistência que a issue pede.
