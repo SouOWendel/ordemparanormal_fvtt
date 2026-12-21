@@ -45,7 +45,7 @@ export class ResistanceConfig extends HandlebarsApplicationMixin(ApplicationV2) 
 		context.damageTypes = op.dropdownDamageType;
 
 		// Pega os dados atuais do ator (ou cria um objeto vazio se não existir)
-		const actorResistances = this.document.system.resistances || {};
+		const actorResistances = this.document.system.traits?.resistances || {};
 
 		// Prepara o objeto para o template Handlebars
 		context.resistances = {};
@@ -73,6 +73,6 @@ export class ResistanceConfig extends HandlebarsApplicationMixin(ApplicationV2) 
 	static async #onSubmitForm(event, form, formData) {
 		event.preventDefault();
 		const resistances = foundry.utils.expandObject(formData.object);
-		await this.document.update({ "system.resistances": resistances });
+		await this.document.update({ "system.traits.resistances": resistances });
 	}
 }

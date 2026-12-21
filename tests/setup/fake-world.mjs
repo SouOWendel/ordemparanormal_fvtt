@@ -140,6 +140,14 @@ export function buildFakeWorld(fixtures, { failActors = [], packActors = [] } = 
 						},
 						"Actor"
 				  );
+			if (!tokenRaw.actorLink) {
+				// Como no Foundry, a atualização de um ator não vinculado vai para o delta do token.
+				const applyToActor = tokenActor.update.getMockImplementation();
+				tokenActor.update.mockImplementation(async (update) => {
+					applyUpdate((tokenRaw.delta ??= {}), update);
+					return applyToActor(update);
+				});
+			}
 			return {
 				id: tokenRaw._id,
 				name: tokenRaw.name,

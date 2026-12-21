@@ -410,20 +410,20 @@
 
 	</div>
 
-	<footer class="inventory-footer-space {{ternary system.spaces.pctMax 'is-overburdened' ''}}">
+	<footer class="inventory-footer-space {{ternary system.attributes.encumbrance.pctMax 'is-overburdened' ''}}">
 		<div class="space-status-bar">
 			<span class="space-label">
 				<i class="fas fa-scale-unbalanced"></i>
-				{{#if system.spaces.pctMax}}{{localize "WARN.overweightAlert"}}{{else}}{{localize "op.inventorySpaces"}}{{/if}}
+				{{#if system.attributes.encumbrance.pctMax}}{{localize "WARN.overweightAlert"}}{{else}}{{localize "op.inventorySpaces"}}{{/if}}
 			</span>
 			<div class="space-counter">
-				<span class="current">{{system.spaces.value}}</span>
+				<span class="current">{{system.attributes.encumbrance.value}}</span>
 				<span class="divider">/</span>
-				<span class="max">{{system.spaces.max}}</span>
+				<span class="max">{{system.attributes.encumbrance.max}}</span>
 			</div>
 		</div>
 		<div class="progress-bar-container">
-			<div class="progress-fill" style="width: {{system.spaces.pct}}%;"></div>
+			<div class="progress-fill" style="width: {{system.attributes.encumbrance.pct}}%;"></div>
 		</div>
 	</footer>
 

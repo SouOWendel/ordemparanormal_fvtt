@@ -5,20 +5,25 @@ describe("AgentData.defineSchema()", () => {
 	it("returns all resource keys", () => {
 		const schema = AgentData.defineSchema();
 		expect(Object.keys(schema)).toContain("disableCalculations");
-		expect(Object.keys(schema)).toContain("PV");
-		expect(Object.keys(schema)).toContain("SAN");
-		expect(Object.keys(schema)).toContain("PE");
-		expect(Object.keys(schema)).toContain("PD");
+		const attributes = Object.keys(schema.attributes.fields);
+		for (const key of ["hp", "pe", "san", "pd"]) expect(attributes).toContain(key);
+		for (const key of ["PV", "PE", "SAN", "PD"]) expect(Object.keys(schema)).not.toContain(key);
+		expect(Object.keys(schema.attributes.fields.hp.fields)).toEqual(
+			expect.arrayContaining(["value", "max", "bonus", "temp", "tempmax", "nonLethal"])
+		);
 		expect(Object.keys(schema)).toContain("NEX");
 		expect(Object.keys(schema)).toContain("stage");
 		expect(Object.keys(schema)).toContain("nivel");
 	});
 
-	it("returns defense, desloc, spaces", () => {
+	it("returns ac, movement and encumbrance under attributes, and RD under traits", () => {
 		const schema = AgentData.defineSchema();
-		expect(Object.keys(schema)).toContain("defense");
-		expect(Object.keys(schema)).toContain("desloc");
-		expect(Object.keys(schema)).toContain("spaces");
+		const attributes = schema.attributes.fields;
+		expect(Object.keys(attributes.ac.fields)).toEqual(["value", "bonus", "dodge"]);
+		expect(Object.keys(attributes.movement.fields)).toEqual(["walk", "bonus", "units"]);
+		expect(Object.keys(attributes.encumbrance.fields)).toEqual(["bonus"]);
+		expect(Object.keys(schema.traits.fields.resistances.fields)).toContain("cuttingDamage");
+		for (const key of ["defense", "desloc", "spaces"]) expect(Object.keys(schema)).not.toContain(key);
 	});
 
 	it("returns identity fields", () => {
@@ -102,8 +107,8 @@ describe("AgentData.defineSchema()", () => {
 
 	it("returns ritual field", () => {
 		const schema = AgentData.defineSchema();
-		expect(Object.keys(schema)).toContain("ritual");
-		expect(Object.keys(schema.ritual.fields)).toContain("DT");
+		expect(Object.keys(schema.attributes.fields.ritual.fields)).toEqual(["dc"]);
+		expect(Object.keys(schema)).not.toContain("ritual");
 	});
 
 	it("migrateData returns data unchanged", () => {
@@ -121,14 +126,6 @@ function makeAgent(overrides = {}) {
 		NEX: { value: 5 },
 		nivel: { value: 1 },
 		stage: { value: 1 },
-		PV: { value: 5, max: 0, perRound: 1 },
-		PE: { value: 5, max: 0, perRound: 1 },
-		PD: { value: 5, max: 0, perRound: 1 },
-		SAN: { value: 5, max: 0, perRound: 1 },
-		defense: { value: 10, bonus: 0, dodge: 0 },
-		desloc: { value: 9, bonus: 0 },
-		spaces: { bonus: { value: 0, max: 0 } },
-		ritual: { DT: 0 },
 		patent: {
 			name: "",
 			prestigePoints: 30,
@@ -144,6 +141,15 @@ function makeAgent(overrides = {}) {
 			vit: { value: 3, bonus: 0 },
 			pre: { value: 2, bonus: 0 },
 			str: { value: 2, bonus: 0 },
+			hp: { value: 5, max: 0, bonus: 0, nonLethal: 0 },
+			pe: { value: 5, max: 0, bonus: 0, perRound: 1 },
+			pd: { value: 5, max: 0, bonus: 0, perRound: 1 },
+			san: { value: 5, max: 0, bonus: 0 },
+			ac: { value: 10, bonus: 0, dodge: 0 },
+			movement: { walk: 9, bonus: 0, units: "m" },
+			encumbrance: { bonus: { value: 0, max: 0 } },
+			ritual: { dc: 0 },
+			...overrides.attributes,
 		},
 		skills: {
 			acrobatics: {
@@ -325,7 +331,7 @@ function makeAgent(overrides = {}) {
 		biography: "",
 		goals: "",
 	};
-	return Object.assign({}, base, overrides);
+	return Object.assign({}, base, overrides, { attributes: base.attributes });
 }
 
 function attachClassItemParent(agent, classSystemOverrides = {}) {
@@ -345,7 +351,7 @@ function attachClassItemParent(agent, classSystemOverrides = {}) {
 }
 
 describe("AgentData.prepareBaseData() — progress and resources", () => {
-	it("calculates progress from NEX and assigns PE.perRound", () => {
+	it("calculates progress from NEX and assigns attributes.pe.perRound", () => {
 		const agent = attachClassItemParent(
 			new AgentData(
 				makeAgent({
@@ -359,7 +365,7 @@ describe("AgentData.prepareBaseData() — progress and resources", () => {
 		expect(agent._progress).toBe(3);
 		expect(agent._isSurvivor).toBe(false);
 		expect(agent._withoutSanity).toBe(false);
-		expect(agent.PE.perRound).toBe(3);
+		expect(agent.attributes.pe.perRound).toBe(3);
 	});
 
 	it("calculates progress from nivel when nivel rule is enabled", () => {
@@ -383,13 +389,13 @@ describe("AgentData.prepareBaseData() — progress and resources", () => {
 
 			expect(agent._progress).toBe(7);
 			expect(agent._isSurvivor).toBe(false);
-			expect(agent.PE.perRound).toBe(7);
+			expect(agent.attributes.pe.perRound).toBe(7);
 		} finally {
 			game.settings.get = originalSettingsGet;
 		}
 	});
 
-	it("uses stage as progress and assigns PD.perRound for survivor", () => {
+	it("uses stage as progress and assigns attributes.pd.perRound for survivor", () => {
 		const agent = attachClassItemParent(
 			new AgentData(
 				makeAgent({
@@ -403,36 +409,38 @@ describe("AgentData.prepareBaseData() — progress and resources", () => {
 
 		expect(agent._progress).toBe(4);
 		expect(agent._isSurvivor).toBe(true);
-		expect(agent.PD.perRound).toBe(1);
+		expect(agent.attributes.pd.perRound).toBe(1);
 	});
 
 	it("leaves status maxima unchanged because OrdemActor calculates them", () => {
 		const agent = attachClassItemParent(
 			new AgentData(
 				makeAgent({
-					PV: { value: 5, max: 23, perRound: 1 },
-					PE: { value: 5, max: 4, perRound: 1 },
-					PD: { value: 5, max: 0, perRound: 1 },
-					SAN: { value: 5, max: 12, perRound: 1 },
+					attributes: {
+						hp: { value: 5, max: 23 },
+						pe: { value: 5, max: 4, perRound: 1 },
+						pd: { value: 5, max: 0, perRound: 1 },
+						san: { value: 5, max: 12 },
+					},
 				})
 			)
 		);
 
 		agent.prepareBaseData();
 
-		expect(agent.PV.max).toBe(23);
-		expect(agent.PE.max).toBe(4);
-		expect(agent.PD.max).toBe(0);
-		expect(agent.SAN.max).toBe(12);
+		expect(agent.attributes.hp.max).toBe(23);
+		expect(agent.attributes.pe.max).toBe(4);
+		expect(agent.attributes.pd.max).toBe(0);
+		expect(agent.attributes.san.max).toBe(12);
 	});
 });
 
 describe("AgentData.prepareBaseData() — ritual DT", () => {
-	it("writes DT to this.ritual.DT", () => {
+	it("writes DT to this.attributes.ritual.dc", () => {
 		const agent = attachClassItemParent(new AgentData(makeAgent({ NEX: { value: 10 } })));
 		agent.prepareBaseData();
 		// not survivor, NEX=10 → calcNEX=2, PRE=2 → DT = 10 + 2 + 2 = 14
-		expect(agent.ritual.DT).toBe(14);
+		expect(agent.attributes.ritual.dc).toBe(14);
 	});
 });
 
@@ -463,8 +471,8 @@ describe("AgentData.prepareDerivedData() — defense", () => {
 		// AgentData.prepareDerivedData() must not touch defense.value or defense.dodge.
 		const agent = new AgentData(makeAgent());
 		agent.prepareDerivedData();
-		expect(agent.defense.value).toBe(10); // schema initial — unchanged
-		expect(agent.defense.dodge).toBe(0); // schema initial — unchanged
+		expect(agent.attributes.ac.value).toBe(10); // schema initial — unchanged
+		expect(agent.attributes.ac.dodge).toBe(0); // schema initial — unchanged
 	});
 });
 

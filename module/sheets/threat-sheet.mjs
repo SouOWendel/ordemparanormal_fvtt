@@ -181,7 +181,7 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 	_prepareResistances(context) {
 		context.viewResistances = {};
 		const allDamageTypes = CONFIG.op.dropdownDamageType || {};
-		const actorResistances = context.system.resistances || {};
+		const actorResistances = context.system.traits?.resistances || {};
 
 		for (const [key] of Object.entries(allDamageTypes)) {
 			const resData = actorResistances[key] || { value: 0, vulnerable: false, immune: false };
@@ -474,7 +474,7 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 	/** */
 	static async #onRollMentalDamage(event, target) {
 		event.preventDefault();
-		let formula = this.document.system.disturbingPresence.mentalDamage;
+		let formula = this.document.system.attributes.disturbingPresence.mentalDamage;
 
 		// Tenta pegar do input se não estiver salvo
 		if (!formula || formula.trim() === "") {

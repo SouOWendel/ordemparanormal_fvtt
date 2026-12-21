@@ -1,14 +1,21 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { migrateWorld, migrateActorData } from "../../../module/migrations.mjs";
-import { PATH_RENAMES } from "../../../module/migration/path-renames.mjs";
-import { LEGACY_ACTORS, LEGACY_ITEMS, LEGACY_MACROS, LEGACY_SCENES } from "../../fixtures/legacy-world.mjs";
+import {
+	CURRENT_ACTORS,
+	LEGACY_ACTORS,
+	LEGACY_ITEMS,
+	LEGACY_MACROS,
+	LEGACY_SCENES,
+} from "../../fixtures/legacy-world.mjs";
 import { buildFakeWorld, migratedSystem } from "../../setup/fake-world.mjs";
 
-const FIXTURES = { actors: LEGACY_ACTORS, items: LEGACY_ITEMS, macros: LEGACY_MACROS, scenes: LEGACY_SCENES };
+const FIXTURES = {
+	actors: [...LEGACY_ACTORS, ...CURRENT_ACTORS],
+	items: LEGACY_ITEMS,
+	macros: LEGACY_MACROS,
+	scenes: LEGACY_SCENES,
+};
 const WORLD_KEYS = ["data", "actors", "items", "macros", "scenes", "packs"];
-
-/** Uma mudança de caminho de exemplo, como a Fase 1 vai registrar. */
-const EXAMPLE_RENAME = { version: "9.0.0", documentName: "Actor", types: ["agent"], from: "PV", to: "attributes.hp" };
 
 let saved;
 let world;
@@ -34,7 +41,6 @@ beforeEach(() => {
 
 afterEach(() => {
 	for (const [key, value] of Object.entries(saved)) game[key] = value;
-	PATH_RENAMES.length = 0;
 	vi.restoreAllMocks();
 	vi.unstubAllGlobals();
 });
@@ -71,9 +77,9 @@ describe("migrateWorld — value migrations", () => {
 	it("does not touch documents that are already current", async () => {
 		const { game: fake } = install();
 		await migrateWorld();
-		expect(fake.actors.get("agent804000000000").update).not.toHaveBeenCalled();
-		expect(fake.actors.get("threat8040000000").update).not.toHaveBeenCalled();
-		expect(fake.macros.get("macroscript00000").update).not.toHaveBeenCalled();
+		expect(fake.actors.get("agent900000000000").update).not.toHaveBeenCalled();
+		expect(fake.actors.get("threat9000000000").update).not.toHaveBeenCalled();
+		expect(fake.macros.get("macrochat0000000").update).not.toHaveBeenCalled();
 	});
 
 	it("is idempotent: a second run changes nothing", async () => {
@@ -106,27 +112,58 @@ describe("migrateWorld — version and errors", () => {
 	});
 });
 
-describe("migrateWorld — path renames reach every layer", () => {
-	beforeEach(() => PATH_RENAMES.push(EXAMPLE_RENAME));
-
-	it("on load, the data model already reads the new path", () => {
-		const system = migratedSystem("Actor", "agent", { PV: { value: 3, max: 9 } });
+describe("migrateWorld — phase 1 paths reach every layer", () => {
+	it("on load, the data model already reads the new paths", () => {
+		const system = migratedSystem("Actor", "agent", { PV: { value: 3, max: 9 }, desloc: { value: 9, bonus: 1 } });
 		expect(system.attributes.hp).toEqual({ value: 3, max: 9 });
+		expect(system.attributes.movement).toEqual({ walk: 9, bonus: 1 });
 		expect(system.PV).toBeUndefined();
+		expect(system.desloc).toBeUndefined();
 	});
 
-	it("moves the value in the database and deletes the old key", async () => {
+	it("moves the agent resources, defense, movement, encumbrance and ritual DT", async () => {
 		const { game: fake } = install();
 		await migrateWorld();
 		const system = fake.actors.get("agent804000000000").raw.system;
-		expect(system.attributes.hp).toEqual({ value: 12, max: 12 });
-		expect(system).not.toHaveProperty("PV");
+		expect(system.attributes).toMatchObject({
+			hp: { value: 12, max: 12, nonLethal: 2 },
+			san: { value: 8, max: 10 },
+			pe: { value: 3, max: 4, perRound: 1 },
+			pd: { value: 5, max: 5, perRound: 1 },
+			ac: { value: 11, bonus: 1 },
+			movement: { walk: 9, bonus: 1.5 },
+			encumbrance: { bonus: { value: 0, max: 2 } },
+			ritual: { dc: 0 },
+		});
+		for (const old of ["PV", "SAN", "PE", "PD", "defense", "desloc", "spaces", "ritual"]) {
+			expect(system).not.toHaveProperty(old);
+		}
+		expect(system.attributes.movement).not.toHaveProperty("value");
+		expect(system.attributes.ritual).not.toHaveProperty("DT");
 	});
 
-	it("leaves threats alone (the rename is for agents)", async () => {
+	it("moves the threat defense, size, RD, disturbing presence and movement units", async () => {
 		const { game: fake } = install();
 		await migrateWorld();
-		expect(fake.actors.get("threat8040000000").update).not.toHaveBeenCalled();
+		const system = fake.actors.get("threat8040000000").raw.system;
+		expect(system.attributes.ac).toEqual({ value: 18 });
+		expect(system.attributes.movement).toEqual({ walk: 12, units: "m", squares: 8 });
+		expect(system.attributes.disturbingPresence).toEqual({ dt: 20, mentalDamage: "2d6", immuneNex: 0 });
+		expect(system.traits).toEqual({
+			size: "large",
+			resistances: { fireDamage: { value: 5, vulnerable: false, immune: false } },
+		});
+		// O resto de `defense` (textos antigos) fica para a Fase 2.
+		expect(system.defense).toEqual({ skillResistances: [], damageResistances: "" });
+		for (const old of ["size", "disturbingPresence", "resistances"]) expect(system).not.toHaveProperty(old);
+	});
+
+	it("migrates the delta of unlinked tokens", async () => {
+		install();
+		await migrateWorld();
+		const [unlinked] = world.raw.scenes[0].tokens.filter((token) => !token.actorLink);
+		expect(unlinked.delta.system.attributes.ac.value).toBe(22);
+		expect(unlinked.delta.system.defense).not.toHaveProperty("value");
 	});
 
 	it("renames active effect keys on actors and on their items", async () => {
@@ -140,7 +177,11 @@ describe("migrateWorld — path renames reach every layer", () => {
 	it("updates prototype token bars, scene token bars and Bar Brawl", async () => {
 		const { game: fake } = install();
 		await migrateWorld();
-		expect(fake.actors.get("agent804000000000").raw.prototypeToken.bar1.attribute).toBe("attributes.hp");
+		const prototype = fake.actors.get("agent804000000000").raw.prototypeToken;
+		expect(prototype.bar1.attribute).toBe("attributes.hp");
+		expect(prototype.bar2.attribute).toBe("attributes.san");
+		expect(prototype.flags.barbrawl.resourceBars.pe.attribute).toBe("attributes.pe");
+		expect(prototype.flags.barbrawl.resourceBars.space.attribute).toBe("custom");
 		const [linked, unlinked] = world.raw.scenes[0].tokens;
 		expect(linked.bar1.attribute).toBe("attributes.hp");
 		expect(linked.flags.barbrawl.resourceBars.bar1.attribute).toBe("attributes.hp");

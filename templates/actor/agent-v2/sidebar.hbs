@@ -18,7 +18,7 @@
 						<input
 							class="op-meter__input op-meter__input--value"
 							type="text"
-							name="system.{{meter.key}}.value"
+							name="system.{{meter.path}}.value"
 							value="{{meter.value}}"
 							data-dtype="Number"
 							aria-label="{{meter.label}}"
@@ -27,7 +27,7 @@
 						<input
 							class="op-meter__input"
 							type="text"
-							name="system.{{meter.key}}.max"
+							name="system.{{meter.path}}.max"
 							value="{{meter.max}}"
 							data-dtype="Number"
 							aria-label="{{meter.label}} ({{localize 'op.sheetV2.max'}})"

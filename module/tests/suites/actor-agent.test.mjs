@@ -97,16 +97,16 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("PV.max = 20 + VIG(3) = 23", () => {
-					assert.equal(actor.system.PV.max, 23);
+					assert.equal(actor.system.attributes.hp.max, 23);
 				});
 				it("PE.max = 2 + PRE(2) = 4", () => {
-					assert.equal(actor.system.PE.max, 4);
+					assert.equal(actor.system.attributes.pe.max, 4);
 				});
 				it("SAN.max = 12", () => {
-					assert.equal(actor.system.SAN.max, 12);
+					assert.equal(actor.system.attributes.san.max, 12);
 				});
 				it("PE.perRound = 1 (progress=1)", () => {
-					assert.equal(actor.system.PE.perRound, 1);
+					assert.equal(actor.system.attributes.pe.perRound, 1);
 				});
 			});
 
@@ -124,16 +124,16 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("PV.max = 20+3+(4+3) = 30", () => {
-					assert.equal(actor.system.PV.max, 30);
+					assert.equal(actor.system.attributes.hp.max, 30);
 				});
 				it("PE.max = 2+2+(2+2) = 8", () => {
-					assert.equal(actor.system.PE.max, 8);
+					assert.equal(actor.system.attributes.pe.max, 8);
 				});
 				it("SAN.max = 12+3 = 15", () => {
-					assert.equal(actor.system.SAN.max, 15);
+					assert.equal(actor.system.attributes.san.max, 15);
 				});
 				it("PE.perRound = 2", () => {
-					assert.equal(actor.system.PE.perRound, 2);
+					assert.equal(actor.system.attributes.pe.perRound, 2);
 				});
 			});
 
@@ -151,13 +151,13 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("PV.max = 16 + VIG(3) = 19", () => {
-					assert.equal(actor.system.PV.max, 19);
+					assert.equal(actor.system.attributes.hp.max, 19);
 				});
 				it("PE.max = 3 + PRE(2) = 5", () => {
-					assert.equal(actor.system.PE.max, 5);
+					assert.equal(actor.system.attributes.pe.max, 5);
 				});
 				it("SAN.max = 16", () => {
-					assert.equal(actor.system.SAN.max, 16);
+					assert.equal(actor.system.attributes.san.max, 16);
 				});
 			});
 
@@ -175,13 +175,13 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("PV.max = 12 + VIG(3) = 15", () => {
-					assert.equal(actor.system.PV.max, 15);
+					assert.equal(actor.system.attributes.hp.max, 15);
 				});
 				it("PE.max = 4 + PRE(2) = 6", () => {
-					assert.equal(actor.system.PE.max, 6);
+					assert.equal(actor.system.attributes.pe.max, 6);
 				});
 				it("SAN.max = 20", () => {
-					assert.equal(actor.system.SAN.max, 20);
+					assert.equal(actor.system.attributes.san.max, 20);
 				});
 			});
 
@@ -203,28 +203,28 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("stage=1 (progress=1): PV.max = 8 + VIG(3) = 11", () => {
-					assert.equal(actorS1.system.PV.max, 11);
+					assert.equal(actorS1.system.attributes.hp.max, 11);
 				});
 				it("stage=1 (progress=1): PE.max = 2 + PRE(2) = 4", () => {
-					assert.equal(actorS1.system.PE.max, 4);
+					assert.equal(actorS1.system.attributes.pe.max, 4);
 				});
 				it("stage=1: PE.perRound = 1 (always 1 for survivor)", () => {
-					assert.equal(actorS1.system.PE.perRound, 1);
+					assert.equal(actorS1.system.attributes.pe.perRound, 1);
 				});
 				it("stage=1: PD.perRound = 1 (always 1 for survivor)", () => {
-					assert.equal(actorS1.system.PD.perRound, 1);
+					assert.equal(actorS1.system.attributes.pd.perRound, 1);
 				});
 				it("stage=2 (progress=2): PV.max = 8+3+2 = 13", () => {
-					assert.equal(actorS2.system.PV.max, 13);
+					assert.equal(actorS2.system.attributes.hp.max, 13);
 				});
 				it("stage=2: SAN.max = 8+2 = 10", () => {
-					assert.equal(actorS2.system.SAN.max, 10);
+					assert.equal(actorS2.system.attributes.san.max, 10);
 				});
 				it("stage=2: PE.perRound = 1 (always 1 for survivor)", () => {
-					assert.equal(actorS2.system.PE.perRound, 1);
+					assert.equal(actorS2.system.attributes.pe.perRound, 1);
 				});
 				it("stage=2: PD.perRound = 1 (always 1 for survivor)", () => {
-					assert.equal(actorS2.system.PD.perRound, 1);
+					assert.equal(actorS2.system.attributes.pd.perRound, 1);
 				});
 			});
 
@@ -245,14 +245,14 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("fighter withoutSanity progress=1: PD.max = 6 + PRE(2) = 8", () => {
-					assert.equal(actor.system.PD.max, 8);
+					assert.equal(actor.system.attributes.pd.max, 8);
 				});
 				it("fighter withoutSanity progress=1: PD.perRound = 1", () => {
-					assert.equal(actor.system.PD.perRound, 1);
+					assert.equal(actor.system.attributes.pd.perRound, 1);
 				});
 				it("PE.max is NOT set when withoutSanity (PD.max is used)", () => {
 					// PE.max should be schema initial (0), not the computed PE formula
-					assert.equal(actor.system.PE.max, 0);
+					assert.equal(actor.system.attributes.pe.max, 0);
 				});
 			});
 
@@ -272,10 +272,10 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("nivel=3 rule=2 (progress=3): PV.max = 20+3+2×(4+3) = 37", () => {
-					assert.equal(actor.system.PV.max, 37);
+					assert.equal(actor.system.attributes.hp.max, 37);
 				});
 				it("PE.perRound = 3 (progress=3)", () => {
-					assert.equal(actor.system.PE.perRound, 3);
+					assert.equal(actor.system.attributes.pe.perRound, 3);
 				});
 			});
 
@@ -303,10 +303,10 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("defense.value = base(10) + armor(3) + AGI(2) = 15", () => {
-					assert.equal(actor.system.defense.value, 15);
+					assert.equal(actor.system.attributes.ac.value, 15);
 				});
 				it("defense.dodge = defense.value(15) + reflexes(0) = 15", () => {
-					assert.equal(actor.system.defense.dodge, 15);
+					assert.equal(actor.system.attributes.ac.dodge, 15);
 				});
 			});
 
@@ -335,11 +335,11 @@ Hooks.once("quenchReady", (quench) => {
 
 				it("desloc.value reduced by 3 when overweight", () => {
 					// default desloc=9, overweight penalty -3 → 6
-					assert.equal(actor.system.desloc.value, 6);
+					assert.equal(actor.system.attributes.movement.walk, 6);
 				});
 				it("defense.value reduced by 5 when overweight (before AGI)", () => {
 					// base defense=10 -5 overweight + AGI(2) = 7
-					assert.equal(actor.system.defense.value, 7);
+					assert.equal(actor.system.attributes.ac.value, 7);
 				});
 			});
 
@@ -369,10 +369,10 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("non-survivor NEX=10 PRE=2: DT = 10 + 2 + 2 = 14", () => {
-					assert.equal(actorNormal.system.ritual.DT, 14);
+					assert.equal(actorNormal.system.attributes.ritual.dc, 14);
 				});
 				it("survivor any-NEX PRE=3: DT = 10 + 3 = 13", () => {
-					assert.equal(actorSurvivor.system.ritual.DT, 13);
+					assert.equal(actorSurvivor.system.attributes.ritual.dc, 13);
 				});
 			});
 
@@ -412,7 +412,7 @@ Hooks.once("quenchReady", (quench) => {
 			describe("edge cases", () => {
 				it("empty class: no crash, PV.max is a number", async () => {
 					const actor = await Actor.create({ name: "[Quench] No Class", type: "agent", system: { class: "" } });
-					assert.isNumber(actor.system.PV.max);
+					assert.isNumber(actor.system.attributes.hp.max);
 					await actor.delete();
 				});
 
@@ -428,7 +428,7 @@ Hooks.once("quenchReady", (quench) => {
 					});
 					await mockClassItem(actor, "fighter");
 					// progress=20: PV = 20+1 + 19*(4+1) = 21 + 95 = 116
-					assert.equal(actor.system.PV.max, 116);
+					assert.equal(actor.system.attributes.hp.max, 116);
 					await actor.delete();
 				});
 			});

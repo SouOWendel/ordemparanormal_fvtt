@@ -8,7 +8,7 @@ function makeItem() {
 function makeActor(defenseValue) {
 	return {
 		uuid: "Actor.test-uuid",
-		system: { defense: { value: defenseValue } },
+		system: { attributes: { ac: { value: defenseValue } } },
 	};
 }
 
@@ -45,7 +45,7 @@ describe("OrdemItem._compareWithDefense", () => {
 
 	it("defense ausente (undefined) usa 0 — sempre acerta", () => {
 		const item = makeItem();
-		const actor = { uuid: "Actor.x", system: { defense: {} } };
+		const actor = { uuid: "Actor.x", system: { attributes: { ac: {} } } };
 		const result = item._compareWithDefense(actor, 1, { isCritical: false });
 		expect(result.hit).toBe(true);
 		expect(result.targetDefense).toBe(0);

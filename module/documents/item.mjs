@@ -564,7 +564,7 @@ export class OrdemItem extends Item {
 	 */
 	_compareWithDefense(targetActor, rollTotal, criticalStatus) {
 		if (!targetActor) return null;
-		const defense = targetActor.system?.defense?.value ?? 0;
+		const defense = targetActor.system?.attributes?.ac?.value ?? 0;
 		return {
 			hit: rollTotal >= defense,
 			targetDefense: defense,

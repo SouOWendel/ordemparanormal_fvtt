@@ -64,6 +64,11 @@ Hooks.once("init", function () {
 		agent: dataModels.AgentData,
 		threat: dataModels.ThreatData,
 	});
+	// Recursos que aparecem como barra ou valor na configuração do token.
+	CONFIG.Actor.trackableAttributes = {
+		agent: { bar: ["attributes.hp", "attributes.pe", "attributes.san", "attributes.pd"], value: [] },
+		threat: { bar: ["attributes.hp"], value: [] },
+	};
 	Object.assign(CONFIG.Item.dataModels, {
 		// ammunition: dataModels.AmmunitionData,
 		armament: dataModels.ArmamentData,

@@ -189,16 +189,16 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("agente: extraRD reduz dano (sem RD intrínseca no schema)", async () => {
-					const pvBefore = agent.system.PV.value;
+					const pvBefore = agent.system.attributes.hp.value;
 					const result = await agent.applyDamage(10, { damageType: "cuttingDamage", extraRD: 3 });
 					assert.equal(result.blocked, 3, "blocked = 3 (apenas extraRD, agente sem RD intrínseca)");
 					assert.equal(result.finalDamage, 7, "finalDamage = 10 - 3");
-					assert.equal(agent.system.PV.value, pvBefore - 7);
+					assert.equal(agent.system.attributes.hp.value, pvBefore - 7);
 				});
 
 				it("threat: extraRD soma à RD intrínseca", async () => {
 					// Threat schema includes resistances; cuttingDamage default is 0, so set it.
-					await threat.update({ "system.resistances.cuttingDamage.value": 2 });
+					await threat.update({ "system.traits.resistances.cuttingDamage.value": 2 });
 					const hpBefore = threat.system.attributes.hp.value;
 					const result = await threat.applyDamage(10, { damageType: "cuttingDamage", extraRD: 3 });
 					assert.equal(result.blocked, 5, "blocked = 2 (RD) + 3 (extraRD)");
@@ -207,10 +207,10 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("extraRD nunca produz dano negativo", async () => {
-					const pvBefore = agent.system.PV.value;
+					const pvBefore = agent.system.attributes.hp.value;
 					const result = await agent.applyDamage(2, { damageType: "cuttingDamage", extraRD: 999 });
 					assert.equal(result.finalDamage, 0);
-					assert.equal(agent.system.PV.value, pvBefore);
+					assert.equal(agent.system.attributes.hp.value, pvBefore);
 				});
 			});
 

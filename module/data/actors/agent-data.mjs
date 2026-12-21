@@ -8,6 +8,7 @@ import {
 	calculateRitualDT,
 } from "../../helpers/actor-calculations.mjs";
 import { SKILL_ABILITIES, skillRules, skillTotal } from "../../helpers/skill-definitions.mjs";
+import { resistancesField } from "../fields/resistances.mjs";
 
 // Atributo-base de cada perícia (fonte única em helpers/skill-definitions.mjs).
 const defaultAttrs = SKILL_ABILITIES;
@@ -17,9 +18,13 @@ function resourceField(valueInit, maxInit, extras = {}) {
 	return new fields.SchemaField({
 		value: new fields.NumberField({ required: true, integer: true, initial: valueInit }),
 		max: new fields.NumberField({ required: true, integer: true, initial: maxInit }),
-		perRound: new fields.NumberField({ integer: true, initial: 1 }),
+		bonus: new fields.NumberField({ integer: true, initial: 0 }),
 		...extras,
 	});
+}
+
+function perRoundField() {
+	return new foundry.data.fields.NumberField({ integer: true, initial: 1 });
 }
 
 function attrField() {
@@ -54,10 +59,6 @@ export class AgentData extends OrdemDataModel {
 		const fields = foundry.data.fields;
 		return {
 			disableCalculations: new fields.BooleanField({ initial: false }),
-			PV: resourceField(5, 10, { nonLethal: new foundry.data.fields.NumberField({ integer: true, initial: 0 }) }),
-			SAN: resourceField(5, 5),
-			PE: resourceField(5, 5),
-			PD: resourceField(5, 5),
 			NEX: new fields.SchemaField({
 				value: new fields.NumberField({ integer: true, min: 0, max: 99, initial: 1 }),
 			}),
@@ -66,21 +67,6 @@ export class AgentData extends OrdemDataModel {
 			}),
 			nivel: new fields.SchemaField({
 				value: new fields.NumberField({ integer: true, min: 1, initial: 1 }),
-			}),
-			defense: new fields.SchemaField({
-				value: new fields.NumberField({ integer: true, initial: 10 }),
-				bonus: new fields.NumberField({ integer: true, initial: 0 }),
-				dodge: new fields.NumberField({ integer: true, initial: 0 }),
-			}),
-			desloc: new fields.SchemaField({
-				value: new fields.NumberField({ integer: true, initial: 9 }),
-				bonus: new fields.NumberField({ integer: true, initial: 0 }),
-			}),
-			spaces: new fields.SchemaField({
-				bonus: new fields.SchemaField({
-					value: new fields.NumberField({ integer: true, initial: 0 }),
-					max: new fields.NumberField({ integer: true, initial: 0 }),
-				}),
 			}),
 			class: new fields.StringField({ initial: "" }),
 			origin: new fields.StringField({ initial: "" }),
@@ -100,6 +86,37 @@ export class AgentData extends OrdemDataModel {
 				vit: attrField(),
 				pre: attrField(),
 				str: attrField(),
+				hp: resourceField(5, 10, {
+					temp: new fields.NumberField({ integer: true, initial: 0 }),
+					tempmax: new fields.NumberField({ integer: true, initial: 0 }),
+					nonLethal: new fields.NumberField({ integer: true, initial: 0 }),
+				}),
+				pe: resourceField(5, 5, { perRound: perRoundField() }),
+				san: resourceField(5, 5),
+				pd: resourceField(5, 5, { perRound: perRoundField() }),
+				// `value` gravado é a base; o total (com AGI e proteções) é calculado no preparo.
+				ac: new fields.SchemaField({
+					value: new fields.NumberField({ integer: true, initial: 10 }),
+					bonus: new fields.NumberField({ integer: true, initial: 0 }),
+					dodge: new fields.NumberField({ integer: true, initial: 0 }),
+				}),
+				movement: new fields.SchemaField({
+					walk: new fields.NumberField({ integer: false, initial: 9 }),
+					bonus: new fields.NumberField({ integer: false, initial: 0 }),
+					units: new fields.StringField({ initial: "m" }),
+				}),
+				encumbrance: new fields.SchemaField({
+					bonus: new fields.SchemaField({
+						value: new fields.NumberField({ integer: true, initial: 0 }),
+						max: new fields.NumberField({ integer: true, initial: 0 }),
+					}),
+				}),
+				ritual: new fields.SchemaField({
+					dc: new fields.NumberField({ integer: true, initial: 0 }),
+				}),
+			}),
+			traits: new fields.SchemaField({
+				resistances: resistancesField(),
 			}),
 			skills: new fields.SchemaField({
 				acrobatics: agentSkillField(defaultAttrs.acrobatics),
@@ -167,9 +184,6 @@ export class AgentData extends OrdemDataModel {
 			personality: new fields.HTMLField({ initial: "" }),
 			biography: new fields.HTMLField({ initial: game.i18n.localize("op.biographyPlaceholder") }),
 			goals: new fields.HTMLField({ initial: game.i18n.localize("op.goalsPlaceholder") }),
-			ritual: new fields.SchemaField({
-				DT: new fields.NumberField({ integer: true, initial: 0 }),
-			}),
 		};
 	}
 
@@ -186,12 +200,12 @@ export class AgentData extends OrdemDataModel {
 
 		// PD / PE per round
 		const perRound = calculatePerRound(isSurvivor, progress, withoutSanity);
-		if (perRound.PD_perRound !== undefined) this.PD.perRound = perRound.PD_perRound;
-		if (perRound.PE_perRound !== undefined) this.PE.perRound = perRound.PE_perRound;
+		if (perRound.PD_perRound !== undefined) this.attributes.pd.perRound = perRound.PD_perRound;
+		if (perRound.PE_perRound !== undefined) this.attributes.pe.perRound = perRound.PE_perRound;
 
 		// Ritual DT
 		const PRE = this.attributes.pre.value;
-		this.ritual.DT = calculateRitualDT(isSurvivor, progress, PRE);
+		this.attributes.ritual.dc = calculateRitualDT(isSurvivor, progress, PRE);
 	}
 
 	prepareDerivedData() {

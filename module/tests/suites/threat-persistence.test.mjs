@@ -14,20 +14,20 @@ Hooks.once("quenchReady", (quench) => {
 			const { describe, it, assert } = context;
 			installBatchGuards(context, { prefix: "[Quench]" });
 
-			describe("ThreatData — system.size round-trip", () => {
-				it("system.size persists across update + re-fetch", async () => {
+			describe("ThreatData — system.traits.size round-trip", () => {
+				it("system.traits.size persists across update + re-fetch", async () => {
 					await withActor({ name: "[Quench] size-roundtrip", type: "threat" }, async (actor) => {
-						await actor.update({ "system.size": "large" });
+						await actor.update({ "system.traits.size": "large" });
 						const fresh = game.actors.get(actor.id);
-						assert.equal(fresh.system.size, "large");
+						assert.equal(fresh.system.traits.size, "large");
 					});
 				});
 
-				it("system.size accepts an empty string back to default", async () => {
+				it("system.traits.size accepts an empty string back to default", async () => {
 					await withActor({ name: "[Quench] size-empty", type: "threat" }, async (actor) => {
-						await actor.update({ "system.size": "small" });
-						await actor.update({ "system.size": "" });
-						assert.equal(game.actors.get(actor.id).system.size, "");
+						await actor.update({ "system.traits.size": "small" });
+						await actor.update({ "system.traits.size": "" });
+						assert.equal(game.actors.get(actor.id).system.traits.size, "");
 					});
 				});
 			});
@@ -51,7 +51,7 @@ Hooks.once("quenchReady", (quench) => {
 			});
 
 			describe("ThreatData — ghost-field regression", () => {
-				it("legacy system.details.size update is migrated to top-level system.size", async () => {
+				it("legacy system.details.size update is migrated to top-level system.traits.size", async () => {
 					// Update via the deprecated path. migrateData lifts it to the canonical
 					// top-level `size` and removes the legacy key — this is the upgrade path
 					// for worlds that wrote to details.size before the schema was fixed.
@@ -59,7 +59,7 @@ Hooks.once("quenchReady", (quench) => {
 						await actor.update({ "system.details.size": "huge" });
 						const fresh = game.actors.get(actor.id);
 						assert.isUndefined(fresh.system.details?.size, "legacy details.size must be stripped after migrateData");
-						assert.equal(fresh.system.size, "huge", "value must land on the canonical system.size");
+						assert.equal(fresh.system.traits.size, "huge", "value must land on the canonical system.traits.size");
 					});
 				});
 			});

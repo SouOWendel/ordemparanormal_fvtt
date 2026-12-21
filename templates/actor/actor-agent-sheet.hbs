@@ -145,14 +145,14 @@
 			{{! Recursos Principais }}
 			<div class="resources-main resources flexrow">
 				<div class="resource flex-group-center">
-					<label for="system.PV.value" class="resource-label"> {{localize "op.PV"}} </label>
+					<label for="system.attributes.hp.value" class="resource-label"> {{localize "op.PV"}} </label>
 					<div class="resource-content flexrow flex-center flex-between">
-						<input type="text" name="system.PV.value" value="{{system.PV.value}}" data-dtype="Number" />
+						<input type="text" name="system.attributes.hp.value" value="{{system.attributes.hp.value}}" data-dtype="Number" />
 						<span> / </span>
 						<input
 							type="text"
-							name="system.PV.max"
-							value="{{system.PV.max}}"
+							name="system.attributes.hp.max"
+							value="{{system.attributes.hp.max}}"
 							data-dtype="Number"
 							{{disabled system.isDerivatedCalcsActive}}
 						/>
@@ -161,61 +161,61 @@
 
 				{{#if usingWithoutSanityRule}}
 					<div class="resource flex-group-center">
-						<label for="system.PD.value" class="resource-label">{{localize "op.PD"}} </label>
+						<label for="system.attributes.pd.value" class="resource-label">{{localize "op.PD"}} </label>
 						<div class="resource-content flexrow flex-center flex-between">
-							<input type="text" name="system.PD.value" value="{{system.PD.value}}" data-dtype="Number" />
+							<input type="text" name="system.attributes.pd.value" value="{{system.attributes.pd.value}}" data-dtype="Number" />
 							<span> / </span>
 							<input
 								type="text"
-								name="system.PD.max"
-								value="{{system.PD.max}}"
+								name="system.attributes.pd.max"
+								value="{{system.attributes.pd.max}}"
 								data-dtype="Number"
 								{{disabled system.isDerivatedCalcsActive}}
 							/>
 						</div>
 					</div>
 					<div class="resource flex-group-center pe-pd-perRound-resource">
-						<label for="system.PD.perRound" class="resource-label">{{localize "op.pdPerRound"}} </label>
+						<label for="system.attributes.pd.perRound" class="resource-label">{{localize "op.pdPerRound"}} </label>
 						<div class="resource-content flexrow flex-center flex-between">
-							<input type="number" name="system.PD.perRound" value="{{system.PD.perRound}}" data-dtype="Number" disabled />
+							<input type="number" name="system.attributes.pd.perRound" value="{{system.attributes.pd.perRound}}" data-dtype="Number" disabled />
 						</div>
 					</div>
 				{{else}}
 					<div class="resource flex-group-center">
-						<label for="system.SAN.value" class="resource-label">{{localize "op.San"}} </label>
+						<label for="system.attributes.san.value" class="resource-label">{{localize "op.San"}} </label>
 						<div class="resource-content flexrow flex-center flex-between">
-							<input type="text" name="system.SAN.value" value="{{system.SAN.value}}" data-dtype="Number" />
+							<input type="text" name="system.attributes.san.value" value="{{system.attributes.san.value}}" data-dtype="Number" />
 							<span> / </span>
 							<input
 								type="text"
-								name="system.SAN.max"
-								value="{{system.SAN.max}}"
+								name="system.attributes.san.max"
+								value="{{system.attributes.san.max}}"
 								data-dtype="Number"
 								{{disabled system.isDerivatedCalcsActive}}
 							/>
 						</div>
 					</div>
 					<div class="resource flex-group-center">
-						<label for="system.PE.value" class="resource-label">{{localize "op.PE"}} </label>
+						<label for="system.attributes.pe.value" class="resource-label">{{localize "op.PE"}} </label>
 						<div class="resource-content flexrow flex-center flex-between">
-							<input type="text" name="system.PE.value" value="{{system.PE.value}}" data-dtype="Number" />
+							<input type="text" name="system.attributes.pe.value" value="{{system.attributes.pe.value}}" data-dtype="Number" />
 							<span> / </span>
 							<input
 								type="text"
-								name="system.PE.max"
-								value="{{system.PE.max}}"
+								name="system.attributes.pe.max"
+								value="{{system.attributes.pe.max}}"
 								data-dtype="Number"
 								{{disabled system.isDerivatedCalcsActive}}
 							/>
 						</div>
 					</div>
 					<div class="resource flex-group-center pe-pd-perRound-resource">
-						<label for="system.PE.perRound" class="resource-label">{{localize "op.pePerRound"}} </label>
+						<label for="system.attributes.pe.perRound" class="resource-label">{{localize "op.pePerRound"}} </label>
 						<div class="resource-content flexrow flex-center flex-between">
 							<input
 								type="number"
-								name="system.PE.perRound"
-								value="{{system.PE.perRound}}"
+								name="system.attributes.pe.perRound"
+								value="{{system.attributes.pe.perRound}}"
 								data-dtype="Number"
 								{{disabled system.isDerivatedCalcsActive}}
 							/>
@@ -325,19 +325,19 @@
 			<div class="resource flex-group-center">
 				<label for="{{localize 'op.defense'}}" class="resource-label">{{localize "op.defense"}}</label>
 				<div class="resource-content flexrow flex-center flex-between">
-					<input type="text" name="system.defense.value" value="{{system.defense.value}}" data-dtype="Number" disabled />
+					<input type="text" name="system.attributes.ac.value" value="{{system.attributes.ac.value}}" data-dtype="Number" disabled />
 				</div>
 			</div>
 			<div class="resource flex-group-center">
 				<label for="{{localize 'op.dodge'}}" class="resource-label">{{localize "op.dodge"}}</label>
 				<div class="resource-content flexrow flex-center flex-between">
-					<input type="text" name="system.defense.dodge" value="{{system.defense.dodge}}" data-dtype="Number" disabled />
+					<input type="text" name="system.attributes.ac.dodge" value="{{system.attributes.ac.dodge}}" data-dtype="Number" disabled />
 				</div>
 			</div>
 			<div class="resource flex-group-center">
 				<label for="{{localize 'op.deslocamento'}}" class="resource-label">{{localize "op.deslocamento"}}</label>
 				<div class="resource-content flexrow flex-center flex-between">
-					<input type="text" name="system.desloc.value" value="{{system.desloc.value}}" data-dtype="Number" disabled />
+					<input type="text" name="system.attributes.movement.walk" value="{{system.attributes.movement.walk}}" data-dtype="Number" disabled />
 				</div>
 			</div>
 		</div>

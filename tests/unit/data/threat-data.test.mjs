@@ -10,16 +10,15 @@ describe("ThreatData.defineSchema()", () => {
 		expect(keys).toContain("skills");
 		expect(keys).toContain("elements");
 		expect(keys).toContain("abilities");
-		expect(keys).toContain("size");
-		expect(keys).toContain("disturbingPresence");
 		expect(keys).toContain("senses");
 		expect(keys).toContain("defense");
 		expect(keys).toContain("vulnerabilities");
 		expect(keys).toContain("actions");
 		expect(keys).toContain("details");
 		expect(keys).toContain("temporary");
-		expect(keys).toContain("resistances");
 		expect(keys).toContain("traits");
+		// Fase 1: caminhos movidos para attributes.* e traits.*.
+		for (const moved of ["size", "disturbingPresence", "resistances"]) expect(keys).not.toContain(moved);
 	});
 
 	it("attributes schema has hp, dex, int, pre, str, vit, movement, vd", () => {
@@ -33,6 +32,10 @@ describe("ThreatData.defineSchema()", () => {
 		expect(attrKeys).toContain("vit");
 		expect(attrKeys).toContain("movement");
 		expect(attrKeys).toContain("vd");
+		expect(attrKeys).toContain("ac");
+		expect(attrKeys).toContain("disturbingPresence");
+		expect(Object.keys(schema.attributes.fields.movement.fields)).toContain("units");
+		expect(Object.keys(schema.defense.fields)).not.toContain("value");
 	});
 
 	it("skills schema has all 8 threat skills", () => {
@@ -50,7 +53,7 @@ describe("ThreatData.defineSchema()", () => {
 
 	it("resistances schema has all 13 damage types", () => {
 		const schema = ThreatData.defineSchema();
-		const resKeys = Object.keys(schema.resistances.fields);
+		const resKeys = Object.keys(schema.traits.fields.resistances.fields);
 		expect(resKeys).toContain("cuttingDamage");
 		expect(resKeys).toContain("impactDamage");
 		expect(resKeys).toContain("piercingDamage");
@@ -91,9 +94,9 @@ describe("ThreatData.defineSchema()", () => {
 		expect(detailsKeys).toContain("creatureType");
 	});
 
-	it("size is declared top-level and NOT inside details (ghost-field regression)", () => {
+	it("size is declared in traits and NOT inside details (ghost-field regression)", () => {
 		const schema = ThreatData.defineSchema();
-		expect(Object.keys(schema)).toContain("size");
+		expect(Object.keys(schema.traits.fields)).toContain("size");
 		expect(Object.keys(schema.details.fields)).not.toContain("size");
 	});
 
@@ -118,40 +121,40 @@ describe("ThreatData.migrateData()", () => {
 		expect(ThreatData.migrateData(data)).toBe(data);
 	});
 
-	it("lifts legacy details.size into top-level size when size is empty", () => {
+	it("lifts legacy details.size into traits.size when size is empty", () => {
 		const data = { details: { size: "large" }, size: "" };
 		const out = ThreatData.migrateData(data);
-		expect(out.size).toBe("large");
+		expect(out.traits.size).toBe("large");
 		expect(out.details.size).toBeUndefined();
 	});
 
-	it("preserves existing top-level size when both paths are set", () => {
+	it("preserves the stored size when both paths are set", () => {
 		const data = { details: { size: "small" }, size: "huge" };
 		const out = ThreatData.migrateData(data);
-		expect(out.size).toBe("huge");
+		expect(out.traits.size).toBe("huge");
 		expect(out.details.size).toBeUndefined();
 	});
 
 	it("removes empty-string details.size without overwriting size", () => {
 		const data = { details: { size: "" }, size: "medium" };
 		const out = ThreatData.migrateData(data);
-		expect(out.size).toBe("medium");
+		expect(out.traits.size).toBe("medium");
 		expect(out.details.size).toBeUndefined();
 	});
 
 	it("is idempotent (running twice produces the same result)", () => {
 		const data = { details: { size: "large" }, size: "" };
 		const once = ThreatData.migrateData(data);
-		const snapshot = { size: once.size, details: { ...once.details } };
+		const snapshot = { size: once.traits.size, details: { ...once.details } };
 		ThreatData.migrateData(once);
-		expect(once.size).toBe(snapshot.size);
+		expect(once.traits.size).toBe(snapshot.size);
 		expect(once.details).toEqual(snapshot.details);
 	});
 
 	it("leaves data untouched when details.size is absent", () => {
 		const data = { size: "medium", details: { description: "x" } };
 		const out = ThreatData.migrateData(data);
-		expect(out.size).toBe("medium");
+		expect(out.traits.size).toBe("medium");
 		expect(out.details).toEqual({ description: "x" });
 	});
 

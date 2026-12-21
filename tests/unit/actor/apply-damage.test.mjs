@@ -9,7 +9,7 @@
  *   → { finalDamage, blocked, newPV, conditions }
  *
  * Side effects:
- *   - Calls actor.update({ "system.PV.value": newPV }) with clamped value (min 0)
+ *   - Calls actor.update({ "system.attributes.hp.value": newPV }) with clamped value (min 0)
  *   - Appends condition strings to the returned conditions array (does NOT apply them yet —
  *     that requires the status-effects system from PRD.md)
  */
@@ -20,19 +20,22 @@ function makeActor({ pvValue = 30, pvMax = 30, resistances = {} } = {}) {
 	const actor = new OrdemActor({}, {});
 	actor.isOwner = true;
 	actor.system = {
-		PV: { value: pvValue, max: pvMax, nonLethal: 0 },
-		resistances: {
-			cuttingDamage: { value: 0, vulnerable: false, immune: false },
-			ballisticDamage: { value: 0, vulnerable: false, immune: false },
-			fireDamage: { value: 0, vulnerable: false, immune: false },
-			mentalDamage: { value: 0, vulnerable: false, immune: false },
-			...resistances,
+		attributes: { hp: { value: pvValue, max: pvMax, nonLethal: 0 } },
+		traits: {
+			resistances: {
+				cuttingDamage: { value: 0, vulnerable: false, immune: false },
+				ballisticDamage: { value: 0, vulnerable: false, immune: false },
+				fireDamage: { value: 0, vulnerable: false, immune: false },
+				mentalDamage: { value: 0, vulnerable: false, immune: false },
+				...resistances,
+			},
 		},
 	};
 	actor.update = vi.fn(async (data) => {
 		// Simulate the update applying to system
-		if ("system.PV.value" in data) actor.system.PV.value = data["system.PV.value"];
-		if ("system.PV.nonLethal" in data) actor.system.PV.nonLethal = data["system.PV.nonLethal"];
+		if ("system.attributes.hp.value" in data) actor.system.attributes.hp.value = data["system.attributes.hp.value"];
+		if ("system.attributes.hp.nonLethal" in data)
+			actor.system.attributes.hp.nonLethal = data["system.attributes.hp.nonLethal"];
 	});
 	return actor;
 }
@@ -45,13 +48,13 @@ describe("OrdemActor.applyDamage — dano básico sem RD", () => {
 		const result = await actor.applyDamage(10, { damageType: "cuttingDamage" });
 		expect(result.finalDamage).toBe(10);
 		expect(result.blocked).toBe(0);
-		expect(actor.system.PV.value).toBe(20);
+		expect(actor.system.attributes.hp.value).toBe(20);
 	});
 
 	it("chama actor.update com o novo valor de PV", async () => {
 		const actor = makeActor({ pvValue: 30 });
 		await actor.applyDamage(10, { damageType: "cuttingDamage" });
-		expect(actor.update).toHaveBeenCalledWith(expect.objectContaining({ "system.PV.value": 20 }));
+		expect(actor.update).toHaveBeenCalledWith(expect.objectContaining({ "system.attributes.hp.value": 20 }));
 	});
 
 	it("retorna newPV com o valor atualizado", async () => {
@@ -72,7 +75,7 @@ describe("OrdemActor.applyDamage — com RD do tipo correto", () => {
 		const result = await actor.applyDamage(10, { damageType: "cuttingDamage" });
 		expect(result.blocked).toBe(3);
 		expect(result.finalDamage).toBe(7);
-		expect(actor.system.PV.value).toBe(23);
+		expect(actor.system.attributes.hp.value).toBe(23);
 	});
 
 	it("dano não fica negativo quando RD >= amount (mínimo 0)", async () => {
@@ -82,7 +85,7 @@ describe("OrdemActor.applyDamage — com RD do tipo correto", () => {
 		});
 		const result = await actor.applyDamage(10, { damageType: "cuttingDamage" });
 		expect(result.finalDamage).toBe(0);
-		expect(actor.system.PV.value).toBe(30);
+		expect(actor.system.attributes.hp.value).toBe(30);
 	});
 
 	it("RD de tipo diferente não é aplicada", async () => {
@@ -110,24 +113,24 @@ describe("OrdemActor.applyDamage — ignoreRD (Perda de Vida)", () => {
 		const result = await actor.applyDamage(10, { damageType: "cuttingDamage", ignoreRD: true });
 		expect(result.blocked).toBe(0);
 		expect(result.finalDamage).toBe(10);
-		expect(actor.system.PV.value).toBe(20);
+		expect(actor.system.attributes.hp.value).toBe(20);
 	});
 });
 
 // ─── dano não-letal ──────────────────────────────────────────────────────────
 
 describe("OrdemActor.applyDamage — nonLethal", () => {
-	it("incrementa system.PV.nonLethal, não altera system.PV.value", async () => {
+	it("incrementa system.PV.nonLethal, não altera system.attributes.hp.value", async () => {
 		const actor = makeActor({ pvValue: 30 });
 		await actor.applyDamage(8, { damageType: "impactDamage", nonLethal: true });
-		expect(actor.system.PV.nonLethal).toBe(8);
-		expect(actor.system.PV.value).toBe(30);
+		expect(actor.system.attributes.hp.nonLethal).toBe(8);
+		expect(actor.system.attributes.hp.value).toBe(30);
 	});
 
 	it("chama actor.update com system.PV.nonLethal", async () => {
 		const actor = makeActor({ pvValue: 30 });
 		await actor.applyDamage(8, { damageType: "impactDamage", nonLethal: true });
-		expect(actor.update).toHaveBeenCalledWith(expect.objectContaining({ "system.PV.nonLethal": 8 }));
+		expect(actor.update).toHaveBeenCalledWith(expect.objectContaining({ "system.attributes.hp.nonLethal": 8 }));
 	});
 });
 
@@ -137,7 +140,7 @@ describe("OrdemActor.applyDamage — PV não fica negativo", () => {
 	it("PV é clampado em 0 quando dano excede PV atual", async () => {
 		const actor = makeActor({ pvValue: 5 });
 		await actor.applyDamage(20, { damageType: "cuttingDamage" });
-		expect(actor.system.PV.value).toBe(0);
+		expect(actor.system.attributes.hp.value).toBe(0);
 	});
 
 	it("retorna newPV = 0 quando dano excede PV atual", async () => {
@@ -237,7 +240,7 @@ describe("OrdemActor.applyDamage — socket delegation quando !isOwner", () => {
 		vi.spyOn(game.socket, "emit").mockImplementation(() => {});
 
 		await actor.applyDamage(15, { damageType: "cuttingDamage" });
-		expect(actor.system.PV.value).toBe(30);
+		expect(actor.system.attributes.hp.value).toBe(30);
 		vi.restoreAllMocks();
 	});
 });
@@ -250,10 +253,12 @@ function makeThreatActor({ hpValue = 30, hpMax = 30, resistances = {} } = {}) {
 	actor.isOwner = true;
 	actor.system = {
 		attributes: { hp: { value: hpValue, max: hpMax } },
-		resistances: {
-			cuttingDamage: { value: 0 },
-			ballisticDamage: { value: 0 },
-			...resistances,
+		traits: {
+			resistances: {
+				cuttingDamage: { value: 0 },
+				ballisticDamage: { value: 0 },
+				...resistances,
+			},
 		},
 	};
 	actor.update = vi.fn(async (data) => {
@@ -270,7 +275,7 @@ describe("OrdemActor.applyDamage — ameaça (system.attributes.hp)", () => {
 		expect(actor.system.attributes.hp.value).toBe(20);
 	});
 
-	it("usa system.attributes.hp.value no update (não system.PV.value)", async () => {
+	it("usa system.attributes.hp.value no update (não system.attributes.hp.value)", async () => {
 		const actor = makeThreatActor({ hpValue: 30 });
 		await actor.applyDamage(5, { damageType: "cuttingDamage" });
 		expect(actor.update).toHaveBeenCalledWith({ "system.attributes.hp.value": 25 });

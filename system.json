@@ -304,14 +304,14 @@
 			"extensions": ["css", "html", "hbs", "json"],
 			"paths": ["templates", "css", "lang/en.json", "lang/pt-BR.json"]
 		},
-		"needsMigrationVersion": "7.3.0"
+		"needsMigrationVersion": "9.0.0"
 	},
 	"grid": {
 		"distance": 1.5,
 		"units": "m"
 	},
-	"primaryTokenAttribute": "PV",
-	"secondaryTokenAttribute": "SAN",
+	"primaryTokenAttribute": "attributes.hp",
+	"secondaryTokenAttribute": "attributes.san",
 	"documentTypes": {
 		"Actor": {
 			"agent": {},

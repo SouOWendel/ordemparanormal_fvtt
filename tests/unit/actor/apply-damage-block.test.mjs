@@ -12,15 +12,17 @@ function makeActor({ pvValue = 30, pvMax = 30, resistances = {} } = {}) {
 	const actor = new OrdemActor({}, {});
 	actor.isOwner = true;
 	actor.system = {
-		PV: { value: pvValue, max: pvMax, nonLethal: 0 },
-		resistances: {
-			cuttingDamage: { value: 0, vulnerable: false, immune: false },
-			ballisticDamage: { value: 0, vulnerable: false, immune: false },
-			...resistances,
+		attributes: { hp: { value: pvValue, max: pvMax, nonLethal: 0 } },
+		traits: {
+			resistances: {
+				cuttingDamage: { value: 0, vulnerable: false, immune: false },
+				ballisticDamage: { value: 0, vulnerable: false, immune: false },
+				...resistances,
+			},
 		},
 	};
 	actor.update = vi.fn(async (data) => {
-		if ("system.PV.value" in data) actor.system.PV.value = data["system.PV.value"];
+		if ("system.attributes.hp.value" in data) actor.system.attributes.hp.value = data["system.attributes.hp.value"];
 	});
 	return actor;
 }
@@ -34,7 +36,7 @@ describe("OrdemActor.applyDamage — extraRD (Bloqueio)", () => {
 		const result = await actor.applyDamage(20, { damageType: "cuttingDamage", extraRD: 5 });
 		expect(result.blocked).toBe(8);
 		expect(result.finalDamage).toBe(12);
-		expect(actor.system.PV.value).toBe(18);
+		expect(actor.system.attributes.hp.value).toBe(18);
 	});
 
 	it("extraRD funciona mesmo sem RD intrínseca", async () => {

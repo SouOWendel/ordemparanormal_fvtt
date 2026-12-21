@@ -151,7 +151,7 @@ Hooks.once("quenchReady", (quench) => {
 			// ----------------------------------------------------------------
 			// applyDamage no agente (não na ameaça) — verifica path PV
 			// ----------------------------------------------------------------
-			describe("applyDamage em agente (verifica system.PV.value)", () => {
+			describe("applyDamage em agente (verifica system.attributes.hp.value)", () => {
 				let agent;
 
 				before(async () => {
@@ -162,10 +162,10 @@ Hooks.once("quenchReady", (quench) => {
 					await agent?.delete();
 				});
 
-				it("applyDamage reduz system.PV.value do agente", async () => {
-					const pvBefore = agent.system.PV.value;
+				it("applyDamage reduz system.attributes.hp.value do agente", async () => {
+					const pvBefore = agent.system.attributes.hp.value;
 					await agent.applyDamage(5, { damageType: "cuttingDamage" });
-					assert.isBelow(agent.system.PV.value, pvBefore);
+					assert.isBelow(agent.system.attributes.hp.value, pvBefore);
 				});
 			});
 		},

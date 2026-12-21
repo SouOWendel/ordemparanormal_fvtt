@@ -39,19 +39,19 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("spaces.max = STR(2) × 5 = 10", () => {
-					assert.equal(actor.system.spaces.max, 10);
+					assert.equal(actor.system.attributes.encumbrance.max, 10);
 				});
 				it("spaces.value = 0 (sem itens equipados)", () => {
-					assert.equal(actor.system.spaces.value, 0);
+					assert.equal(actor.system.attributes.encumbrance.value, 0);
 				});
 				it("spaces.pct = 0% (sem carga)", () => {
-					assert.equal(actor.system.spaces.pct, 0);
+					assert.equal(actor.system.attributes.encumbrance.pct, 0);
 				});
 				it("spaces.over = 0 (não sobrecarregado)", () => {
-					assert.equal(actor.system.spaces.over, 0);
+					assert.equal(actor.system.attributes.encumbrance.over, 0);
 				});
 				it("spaces.pctMax é número", () => {
-					assert.isNumber(actor.system.spaces.pctMax);
+					assert.isNumber(actor.system.attributes.encumbrance.pctMax);
 				});
 			});
 
@@ -67,7 +67,7 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("spaces.max = 2 quando STR=0 (fallback)", () => {
-					assert.equal(actor.system.spaces.max, 2);
+					assert.equal(actor.system.attributes.encumbrance.max, 2);
 				});
 			});
 
@@ -91,15 +91,15 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("spaces.value = 10 (peso do item)", () => {
-					assert.equal(actor.system.spaces.value, 10);
+					assert.equal(actor.system.attributes.encumbrance.value, 10);
 				});
 				it("desloc.value reduzido em 3 por sobrecarga", () => {
 					// Deslocamento padrão é 9; sobrecarga -3 = 6
-					assert.equal(actor.system.desloc.value, 6);
+					assert.equal(actor.system.attributes.movement.walk, 6);
 				});
 				it("defense.value reduzido em 5 por sobrecarga (+ AGI)", () => {
 					// base 10 - 5 sobrecarga + AGI(1) = 6
-					assert.equal(actor.system.defense.value, 6);
+					assert.equal(actor.system.attributes.ac.value, 6);
 				});
 			});
 
@@ -118,7 +118,7 @@ Hooks.once("quenchReady", (quench) => {
 							effects: [
 								{
 									name: "Mochila +2 espaços",
-									changes: [{ key: "system.spaces.bonus.max", mode: 2, value: "2" }],
+									changes: [{ key: "system.attributes.encumbrance.bonus.max", mode: 2, value: "2" }],
 									disabled: false,
 								},
 							],
@@ -130,7 +130,7 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("spaces.max = 12 com bônus de +2 da mochila", () => {
-					assert.equal(actor.system.spaces.max, 12);
+					assert.equal(actor.system.attributes.encumbrance.max, 12);
 				});
 			});
 

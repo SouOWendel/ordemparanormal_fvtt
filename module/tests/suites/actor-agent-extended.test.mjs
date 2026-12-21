@@ -156,7 +156,7 @@ Hooks.once("quenchReady", (quench) => {
 					await actor.createEmbeddedDocuments("ActiveEffect", [
 						{
 							name: "Bônus Espaço +2",
-							changes: [{ key: "system.spaces.bonus.max", mode: 2, value: "2" }],
+							changes: [{ key: "system.attributes.encumbrance.bonus.max", mode: 2, value: "2" }],
 							disabled: false,
 						},
 					]);
@@ -166,7 +166,7 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("spaces.max = 12 com AE +2 em bonus.max", () => {
-					assert.equal(actor.system.spaces.max, 12);
+					assert.equal(actor.system.attributes.encumbrance.max, 12);
 				});
 			});
 
@@ -182,11 +182,11 @@ Hooks.once("quenchReady", (quench) => {
 					await actor?.delete();
 				});
 
-				it("nonLethal=true: system.PV.nonLethal aumenta, PV.value inalterado", async () => {
-					const pvBefore = actor.system.PV.value;
+				it("nonLethal=true: system.attributes.hp.nonLethal aumenta, PV.value inalterado", async () => {
+					const pvBefore = actor.system.attributes.hp.value;
 					await actor.applyDamage(8, { damageType: "impactDamage", nonLethal: true });
-					assert.equal(actor.system.PV.value, pvBefore, "PV.value não deve mudar com nonLethal");
-					assert.equal(actor.system.PV.nonLethal, 8, "nonLethal deve acumular 8");
+					assert.equal(actor.system.attributes.hp.value, pvBefore, "PV.value não deve mudar com nonLethal");
+					assert.equal(actor.system.attributes.hp.nonLethal, 8, "nonLethal deve acumular 8");
 				});
 			});
 
@@ -200,15 +200,17 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("condição 'morrendo' retornada quando PV vai a 0", async () => {
-					const maxPV = actor.system.PV.max;
+					const maxPV = actor.system.attributes.hp.max;
 					const result = await actor.applyDamage(maxPV, { damageType: "cuttingDamage" });
 					assert.include(result.conditions, "morrendo");
 				});
 
 				it("condição 'machucado' retornada quando PV cai abaixo da metade", async () => {
 					// Restaurar PV primeiro
-					await actor.update({ "system.PV.value": actor.system.PV.max });
-					const result = await actor.applyDamage(Math.ceil(actor.system.PV.max / 2) + 1, { damageType: "cuttingDamage" });
+					await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max });
+					const result = await actor.applyDamage(Math.ceil(actor.system.attributes.hp.max / 2) + 1, {
+						damageType: "cuttingDamage",
+					});
 					assert.include(result.conditions, "machucado");
 				});
 			});
@@ -226,7 +228,7 @@ Hooks.once("quenchReady", (quench) => {
 					// floor(3/5) = 0 → progress=0 → PV.max = 20 + VIG(padrão)
 					// Quando progress=0 as fórmulas usam progress=1 como mínimo ou 0?
 					// Verificamos apenas que não lança exceção e PV.max é número
-					assert.isNumber(actor.system.PV.max);
+					assert.isNumber(actor.system.attributes.hp.max);
 					await actor.delete();
 				});
 			});
@@ -244,21 +246,21 @@ Hooks.once("quenchReady", (quench) => {
 
 				it("specialist withoutSanity: PD.max existe e é número", async () => {
 					const actor = await createAgent({ class: "specialist", NEX: { value: 5 } });
-					assert.isNumber(actor.system.PD.max);
-					assert.isAbove(actor.system.PD.max, 0);
+					assert.isNumber(actor.system.attributes.pd.max);
+					assert.isAbove(actor.system.attributes.pd.max, 0);
 					await actor.delete();
 				});
 
 				it("occultist withoutSanity: PD.max existe e é número", async () => {
 					const actor = await createAgent({ class: "occultist", NEX: { value: 5 } });
-					assert.isNumber(actor.system.PD.max);
-					assert.isAbove(actor.system.PD.max, 0);
+					assert.isNumber(actor.system.attributes.pd.max);
+					assert.isAbove(actor.system.attributes.pd.max, 0);
 					await actor.delete();
 				});
 
 				it("survivor withoutSanity: PD.max existe e é número", async () => {
 					const actor = await createAgent({ class: "survivor", stage: { value: 1 } });
-					assert.isNumber(actor.system.PD.max);
+					assert.isNumber(actor.system.attributes.pd.max);
 					await actor.delete();
 				});
 			});

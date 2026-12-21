@@ -165,8 +165,11 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		this.#skills = new Map(context.skills.map((skill) => [skill.key, skill]));
 		context.inventoryControls = prepareListControls("inventory", this.#listViews.inventory);
 		// "4 PE POR RODADA": PD substitui PE na regra "Jogando sem Sanidade".
-		const perRoundKey = this.usingWithoutSanityRule ? "PD" : "PE";
-		context.perRound = { value: this.document.system[perRoundKey]?.perRound ?? 0, cost: context.costLabel };
+		const perRoundKey = this.usingWithoutSanityRule ? "pd" : "pe";
+		context.perRound = {
+			value: this.document.system.attributes[perRoundKey]?.perRound ?? 0,
+			cost: context.costLabel,
+		};
 		return context;
 	}
 
@@ -246,12 +249,12 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	_prepareSummary() {
 		const actor = this.document;
-		const { defense, desloc } = actor.system;
+		const { ac, movement } = actor.system.attributes;
 		const format = (value) => value.toLocaleString(game.i18n.lang, { maximumFractionDigits: 1 });
-		const meters = desloc.value ?? 0;
+		const meters = movement.walk ?? 0;
 		return {
-			defense: defense.value,
-			dodge: isTrainedIn(actor, "reflexes") ? defense.dodge : "—",
+			defense: ac.value,
+			dodge: isTrainedIn(actor, "reflexes") ? ac.dodge : "—",
 			block: isTrainedIn(actor, "resilience") ? getSkillBonus(actor, "resilience") : "—",
 			// Terreno difícil custa o dobro: metade do deslocamento. Cada quadrado tem 1,5 m.
 			movement: format(meters),
@@ -416,7 +419,7 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		const known = this.document.itemTypes.ritual.length;
 		return {
 			stats: [
-				{ label: game.i18n.localize("op.sheetV2.ritualDT"), value: system.ritual?.DT ?? 0 },
+				{ label: game.i18n.localize("op.sheetV2.ritualDT"), value: system.attributes.ritual?.dc ?? 0 },
 				{
 					label: game.i18n.format("op.sheetV2.costLimit", { cost }),
 					value: game.i18n.format("op.sheetV2.perRoundValue", { value: context.perRound.value }),
@@ -943,14 +946,15 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 * @protected
 	 */
 	_prepareMeters() {
-		const keys = this.usingWithoutSanityRule ? ["PV", "PD"] : ["PV", "SAN", "PE"];
+		const keys = this.usingWithoutSanityRule ? ["hp", "pd"] : ["hp", "san", "pe"];
 		// PD usa a aparência da barra de PE: não há uma variante própria.
-		const variants = { PV: "pv", SAN: "san", PE: "pe", PD: "pe" };
-		const labels = { PV: "op.PV", SAN: "op.San", PE: "op.PE", PD: "op.PD" };
+		const variants = { hp: "pv", san: "san", pe: "pe", pd: "pe" };
+		const labels = { hp: "op.PV", san: "op.San", pe: "op.PE", pd: "op.PD" };
 		return keys.map((key) => {
-			const { value = 0, max = 0 } = this.document.system[key] ?? {};
+			const { value = 0, max = 0 } = this.document.system.attributes[key] ?? {};
 			const percent = max > 0 ? Math.clamp((value / max) * 100, 0, 100) : 0;
-			return { key, variant: variants[key], label: game.i18n.localize(labels[key]), value, max, percent };
+			const label = game.i18n.localize(labels[key]);
+			return { key, path: `attributes.${key}`, variant: variants[key], label, value, max, percent };
 		});
 	}
 

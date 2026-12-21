@@ -1,6 +1,7 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
 import { calculateSkillProficiency } from "../../helpers/actor-calculations.mjs";
 import { SKILL_ABILITIES, skillTotal } from "../../helpers/skill-definitions.mjs";
+import { resistancesField } from "../fields/resistances.mjs";
 
 // Atributo-base de cada perícia (fonte única em helpers/skill-definitions.mjs).
 const defaultAttrs = SKILL_ABILITIES;
@@ -47,15 +48,6 @@ function freeSkillField() {
 	});
 }
 
-function resistanceField() {
-	const fields = foundry.data.fields;
-	return new fields.SchemaField({
-		value: new fields.NumberField({ integer: true, initial: 0 }),
-		vulnerable: new fields.BooleanField({ initial: false }),
-		immune: new fields.BooleanField({ initial: false }),
-	});
-}
-
 export class ThreatData extends OrdemDataModel {
 	static migrationTarget = { documentName: "Actor", type: "threat" };
 
@@ -72,10 +64,18 @@ export class ThreatData extends OrdemDataModel {
 				pre: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
 				str: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
 				vit: new fields.SchemaField({ value: new fields.NumberField({ integer: true, initial: 1 }) }),
+				ac: new fields.SchemaField({
+					value: new fields.NumberField({ integer: true, initial: 0 }),
+				}),
 				movement: new fields.SchemaField({
 					walk: new fields.NumberField({ integer: false, initial: 0 }),
-					unit: new fields.StringField({ initial: "m" }),
+					units: new fields.StringField({ initial: "m" }),
 					squares: new fields.NumberField({ integer: true, initial: 0 }),
+				}),
+				disturbingPresence: new fields.SchemaField({
+					dt: new fields.NumberField({ integer: true, initial: 0 }),
+					mentalDamage: new fields.StringField({ initial: "" }),
+					immuneNex: new fields.NumberField({ integer: true, initial: 0 }),
 				}),
 				vd: new fields.SchemaField({
 					value: new fields.NumberField({ integer: true, initial: 0 }),
@@ -97,15 +97,8 @@ export class ThreatData extends OrdemDataModel {
 				others: new fields.StringField({ initial: "" }),
 			}),
 			abilities: new fields.ArrayField(new fields.ObjectField()),
-			size: new fields.StringField({ initial: "" }),
-			disturbingPresence: new fields.SchemaField({
-				dt: new fields.NumberField({ integer: true, initial: 0 }),
-				mentalDamage: new fields.StringField({ initial: "" }),
-				immuneNex: new fields.NumberField({ integer: true, initial: 0 }),
-			}),
 			senses: new fields.ArrayField(new fields.StringField()),
 			defense: new fields.SchemaField({
-				value: new fields.NumberField({ integer: true, initial: 0 }),
 				skillResistances: new fields.ArrayField(new fields.StringField()),
 				damageResistances: new fields.StringField({ initial: "" }),
 			}),
@@ -127,24 +120,9 @@ export class ThreatData extends OrdemDataModel {
 				actions: new fields.StringField({ initial: "" }),
 				characteristics: new fields.StringField({ initial: "" }),
 			}),
-			resistances: new fields.SchemaField({
-				cuttingDamage: resistanceField(),
-				impactDamage: resistanceField(),
-				piercingDamage: resistanceField(),
-				ballisticDamage: resistanceField(),
-				fireDamage: resistanceField(),
-				eletricDamage: resistanceField(),
-				coldDamage: resistanceField(),
-				chemicalDamage: resistanceField(),
-				mentalDamage: resistanceField(),
-				bloodDamage: resistanceField(),
-				deathDamage: resistanceField(),
-				knowledgeDamage: resistanceField(),
-				energyDamage: resistanceField(),
-				fearDamage: resistanceField(),
-				damageDamage: resistanceField(),
-			}),
 			traits: new fields.SchemaField({
+				size: new fields.StringField({ initial: "" }),
+				resistances: resistancesField(),
 				smell: new fields.BooleanField({ initial: false }),
 				acceleratedHealing: new fields.BooleanField({ initial: false }),
 				incorporeal: new fields.BooleanField({ initial: false }),
@@ -214,10 +192,9 @@ export class ThreatData extends OrdemDataModel {
 			}
 		}
 
-		// Legacy threats wrote "Tamanho" to system.details.size (ghost path), but
-		// the schema only exposes size at top level. Lift the value back and drop
-		// the orphan key so cleanData stops discarding it on every save.
-		if (data?.details?.size && !data.size) {
+		// Ameaças antigas gravavam o tamanho em system.details.size, fora do schema. O valor sobe
+		// para `size`, e o PATH_RENAMES (no super) o leva para `traits.size`.
+		if (data?.details?.size && !data.size && !data.traits?.size) {
 			data.size = data.details.size;
 		}
 		if (data?.details && data.details.size !== undefined) {

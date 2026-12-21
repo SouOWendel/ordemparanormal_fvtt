@@ -72,20 +72,20 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("fireDamage.value persists as 5", () => {
-					assert.equal(actor.system.resistances.fireDamage.value, 5);
+					assert.equal(actor.system.traits.resistances.fireDamage.value, 5);
 				});
 
 				it("coldDamage.vulnerable persists as true", () => {
-					assert.isTrue(actor.system.resistances.coldDamage.vulnerable);
+					assert.isTrue(actor.system.traits.resistances.coldDamage.vulnerable);
 				});
 
 				it("energyDamage.immune persists as true", () => {
-					assert.isTrue(actor.system.resistances.energyDamage.immune);
+					assert.isTrue(actor.system.traits.resistances.energyDamage.immune);
 				});
 
 				it("update resistance and reread", async () => {
-					await actor.update({ "system.resistances.fireDamage.value": 10 });
-					assert.equal(actor.system.resistances.fireDamage.value, 10);
+					await actor.update({ "system.traits.resistances.fireDamage.value": 10 });
+					assert.equal(actor.system.traits.resistances.fireDamage.value, 10);
 				});
 			});
 

@@ -80,6 +80,30 @@ Hooks.once("quenchReady", (quench) => {
 					});
 				});
 
+				it("um agente criado com os caminhos da 8.x fica com os da 9.0", async () => {
+					const system = { PV: { value: 7, max: 9 }, desloc: { value: 6, bonus: 0 }, defense: { value: 12 } };
+					await withActor({ name: "[Quench] Migração 8.x", type: "agent", system }, async (actor) => {
+						const source = actor.toObject().system;
+						assert.equal(source.attributes.hp.value, 7);
+						assert.equal(source.attributes.movement.walk, 6);
+						assert.equal(source.attributes.ac.value, 12);
+						assert.notProperty(source, "PV");
+						assert.notProperty(source, "desloc");
+					});
+				});
+
+				it("atualizar system.PV.value (macro antiga) chega a attributes.hp", async () => {
+					await withActor({ name: "[Quench] Migração PV", type: "agent" }, async (actor) => {
+						await actor.update({ "system.PV.value": 3 });
+						assert.equal(actor.system.attributes.hp.value, 3);
+					});
+				});
+
+				it("as barras de token oferecem os recursos novos", () => {
+					assert.includeMembers(CONFIG.Actor.trackableAttributes.agent.bar, ["attributes.hp", "attributes.san"]);
+					assert.equal(game.system.primaryTokenAttribute, "attributes.hp");
+				});
+
 				it("o ator não recebe uma segunda classe, mas pode ser duplicado com a dele", async () => {
 					const classData = { name: "[Quench] Classe", type: "class" };
 					await withActor({ name: "[Quench] Item único", type: "agent", items: [classData] }, async (actor) => {

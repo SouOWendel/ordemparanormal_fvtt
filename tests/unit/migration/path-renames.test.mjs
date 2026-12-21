@@ -26,18 +26,73 @@ const RENAMES = [
 const AGENT = RENAMES.filter((r) => r.documentName === "Actor");
 
 describe("PATH_RENAMES", () => {
-	it("starts empty: no path changed in this version", () => {
-		expect(PATH_RENAMES).toEqual([]);
+	it("registers the phase 1 moves for agents and threats", () => {
+		const paths = (type) => renamesFor("Actor", type).map((r) => `${r.from} → ${r.to}`);
+		expect(paths("agent")).toEqual([
+			"PV → attributes.hp",
+			"PE → attributes.pe",
+			"SAN → attributes.san",
+			"PD → attributes.pd",
+			"defense → attributes.ac",
+			"desloc → attributes.movement",
+			"attributes.movement.value → attributes.movement.walk",
+			"spaces → attributes.encumbrance",
+			"ritual → attributes.ritual",
+			"attributes.ritual.DT → attributes.ritual.dc",
+		]);
+		expect(paths("threat")).toEqual([
+			"defense.value → attributes.ac.value",
+			"attributes.movement.unit → attributes.movement.units",
+			"disturbingPresence → attributes.disturbingPresence",
+			"resistances → traits.resistances",
+			"size → traits.size",
+		]);
+	});
+
+	it("chains renames on load: desloc.value ends up in attributes.movement.walk", () => {
+		const source = { desloc: { value: 9, bonus: 1 }, ritual: { DT: 13 } };
+		migrateSourcePaths(source, renamesFor("Actor", "agent"));
+		expect(source).toEqual({ attributes: { movement: { walk: 9, bonus: 1 }, ritual: { dc: 13 } } });
+	});
+
+	it("old paths keep answering through chained shims", () => {
+		const data = { attributes: { ac: { value: 14 }, movement: { walk: 7.5 }, ritual: { dc: 12 }, hp: { value: 3 } } };
+		applyPathShims(data, renamesFor("Actor", "agent"), { warn: () => {} });
+		expect(data.defense.value).toBe(14);
+		expect(data.desloc.value).toBe(7.5);
+		expect(data.ritual.DT).toBe(12);
+		data.PV.value = 1;
+		expect(data.attributes.hp.value).toBe(1);
+		expect(Object.keys(data)).toEqual(["attributes"]);
+	});
+
+	it("item effects (actor type unknown) use the agent entry first", () => {
+		const renames = renamesFor("Actor", null);
+		expect(renameEffectKey("system.defense.value", renames)).toBe("system.attributes.ac.value");
+		expect(renameEffectKey("system.desloc.value", renames)).toBe("system.attributes.movement.walk");
+		expect(renameEffectKey("system.spaces.bonus.max", renames)).toBe("system.attributes.encumbrance.bonus.max");
+		expect(renameEffectKey("system.resistances.fireDamage.value", renames)).toBe(
+			"system.traits.resistances.fireDamage.value"
+		);
 	});
 
 	it("every entry is well formed", () => {
 		for (const r of PATH_RENAMES) {
 			expect(r.version).toMatch(/^\d+\.\d+\.\d+$/);
+			expect(r.types?.length).toBeGreaterThan(0);
 			expect(["Actor", "Item"]).toContain(r.documentName);
 			expect(r.from).not.toBe(r.to);
 			expect(r.from.startsWith("system.")).toBe(false);
 			expect(r.to.startsWith("system.")).toBe(false);
 		}
+	});
+});
+
+describe("migrateSourcePaths — partial targets", () => {
+	it("fills a partially present target instead of dropping the old value", () => {
+		const source = { PV: { value: 3, max: 9 }, attributes: { hp: { value: 5 } } };
+		migrateSourcePaths(source, [{ from: "PV", to: "attributes.hp" }]);
+		expect(source).toEqual({ attributes: { hp: { value: 5, max: 9 } } });
 	});
 });
 

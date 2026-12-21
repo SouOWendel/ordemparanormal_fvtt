@@ -60,11 +60,11 @@ export function getSkillBonus(actor, skillKey) {
 
 /**
  * Bonus added to the defender's static Defense when the Esquiva reaction triggers.
- * `actor.system.defense.value` already includes AGI (dex) via calculateDefense in
+ * `actor.system.attributes.ac.value` already includes AGI (dex) via calculateDefense in
  * helpers/actor-calculations.mjs, so the reaction must NOT add the attribute again
  * here — only the Reflexes skill components (degree + mod + value). Otherwise the
  * recomputed Defense would double-count AGI and diverge from the prepared
- * `defense.dodge` shown on the sheet.
+ * `attributes.ac.dodge` shown on the sheet.
  *
  * @param {object} actor
  * @returns {number}

@@ -175,13 +175,13 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("disturbingPresence.dt persiste como 14", () => {
-					assert.equal(threat.system.disturbingPresence.dt, 14);
+					assert.equal(threat.system.attributes.disturbingPresence.dt, 14);
 				});
 				it("disturbingPresence.mentalDamage persiste como '1d6'", () => {
-					assert.equal(threat.system.disturbingPresence.mentalDamage, "1d6");
+					assert.equal(threat.system.attributes.disturbingPresence.mentalDamage, "1d6");
 				});
 				it("disturbingPresence.immuneNex persiste como 25", () => {
-					assert.equal(threat.system.disturbingPresence.immuneNex, 25);
+					assert.equal(threat.system.attributes.disturbingPresence.immuneNex, 25);
 				});
 			});
 
@@ -198,13 +198,13 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("fireDamage.vulnerable persiste como true", () => {
-					assert.isTrue(threat.system.resistances.fireDamage.vulnerable);
+					assert.isTrue(threat.system.traits.resistances.fireDamage.vulnerable);
 				});
 				it("deathDamage.immune persiste como true", () => {
-					assert.isTrue(threat.system.resistances.deathDamage.immune);
+					assert.isTrue(threat.system.traits.resistances.deathDamage.immune);
 				});
 				it("cuttingDamage.value persiste como 3", () => {
-					assert.equal(threat.system.resistances.cuttingDamage.value, 3);
+					assert.equal(threat.system.traits.resistances.cuttingDamage.value, 3);
 				});
 			});
 

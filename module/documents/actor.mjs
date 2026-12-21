@@ -68,16 +68,17 @@ export class OrdemActor extends Actor {
 		if (this.type === "agent") {
 			this._prepareItemsDerivedData(this, this.system);
 			this._prepareActorSpaces(this);
-			// Defense must run after items and spaces — both mutate system.defense.value
+			// Defense must run after items and spaces — both mutate system.attributes.ac.value
 			const sys = this.system;
+			const ac = sys.attributes.ac;
 			const result = calculateDefense(
-				sys.defense.value,
+				ac.value + (Number(ac.bonus) || 0),
 				sys.attributes.dex.value,
 				sys.skills.reflexes.degree.value,
 				sys.skills.reflexes.mod || 0
 			);
-			sys.defense.value = result.value;
-			sys.defense.dodge = result.dodge;
+			ac.value = result.value;
+			ac.dodge = result.dodge;
 
 			this._calculateMaxHP();
 		}
@@ -104,15 +105,11 @@ export class OrdemActor extends Actor {
 
 		if (isCalcActive) {
 			const maxStatus = calculateStatusMaxima(vig, pre, progress, withoutSanity, classStats);
-			const pvBonus = Number(this.system.PV.bonus) || 0;
-			const peBonus = Number(this.system.PE.bonus) || 0;
-			const pdBonus = Number(this.system.PD.bonus) || 0;
-			const sanBonus = Number(this.system.SAN.bonus) || 0;
-
-			this.system.PV.max = maxStatus.PV_max + pvBonus;
-			this.system.PE.max = maxStatus.PE_max + peBonus;
-			this.system.PD.max = maxStatus.PD_max + pdBonus;
-			this.system.SAN.max = maxStatus.SAN_max + sanBonus;
+			const { hp, pe, pd, san } = this.system.attributes;
+			hp.max = maxStatus.PV_max + (Number(hp.bonus) || 0);
+			pe.max = maxStatus.PE_max + (Number(pe.bonus) || 0);
+			pd.max = maxStatus.PD_max + (Number(pd.bonus) || 0);
+			san.max = maxStatus.SAN_max + (Number(san.bonus) || 0);
 		}
 	}
 
@@ -125,7 +122,7 @@ export class OrdemActor extends Actor {
 	 */
 	_prepareActorSpaces(ActorData) {
 		const system = ActorData.system;
-		const spaces = (system.spaces ??= {});
+		const spaces = (system.attributes.encumbrance ??= {});
 		const FOR = system.attributes.str.value || 0;
 
 		const physicalItems = ["armament", "generalEquipment", "protection"];
@@ -143,9 +140,11 @@ export class OrdemActor extends Actor {
 		spaces.over = result.over;
 		spaces.pctMax = result.pctMax;
 
+		const movement = system.attributes.movement;
+		movement.walk += Number(movement.bonus) || 0;
 		if (result.isOverweight) {
-			system.desloc.value += -3;
-			system.defense.value += -5;
+			movement.walk += -3;
+			system.attributes.ac.value += -5;
 		}
 		if (result.isDoubleOverweight) ui.notifications.warn(game.i18n.localize("WARN.overWeight"));
 	}
@@ -161,7 +160,7 @@ export class OrdemActor extends Actor {
 		const protections = actorData.items.filter((item) => item.type === "protection");
 		for (const p of protections) {
 			if (typeof p.system.defense === "number" && p.system.using.state === true) {
-				system.defense.value += p.system.defense;
+				system.attributes.ac.value += p.system.defense;
 			}
 		}
 	}
@@ -234,17 +233,18 @@ export class OrdemActor extends Actor {
 
 		system.rollInitiative = `${diceFormula} + ${bonus}`;
 
-		// Adiciona referências diretas para Active Effects
-		// Isso permite que variáveis como @NEX.value, @PV.value, etc. funcionem nos efeitos ativos
+		// Atalhos de fórmula: @NEX.value, @PV.value, @defense.value etc. continuam valendo para sempre,
+		// apontando para os caminhos novos (fórmulas escritas por jogadores não têm como ser migradas).
+		const attrs = system.attributes ?? {};
 		return {
 			...system,
 			NEX: system.NEX,
-			PV: system.PV,
-			PE: system.PE,
-			PD: system.PD,
-			SAN: system.SAN,
-			defense: system.defense,
-			desloc: system.desloc,
+			PV: attrs.hp,
+			PE: attrs.pe,
+			PD: attrs.pd,
+			SAN: attrs.san,
+			defense: attrs.ac,
+			desloc: attrs.movement && { value: attrs.movement.walk, bonus: attrs.movement.bonus ?? 0 },
 			attributes: system.attributes,
 			skills: system.skills,
 		};
@@ -255,7 +255,7 @@ export class OrdemActor extends Actor {
 	 *
 	 * @param {number} amount                      Total damage amount before resistances.
 	 * @param {object} [options={}]
-	 * @param {string} [options.damageType]        Key from system.resistances (e.g. "cuttingDamage").
+	 * @param {string} [options.damageType]        Key from system.traits.resistances (e.g. "cuttingDamage").
 	 * @param {boolean} [options.ignoreRD=false]   Bypass damage resistance (Perda de Vida rule).
 	 * @param {boolean} [options.nonLethal=false]  Apply as non-lethal damage (tracked separately).
 	 * @param {number} [options.extraRD=0]         Extra DR (e.g. from a Bloqueio reaction) added to base RD.
@@ -263,8 +263,8 @@ export class OrdemActor extends Actor {
 	 */
 	async applyDamage(amount, { damageType, ignoreRD = false, nonLethal = false, extraRD = 0 } = {}) {
 		const isThreat = this.type === "threat";
-		const resource = isThreat ? this.system.attributes?.hp : this.system.PV;
-		const resistances = this.system.resistances ?? {};
+		const resource = this.system.attributes?.hp;
+		const resistances = this.system.traits?.resistances ?? {};
 
 		const baseRd = (!ignoreRD && damageType && resistances[damageType]?.value) || 0;
 		const totalRd = baseRd + Math.max(0, extraRD || 0);
@@ -295,13 +295,12 @@ export class OrdemActor extends Actor {
 
 		if (!isThreat && nonLethal) {
 			const newNonLethal = (resource.nonLethal ?? 0) + finalDamage;
-			await this.update({ "system.PV.nonLethal": newNonLethal });
+			await this.update({ "system.attributes.hp.nonLethal": newNonLethal });
 			return { finalDamage, blocked, newPV: resource.value, conditions };
 		}
 
 		const newPV = Math.max(0, resource.value - finalDamage);
-		const hpKey = isThreat ? "system.attributes.hp.value" : "system.PV.value";
-		await this.update({ [hpKey]: newPV });
+		await this.update({ "system.attributes.hp.value": newPV });
 
 		if (newPV <= 0) conditions.push("morrendo");
 		if (newPV <= resource.max / 2) conditions.push("machucado");

@@ -43,14 +43,14 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("@NEX.value resolves and adds 50 to PV.max when class calculations are inactive", async () => {
-					const basePV = actor.system.PV.max;
+					const basePV = actor.system.attributes.hp.max;
 
 					await actor.createEmbeddedDocuments("ActiveEffect", [
 						{
 							name: "[Quench] AE @NEX",
 							changes: [
 								{
-									key: "system.PV.max",
+									key: "system.attributes.hp.max",
 									mode: CONST.ACTIVE_EFFECT_MODES.ADD,
 									value: "@NEX.value",
 								},
@@ -60,18 +60,18 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PV.max, basePV + 50);
+					assert.equal(actor.system.attributes.hp.max, basePV + 50);
 				});
 
 				it("@attributes.dex.value resolves and adds 3 to PV.max when class calculations are inactive", async () => {
-					const basePV = actor.system.PV.max;
+					const basePV = actor.system.attributes.hp.max;
 
 					await actor.createEmbeddedDocuments("ActiveEffect", [
 						{
 							name: "[Quench] AE @dex",
 							changes: [
 								{
-									key: "system.PV.max",
+									key: "system.attributes.hp.max",
 									mode: CONST.ACTIVE_EFFECT_MODES.ADD,
 									value: "@attributes.dex.value",
 								},
@@ -81,11 +81,11 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PV.max, basePV + 3);
+					assert.equal(actor.system.attributes.hp.max, basePV + 3);
 				});
 
 				it("disabled AE has no effect", async () => {
-					const basePV = actor.system.PV.max;
+					const basePV = actor.system.attributes.hp.max;
 
 					await actor.createEmbeddedDocuments("ActiveEffect", [
 						{
@@ -93,7 +93,7 @@ Hooks.once("quenchReady", (quench) => {
 							disabled: true,
 							changes: [
 								{
-									key: "system.PV.max",
+									key: "system.attributes.hp.max",
 									mode: CONST.ACTIVE_EFFECT_MODES.ADD,
 									value: "999",
 								},
@@ -103,18 +103,18 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PV.max, basePV);
+					assert.equal(actor.system.attributes.hp.max, basePV);
 				});
 
 				it("two ADD effects on the same key stack — PE.max increases by 5+3", async () => {
-					const basePE = actor.system.PE.max;
+					const basePE = actor.system.attributes.pe.max;
 
 					await actor.createEmbeddedDocuments("ActiveEffect", [
 						{
 							name: "[Quench] AE Stack 1",
 							changes: [
 								{
-									key: "system.PE.max",
+									key: "system.attributes.pe.max",
 									mode: CONST.ACTIVE_EFFECT_MODES.ADD,
 									value: "5",
 								},
@@ -124,7 +124,7 @@ Hooks.once("quenchReady", (quench) => {
 							name: "[Quench] AE Stack 2",
 							changes: [
 								{
-									key: "system.PE.max",
+									key: "system.attributes.pe.max",
 									mode: CONST.ACTIVE_EFFECT_MODES.ADD,
 									value: "3",
 								},
@@ -134,7 +134,7 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PE.max, basePE + 8);
+					assert.equal(actor.system.attributes.pe.max, basePE + 8);
 				});
 			});
 
@@ -184,14 +184,14 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("PV.bonus AE increases derived PV.max and responds to disabled state", async () => {
-					const basePV = actor.system.PV.max;
+					const basePV = actor.system.attributes.hp.max;
 
 					const [effect] = await actor.createEmbeddedDocuments("ActiveEffect", [
 						{
 							name: "[Quench] AE Derived PV Bonus",
 							changes: [
 								{
-									key: "system.PV.bonus",
+									key: "system.attributes.hp.bonus",
 									mode: CONST.ACTIVE_EFFECT_MODES.ADD,
 									value: "5",
 								},
@@ -203,7 +203,11 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PV.max, basePV + 5, "PV.bonus must be included in the derived PV.max calculation");
+					assert.equal(
+						actor.system.attributes.hp.max,
+						basePV + 5,
+						"PV.bonus must be included in the derived PV.max calculation"
+					);
 
 					await actor.updateEmbeddedDocuments("ActiveEffect", [
 						{
@@ -214,7 +218,11 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PV.max, basePV, "Disabling the effect must remove its contribution from PV.max");
+					assert.equal(
+						actor.system.attributes.hp.max,
+						basePV,
+						"Disabling the effect must remove its contribution from PV.max"
+					);
 
 					await actor.updateEmbeddedDocuments("ActiveEffect", [
 						{
@@ -225,7 +233,11 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PV.max, basePV + 5, "Re-enabling the effect must restore its contribution to PV.max");
+					assert.equal(
+						actor.system.attributes.hp.max,
+						basePV + 5,
+						"Re-enabling the effect must restore its contribution to PV.max"
+					);
 				});
 			});
 
@@ -259,7 +271,7 @@ Hooks.once("quenchReady", (quench) => {
 				});
 
 				it("item with transfer:true AE modifies actor stat via allApplicableEffects()", async () => {
-					const basePV = actor.system.PV.max;
+					const basePV = actor.system.attributes.hp.max;
 
 					await actor.createEmbeddedDocuments("Item", [
 						{
@@ -274,7 +286,7 @@ Hooks.once("quenchReady", (quench) => {
 									transfer: true,
 									changes: [
 										{
-											key: "system.PV.max",
+											key: "system.attributes.hp.max",
 											mode: CONST.ACTIVE_EFFECT_MODES.ADD,
 											value: "7",
 										},
@@ -286,7 +298,7 @@ Hooks.once("quenchReady", (quench) => {
 
 					actor = refetch(actor);
 
-					assert.equal(actor.system.PV.max, basePV + 7);
+					assert.equal(actor.system.attributes.hp.max, basePV + 7);
 				});
 
 				it("allApplicableEffects() returns more effects than actor.effects when items have AEs", () => {

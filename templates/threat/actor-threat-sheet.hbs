@@ -44,8 +44,8 @@
 				</div>
 				<div class="class-box">
 					<label>{{localize "op.size"}}</label>
-					<select name="system.size">
-						{{selectOptions threatSizes selected=system.size localize=true}}
+					<select name="system.traits.size">
+						{{selectOptions threatSizes selected=system.traits.size localize=true}}
 					</select>
 				</div>
 			</div>
@@ -67,8 +67,8 @@
 							<label>DT</label>
 							<input
 								type="number"
-								name="system.disturbingPresence.dt"
-								value="{{system.disturbingPresence.dt}}"
+								name="system.attributes.disturbingPresence.dt"
+								value="{{system.attributes.disturbingPresence.dt}}"
 								placeholder="0"
 							/>
 						</div>
@@ -76,8 +76,8 @@
 							<label>Dano <i class="fa-solid fa-brain rollable pointer" data-action="onRollMentalDamage"></i></label>
 							<input
 								type="text"
-								name="system.disturbingPresence.mentalDamage"
-								value="{{system.disturbingPresence.mentalDamage}}"
+								name="system.attributes.disturbingPresence.mentalDamage"
+								value="{{system.attributes.disturbingPresence.mentalDamage}}"
 								placeholder="2d6"
 							/>
 						</div>
@@ -102,7 +102,7 @@
 					<div class="resource defense-box">
 						<label class="resource-label">{{localize "op.defense"}}</label>
 						<div class="resource-content">
-							<input type="text" name="system.defense.value" value="{{system.defense.value}}" data-dtype="Number" />
+							<input type="text" name="system.attributes.ac.value" value="{{system.attributes.ac.value}}" data-dtype="Number" />
 						</div>
 					</div>
 					<div class="resource movement-box">

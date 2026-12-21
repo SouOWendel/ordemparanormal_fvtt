@@ -62,16 +62,16 @@
 		{{/each}}
 	</div>
 
-	<footer class="op-spaces {{ternary system.spaces.pctMax 'op-spaces--overburdened' ''}}">
+	<footer class="op-spaces {{ternary system.attributes.encumbrance.pctMax 'op-spaces--overburdened' ''}}">
 		<div class="op-spaces__row">
 			<span class="op-spaces__label">
 				<span class="op-spaces__icon" aria-hidden="true"></span>
-				{{#if system.spaces.pctMax}}{{localize "WARN.overweightAlert"}}{{else}}{{localize
+				{{#if system.attributes.encumbrance.pctMax}}{{localize "WARN.overweightAlert"}}{{else}}{{localize
 						"op.sheetV2.availableSpaces"
 					}}{{/if}}
 			</span>
-			<span class="op-spaces__count">{{system.spaces.value}} / {{system.spaces.max}}</span>
+			<span class="op-spaces__count">{{system.attributes.encumbrance.value}} / {{system.attributes.encumbrance.max}}</span>
 		</div>
-		<div class="op-spaces__bar" style="--op-espacos-progresso: {{system.spaces.pct}}%"></div>
+		<div class="op-spaces__bar" style="--op-espacos-progresso: {{system.attributes.encumbrance.pct}}%"></div>
 	</footer>
 </section>

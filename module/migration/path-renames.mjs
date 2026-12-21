@@ -23,10 +23,39 @@
 
 /**
  * Mudanças de caminho, na ordem em que devem ser aplicadas.
- * Vazio na Fase 0: nenhum caminho mudou ainda.
+ *
+ * Um renome pode mover um objeto inteiro (`PV` → `attributes.hp`) e o seguinte trocar uma chave
+ * dentro dele (`attributes.movement.value` → `attributes.movement.walk`): as camadas aplicam as
+ * entradas em sequência.
+ *
+ * Renomes de agente vêm antes dos de ameaça: os efeitos de itens não sabem o tipo do ator e usam
+ * a primeira entrada que casar.
  * @type {PathRename[]}
  */
-export const PATH_RENAMES = [];
+export const PATH_RENAMES = [
+	// Fase 1 — recursos, defesa, deslocamento, carga e DT de rituais do agente.
+	...[
+		["PV", "attributes.hp"],
+		["PE", "attributes.pe"],
+		["SAN", "attributes.san"],
+		["PD", "attributes.pd"],
+		["defense", "attributes.ac"],
+		["desloc", "attributes.movement"],
+		["attributes.movement.value", "attributes.movement.walk"],
+		["spaces", "attributes.encumbrance"],
+		["ritual", "attributes.ritual"],
+		["attributes.ritual.DT", "attributes.ritual.dc"],
+	].map(([from, to]) => ({ version: "9.0.0", documentName: "Actor", types: ["agent"], from, to })),
+
+	// Fase 1 — os mesmos conceitos na ameaça.
+	...[
+		["defense.value", "attributes.ac.value"],
+		["attributes.movement.unit", "attributes.movement.units"],
+		["disturbingPresence", "attributes.disturbingPresence"],
+		["resistances", "traits.resistances"],
+		["size", "traits.size"],
+	].map(([from, to]) => ({ version: "9.0.0", documentName: "Actor", types: ["threat"], from, to })),
+];
 
 /* -------------------------------------------- */
 /*  Utilitários de caminho                      */
@@ -141,11 +170,25 @@ export function migrateSourcePaths(source, renames) {
 	for (const { from, to } of renames) {
 		const value = getPath(source, from);
 		if (value === undefined) continue;
-		if (getPath(source, to) === undefined) setPath(source, to, value);
+		const current = getPath(source, to);
+		if (current === undefined) setPath(source, to, value);
+		else if (_isPlainObject(current) && _isPlainObject(value)) _fillMissing(current, value);
 		deletePath(source, from);
 		changed = true;
 	}
 	return changed;
+}
+
+function _isPlainObject(value) {
+	return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+/** Copia para `target` as chaves de `source` que ele ainda não tem, em profundidade. O destino vence. */
+function _fillMissing(target, source) {
+	for (const [key, value] of Object.entries(source)) {
+		if (!Object.hasOwn(target, key)) target[key] = value;
+		else if (_isPlainObject(target[key]) && _isPlainObject(value)) _fillMissing(target[key], value);
+	}
 }
 
 /* -------------------------------------------- */

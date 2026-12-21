@@ -210,7 +210,7 @@ export default function () {
 						mincolor: "#ff1a1a",
 						maxcolor: "#80ff00",
 						position: "bottom-outer",
-						attribute: "PV",
+						attribute: "attributes.hp",
 						label: "PV",
 						style: "fraction",
 						ownerVisibility: CONST.TOKEN_DISPLAY_MODES.HOVER,
@@ -221,7 +221,7 @@ export default function () {
 						mincolor: "#242899",
 						maxcolor: "#66a8ff",
 						position: "bottom-outer",
-						attribute: "PE",
+						attribute: "attributes.pe",
 						label: "PE",
 						style: "fraction",
 						ownerVisibility: CONST.TOKEN_DISPLAY_MODES.HOVER,
@@ -232,7 +232,7 @@ export default function () {
 						mincolor: "#000000",
 						maxcolor: "#000000",
 						position: "bottom-outer",
-						attribute: "SAN",
+						attribute: "attributes.san",
 						label: "SAN",
 						style: "fraction",
 						ownerVisibility: CONST.TOKEN_DISPLAY_MODES.HOVER,
@@ -417,14 +417,9 @@ export default function () {
 			// (cada jogador só vê o do próprio personagem). Decisão pura em
 			// helpers/visibility.mjs#shouldShowCombatantHP (unit-testada).
 			if (!shouldShowCombatantHP(actor, game.user.isGM, actor.isOwner)) continue;
-			let hp = null;
-			if (actor.type === "agent") {
-				const pv = actor.system.PV;
-				if (pv) hp = { value: pv.value, max: pv.max };
-			} else if (actor.type === "threat") {
-				const hpSys = actor.system.attributes?.hp;
-				if (hpSys) hp = { value: hpSys.value, max: hpSys.max };
-			}
+			// Agente e ameaça guardam os PV no mesmo caminho.
+			const hpSys = actor.system.attributes?.hp;
+			const hp = hpSys ? { value: hpSys.value, max: hpSys.max } : null;
 			if (!hp || !hp.max) continue;
 			const pct = hp.value / hp.max;
 			const color = pct > 0.5 ? "#2e7d32" : pct > 0.25 ? "#f57c00" : "#c62828";
