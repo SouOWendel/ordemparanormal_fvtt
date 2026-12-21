@@ -417,6 +417,24 @@ A tabela de caminhos agora aceita um campo movido para dentro dele mesmo (`descr
 
 Como esses valores mudam de formato sem mudar de caminho, não entram na tabela de caminhos: ficam em `module/migration/item-values.mjs`, usado pelo `migrateData` dos itens, pelo `migrateWorld` e pelo `utils/migrate-packs.mjs`. "Corpo a Corpo" no alcance vira vazio (o tipo da arma já diz que é corpo a corpo); um texto livre que não corresponde a nenhuma chave fica como está e aparece como texto.
 
+### 6.5 Estado da Fase 4
+
+**Feito nesta branch.**
+
+- **Guia para autores de macros e módulos:** `docs/guia-migracao-9.0.md`. Explica o que continua funcionando até a 10.0, o que muda sem compatibilidade (descrição como objeto, crítico, alcance, categoria, custo, `getChatData`, classe/origem/trilha, notas da ameaça) e traz exemplos de antes e depois.
+- **Tabela completa de caminhos gerada pelo código:** `node utils/rename-table.mjs --write` reescreve a tabela do guia a partir de `PATH_RENAMES`. Um teste (`tests/unit/migration/rename-table.test.mjs`) falha se alguém mudar a tabela de caminhos sem atualizar o guia. O bloco gerado fica entre `prettier-ignore` para o Prettier não realinhar as colunas.
+
+**Adiado.**
+
+- **Integrações com módulos** (Item Piles, Combat Tracker Dock e Monk's TokenBar): ficaram para depois, na [#120](https://github.com/SouOWendel/ordemparanormal_fvtt/issues/120).
+- **Renomes opcionais dos itens** (decisão 7, Fase 3c): pulados por enquanto.
+
+**Para remover na 10.0.**
+
+- Os _shims_ de `applyPathShims` (os getters dos caminhos antigos e o aviso de `logCompatibilityWarning`).
+- Os campos antigos `class`, `origin` e `trilha` do `AgentData`, já esvaziados pela migração.
+- As entradas da tabela de caminhos continuam no `migrateData` e no `migrateWorld` depois da 10.0, para quem pular versões; só os _shims_ saem.
+
 ## 7. Decisões em aberto
 
 1. **`attributes.ac` ou `attributes.defense`?** Para `hp` há evidência forte (Health Estimate, Monk's TokenBar); para `ac` não há, e o ganho é só a familiaridade para quem conhece o DND5e. Sugestão: `ac`, pela consistência que a issue pede.
@@ -425,8 +443,8 @@ Como esses valores mudam de formato sem mudar de caminho, não entram na tabela 
 4. **Perícias da ameaça:** as mesmas 28 do agente ou um subconjunto (hoje são 8).
 5. **(Decidida: procurar o item no compêndio e usá-lo, ou deixar vazio, na Fase 2.) Textos antigos de classe, origem e trilha:** criar o item do compêndio quando o texto corresponder a um item conhecido, ou só avisar o mestre.
 6. **Prazo dos _shims_:** até a 10.0 (sugestão) ou por um tempo fixo.
-7. **Itens no formato DND5e completo** (os renomes opcionais da seção 4.5), ou só as mudanças com ganho direto e a normalização.
-8. **Integrações:** o sistema registra integrações onde há API (Item Piles) e abre PRs nos módulos, ou isso fica para a comunidade.
+7. **(Adiada: a Fase 3c foi pulada.) Itens no formato DND5e completo** (os renomes opcionais da seção 4.5), ou só as mudanças com ganho direto e a normalização.
+8. **(Adiada para a [#120](https://github.com/SouOWendel/ordemparanormal_fvtt/issues/120).) Integrações:** o sistema registra integrações onde há API (Item Piles) e abre PRs nos módulos, ou isso fica para a comunidade.
 
 ## 8. Validação (#91)
 
