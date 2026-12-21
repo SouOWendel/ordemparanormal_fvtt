@@ -170,8 +170,8 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 	async _onOpenCompendiumEntry(event) {
 		const parent = event.currentTarget.closest("li") ?? event.currentTarget;
 		const skill = parent.dataset.key ?? null;
-		if (!skill || !CONFIG.op.skillCompendiumEntries[skill]) return;
-		const entryKey = CONFIG.op.skillCompendiumEntries[skill];
+		if (!skill || !CONFIG.op.CompendiumEntries[skill]) return;
+		const entryKey = CONFIG.op.CompendiumEntries[skill];
 		await foundry.documents.collections.Journal._showEntry(entryKey, true);
 	}
 

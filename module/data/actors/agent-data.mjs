@@ -7,37 +7,10 @@ import {
 	calculatePatent,
 	calculateRitualDT,
 } from "../../helpers/actor-calculations.mjs";
+import { SKILL_ABILITIES, skillRules, skillTotal } from "../../helpers/skill-definitions.mjs";
 
-const defaultAttrs = {
-	fighting: "str",
-	aim: "dex",
-	resilience: "vit",
-	reflexes: "dex",
-	will: "pre",
-	initiative: "dex",
-	perception: "pre",
-	freeSkill: "int",
-	acrobatics: "dex",
-	animal: "pre",
-	arts: "pre",
-	athleticism: "str",
-	relevance: "int",
-	sciences: "int",
-	crime: "dex",
-	diplomacy: "pre",
-	deception: "pre",
-	stealth: "dex",
-	intimidation: "pre",
-	intuition: "pre",
-	investigation: "int",
-	medicine: "int",
-	occultism: "int",
-	driving: "dex",
-	religion: "pre",
-	survival: "int",
-	tactics: "int",
-	technology: "int",
-};
+// Atributo-base de cada perícia (fonte única em helpers/skill-definitions.mjs).
+const defaultAttrs = SKILL_ABILITIES;
 
 function resourceField(valueInit, maxInit, extras = {}) {
 	const fields = foundry.data.fields;
@@ -248,12 +221,15 @@ export class AgentData extends OrdemDataModel {
 					);
 				}
 
-				const overLoad = skill?.conditions?.load || false;
-				const needTraining = skill?.conditions?.trained || false;
+				// Regras vêm da definição da perícia, não do que ficou gravado no ator
+				// (agentes criados sem o template.json gravavam tudo como false).
+				const { loadPenalty: overLoad, trainedOnly: needTraining } = skillRules(keySkill, skill);
+				skill.conditions = { ...skill.conditions, load: overLoad, trained: needTraining };
 
 				if (!skill.degree) skill.degree = { value: 0, label: "untrained" };
 
 				skill.degree.value = calculateSkillProficiency(skill.degree.label);
+				skill.total = skillTotal(skill);
 
 				if (keySkill === "freeSkill" && skill.name) {
 					skill.label = skill.name + (overLoad ? "+" : needTraining ? "*" : "");

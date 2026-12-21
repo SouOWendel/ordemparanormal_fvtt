@@ -415,6 +415,7 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 	_prepareSkillTotals(skills = {}) {
 		return Object.fromEntries(
 			Object.entries(skills).map(([key, skill]) => {
+				if (Number.isFinite(skill.total)) return [key, skill.total];
 				const degree = Number(skill.degree?.value ?? 0);
 				const bonuses = Number(skill.value ?? 0);
 				const modifier = Number(skill.mod ?? 0);

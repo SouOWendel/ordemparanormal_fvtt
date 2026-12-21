@@ -1,3 +1,5 @@
+import { SKILL_DEFINITIONS } from "./skill-definitions.mjs";
+
 export const op = {};
 
 // Define constants here, such as:
@@ -482,3 +484,16 @@ op.CompendiumEntries = {
 	class: "ordemparanormal.classes",
 	path: "ordemparanormal.paths",
 };
+
+/**
+ * Regras de cada perícia (atributo-base, carga e treino), com rótulo e referência do livro.
+ * Formato do `CONFIG.DND5E.skills`: `{ acrobatics: { label, ability, loadPenalty, trainedOnly, reference } }`.
+ * `op.skills` continua sendo o mapa de rótulos, por compatibilidade.
+ * @type {Record<string, {label: string, ability: string, loadPenalty: boolean, trainedOnly: boolean, reference: string}>}
+ */
+op.skillDefinitions = Object.fromEntries(
+	Object.entries(SKILL_DEFINITIONS).map(([key, definition]) => [
+		key,
+		{ ...definition, label: op.skills[key], reference: op.CompendiumEntries[key] },
+	])
+);

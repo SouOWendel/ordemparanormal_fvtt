@@ -1,16 +1,9 @@
 import { OrdemDataModel } from "../abstract/ordem-data-model.mjs";
 import { calculateSkillProficiency } from "../../helpers/actor-calculations.mjs";
+import { SKILL_ABILITIES, skillTotal } from "../../helpers/skill-definitions.mjs";
 
-const defaultAttrs = {
-	fighting: "str",
-	aim: "dex",
-	resilience: "vit",
-	reflexes: "dex",
-	will: "pre",
-	initiative: "dex",
-	perception: "pre",
-	freeSkill: "int",
-};
+// Atributo-base de cada perícia (fonte única em helpers/skill-definitions.mjs).
+const defaultAttrs = SKILL_ABILITIES;
 
 function skillField(defaultAttr = "dex") {
 	const fields = foundry.data.fields;
@@ -195,6 +188,7 @@ export class ThreatData extends OrdemDataModel {
 				} else {
 					skill.degree.value = calculateSkillProficiency(skill.degree.label);
 				}
+				skill.total = skillTotal(skill);
 
 				if (keySkill === "freeSkill" && skill.name) {
 					skill.label = skill.name;
