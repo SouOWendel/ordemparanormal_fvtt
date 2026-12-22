@@ -329,17 +329,16 @@ function makeAgent(overrides = {}) {
 }
 
 function attachClassItemParent(agent, classSystemOverrides = {}) {
-	agent.parent = {
-		itemTypes: {
-			class: [
-				{
-					system: {
-						isSurvivor: false,
-						...classSystemOverrides,
-					},
-				},
-			],
+	const classItem = {
+		type: "class",
+		system: {
+			isSurvivor: false,
+			...classSystemOverrides,
 		},
+	};
+	agent.parent = {
+		items: [classItem],
+		itemTypes: { class: [classItem] },
 	};
 	return agent;
 }

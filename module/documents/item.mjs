@@ -7,6 +7,7 @@
 
 import { getReactionEligibility } from "../helpers/reaction-helpers.mjs";
 import { damageRecipients } from "../helpers/visibility.mjs";
+import { findLatestItemCard } from "../helpers/item-card-index.mjs";
 
 /**
  * Wrapper sobre `damageRecipients` que injeta `game.users` atual. O helper puro
@@ -510,9 +511,7 @@ export class OrdemItem extends Item {
 			// botão de dano, exatamente o sintoma que o reviewer reportou.
 			if (hitResult) {
 				const itemId = this.id;
-				const cardMsg = [...game.messages]
-					.reverse()
-					.find((m) => m.content?.includes(`data-item-id="${itemId}"`) && m.content?.includes("chat-card item-card"));
+				const cardMsg = findLatestItemCard(itemId);
 				if (cardMsg) {
 					const previous = cardMsg.getFlag("ordemparanormal", "hitResult") ?? null;
 					const volleyId = options._volleyId ?? null;

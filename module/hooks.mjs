@@ -1,6 +1,7 @@
 import chatCommands from "./chat/chat-commands.mjs";
 import { OrdemItem } from "./documents/item.mjs";
 import { shouldShowCombatantHP } from "./helpers/visibility.mjs";
+import { findLatestItemCardByAuthor, registerItemCardIndex } from "./helpers/item-card-index.mjs";
 
 // Module-level barrier for async effect expirations.
 //
@@ -32,6 +33,18 @@ export function getPendingExpirations() {
 // e o efeito sobrevive até que algum outro update force uma re-checagem (era
 // exatamente o sintoma de "só expira ao voltar uma rodada"). Aqui usamos
 // `updateData.round ?? combat.round`.
+/**
+ * Whether an actor update touches the HP shown in the combat tracker
+ * (PV for agents, attributes.hp for threats).
+ * @param {object} changes  The differential update data.
+ * @returns {boolean}
+ */
+export function changesCombatantHP(changes) {
+	const system = changes?.system;
+	if (!system) return false;
+	return "PV" in system || ("attributes" in system && "hp" in (system.attributes ?? {}));
+}
+
 async function _runExpireTemporaryEffects(combat, updateData = {}) {
 	if (!game.user.isGM) return;
 	const firstGM = game.users.find((u) => u.isGM && u.active);
@@ -101,11 +114,18 @@ async function _runExpireTemporaryEffects(combat, updateData = {}) {
 			/* tracker may be closed */
 		}
 	}
+	// One server round trip for every expiration notice instead of one per effect.
+	const notices = [];
 	for (const { actor, names } of namesByActor.values()) {
 		for (const name of names) {
-			ChatMessage.create({
-				content: game.i18n.format("op.effectExpired", { effect: name, actor: actor.name }),
-			});
+			notices.push({ content: game.i18n.format("op.effectExpired", { effect: name, actor: actor.name }) });
+		}
+	}
+	if (notices.length) {
+		try {
+			await ChatMessage.implementation.createDocuments(notices);
+		} catch (err) {
+			console.warn("ordemparanormal | falha ao anunciar efeitos expirados", err);
 		}
 	}
 }
@@ -124,6 +144,9 @@ function _expireTemporaryEffects(combat, updateData) {
 export default function () {
 	// Register chat commands (/dt, /oposto)
 	chatCommands();
+
+	// Keep the item card index in sync with created and deleted messages
+	registerItemCardIndex();
 
 	// Messages are rendered separately in the chat log, notifications, and popouts.
 	Hooks.on("renderChatMessageHTML", (_message, html) => OrdemItem.chatListeners(html));
@@ -387,9 +410,7 @@ export default function () {
 	// Re-render the most recent item card when targeting changes so target-info stays current
 	Hooks.on("targetToken", (user, _token, _targeted) => {
 		if (user.id !== game.user?.id) return;
-		const msg = [...(game.messages ?? [])]
-			.reverse()
-			.find((m) => m.author?.id === user.id && m.content?.includes("chat-card item-card"));
+		const msg = findLatestItemCardByAuthor(user.id);
 		if (!msg) return;
 		// Foundry v13: ui.chat.updateMessage re-renders the message HTML in-place
 		if (ui.chat?.updateMessage) {
@@ -451,8 +472,12 @@ export default function () {
 	// updated — without this filter we'd fire a tracker render on every actor
 	// mutation in the world (effect application, sheet edits, module flag
 	// updates, etc.), which is visible as UI stutter when many actors are loaded.
-	Hooks.on("updateActor", (actor) => {
+	// Only HP changes affect what the tracker shows, and bursts of updates (e.g. damage
+	// to several combatants) collapse into a single render.
+	const renderCombatTracker = foundry.utils.debounce(() => ui.combat?.render(), 100);
+	Hooks.on("updateActor", (actor, changes) => {
+		if (!changesCombatantHP(changes)) return;
 		if (!game.combat?.combatants.some((c) => c.actor?.id === actor.id)) return;
-		ui.combat?.render();
+		renderCombatTracker();
 	});
 }

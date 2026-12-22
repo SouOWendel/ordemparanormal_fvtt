@@ -6,6 +6,7 @@
  * to chat messages and actor flags happen on the GM side.
  */
 
+import { findLatestItemCard } from "./item-card-index.mjs";
 import {
 	getDodgeReactionBonus,
 	getReactionEligibility,
@@ -371,9 +372,7 @@ async function syncItemCardHitResult(attackMsg, newHitResult) {
 		);
 		return;
 	}
-	const cardMsg = [...game.messages]
-		.reverse()
-		.find((m) => m.content?.includes(`data-item-id="${itemId}"`) && m.content?.includes("chat-card item-card"));
+	const cardMsg = findLatestItemCard(itemId);
 	if (!cardMsg) return;
 
 	const current = cardMsg.getFlag("ordemparanormal", "hitResult");

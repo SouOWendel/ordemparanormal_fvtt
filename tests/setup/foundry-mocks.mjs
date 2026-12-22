@@ -99,6 +99,7 @@ globalThis.foundry = {
 			}
 			return original;
 		},
+		debounce: (fn) => fn,
 		isEmpty: (v) => {
 			if (v === null || v === undefined) return true;
 			if (typeof v === "object") return Object.keys(v).length === 0;

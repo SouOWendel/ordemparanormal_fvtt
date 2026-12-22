@@ -92,7 +92,7 @@ export class OrdemActor extends Actor {
 		const withoutSanity = this.usingWithoutSanityRule || false;
 
 		// Busca a Classe
-		const classItem = this.itemTypes.class[0];
+		const classItem = this.items.find((i) => i.type === "class");
 		const classStats = classItem ? classItem.system : null;
 
 		const isCalcActive = Boolean(classStats) && !this.system.disableCalculations;
@@ -165,10 +165,10 @@ export class OrdemActor extends Actor {
 
 	/** @inheritDoc */
 	applyActiveEffects(phase) {
-		// 1. Preparar dados para rolagem (para resolver variáveis como @NEX.value)
-		// Atenção: Aqui só estarão disponíveis os dados base (prepareBaseData),
-		// pois os dados derivados ainda não foram calculados.
-		const rollData = this.getRollData();
+		// 1. Dados para rolagem (para resolver variáveis como @NEX.value), calculados só
+		// quando algum efeito realmente usa `@`. Atenção: aqui só estarão disponíveis os
+		// dados base (prepareBaseData), pois os dados derivados ainda não foram calculados.
+		let rollData;
 
 		// 2. Iterar sobre todos os efeitos aplicáveis ao ator
 		// (Isso inclui efeitos do próprio ator e efeitos transferidos de itens)
@@ -189,6 +189,7 @@ export class OrdemActor extends Actor {
 					try {
 						// Substitui as variáveis pelos valores reais do ator
 						// Ex: "@NEX.value" vira "50"
+						rollData ??= this.getRollData();
 						const formula = Roll.replaceFormulaData(change.value, rollData);
 
 						// Avalia a expressão matemática com segurança
