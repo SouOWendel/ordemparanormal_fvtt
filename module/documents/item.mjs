@@ -17,6 +17,9 @@ function _damageRecipients(targetActor) {
 	return damageRecipients(targetActor, game.users ?? []);
 }
 
+/** Documentos cujo `body` já tem o listener dos cards de item. */
+const chatCardHosts = new WeakSet();
+
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
@@ -48,27 +51,23 @@ export class OrdemItem extends Item {
 	/* -------------------------------------------- */
 
 	/**
-	 * Apply listeners to chat messages.
-	 * @param {HTML} html  Rendered chat message.
+	 * Liga as ações dos cards de item com um único listener delegado por documento, em
+	 * vez de um listener em cada mensagem renderizada. O listener fica no `body` do
+	 * documento da mensagem, então cobre o chat, os popouts e as janelas destacadas, e
+	 * continua valendo quando o Foundry troca o nó de uma mensagem.
+	 * @param {HTMLElement} html  Rendered chat message.
 	 */
 	static chatListeners(html) {
-		// Remove listener antigo se existir para evitar duplicação
-		if (html._ordemListener) {
-			html.removeEventListener("click", html._ordemListener);
-		}
-
-		// Cria e armazena o listener
-		html._ordemListener = (event) => {
-			if (!event.target.closest(".card-buttons button")) return;
-			// Skip chat command cards (/dt, /oposto) — they have their own click handlers
+		const host = html?.ownerDocument?.body;
+		if (!host || chatCardHosts.has(host)) return;
+		chatCardHosts.add(host);
+		host.addEventListener("click", (event) => {
+			if (!event.target.closest?.(".card-buttons button")) return;
+			// Cards de comando (/dt, /oposto) têm seus próprios handlers.
 			const card = event.target.closest(".chat-card");
 			if (card?.classList.contains("dt-card") || card?.classList.contains("oposto-request")) return;
 			this._onChatCardAction(event);
-		};
-
-		html.addEventListener("click", html._ordemListener);
-		// html.querySelector('.card-buttons button').addEventListener('click', this._onChatCardAction.bind(this));
-		// html.on('click', '.item-name', this._onChatCardToggleContent.bind(this));
+		});
 	}
 
 	/* -------------------------------------------- */

@@ -571,9 +571,6 @@ function attachChatCommandListenerOnce(host) {
 }
 
 /**
- * Adds a datalist helper for suggesting valid Actor attribute keys in the ActiveEffect config dialog.
- */
-/**
  * Attribute keys offered as suggestions in the Active Effect config. Actor schemas
  * don't change during a session, so the list is built once, on first use.
  * @type {{key: string, label: string}[]|null}
@@ -594,6 +591,7 @@ function getAttributeKeyOptions() {
 	return attributeKeyOptions;
 }
 
+/** Suggests valid Actor attribute keys in the Active Effect config dialog. */
 Hooks.on("renderActiveEffectConfig", (_activeEffectConfig, html) => {
 	const effectsSection = html.querySelector("section[data-tab='changes']");
 	if (!effectsSection) return;

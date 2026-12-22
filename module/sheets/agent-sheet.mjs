@@ -2,6 +2,7 @@ import ContextMenu5e from "../applications/context-menu.mjs";
 import { calculatePatent } from "../helpers/actor-calculations.mjs";
 import { getSkillBonus, isTrainedIn } from "../helpers/reaction-helpers.mjs";
 import { OrdemActorSheet } from "./actor-sheet.mjs";
+import { delegate } from "../helpers/delegate.mjs";
 import {
 	compareListItems,
 	countActiveGroups,
@@ -523,6 +524,13 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		await super._onFirstRender(context, options);
 		this._createContextMenu(this._getItemContextOptions, ".op-item-list .op-item[data-item-id]", { fixed: true });
 		this._createContextMenu(this._getEffectContextOptions, ".op-item-list .op-item[data-effect-id]", { fixed: true });
+		delegate(this.element, "click", "[data-item-options]", ContextMenu5e.triggerEvent);
+		// Botão direito no indicador volta um grau.
+		delegate(this.element, "contextmenu", ".op-skill__degree", (event, button) => {
+			event.preventDefault();
+			this._cycleSkillDegree(button, -1);
+		});
+		this._activateItemTooltips();
 	}
 
 	/**
@@ -630,17 +638,6 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 		this.#menuListeners = new AbortController();
 		for (const tabId of Object.keys(this.#listViews)) this._activateListView(tabId);
 		this._activatePapers();
-		this._activateItemTooltips();
-		for (const button of this.element.querySelectorAll("[data-item-options]")) {
-			button.addEventListener("click", ContextMenu5e.triggerEvent);
-		}
-		// Botão direito no indicador volta um grau.
-		for (const button of this.element.querySelectorAll(".op-skill__degree")) {
-			button.addEventListener("contextmenu", (event) => {
-				event.preventDefault();
-				this._cycleSkillDegree(event.currentTarget, -1);
-			});
-		}
 	}
 
 	/**
@@ -651,17 +648,18 @@ export class OrdemAgentSheet extends OrdemActorSheet {
 	 */
 	_activateItemTooltips() {
 		const delay = game.tooltip.constructor.TOOLTIP_ACTIVATION_MS;
-		for (const image of this.element.querySelectorAll(".op-item-list .op-item__image")) {
-			image.addEventListener("pointerenter", () => {
-				setTimeout(async () => {
-					if (!image.matches(":hover")) return;
-					const item = this.actor.items.get(image.closest("[data-item-id]")?.dataset.itemId);
-					if (!item) return;
-					const html = await this._renderItemTooltip(item);
-					if (image.matches(":hover")) game.tooltip.activate(image, { html, cssClass: "op-agent-v2 op-item-tooltip" });
-				}, delay);
-			});
-		}
+		// `pointerenter` não sobe na árvore; `pointerover` sobe, e ignoramos o movimento
+		// entre elementos dentro da própria imagem.
+		delegate(this.element, "pointerover", ".op-item-list .op-item__image", (event, image) => {
+			if (image.contains(event.relatedTarget)) return;
+			setTimeout(async () => {
+				if (!image.matches(":hover")) return;
+				const item = this.actor.items.get(image.closest("[data-item-id]")?.dataset.itemId);
+				if (!item) return;
+				const html = await this._renderItemTooltip(item);
+				if (image.matches(":hover")) game.tooltip.activate(image, { html, cssClass: "op-agent-v2 op-item-tooltip" });
+			}, delay);
+		});
 	}
 
 	/**
