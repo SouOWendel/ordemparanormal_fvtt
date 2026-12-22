@@ -6,6 +6,7 @@ A 9.0 reorganiza os dados do sistema no formato que o DND5e usa e que muitos mó
 
 - **Caminhos antigos simples** (marcados com "sim" na tabela abaixo): `actor.system.PV.value`, `actor.update({ "system.PV.value": 5 })` e equivalentes continuam respondendo, com um aviso de compatibilidade no console (uma vez por caminho). Eles param de funcionar na 10.0.
 - **Atalhos de fórmula**: `@PV`, `@PE`, `@SAN`, `@PD`, `@defense`, `@desloc` e `@NEX` continuam valendo para sempre, assim como `@attributes.dex.value` e os demais atributos.
+- **Ficha com os dois caminhos:** se o caminho novo já tem valor, ele é mantido. O antigo só preenche chaves que faltam no novo e depois é apagado. Os textos antigos da ameaça são acrescentados ao fim de `details.notes`, sem apagar o que já está lá. Isso vale ao carregar, no `migrateWorld` e no script dos compêndios (testado em `tests/unit/migration/conflicts.test.mjs`).
 - **Macros de script do mundo** são reescritas pela migração. Macros fora do mundo (em módulos, compêndios de terceiros ou copiadas de fóruns) precisam ser atualizadas à mão.
 
 ## O que muda sem compatibilidade
