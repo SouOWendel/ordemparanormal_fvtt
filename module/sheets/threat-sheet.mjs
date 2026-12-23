@@ -127,8 +127,12 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 	 */
 	async _onFirstRender(context, options) {
 		await super._onFirstRender(context, options);
-		// Captura: roda antes do `change` do formulário, que o handler interrompe.
-		delegate(this.element, "change", "input[type='number']", this._onChangeInputOP.bind(this), { capture: true });
+		// Só os campos com `data-name` são gravados por `_onChangeInputOP`, que interrompe o
+		// `change`. Os campos com `name` (VD, DT, ajuste das perícias) ficam com o formulário:
+		// interceptá-los impedia que fossem salvos. Captura: roda antes do formulário.
+		delegate(this.element, "change", "input[type='number'][data-name]", this._onChangeInputOP.bind(this), {
+			capture: true,
+		});
 		delegate(this.element, "contextmenu", ".compendium-event-contextmenu", this._onOpenCompendiumEntry.bind(this));
 	}
 
