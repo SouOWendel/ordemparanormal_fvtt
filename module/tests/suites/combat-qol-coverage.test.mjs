@@ -686,7 +686,7 @@ Hooks.once("quenchReady", (quench) => {
 					assert.exists(msg, "attack message created");
 					await new Promise((r) => setTimeout(r, 300));
 					// Renderizar e inspecionar
-					const html = await msg.getHTML();
+					const html = await msg.renderHTML();
 					const vsDefense = html.querySelector(".vs-defense");
 					assert.exists(vsDefense, "GM must see the .vs-defense span");
 					assert.include(vsDefense.textContent, "12", "defense value (12) appears");

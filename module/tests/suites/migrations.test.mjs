@@ -7,8 +7,15 @@ Hooks.once("quenchReady", (quench) => {
 			const { describe, it, assert } = context;
 
 			function fakeActor(systemOverrides = {}, version = "6.0.0", items = []) {
+				items.forEach((item, index) => (item.id ??= `item${index}`));
 				return {
 					items,
+					// Applies batched embedded updates the same way `item.update` would.
+					async updateEmbeddedDocuments(_type, updates) {
+						for (const { _id, ...data } of updates) {
+							await items.find((item) => item.id === _id)?.update(data);
+						}
+					},
 					_stats: { systemVersion: version },
 					system: {
 						class: "",

@@ -571,12 +571,30 @@ function attachChatCommandListenerOnce(host) {
 }
 
 /**
- * Adds a datalist helper for suggesting valid Actor attribute keys in the ActiveEffect config dialog.
+ * Attribute keys offered as suggestions in the Active Effect config. Actor schemas
+ * don't change during a session, so the list is built once, on first use.
+ * @type {{key: string, label: string}[]|null}
  */
-Hooks.on("renderActiveEffectConfig", (activeEffectConfig, html, data) => {
+let attributeKeyOptions = null;
+
+/** @returns {{key: string, label: string}[]} */
+function getAttributeKeyOptions() {
+	if (attributeKeyOptions) return attributeKeyOptions;
+	const keys = [];
+	for (const model of Object.values(CONFIG.Actor.dataModels)) {
+		model.schema.apply(function () {
+			// eslint-disable-next-line no-invalid-this
+			if (!(this instanceof foundry.data.fields.SchemaField)) keys.push({ key: this.fieldPath, label: this.label });
+		});
+	}
+	attributeKeyOptions = keys.sort((a, b) => a.key.localeCompare(b.key));
+	return attributeKeyOptions;
+}
+
+/** Suggests valid Actor attribute keys in the Active Effect config dialog. */
+Hooks.on("renderActiveEffectConfig", (_activeEffectConfig, html) => {
 	const effectsSection = html.querySelector("section[data-tab='changes']");
 	if (!effectsSection) return;
-	console.log("Adding datalist for attribute keys in ActiveEffect config dialog...");
 
 	const datalist = document.createElement("datalist");
 	datalist.id = "attribute-key-list";
@@ -584,30 +602,12 @@ Hooks.on("renderActiveEffectConfig", (activeEffectConfig, html, data) => {
 	const inputFields = effectsSection.querySelectorAll(".key input");
 	inputFields.forEach((input) => input.setAttribute("list", datalist.id));
 
-	const attributeKeys = [];
-
-	for (const model of Object.values(CONFIG.Actor.dataModels)) {
-		model.schema.apply(function () {
-			// eslint-disable-next-line no-invalid-this
-			if (!(this instanceof foundry.data.fields.SchemaField)) {
-				attributeKeys.push({
-					// eslint-disable-next-line no-invalid-this
-					key: this.fieldPath,
-					// eslint-disable-next-line no-invalid-this
-					label: this.label,
-				});
-			}
-		});
+	for (const { key, label } of getAttributeKeyOptions()) {
+		const option = document.createElement("option");
+		option.value = key;
+		if (label) option.label = label;
+		datalist.appendChild(option);
 	}
-
-	attributeKeys
-		.sort((a, b) => a.key.localeCompare(b.key))
-		.forEach(({ key, label }) => {
-			const option = document.createElement("option");
-			option.value = key;
-			if (label) option.label = label;
-			datalist.appendChild(option);
-		});
 
 	effectsSection.appendChild(datalist);
 });

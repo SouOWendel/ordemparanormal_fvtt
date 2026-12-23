@@ -17,12 +17,13 @@ export default class ChatMessageOP extends ChatMessage {
 	}
 
 	/**
-	 * Handle rendering of a chat message to the log
-	 * @param {ChatLog} app         The ChatLog instance
-	 * @param {HTMLElement} html    Rendered chat message HTML (v13 — native DOM, no jQuery)
-	 * @param {object} data         Data passed to the render context
+	 * Render the message HTML and apply the system's chat card enhancements.
+	 * Since v13 the chat log calls `renderHTML`; the deprecated `getHTML` delegates to it.
+	 * @param {object} [options]    Options forwarded to the core implementation.
+	 * @returns {Promise<HTMLElement>}
+	 * @override
 	 */
-	async getHTML(options = {}) {
+	async renderHTML(options = {}) {
 		const html = await super.renderHTML(options);
 		if (foundry.utils.getType(this.system?.getHTML) === "function") {
 			await this.system.getHTML(html, options);

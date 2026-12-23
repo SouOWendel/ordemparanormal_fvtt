@@ -1,5 +1,6 @@
 /* eslint-disable new-cap */
 import { prepareActiveEffectCategories } from "../helpers/effects.mjs";
+import { delegate } from "../helpers/delegate.mjs";
 import { ResistanceConfig } from "../applications/resistance-config.mjs";
 import { TraitsConfig } from "../applications/traits-config.mjs";
 
@@ -118,15 +119,21 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 	async _onRender(context, options) {
 		await super._onRender(context, options);
 		this.#disableOverrides();
+	}
 
-		for (const input of this.element.querySelectorAll("input[type='number']")) {
-			input.addEventListener("change", this._onChangeInputOP.bind(this));
-		}
-
-		// V13 DOM API (no jQuery)
-		for (const compendiumSkill of this.element.querySelectorAll(".compendium-event-contextmenu")) {
-			compendiumSkill.addEventListener("contextmenu", this._onOpenCompendiumEntry.bind(this));
-		}
+	/**
+	 * Liga os listeners uma única vez no elemento da ficha, que persiste entre as renderizações.
+	 * @override
+	 */
+	async _onFirstRender(context, options) {
+		await super._onFirstRender(context, options);
+		// Só os campos com `data-name` são gravados por `_onChangeInputOP`, que interrompe o
+		// `change`. Os campos com `name` (VD, DT, ajuste das perícias) ficam com o formulário:
+		// interceptá-los impedia que fossem salvos. Captura: roda antes do formulário.
+		delegate(this.element, "change", "input[type='number'][data-name]", this._onChangeInputOP.bind(this), {
+			capture: true,
+		});
+		delegate(this.element, "contextmenu", ".compendium-event-contextmenu", this._onOpenCompendiumEntry.bind(this));
 	}
 
 	/** * Prepara os dados para o Handlebars
@@ -167,11 +174,11 @@ export class OrdemThreatSheet extends api.HandlebarsApplicationMixin(sheets.Acto
 	 * @param {Event} event	 The originating click event
 	 * @private
 	 */
-	async _onOpenCompendiumEntry(event) {
-		const parent = event.currentTarget.closest("li") ?? event.currentTarget;
+	async _onOpenCompendiumEntry(event, target = event.currentTarget) {
+		const parent = target.closest("li") ?? target;
 		const skill = parent.dataset.key ?? null;
-		if (!skill || !CONFIG.op.skillCompendiumEntries[skill]) return;
-		const entryKey = CONFIG.op.skillCompendiumEntries[skill];
+		if (!skill || !CONFIG.op.CompendiumEntries[skill]) return;
+		const entryKey = CONFIG.op.CompendiumEntries[skill];
 		await foundry.documents.collections.Journal._showEntry(entryKey, true);
 	}
 

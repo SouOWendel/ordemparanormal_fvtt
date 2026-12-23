@@ -92,7 +92,7 @@ export class OrdemActor extends Actor {
 		const withoutSanity = this.usingWithoutSanityRule || false;
 
 		// Busca a Classe
-		const classItem = this.itemTypes.class[0];
+		const classItem = this.items.find((i) => i.type === "class");
 		const classStats = classItem ? classItem.system : null;
 
 		const isCalcActive = Boolean(classStats) && !this.system.disableCalculations;
@@ -165,14 +165,19 @@ export class OrdemActor extends Actor {
 
 	/** @inheritDoc */
 	applyActiveEffects(phase) {
-		// 1. Preparar dados para rolagem (para resolver variáveis como @NEX.value)
-		// Atenção: Aqui só estarão disponíveis os dados base (prepareBaseData),
-		// pois os dados derivados ainda não foram calculados.
-		const rollData = this.getRollData();
+		// 1. Dados para rolagem (para resolver variáveis como @NEX.value), calculados só
+		// quando algum efeito realmente usa `@`. Atenção: aqui só estarão disponíveis os
+		// dados base (prepareBaseData), pois os dados derivados ainda não foram calculados.
+		let rollData;
 
 		// 2. Iterar sobre todos os efeitos aplicáveis ao ator
 		// (Isso inclui efeitos do próprio ator e efeitos transferidos de itens)
 		const effects = this.allApplicableEffects();
+
+		// O valor calculado é escrito na própria mudança só durante a aplicação e
+		// restaurado no final: sem isso a fórmula se perderia e o efeito ficaria
+		// congelado no primeiro valor calculado (por exemplo, ao subir o NEX).
+		const resolved = [];
 
 		for (const effect of effects) {
 			if (effect.disabled) continue;
@@ -184,6 +189,7 @@ export class OrdemActor extends Actor {
 					try {
 						// Substitui as variáveis pelos valores reais do ator
 						// Ex: "@NEX.value" vira "50"
+						rollData ??= this.getRollData();
 						const formula = Roll.replaceFormulaData(change.value, rollData);
 
 						// Avalia a expressão matemática com segurança
@@ -191,6 +197,7 @@ export class OrdemActor extends Actor {
 						const result = Roll.safeEval(formula);
 
 						// Atualiza o valor na memória para ser aplicado corretamente pelo Foundry
+						resolved.push([change, change.value]);
 						change.value = result;
 					} catch (e) {
 						console.error(`Ordem Paranormal | Erro ao calcular fórmula no efeito "${effect.name}":`, e);
@@ -206,7 +213,11 @@ export class OrdemActor extends Actor {
 		}
 
 		// 4. Chama o método original para aplicar os valores já calculados
-		return super.applyActiveEffects(phase);
+		try {
+			return super.applyActiveEffects(phase);
+		} finally {
+			for (const [change, formula] of resolved) change.value = formula;
+		}
 	}
 
 	/**

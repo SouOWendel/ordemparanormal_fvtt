@@ -3,6 +3,7 @@
 
 import { AgentConfigApp } from "../applications/agent-config-app.mjs";
 import { prepareActiveEffectCategories } from "../helpers/effects.mjs";
+import { delegate } from "../helpers/delegate.mjs";
 
 const { api, sheets } = foundry.applications;
 // const TextEditor = foundry.applications.ux.TextEditor.implementation;
@@ -313,7 +314,7 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 		};
 
 		// Pega o rótulo global (PE ou PD) que já foi definido no _prepareContext com base na configuração
-		const labelCusto = context.custoLabel || "PE";
+		const labelCusto = context.costLabel || "PE";
 
 		this.expanded ??= new Set();
 
@@ -435,27 +436,26 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 	async _onRender(context, options) {
 		await super._onRender(context, options);
 		this.#disableOverrides();
+	}
 
-		for (const input of this.element.querySelectorAll("input[type='number']")) {
-			input.addEventListener("change", this._onChangeInputOP.bind(this));
-		}
-
-		for (const button of this.element.querySelectorAll(".adjustment-button")) {
-			button.addEventListener("click", this._onAdjustInput.bind(this));
-		}
-
-		// V13 DOM API (no jQuery)
-		for (const toggle of this.element.querySelectorAll(".item-toggle")) {
-			toggle.addEventListener("click", this._onToggleDescription.bind(this));
-		}
-
-		for (const compendium of this.element.querySelectorAll(".compendium-event-contextmenu")) {
-			compendium.addEventListener("contextmenu", this._onOpenCompendiumEntry.bind(this));
-		}
-
-		for (const compendium of this.element.querySelectorAll(".compendium-event-click")) {
-			compendium.addEventListener("click", this._onOpenCompendiumEntry.bind(this));
-		}
+	/**
+	 * Liga os listeners uma única vez no elemento da ficha, que persiste entre as
+	 * renderizações, em vez de ligar um por campo ou linha a cada render.
+	 * @param {ApplicationRenderContext} context
+	 * @param {RenderOptions} options
+	 * @protected
+	 * @override
+	 */
+	async _onFirstRender(context, options) {
+		await super._onFirstRender(context, options);
+		const root = this.element;
+		// Captura: roda antes do `change` do formulário (que o handler interrompe) e recebe o
+		// `change` que não sobe, disparado por `_onAdjustInput`.
+		delegate(root, "change", "input[type='number']", this._onChangeInputOP.bind(this), { capture: true });
+		delegate(root, "click", ".adjustment-button", this._onAdjustInput.bind(this));
+		delegate(root, "click", ".item-toggle", this._onToggleDescription.bind(this));
+		delegate(root, "contextmenu", ".compendium-event-contextmenu", this._onOpenCompendiumEntry.bind(this));
+		delegate(root, "click", ".compendium-event-click", this._onOpenCompendiumEntry.bind(this));
 	}
 
 	/**
@@ -638,10 +638,9 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 	 * @param {Event} event	 The originating click event
 	 * @private
 	 */
-	async _onOpenCompendiumEntry(event) {
-		const parent = event.currentTarget.closest("li") ?? event.currentTarget;
+	async _onOpenCompendiumEntry(event, target = event.currentTarget) {
+		const parent = target.closest("li") ?? target;
 		const key = parent.dataset.key ?? null;
-		console.log(parent, key);
 		if (!key || !CONFIG.op.CompendiumEntries[key]) return;
 		const entryKey = CONFIG.op.CompendiumEntries[key];
 		await foundry.documents.collections.Journal._showEntry(entryKey, true);
@@ -657,9 +656,9 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 	}
 
 	/** */
-	_onToggleDescription(event) {
+	_onToggleDescription(event, target = event.currentTarget) {
 		event.preventDefault();
-		const li = event.currentTarget.closest(".item");
+		const li = target.closest(".item");
 		const itemId = li.dataset.itemId;
 
 		// Garante que o Set existe na primeira vez que for clicado
@@ -679,8 +678,7 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 	 * @param {*} event
 	 * @returns
 	 */
-	async _onAdjustInput(event) {
-		const button = event.currentTarget;
+	async _onAdjustInput(event, button = event.currentTarget) {
 		const { action } = button.dataset;
 		const input = button.parentElement.querySelector("input");
 		const min = input.min ? Number(input.min) : -Infinity;
@@ -697,8 +695,8 @@ export class OrdemActorSheet extends api.HandlebarsApplicationMixin(sheets.Actor
 	 * @param {*} event
 	 * @returns
 	 */
-	async _onChangeInputOP(event, target) {
-		const itemId = event.currentTarget.closest("[data-item-id]")?.dataset.itemId;
+	async _onChangeInputOP(event, target = event.currentTarget) {
+		const itemId = target.closest("[data-item-id]")?.dataset.itemId;
 		if (!itemId) return;
 
 		event.stopImmediatePropagation();

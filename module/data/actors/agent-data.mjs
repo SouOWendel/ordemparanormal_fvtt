@@ -198,7 +198,8 @@ export class AgentData extends foundry.abstract.TypeDataModel {
 
 	prepareBaseData() {
 		const rule = game.settings.get("ordemparanormal", "globalProgressRules");
-		const isSurvivor = this.parent.itemTypes.class[0]?.system?.isSurvivor ?? false;
+		// `itemTypes` regroups every item on each access; a short-circuiting find is enough here.
+		const isSurvivor = this.parent.items.find((i) => i.type === "class")?.system?.isSurvivor ?? false;
 		const withoutSanity = game.settings.get("ordemparanormal", "globalPlayingWithoutSanity");
 
 		const progress = calculateProgress(isSurvivor, rule, this.NEX.value, this.nivel.value, this.stage.value);
